@@ -4,108 +4,163 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="assets/logo.svg">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#42A5F5">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/topup.css">
     <style>
         body {
-            background-color: #f0f2f5;
-            color: #333;
+            background-color: #81D4FA;
+            background-image: url('assets/bg-pattern.svg'); /* Need to ensure this exists or use a CSS pattern */
+            background-size: 200px;
+            /* Fallback pattern if image missing */
+            background-image: radial-gradient(#4FC3F7 20%, transparent 20%), radial-gradient(#4FC3F7 20%, transparent 20%);
+            background-position: 0 0, 100px 100px;
         }
-        .navbar {
-            background: #fff;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            border-bottom: none;
+
+        .topup-header {
+            text-align: center;
+            padding: 2rem 0;
+            margin-bottom: 1rem;
         }
-        .navbar .logo {
-            color: #333;
-            text-shadow: none;
-            -webkit-text-stroke: 0;
+
+        .store-logo {
+            font-size: 2.5rem;
+            color: #fff;
+            -webkit-text-stroke: 1.5px black;
+            text-shadow: 3px 3px 0 #000;
+            font-family: 'Fredoka', sans-serif;
+            margin: 0;
         }
-        .btn-primary {
-            background-color: #e63946;
+
+        .step-title {
+            color: #FFCA28;
+            -webkit-text-stroke: 1px black;
+            text-shadow: 2px 2px 0 #000;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-number {
+            background: #FFCA28;
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #000;
+            font-size: 1rem;
+        }
+
+        /* Override validation card to be panel-dark */
+        .user-validation-card {
+            background: rgba(33, 33, 33, 0.9) !important;
+            border: 2px solid #FFC107 !important;
             color: white;
-            border: none;
-            box-shadow: 0 4px 6px rgba(230, 57, 70, 0.3);
         }
-        .btn-primary:hover {
-            background-color: #d62828;
-            transform: translateY(-2px);
+        
+        .user-validation-card label {
+            color: #FFCA28;
+        }
+        
+        .user-validation-card input {
+            background: #444;
+            color: white;
+            border-color: #666;
+        }
+        
+        .user-validation-card input:focus {
+            background: #555;
+            border-color: #FFCA28;
+            box-shadow: 0 0 0 2px rgba(255, 202, 40, 0.3);
         }
     </style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="container nav-content">
-            <a href="index.html" class="logo">Anomaly Rush <span style="font-size: 0.8rem; color: #666; margin-left: 10px;">OFFICIAL STORE</span></a>
-            <div id="navAuthSection">
-                <a href="index.html" class="btn btn-secondary" style="font-size: 0.9rem; border-radius: 4px; margin-right: 10px; background: #e63946; color: white; border: none;">HOME</a>
-                <!-- Will be populated by JS -->
-                <a href="login.html" class="btn btn-primary" style="font-size: 0.9rem; border-radius: 4px;">Login</a>
-            </div>
-        </div>
-    </nav>
-
     <div class="container">
+        <header class="topup-header">
+            <h1 class="store-logo">ANOMALY STORE</h1>
+            <a href="dashboard.html" class="btn btn-secondary" style="position: absolute; top: 20px; left: 20px;">
+                <i class="fa-solid fa-arrow-left"></i> KEMBALI
+            </a>
+        </header>
+
         <div class="topup-section">
-            <!-- STEP 1: Input ID (Inspired by Mobile Legends) -->
-            <div class="user-validation-card" style="background: white; border: none; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-                <h3 style="color: #333; border-left: 4px solid #e63946; padding-left: 10px;">1. Masukkan ID Pengguna</h3>
-                <div class="form-group">
-                    <label style="color: #666;">User ID</label>
-                    <input type="text" id="targetUserId" placeholder="Contoh: 12345678" onblur="validateUser()" style="background: #f9f9f9; border: 1px solid #ddd; color: #333;">
-                </div>
-                <!-- Zone ID is optional for our MVP but good for 'feel' -->
-                <div class="form-group">
-                    <label style="color: #666;">Zone ID</label>
-                    <input type="text" placeholder="Contoh: 2024" style="background: #f9f9f9; border: 1px solid #ddd; color: #333;">
+            <!-- STEP 1: User Validation -->
+            <div class="user-validation-card panel-dark">
+                <div class="step-title">
+                    <div class="step-number">1</div>
+                    <span>Data Akun</span>
                 </div>
                 
-                <div id="validationResult" class="validation-status hidden">
-                    <!-- Status will appear here -->
+                <div class="form-group">
+                    <label>User ID</label>
+                    <input type="text" id="targetUserId" placeholder="12345678" onblur="validateUser()">
                 </div>
                 
-                <div style="margin-top: 1.5rem; font-size: 0.8rem; color: #888;">
-                    <p>💡 Tips: User ID dapat ditemukan di menu profil di pojok kiri atas layar permainan.</p>
+                <div class="form-group">
+                    <label>Zone ID</label>
+                    <input type="text" placeholder="2024">
+                </div>
+                
+                <div id="validationResult" class="validation-status hidden"></div>
+                
+                <div style="margin-top: 1rem; font-size: 0.8rem; color: #aaa; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px;">
+                    <i class="fa-solid fa-circle-info"></i> ID ada di profil game pojok kiri atas.
                 </div>
             </div>
 
-            <!-- STEP 2: Select Item -->
+            <!-- STEP 2 & 3: Items & Payment -->
             <div>
-                <h3 style="margin-bottom: 1.5rem; color: #333; border-left: 4px solid #e63946; padding-left: 10px;">2. Pilih Nominal Top Up</h3>
+                <!-- Items -->
+                <div class="step-title">
+                    <div class="step-number">2</div>
+                    <span>Pilih Item</span>
+                </div>
+                
                 <div class="topup-container" id="productsGrid">
-                    <!-- Products will be loaded here -->
-                    <div style="grid-column: 1/-1; text-align: center; padding: 2rem;">
-                        <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: #ccc;"></i>
+                    <!-- Products loaded via JS -->
+                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: white;">
+                        <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
                     </div>
                 </div>
 
-                <!-- STEP 3: Payment -->
-                <h3 style="margin-top: 2.5rem; margin-bottom: 1.5rem; color: #333; border-left: 4px solid #e63946; padding-left: 10px;">3. Pilih Pembayaran</h3>
-                <div class="payment-methods">
-                    <div class="payment-option selected" onclick="selectPayment(this, 'qris')">
-                        <div style="font-weight: bold; margin-bottom: 5px; color: #333;">QRIS</div>
-                        <small style="color: #666;">Instan</small>
+                <!-- Payment -->
+                <div style="margin-top: 2rem;">
+                    <div class="step-title">
+                        <div class="step-number">3</div>
+                        <span>Pembayaran</span>
                     </div>
-                    <div class="payment-option" onclick="selectPayment(this, 'gopay')">
-                        <div style="font-weight: bold; margin-bottom: 5px; color: #333;">GoPay</div>
-                        <small style="color: #666;">Instan</small>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-option selected" onclick="selectPayment(this, 'qris')">
+                            <i class="fa-solid fa-qrcode fa-2x" style="margin-bottom: 5px;"></i>
+                            <div>QRIS</div>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment(this, 'gopay')">
+                            <i class="fa-solid fa-wallet fa-2x" style="margin-bottom: 5px;"></i>
+                            <div>GoPay</div>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment(this, 'ovo')">
+                            <i class="fa-solid fa-money-bill-transfer fa-2x" style="margin-bottom: 5px;"></i>
+                            <div>OVO</div>
+                        </div>
+                        <div class="payment-option" onclick="selectPayment(this, 'va')">
+                            <i class="fa-solid fa-building-columns fa-2x" style="margin-bottom: 5px;"></i>
+                            <div>Virtual Account</div>
+                        </div>
                     </div>
-                    <div class="payment-option" onclick="selectPayment(this, 'ovo')">
-                        <div style="font-weight: bold; margin-bottom: 5px; color: #333;">OVO</div>
-                        <small style="color: #666;">Instan</small>
-                    </div>
-                    <div class="payment-option" onclick="selectPayment(this, 'va')">
-                        <div style="font-weight: bold; margin-bottom: 5px; color: #333;">Virtual Account</div>
-                        <small style="color: #666;">Cek Biaya</small>
-                    </div>
-                </div>
 
-                <!-- Action Button -->
-                <button id="btnPay" class="btn btn-primary" style="width: 100%; margin-top: 2rem; padding: 1.2rem; font-size: 1.2rem; border-radius: 8px; font-weight: bold; letter-spacing: 1px;" onclick="processTopup()">
-                    BAYAR SEKARANG
-                </button>
+                    <button id="btnPay" class="btn btn-primary" style="width: 100%; margin-top: 2rem; padding: 1.5rem; font-size: 1.5rem;" onclick="processTopup()">
+                        <i class="fa-solid fa-bolt"></i> BAYAR SEKARANG
+                    </button>
+                </div>
             </div>
         </div>
     </div>
