@@ -20,7 +20,7 @@ services:
     ports:
       - "80:80"
     volumes:
-      - ./apache-docker.conf:/usr/local/apache2/conf/httpd.conf
+      - ./config/apache-docker.conf:/usr/local/apache2/conf/httpd.conf
       - ./public:/usr/local/apache2/htdocs/public
     depends_on:
       - app

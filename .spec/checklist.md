@@ -1,5 +1,5 @@
-- [ ] Repo has no uncommitted changes (clean working tree).
-- [ ] `develop` branch exists and is the current active branch.
-- [ ] `README.md` is customized for "Web Anomaly Rush" (not default GitLab template).
-- [ ] `CONTRIBUTING.md` exists.
-- [ ] Repository looks professional and "tidy".
+- [x] Repo has no uncommitted changes (clean working tree).
+- [x] `develop` branch exists and is the current active branch.
+- [x] `README.md` is customized for "Web Anomaly Rush" (not default GitLab template).
+- [x] `CONTRIBUTING.md` exists.
+- [x] Repository looks professional and "tidy".
