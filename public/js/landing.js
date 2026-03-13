@@ -1,16 +1,28 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 0. Render Auth Section for Navbar
-    const navLinks = document.querySelector('.nav-links');
-    if (navLinks) {
+    const navLinksEl = document.querySelector('.nav-links');
+    if (navLinksEl) {
         const user = JSON.parse(localStorage.getItem('user'));
-        const loginLink = navLinks.querySelector('a[href="login.html"]');
+        const loginLink = navLinksEl.querySelector('a[href="login.html"]');
         
         if (user && loginLink) {
             // Replace Login with Dashboard link or User Menu
             // For now, let's just change Login to "Dashboard"
             loginLink.href = 'dashboard.html';
-            loginLink.textContent = 'Dashboard';
+            // loginLink.textContent = 'Dashboard'; // Removed to let i18n handle it
             loginLink.setAttribute('data-i18n', 'nav.dashboard'); 
+            
+            // Trigger translation update if available
+            // Note: window.updateTranslations might not be ready if language.js runs after landing.js
+            // But both run on DOMContentLoaded.
+            // We can retry or wait.
+            if (window.updateTranslations) {
+                window.updateTranslations();
+            } else {
+                setTimeout(() => {
+                    if (window.updateTranslations) window.updateTranslations();
+                }, 500);
+            }
         }
     }
 

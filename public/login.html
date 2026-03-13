@@ -34,6 +34,7 @@
             <div class="nav-links">
                 <a href="index.html" data-i18n="nav.home">Beranda</a>
                 <a href="topup.html" data-i18n="nav.topup">Top Up</a>
+                <a href="login.html" data-i18n="nav.login">Login</a>
                 <div class="language-selector">
                     <button class="lang-btn">
                         <span class="fi fi-id" id="currentLangFlag"></span> 
@@ -56,8 +57,8 @@
     <div class="container auth-container">
         <div class="card auth-box">
             <div style="text-align: center; margin-bottom: 2rem;">
-                <h1 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 2.5rem; text-transform: uppercase; -webkit-text-stroke: 1px black; text-shadow: 2px 2px 0 #000;" data-i18n="login_title">Anomaly Rush</h1>
-                <p style="color: var(--text-muted); font-family: 'Fredoka', sans-serif; font-size: 1.2rem;" data-i18n="login_subtitle">Portal Top-Up & Profil</p>
+                <h1 style="color: var(--accent); margin-bottom: 0.5rem; font-size: 2.5rem; text-transform: uppercase; -webkit-text-stroke: 1px black; text-shadow: 2px 2px 0 #000;" data-i18n="login.title">Anomaly Rush</h1>
+                <p style="color: var(--text-muted); font-family: 'Fredoka', sans-serif; font-size: 1.2rem;" data-i18n="login.subtitle">Portal Top-Up & Profil</p>
             </div>
 
             <!-- Login Form -->
@@ -65,21 +66,21 @@
                 <div id="errorMsg" style="color: red; margin-bottom: 1rem; display: none; text-align: center; font-weight: bold; background: #ffe6e6; padding: 0.5rem; border-radius: 8px; border: 2px solid red;"></div>
                 
                 <div class="form-group">
-                    <label for="identifier" data-i18n="login_label_id">Player ID / Email</label>
-                    <input type="text" id="identifier" placeholder="Contoh: player123" required autocomplete="username" data-i18n="login_placeholder_id">
+                    <label for="identifier" data-i18n="login.label_id">Player ID / Email</label>
+                    <input type="text" id="identifier" placeholder="Contoh: player123" required autocomplete="username" data-i18n-placeholder="login.placeholder_id">
                 </div>
                 
                 <div class="form-group">
-                    <label for="password" data-i18n="login_label_pass">Password</label>
+                    <label for="password" data-i18n="login.label_pass">Password</label>
                     <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-i18n="login_btn">MASUK</button>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-i18n="login.btn">MASUK</button>
             </form>
 
             <div style="margin-top: 1.5rem; text-align: center;">
                 <p style="font-size: 0.9rem; color: var(--text-muted);">
-                    <span data-i18n="login_footer">Belum punya akun?</span> <a href="#" onclick="toggleAuthMode()" style="color: var(--secondary); text-decoration: none; font-weight: bold;" data-i18n="login_register">Daftar Petualangan Baru</a>
+                    <span data-i18n="login.footer">Belum punya akun?</span> <a href="#" onclick="toggleAuthMode()" style="color: var(--secondary); text-decoration: none; font-weight: bold;" data-i18n="login.register">Daftar Petualangan Baru</a>
                 </p>
             </div>
         </div>

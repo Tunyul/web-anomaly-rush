@@ -44,17 +44,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         // 4. Update Content
-        function updateContent() {
+        window.updateTranslations = function() {
             document.querySelectorAll('[data-i18n]').forEach(element => {
                 const key = element.getAttribute('data-i18n');
-                element.innerHTML = i18next.t(key);
+                const translation = i18next.t(key);
+                if (translation !== key) {
+                    element.innerHTML = translation;
+                }
             });
             
             // Special handling for placeholders
             document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
                 const key = element.getAttribute('data-i18n-placeholder');
-                element.setAttribute('placeholder', i18next.t(key));
+                const translation = i18next.t(key);
+                if (translation !== key) {
+                    element.setAttribute('placeholder', translation);
+                }
             });
+        };
+
+        function updateContent() {
+            window.updateTranslations();
         }
 
         // 5. Update UI State

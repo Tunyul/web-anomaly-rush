@@ -1,20 +1,34 @@
 :root {
-    /* Fantasy & Adventure Palette */
-    --primary: #FFCC00;       /* Yellow (Action) */
-    --primary-hover: #E6B800;
-    --secondary: #00AEEF;     /* Sky Blue (Background/Header) */
-    --accent: #FF5722;        /* Orange (Badge/Promo) */
-    --text-main: #333333;     /* Dark Gray */
-    --text-muted: #666666;    /* Lighter Gray */
+    /* Fantasy & Adventure Palette - Updated */
+    --primary: #76D629;       /* Green (Primary Action) */
+    --primary-gradient: linear-gradient(to bottom, #76D629, #5BB51E);
+    --secondary: #42A5F5;     /* Blue (Secondary Action) */
+    --secondary-gradient: linear-gradient(to bottom, #42A5F5, #1E88E5);
+    --tertiary: #7E57C2;      /* Purple (Tertiary Action) */
+    --tertiary-gradient: linear-gradient(to bottom, #7E57C2, #5E35B1);
+    --accent: #FFCA28;        /* Yellow/Gold (Highlight) */
+    --accent-gradient: linear-gradient(to bottom, #FFCA28, #FFB300);
+    
+    --panel-jelly-bg: rgba(178, 255, 89, 0.9); /* Neon Green Transparent */
+    --panel-dark-bg: rgba(33, 33, 33, 0.85);   /* Dark Black Transparent */
+    
+    --text-main: #FFFFFF;     /* White Text */
+    --text-stroke: #000000;   /* Black Stroke */
+    --text-muted: #CCCCCC;
+    
     --border-color: #000000;  /* Black Border */
-    --bg-light: #F0F8FF;      /* Light Blue-ish Background */
+    --border-gold: #FFC107;   /* Gold Border */
+    --border-orange: #FF9800; /* Orange Border */
+    
+    --bg-light: #81D4FA;      /* Light Blue Background */
     --bg-card: #FFFFFF;       /* White Card Background */
     
     /* Spacing & Borders */
-    --radius: 16px;           /* Large Rounded Corners */
+    --radius: 50px;           /* Capsule/Rounded */
+    --radius-card: 20px;
     --border-width: 3px;      /* Thick Outline */
     --shadow-3d: 0 6px 0 #000000; /* 3D Shadow Effect */
-    --shadow-card: 4px 4px 0 #000000; /* Card Shadow */
+    --shadow-card: 6px 6px 0 #000000; /* Card Shadow - Solid */
 }
 
 * {
@@ -26,22 +40,22 @@
 body {
     font-family: 'Nunito', sans-serif; /* Body Font */
     background-color: #1a1a2e;
-    background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../assets/landing1.png');
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
+    /* Default background, specific pages will override */
     color: var(--text-main);
     line-height: 1.6;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    text-shadow: 1px 1px 0 #000; /* Basic text shadow for legibility */
 }
 
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Fredoka', sans-serif; /* Heading Font */
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text-main);
     margin-bottom: 1rem;
+    -webkit-text-stroke: 1.5px black;
+    text-shadow: 2px 2px 0 #000;
 }
 
 /* Utilities */
@@ -55,16 +69,109 @@ h1, h2, h3, h4, h5, h6 {
     display: none !important;
 }
 
-/* Base Components (Used across Dashboard & Auth) */
+/* 3D Glossy Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 30px;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.1s ease;
+    color: white;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.3);
+    position: relative;
+    top: 0;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+    -webkit-text-stroke: 0; /* Reset stroke for buttons usually */
+}
+
+/* Add "lip" effect */
+.btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+    border-radius: 0 0 var(--radius) var(--radius);
+    pointer-events: none;
+}
+
+/* Top highlight */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 10px;
+    right: 10px;
+    height: 40%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+    border-radius: var(--radius);
+    pointer-events: none;
+}
+
+.btn:active {
+    top: 6px;
+    box-shadow: 0 0 0 rgba(0,0,0,0.3);
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    border: 2px solid #388E3C;
+}
+
+.btn-secondary {
+    background: var(--secondary-gradient);
+    border: 2px solid #1976D2;
+}
+
+.btn-tertiary {
+    background: var(--tertiary-gradient);
+    border: 2px solid #512DA8;
+}
+
+.btn-accent {
+    background: var(--accent-gradient);
+    border: 2px solid #FFA000;
+    color: #fff;
+}
+
+/* Panels */
+.panel-jelly {
+    background: var(--panel-jelly-bg);
+    border: 4px solid var(--border-orange);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    position: relative;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(5px);
+}
+
+.panel-dark {
+    background: var(--panel-dark-bg);
+    border: 2px solid var(--border-gold);
+    border-radius: var(--radius-card);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+}
+
+/* Base Components */
 .card {
     background-color: var(--bg-card);
     border: var(--border-width) solid var(--border-color);
-    border-radius: var(--radius);
+    border-radius: var(--radius-card);
     padding: 2rem;
     box-shadow: var(--shadow-card);
     transition: transform 0.2s ease;
     position: relative;
-    /* Default is static */
 }
 
 /* Ensure navbar logo in topup page has correct spacing/font */

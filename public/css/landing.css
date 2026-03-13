@@ -177,12 +177,112 @@ html {
     text-align: center;
     color: white;
     overflow: hidden;
+    /* Fix sticky issue on scroll */
+    z-index: 0; 
+}
+
+.hero-bg-slide {
+    position: fixed; /* Parallax effect */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    z-index: -2; /* Keep it way back */
+    will-change: opacity;
+}
+
+.hero-bg-slide.active {
+    opacity: 1;
+}
+
+.hero-overlay {
+    position: fixed; /* Parallax effect for overlay too */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.8));
+    z-index: -1; /* Just above bg, below content */
+}
+
+/* Ensure sections below hero have correct stacking */
+.news-section, .features-section, .landing-footer {
+    position: relative;
+    z-index: 1; /* Above hero fixed elements if any */
+    background: #1a1a2e; /* Ensure background covers hero if needed */
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+    padding: 0 20px;
+    animation: fadeInUp 1s ease-out;
+    /* Ensure content scrolls away */
+    transform: translateZ(0); 
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: 900;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    color: #FFCC00;
+    -webkit-text-stroke: 2px black;
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 2.5rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
 }
 
 .hero-buttons {
     display: flex;
-    gap: 1rem;
+    gap: 1.5rem;
     justify-content: center;
     margin-top: 2rem;
     flex-wrap: wrap;
+}
+
+/* Navbar Links Professional Style */
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #FFCC00;
+    color: #FFCC00;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.3);
+}
+
+.nav-links a.highlight {
+    background: #FF5722;
+    border-color: #FF5722;
+    box-shadow: 0 4px 0 #bf360c;
+}
+
+.nav-links a.highlight:hover {
+    background: #f4511e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #bf360c;
 }
