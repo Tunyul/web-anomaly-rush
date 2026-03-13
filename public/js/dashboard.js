@@ -74,24 +74,24 @@ function renderTransactions(transactions) {
 
     list.innerHTML = transactions.map(tx => {
         const isGem = tx.currency === 'GEMS';
-        const icon = isGem ? '<i class="fa-solid fa-gem" style="color: #00AEEF;"></i>' : '<i class="fa-solid fa-coins" style="color: #FFCC00;"></i>';
+        const icon = isGem ? '<i class="fa-solid fa-gem" style="color: #00AEEF;"></i>' : '<i class="fa-solid fa-coins" style="color: #FFCA28;"></i>';
         
         return `
         <li class="transaction-item">
             <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="width: 40px; height: 40px; background: #f0f0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid black;">
+                <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #555;">
                     ${icon}
                 </div>
                 <div>
-                    <div style="font-weight: bold; color: var(--text-main); font-family: 'Fredoka', sans-serif;">${tx.type.replace('_', ' ')}</div>
-                    <small style="color: var(--text-muted);">${tx.date}</small>
+                    <div style="font-weight: bold; color: white; font-family: 'Fredoka', sans-serif;">${tx.type.replace('_', ' ')}</div>
+                    <small style="color: #aaa;">${tx.date}</small>
                 </div>
             </div>
             <div style="text-align: right;">
-                <div style="color: ${isGem ? 'var(--secondary)' : 'var(--primary)'}; font-weight: bold; font-family: 'Fredoka', sans-serif; -webkit-text-stroke: 0.5px black;">
+                <div style="color: ${isGem ? '#42A5F5' : '#76D629'}; font-weight: bold; font-family: 'Fredoka', sans-serif; -webkit-text-stroke: 0.5px black; text-shadow: 1px 1px 0 #000;">
                     + ${tx.amount} ${isGem ? 'Permata' : 'Koin'}
                 </div>
-                <small style="color: green; font-weight: bold;">${tx.status === 'SUCCESS' ? 'Berhasil' : tx.status}</small>
+                <small style="color: #76D629; font-weight: bold;">${tx.status === 'SUCCESS' ? 'Berhasil' : tx.status}</small>
             </div>
         </li>
     `}).join('');

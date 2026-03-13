@@ -147,14 +147,16 @@ html {
     scroll-behavior: smooth;
 }
 
+/* Updated Landing CSS based on new Spec */
+
 /* Navbar Improvements */
 .landing-nav {
-    background: rgba(0, 0, 0, 0.7) !important; /* Force darker initial background */
+    background: rgba(0, 0, 0, 0.7) !important;
     position: fixed;
     width: 100%;
     z-index: 1000;
     top: 0;
-    padding: 1.2rem 0; /* Increased padding */
+    padding: 1.2rem 0;
     transition: all 0.3s ease;
     backdrop-filter: blur(8px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -162,8 +164,8 @@ html {
 
 .landing-nav.scrolled {
     background: rgba(0, 0, 0, 0.95) !important;
-    padding: 0.8rem 0; /* Shrink on scroll */
-    border-bottom: 1px solid rgba(255, 204, 0, 0.3);
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #FFCA28;
     box-shadow: 0 4px 20px rgba(0,0,0,0.5);
 }
 
@@ -177,12 +179,104 @@ html {
     text-align: center;
     color: white;
     overflow: hidden;
+    z-index: 0; 
 }
 
-.hero-buttons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    margin-top: 2rem;
-    flex-wrap: wrap;
+.hero-bg-slide {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+    z-index: -2;
+    will-change: opacity;
+}
+
+.hero-bg-slide.active {
+    opacity: 1;
+}
+
+.hero-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6)); /* Lighter overlay for cartoon feel */
+    z-index: -1;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 900;
+    text-shadow: 4px 4px 0 #000;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+    color: #FFCA28;
+    -webkit-text-stroke: 3px black;
+    font-family: 'Fredoka', sans-serif;
+}
+
+.hero-subtitle {
+    font-size: 1.8rem;
+    margin-bottom: 2.5rem;
+    text-shadow: 2px 2px 0 #000;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    -webkit-text-stroke: 1px black;
+}
+
+/* Nav Links */
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Fredoka', sans-serif;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #FFCA28;
+    color: #FFCA28;
+}
+
+.nav-links a.highlight {
+    background: linear-gradient(to bottom, #FFCA28, #FFB300);
+    border: 2px solid #000;
+    color: black;
+    text-shadow: none;
+    box-shadow: 0 4px 0 #000;
+}
+
+.nav-links a.highlight:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #000;
+}
+
+/* Footer */
+.landing-footer {
+    background: #8D6E63; /* Brown Earth */
+    border-top: 10px solid #66BB6A; /* Green Grass */
+    padding: 3rem 0;
+    color: white;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-logo {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    color: #FFCA28;
+    -webkit-text-stroke: 1.5px black;
+    text-shadow: 2px 2px 0 #000;
+    margin-bottom: 1rem;
 }

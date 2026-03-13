@@ -1,0 +1,89 @@
+# Web Anomaly Rush
+
+![Project Status](https://img.shields.io/badge/status-active-success.svg)
+![License](https://img.shields.io/badge/license-ISC-blue.svg)
+
+**Web Anomaly Rush** is a secure game profile and web top-up platform designed to provide a seamless and safe experience for gamers. It features a robust backend, secure authentication, and a responsive frontend.
+
+## 🚀 Features
+
+- **User Authentication**: Secure login and registration with bcrypt hashing and JWT.
+- **Top-up System**: Easy and secure mechanism for game currency top-ups.
+- **Dashboard**: User-friendly dashboard to manage profiles and view transaction history.
+- **Localization**: Multi-language support (English & Indonesian).
+- **Security**: Implemented with Helmet, Express Rate Limit, and Input Validation.
+
+## 🛠 Tech Stack
+
+- **Backend**: Node.js, Express.js
+- **Database**: SQLite with Sequelize ORM
+- **Security**: Helmet, bcrypt, jsonwebtoken, express-validator
+- **Logging**: Winston, Morgan
+- **Internationalization**: i18next
+
+## 📂 Project Structure
+
+```
+web-anomaly-rush/
+├── src/                # Source code
+│   ├── config/         # Configuration files (DB, etc.)
+│   ├── controllers/    # Request handlers
+│   ├── middleware/     # Custom middleware (Auth, etc.)
+│   ├── models/         # Sequelize models
+│   ├── routes/         # API routes
+│   ├── services/       # Business logic
+│   └── server.js       # Entry point
+├── public/             # Static files (HTML, CSS, JS)
+├── scripts/            # Utility scripts
+├── .env.example        # Environment variables example
+├── package.json        # Dependencies and scripts
+└── README.md           # Project documentation
+```
+
+## 🏁 Getting Started
+
+### Prerequisites
+
+- Node.js (v14 or higher)
+- npm (v6 or higher)
+
+### Installation
+
+1.  **Clone the repository**
+    ```bash
+    git clone https://git.rakhasa.com/android-mini-game/web-anomaly-rush.git
+    cd web-anomaly-rush
+    ```
+
+2.  **Install dependencies**
+    ```bash
+    npm install
+    ```
+
+3.  **Environment Setup**
+    Copy the example environment file and configure it:
+    ```bash
+    cp .env.example .env
+    ```
+    Update `.env` with your specific configuration.
+
+4.  **Run the application**
+    - Development mode:
+      ```bash
+      npm run dev
+      ```
+    - Production mode:
+      ```bash
+      npm start
+      ```
+
+5.  **Access the application**
+    Open your browser and navigate to `http://localhost:3000` (or your configured port).
+
+## 🤝 Contributing
+
+We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+
+## 📜 License
+
+This project is licensed under the ISC License - see the [LICENSE](LICENSE) file for details.
