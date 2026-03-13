@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-03-13
+### Refactored
+- **Clean Code Architecture**: Modularized codebase with dedicated `config/`, `middleware/`, and `controllers/`.
+- **Logging System**: Replaced `console.log` with structured **Winston** logger (`logs/combined.log`, `logs/error.log`).
+- **Configuration**: Centralized environment variables in `src/config/env.js`.
+- **Error Handling**: Implemented global error handling middleware for consistent API responses.
+- **Auth Middleware**: Moved JWT verification logic to reusable `middleware/auth.js`.
+
+### Added
+- **Tooling**: Integrated **Husky** and **Commitlint** to enforce Conventional Commits.
+- **Security**: Enhanced input validation and error masking in production.
+
 ## [1.1.0] - 2026-03-13
 ### Added
 - **Repository Structure**: Implemented professional branching strategy (main, develop).
