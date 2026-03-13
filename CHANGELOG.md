@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-03-13
+### Added
+- **Repository Structure**: Implemented professional branching strategy (main, develop).
+- **Documentation**: Added comprehensive `README.md` and `CONTRIBUTING.md`.
+- **Standards**: Adopted Conventional Commits and Gitflow workflow.
+
 ## [1.0.1] - 2026-03-13 11:35 WIB
 ### Changed
 - UI updates on Landing and Dashboard pages.
