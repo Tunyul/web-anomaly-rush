@@ -1,28 +1,54 @@
-require('dotenv').config();
+const config = require('./config/env');
+const logger = require('./config/logger');
 const app = require('./app');
-const { sequelize } = require('./models'); // Import from models/index.js to get associations
-
-const PORT = process.env.PORT || 3000;
+const { sequelize } = require('./models');
 
 async function startServer() {
   try {
     // Test Database Connection
     await sequelize.authenticate();
-    console.log('Database connection has been established successfully.');
+    logger.info('Database connection has been established successfully.');
 
     // Sync Database (in development)
-    if (process.env.NODE_ENV === 'development') {
-        // HACK: SQLite sync({alter:true}) sering konflik jika tabel sudah ada data
-        // Kita disable dulu karena tabel sudah terbentuk sempurna
-        // await sequelize.sync({ alter: true }); 
-        console.log('Database synced (Skipped to prevent SQLite lock).');
+    if (config.env === 'development') {
+      // Note: Using sync({ alter: true }) might cause issues with SQLite if tables exist.
+      // Keeping it disabled as per previous configuration logic.
+      logger.info('Database synced (Skipped to prevent SQLite lock).');
     }
 
-    app.listen(PORT, () => {
-      console.log(`Server running on port ${PORT}`);
+    const server = app.listen(config.port, () => {
+      logger.info(`Server running in ${config.env} mode on port ${config.port}`);
     });
+
+    // Graceful Shutdown
+    const exitHandler = () => {
+      if (server) {
+        server.close(() => {
+          logger.info('Server closed');
+          process.exit(1);
+        });
+      } else {
+        process.exit(1);
+      }
+    };
+
+    const unexpectedErrorHandler = (error) => {
+      logger.error('Unexpected error:', error);
+      exitHandler();
+    };
+
+    process.on('uncaughtException', unexpectedErrorHandler);
+    process.on('unhandledRejection', unexpectedErrorHandler);
+
+    process.on('SIGTERM', () => {
+      logger.info('SIGTERM received');
+      if (server) {
+        server.close();
+      }
+    });
+
   } catch (error) {
-    console.error('Unable to connect to the database:', error);
+    logger.error('Unable to connect to the database:', error);
     process.exit(1);
   }
 }

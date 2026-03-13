@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const topupController = require('../controllers/topupController');
-const { verifyToken } = require('../utils/auth');
+const { verifyToken } = require('../middleware/auth');
 
 // Endpoint untuk User membuat order (Butuh Login)
 router.post('/create-order', verifyToken, topupController.createOrder);

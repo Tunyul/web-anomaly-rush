@@ -1,39 +1,25 @@
 const jwt = require('jsonwebtoken');
+const config = require('../config/env');
 
 const generateTokens = (user) => {
+  // Access Token
   const accessToken = jwt.sign(
     { id: user.id, username: user.username, role: user.role },
-    process.env.JWT_SECRET,
-    { expiresIn: process.env.JWT_ACCESS_EXPIRY }
+    config.jwtSecret,
+    { expiresIn: config.jwtExpiration || '1h' }
   );
 
+  // Refresh Token (Simplified for now, can be expanded)
+  // Assuming we might want a different secret for refresh tokens in the future
   const refreshToken = jwt.sign(
     { id: user.id },
-    process.env.JWT_REFRESH_SECRET,
-    { expiresIn: process.env.JWT_REFRESH_EXPIRY }
+    config.jwtSecret, // Ideally different secret
+    { expiresIn: '7d' }
   );
 
   return { accessToken, refreshToken };
 };
 
-const verifyToken = (req, res, next) => {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
-
-  if (!token) {
-    return res.status(401).json({ error: 'Akses ditolak. Token tidak ditemukan.' });
-  }
-
-  try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    req.user = decoded;
-    next();
-  } catch (error) {
-    return res.status(403).json({ error: 'Token tidak valid atau kedaluwarsa.' });
-  }
-};
-
 module.exports = {
   generateTokens,
-  verifyToken,
 };

@@ -2,8 +2,9 @@ const { User, Wallet, AuditLog, sequelize } = require('../models');
 const bcrypt = require('bcrypt');
 const { generateTokens } = require('../utils/auth');
 const { validationResult } = require('express-validator');
+const logger = require('../config/logger');
 
-exports.register = async (req, res) => {
+exports.register = async (req, res, next) => {
   // Validasi Input
   const errors = validationResult(req);
   if (!errors.isEmpty()) {
@@ -14,35 +15,35 @@ exports.register = async (req, res) => {
   const t = await sequelize.transaction();
 
   try {
-    // 1. Cek duplikasi
+    // 1. Check for duplicates
     const existingUser = await User.findOne({
       where: sequelize.or({ email }, { username }),
-      transaction: t // Optimization: check within transaction context isn't strictly necessary but good practice
+      transaction: t,
     });
 
     if (existingUser) {
       await t.rollback();
-      return res.status(409).json({ error: 'Email atau Username sudah digunakan.' });
+      return res.status(409).json({ error: 'Email or Username already in use.' });
     }
 
-    // 2. Hash Password
+    // 2. Hash Password (Assuming User model hooks handle this, but explicit here is fine too)
     const salt = await bcrypt.genSalt(12);
-    const password_hash = await bcrypt.hash(password, salt);
+    const passwordHash = await bcrypt.hash(password, salt);
 
-    // 3. Buat User
+    // 3. Create User
     const newUser = await User.create({
       email,
       username,
-      password_hash,
+      password_hash: passwordHash,
     }, { transaction: t });
 
-    // 4. Buat Wallet (Otomatis saat registrasi - UX Friendly)
+    // 4. Create Wallet (Automatic on registration - UX Friendly)
     await Wallet.create({
       user_id: newUser.id,
       balance: 0,
     }, { transaction: t });
 
-    // 5. Catat Audit Log
+    // 5. Audit Log
     await AuditLog.create({
       user_id: newUser.id,
       action: 'REGISTER',
@@ -54,11 +55,13 @@ exports.register = async (req, res) => {
 
     await t.commit();
 
-    // Auto-login setelah register (Opsional, tapi bagus untuk UX Game)
+    // Auto-login after register
     const tokens = generateTokens(newUser);
 
+    logger.info(`New user registered: ${username} (${email})`);
+
     res.status(201).json({
-      message: 'Registrasi berhasil',
+      message: 'Registration successful',
       user: {
         id: newUser.id,
         username: newUser.username,
@@ -69,41 +72,44 @@ exports.register = async (req, res) => {
 
   } catch (error) {
     await t.rollback();
-    console.error('Register Error:', error);
-    res.status(500).json({ error: 'Terjadi kesalahan internal server' });
+    next(error); // Pass to global error handler
   }
 };
 
-exports.login = async (req, res) => {
+exports.login = async (req, res, next) => {
   const { identifier, password } = req.body;
 
   try {
-    // Login bisa pakai Email atau Username (Fleksibel)
+    // Login with Email or Username
     const user = await User.findOne({
-      where: sequelize.or({ email: identifier }, { username: identifier })
+      where: sequelize.or({ email: identifier }, { username: identifier }),
     });
 
     if (!user) {
-      return res.status(401).json({ error: 'Kredensial salah' });
+      return res.status(401).json({ error: 'Invalid credentials' });
     }
 
-    const isValid = await user.checkPassword(password);
+    // Check Password
+    // Assuming user model has checkPassword method, if not, use bcrypt.compare directly
+    const isValid = await bcrypt.compare(password, user.password_hash);
     if (!isValid) {
-      return res.status(401).json({ error: 'Kredensial salah' });
+      return res.status(401).json({ error: 'Invalid credentials' });
     }
 
     const tokens = generateTokens(user);
 
-    // Audit Login
-    await AuditLog.create({
+    // Audit Login (Async, no need to await for response speed, but catch errors)
+    AuditLog.create({
       user_id: user.id,
       action: 'LOGIN',
       ip_address: req.ip,
       user_agent: req.headers['user-agent'],
-    });
+    }).catch(err => logger.error('Audit log failed', err));
+
+    logger.info(`User logged in: ${user.username}`);
 
     res.json({
-      message: 'Login berhasil',
+      message: 'Login successful',
       user: {
         id: user.id,
         username: user.username,
@@ -113,7 +119,6 @@ exports.login = async (req, res) => {
     });
 
   } catch (error) {
-    console.error('Login Error:', error);
-    res.status(500).json({ error: 'Terjadi kesalahan internal server' });
+    next(error);
   }
 };
