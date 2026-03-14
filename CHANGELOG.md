@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0-beta.1] - 2026-03-14
+### Added
+- Shared portal topbar stylesheet and navigation behavior for landing, login, top-up, and dashboard pages, including mobile menu state handling and auth-link sync.
+- Beta-ready landing hero docking controls that stay attached to the hero stage instead of breaking into the next section during scroll.
+
+### Changed
+- Unified the topbar structure across main portal pages so branding, primary navigation, language switcher, and responsive behavior stay consistent.
+- Reworked the landing hero layout for more stable slide transitions, cleaner control positioning, and better tablet/mobile spacing for CTA buttons, platform badges, and live-brief content.
+- Split shared navigation styling out of the landing stylesheet to reduce cross-page layout conflicts and make future UI iteration safer.
+
 ## [1.3.0] - 2026-03-14
 ### Added
 - Airwallex-ready global web top-up flow with provider session creation, checkout URL handling, and mock checkout fallback for development.

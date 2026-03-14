@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Anomaly Rush</title>
     <link rel="icon" type="image/x-icon" href="assets/logo.svg">
     <meta name="theme-color" content="#FFCC00">
     <!-- Fonts -->
@@ -12,32 +13,52 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
     <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/portal-nav.css">
     <style>
+        .auth-page {
+            background:
+                linear-gradient(180deg, rgba(7, 12, 7, 0.46), rgba(7, 12, 7, 0.7)),
+                url('assets/landing2.png') center / cover no-repeat fixed;
+        }
+
         .auth-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.6);
-            z-index: -1;
+            inset: 0;
+            background:
+                radial-gradient(circle at top right, rgba(255, 202, 40, 0.18), transparent 24%),
+                linear-gradient(180deg, rgba(0, 0, 0, 0.18), rgba(0, 0, 0, 0.56));
+            pointer-events: none;
+        }
+
+        .auth-page > *:not(.auth-overlay) {
+            position: relative;
+            z-index: 1;
         }
     </style>
 </head>
-<body>
+<body class="auth-page with-portal-nav">
     <div class="auth-overlay"></div>
-    <!-- Simple Nav -->
-    <nav class="landing-nav" style="position: absolute; background: transparent; border: none;">
-        <div class="container nav-content">
-            <a href="index.html" class="logo">ANOMALY RUSH</a>
-            <div class="nav-links">
-                <a href="index.html" data-i18n="nav.home">Beranda</a>
-                <a href="topup.html" data-i18n="nav.topup">Top Up</a>
-                <a href="login.html" data-i18n="nav.login">Login</a>
+
+    <nav class="landing-nav" aria-label="Primary">
+        <div class="container landing-nav-inner">
+            <a href="index.html" class="landing-brand">
+                <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark">
+                <div class="landing-brand-copy">
+                    <strong>ANOMALY RUSH</strong>
+                    <span>Official Portal</span>
+                </div>
+            </a>
+
+            <div class="nav-links" id="portalNavLogin">
+                <a href="index.html#heroSection" data-i18n="nav.home">Beranda</a>
+                <a href="index.html#featureSection" data-i18n="nav.features">Fitur</a>
+                <a href="index.html#updateSection" data-i18n="nav.updates">Update</a>
+                <a href="topup.html" class="highlight" data-i18n="nav.topup">Top Up</a>
+                <a href="login.html" class="nav-auth-link active" data-i18n="nav.login">Masuk</a>
+
                 <div class="language-selector">
-                    <button class="lang-btn">
-                        <span class="fi fi-id" id="currentLangFlag"></span> 
+                    <button class="lang-btn" type="button">
+                        <span class="fi fi-id" id="currentLangFlag"></span>
                         <span id="currentLangText">ID</span>
                         <i class="fa-solid fa-chevron-down"></i>
                     </button>
@@ -51,6 +72,10 @@
                     </div>
                 </div>
             </div>
+
+            <button class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-controls="portalNavLogin" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
         </div>
     </nav>
     
@@ -91,6 +116,7 @@
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
     <script src="js/auth.js"></script>
+    <script src="js/portal-nav.js"></script>
     <script src="js/language.js"></script>
 </body>
 </html>

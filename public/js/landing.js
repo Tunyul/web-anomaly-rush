@@ -109,19 +109,19 @@ const renderHeroSection = () => {
                     ${renderPlatformButtons()}
                 </div>
             </div>
-        </div>
-        <div class="hero-controls container">
-            <button type="button" class="hero-arrow" data-hero-direction="-1" aria-label="Previous slide">
-                <i class="fa-solid fa-chevron-left"></i>
-            </button>
-            <div class="hero-dots">
-                ${slides.map((item, index) => `
-                    <button type="button" class="hero-dot${index === landingState.heroIndex ? ' is-active' : ''}" data-hero-index="${index}" aria-label="${localize(item.badge)}"></button>
-                `).join('')}
+            <div class="hero-controls">
+                <button type="button" class="hero-arrow" data-hero-direction="-1" aria-label="Previous slide">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <div class="hero-dots">
+                    ${slides.map((item, index) => `
+                        <button type="button" class="hero-dot${index === landingState.heroIndex ? ' is-active' : ''}" data-hero-index="${index}" aria-label="${localize(item.badge)}"></button>
+                    `).join('')}
+                </div>
+                <button type="button" class="hero-arrow" data-hero-direction="1" aria-label="Next slide">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
             </div>
-            <button type="button" class="hero-arrow" data-hero-direction="1" aria-label="Next slide">
-                <i class="fa-solid fa-chevron-right"></i>
-            </button>
         </div>
     `;
 
@@ -341,6 +341,16 @@ const bindNavigation = () => {
     const mobileButton = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
     const navAnchors = [...document.querySelectorAll('.nav-links > a[href^="#"]')];
+    const closeMobileMenu = () => {
+        if (!navLinks || !mobileButton || !navbar) {
+            return;
+        }
+
+        navLinks.classList.remove('active');
+        navbar.classList.remove('menu-open');
+        mobileButton.setAttribute('aria-expanded', 'false');
+        mobileButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    };
 
     const updateNavState = () => {
         navbar.classList.toggle('scrolled', window.scrollY > 24);
@@ -365,13 +375,7 @@ const bindNavigation = () => {
             const targetHash = link.getAttribute('href');
             scrollToSection(targetHash);
 
-            if (navLinks) {
-                navLinks.classList.remove('active');
-            }
-
-            if (mobileButton) {
-                mobileButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            }
+            closeMobileMenu();
         });
     });
 
@@ -380,17 +384,34 @@ const bindNavigation = () => {
 
     if (mobileButton && navLinks) {
         mobileButton.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            mobileButton.innerHTML = navLinks.classList.contains('active')
+            const isOpen = navLinks.classList.toggle('active');
+            navbar.classList.toggle('menu-open', isOpen);
+            mobileButton.setAttribute('aria-expanded', String(isOpen));
+            mobileButton.innerHTML = isOpen
                 ? '<i class="fa-solid fa-xmark"></i>'
                 : '<i class="fa-solid fa-bars"></i>';
         });
 
         navLinks.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                mobileButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
-            });
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!navbar.contains(event.target)) {
+                closeMobileMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeMobileMenu();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 980) {
+                closeMobileMenu();
+            }
         });
     }
 };
