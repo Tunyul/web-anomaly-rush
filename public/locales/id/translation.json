@@ -1,8 +1,15 @@
 {
+  "common": {
+    "home": "Beranda",
+    "back": "Kembali"
+  },
   "welcome": "Selamat datang di Web Anomaly Rush",
   "nav": {
     "home": "Beranda",
+    "features": "Fitur",
     "news": "Berita",
+    "updates": "Update",
+    "community": "Komunitas",
     "topup": "Top Up",
     "login": "Masuk",
     "dashboard": "Dashboard"
@@ -38,9 +45,101 @@
     "label_id": "Player ID / Email",
     "placeholder_id": "Contoh: player123",
     "label_pass": "Password",
-    "btn": "MASUK",
+    "btn": "Masuk",
     "footer": "Belum punya akun?",
-    "register": "Daftar Petualangan Baru"
+    "register": "Daftar Petualangan Baru",
+    "register_note": "Pendaftaran frontend belum aktif. Gunakan endpoint register API.",
+    "error_failed": "Login gagal",
+    "error_server": "Server Error"
+  },
+  "topup": {
+    "kicker": "Top-up pribadi",
+    "account": {
+      "label": "Akun saya",
+      "title": "Ringkasan pemain",
+      "player": "Pemain",
+      "id": "User ID",
+      "login_required": "Login diperlukan untuk membuat pesanan top-up.",
+      "login_cta": "Login untuk melanjutkan",
+      "note": "Pesanan selalu dikreditkan ke wallet akun yang sedang login."
+    },
+    "products": {
+      "label": "Paket",
+      "title": "Pilih item top-up",
+      "error": "Paket top-up gagal dimuat."
+    },
+    "payment": {
+      "label": "Pembayaran",
+      "title": "Pilih metode pembayaran global",
+      "card": "Kartu",
+      "apple_pay": "Apple Pay",
+      "google_pay": "Google Pay",
+      "bank_transfer": "Transfer Bank",
+      "submit": "Buat Pesanan"
+    },
+    "summary": {
+      "package": "Paket",
+      "payment": "Pembayaran",
+      "total": "Total"
+    },
+    "order": {
+      "label": "Status",
+      "title": "Pesanan terbaru",
+      "order_id": "Order ID",
+      "status": "Status",
+      "amount": "Nominal",
+      "note": "Order tetap berstatus pending sampai server menerima konfirmasi pembayaran.",
+      "payment_link": "Buka link pembayaran",
+      "simulate": "Simulasikan sukses",
+      "dashboard": "Ke dashboard"
+    },
+    "feedback": {
+      "wallet_failed": "Gagal memuat ringkasan wallet.",
+      "login_required": "Login diperlukan untuk membuat pesanan.",
+      "select_package": "Pilih paket top-up terlebih dahulu.",
+      "order_failed": "Pesanan gagal dibuat.",
+      "order_created": "Pesanan berhasil dibuat dan menunggu pembayaran.",
+      "simulate_unavailable": "Simulator pembayaran tidak tersedia.",
+      "simulate_success": "Pembayaran berhasil disimulasikan. Wallet diperbarui."
+    }
+  },
+  "dashboard": {
+    "kicker": "Dashboard pemain",
+    "welcome_label": "Selamat datang kembali",
+    "subtitle": "Pantau saldo, permata, dan riwayat transaksi akun Anda.",
+    "actions": {
+      "topup": "Top Up",
+      "logout": "Logout"
+    },
+    "account": {
+      "label": "Profil",
+      "title": "Akun saya",
+      "username": "Username",
+      "user_id": "User ID",
+      "role": "Peran"
+    },
+    "stats": {
+      "balance": "Saldo",
+      "gems": "Permata"
+    },
+    "history": {
+      "label": "Aktivitas",
+      "title": "Riwayat transaksi",
+      "refresh": "Muat ulang",
+      "loading": "Memuat transaksi...",
+      "error": "Riwayat transaksi gagal dimuat.",
+      "empty": "Belum ada transaksi.",
+      "default_title": "Top-up wallet",
+      "status": {
+        "success": "Berhasil",
+        "pending": "Pending",
+        "failed": "Gagal",
+        "expired": "Kedaluwarsa"
+      }
+    },
+    "feedback": {
+      "wallet_failed": "Gagal memuat wallet."
+    }
   },
   "error": {
     "internal": "Kesalahan Server Internal",

@@ -1,194 +1,233 @@
-/* Enhanced Top Up Grid inspired by MLBB/Genshin */
-.topup-section {
-    display: grid;
-    grid-template-columns: 300px 1fr;
-    gap: 2rem;
-    margin-top: 2rem;
-}
-
-/* Left Sidebar: User Info Validation */
-.user-validation-card {
-    background: var(--bg-card);
-    border-radius: var(--radius-card);
-    padding: 1.5rem;
-    border: var(--border-width) solid var(--border-color);
-    box-shadow: var(--shadow-card);
-    position: sticky;
-    top: 20px;
-    height: fit-content;
-}
-
-.validation-status {
-    margin-top: 1rem;
-    padding: 10px;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    text-align: center;
-    font-weight: bold;
-}
-
-.status-valid {
-    background: #dcfce7;
-    color: #166534;
-    border: 1px solid #166534;
-}
-
-.status-invalid {
-    background: #fee2e2;
-    color: #991b1b;
-    border: 1px solid #991b1b;
-}
-
-/* Right Content: Top Up Items */
-.topup-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.5rem;
-}
-
-.item-card {
-    background: var(--panel-dark-bg);
-    border: 2px solid #555;
-    border-radius: var(--radius-card);
-    padding: 1rem;
+.store-page {
     position: relative;
-    cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    overflow: hidden;
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    overflow-x: hidden;
+}
+
+.store-pattern {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1), transparent 22%),
+        radial-gradient(circle at 80% 0%, rgba(255, 202, 40, 0.2), transparent 24%),
+        radial-gradient(circle at 80% 80%, rgba(66, 165, 245, 0.16), transparent 22%);
+    pointer-events: none;
+}
+
+.store-header {
     align-items: center;
 }
 
-.item-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
+.topup-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 340px) minmax(0, 1fr);
+    gap: 20px;
 }
 
-.item-card.selected {
-    border-color: var(--accent);
-    background: rgba(255, 202, 40, 0.2);
-    box-shadow: 0 0 15px rgba(255, 202, 40, 0.5);
+.store-main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
-/* Ribbon for Bonus */
-.ribbon {
-    position: absolute;
-    top: 12px;
-    right: -30px;
-    transform: rotate(45deg);
-    background: var(--accent);
-    color: black;
-    font-size: 0.7rem;
-    padding: 2px 30px;
-    font-weight: bold;
-    border: 1px solid black;
-    box-shadow: 2px 2px 0 rgba(0,0,0,0.5);
-    z-index: 10;
+.store-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.item-icon {
-    width: 80px;
-    height: 80px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 50%;
-    margin: 0 auto 1rem;
+.account-summary,
+.account-guest {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.account-guest p {
+    color: var(--text-muted);
+}
+
+.topup-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.grid-loading {
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 180px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+    font-weight: 700;
+}
+
+.item-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-height: 220px;
+    padding: 22px 18px 18px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 12px 24px rgba(7, 15, 7, 0.2);
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.item-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 202, 40, 0.75);
+}
+
+.item-card.selected {
+    border-color: rgba(255, 202, 40, 0.95);
+    background: rgba(255, 202, 40, 0.16);
+}
+
+.item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 78px;
+    height: 78px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.1);
     font-size: 2rem;
-    border: 2px solid #777;
-    color: white;
+    color: #ffe082;
 }
 
 .item-amount {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 1.3rem;
-    font-weight: 700;
     text-align: center;
-    color: white;
-    margin-bottom: 0.5rem;
-    -webkit-text-stroke: 1px black;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.15rem;
+    color: #fff8d8;
 }
 
 .item-price {
-    text-align: center;
-    color: black;
-    background: var(--accent-gradient); /* Yellow Glossy */
-    padding: 0.5rem 1rem;
-    border-radius: 50px;
-    font-size: 1rem;
-    font-weight: bold;
     margin-top: auto;
-    border: 2px solid #F57F17;
     width: 100%;
-    box-shadow: 0 4px 0 rgba(0,0,0,0.3);
+    padding: 10px 14px;
+    border-radius: var(--radius-pill);
+    border: 2px solid rgba(14, 23, 12, 0.85);
+    background: linear-gradient(180deg, #ffe082 0%, #f4ac22 100%);
+    color: #1f1500;
+    text-align: center;
+    font-weight: 800;
 }
 
-/* Payment Methods */
+.ribbon {
+    position: absolute;
+    top: 16px;
+    right: -28px;
+    padding: 4px 32px;
+    border: 2px solid rgba(14, 23, 12, 0.85);
+    background: linear-gradient(180deg, #ffe082 0%, #ffb300 100%);
+    color: #281900;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.72rem;
+    transform: rotate(42deg);
+}
+
 .payment-methods {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: 1rem;
-    margin-top: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 14px;
 }
 
 .payment-option {
-    background: var(--panel-dark-bg);
-    border: 2px solid #555;
-    border-radius: var(--radius-card);
-    padding: 15px;
-    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 120px;
+    padding: 16px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
     cursor: pointer;
-    transition: all 0.2s;
-    color: white;
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.payment-option i {
+    font-size: 1.8rem;
+    color: #ffe082;
+}
+
+.payment-option.selected,
+.payment-option:hover {
+    transform: translateY(-3px);
+    border-color: rgba(66, 165, 245, 0.88);
+    background: rgba(66, 165, 245, 0.14);
+}
+
+.selection-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    color: var(--text-muted);
+}
+
+.summary-row strong {
+    color: #fff8d8;
     font-family: 'Fredoka', sans-serif;
 }
 
-.payment-option:hover, .payment-option.selected {
-    border-color: var(--accent);
-    transform: translateY(-5px);
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: var(--shadow-card);
+.summary-row.total {
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.payment-option.selected {
-    background: rgba(255, 202, 40, 0.2);
+.pay-button {
+    width: 100%;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-    .topup-section {
+.order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.order-note {
+    color: var(--text-muted);
+}
+
+.order-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 960px) {
+    .topup-layout {
         grid-template-columns: 1fr;
     }
-    
-    .user-validation-card {
-        position: relative;
-        top: 0;
-        z-index: 10;
-        margin-bottom: 2rem;
+}
+
+@media (max-width: 640px) {
+    .topup-container,
+    .payment-methods,
+    .order-grid {
+        grid-template-columns: 1fr;
     }
 
-    .topup-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 0.8rem;
-    }
-
-    .item-card {
-        padding: 0.8rem;
-        min-height: 160px; /* Ensure easy tapping */
-    }
-
-    .item-amount {
-        font-size: 1rem;
-    }
-
-    .item-icon {
-        width: 60px;
-        height: 60px;
-        font-size: 1.5rem;
-        margin-bottom: 0.5rem;
+    .order-actions .btn {
+        width: 100%;
     }
 }

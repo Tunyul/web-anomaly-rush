@@ -13,269 +13,102 @@
     <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
-    <style>
-        body {
-            background-image: url('assets/landing1.png'); /* Green Hills + Sky */
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-
-        .dashboard-header {
-            text-align: center;
-            padding-top: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .main-logo {
-            font-size: 3rem;
-            color: #FFCA28;
-            -webkit-text-stroke: 2px black;
-            text-shadow: 4px 4px 0 #000;
-            margin: 0;
-            letter-spacing: 2px;
-        }
-
-        .dashboard-content {
-            padding-bottom: 120px; /* Space for fixed bottom nav */
-        }
-
-        /* Stats HUD */
-        .hud-stats {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            margin-bottom: 2rem;
-        }
-
-        .hud-item {
-            background: rgba(0, 0, 0, 0.6);
-            border: 2px solid #FFC107;
-            border-radius: 50px;
-            padding: 5px 20px 5px 5px;
-            display: flex;
-            align-items: center;
-            color: white;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 1.2rem;
-            min-width: 150px;
-        }
-
-        .hud-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 10px;
-            border: 2px solid #000;
-            box-shadow: 0 2px 0 #000;
-        }
-
-        .hud-icon.coin { background: #FFCA28; color: #fff; }
-        .hud-icon.gem { background: #00AEEF; color: #fff; }
-
-        /* Navigation Dock */
-        .nav-dock {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 1rem;
-            background: rgba(0, 0, 0, 0.5);
-            padding: 10px 20px;
-            border-radius: 30px;
-            backdrop-filter: blur(5px);
-            z-index: 1000;
-            border: 2px solid rgba(255,255,255,0.2);
-        }
-
-        .nav-btn {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px;
-            border: 3px solid #000;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            color: white;
-            font-family: 'Fredoka', sans-serif;
-            font-size: 0.9rem;
-            transition: transform 0.2s;
-            box-shadow: 0 6px 0 #000;
-        }
-
-        .nav-btn:hover {
-            transform: translateY(-5px);
-        }
-        
-        .nav-btn:active {
-            transform: translateY(0);
-            box-shadow: 0 0 0 #000;
-        }
-
-        .nav-btn.primary { background: linear-gradient(to bottom, #76D629, #5BB51E); }
-        .nav-btn.secondary { background: linear-gradient(to bottom, #42A5F5, #1E88E5); }
-        .nav-btn.tertiary { background: linear-gradient(to bottom, #7E57C2, #5E35B1); }
-
-        .nav-btn i {
-            font-size: 1.8rem;
-            margin-bottom: 5px;
-            -webkit-text-stroke: 1px black;
-        }
-
-        /* Profile Modal */
-        .profile-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-        }
-
-        .profile-content {
-            width: 90%;
-            max-width: 500px;
-        }
-        
-        .transaction-list {
-            list-style: none;
-        }
-
-        .transaction-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 1rem;
-            border-bottom: 2px dashed #555;
-            color: white;
-        }
-
-        .transaction-item:last-child {
-            border-bottom: none;
-        }
-    </style>
 </head>
-<body>
-
-    <div class="container dashboard-content">
-        <!-- Header -->
-        <header class="dashboard-header">
-            <h1 class="main-logo">ANOMALY RUSH</h1>
-            <div style="color: white; font-family: 'Fredoka', sans-serif; text-shadow: 2px 2px 0 #000;">
-                Selamat Datang, <span id="welcomeName" style="color: #FFCA28;">Petualang</span>!
+<body class="dashboard-page">
+    <div class="dashboard-overlay"></div>
+    <div class="container page-shell">
+        <header class="page-header dashboard-topbar">
+            <div class="page-header-main">
+                <div>
+                    <p class="page-kicker" data-i18n="dashboard.kicker">Dashboard pemain</p>
+                    <h1 class="page-title">ANOMALY RUSH</h1>
+                </div>
+            </div>
+            <div class="page-header-actions">
+                <a href="topup.html" class="btn btn-primary" data-i18n="dashboard.actions.topup">Top Up</a>
+                <div class="language-selector">
+                    <button class="lang-btn" type="button">
+                        <span class="fi fi-id" id="currentLangFlag"></span>
+                        <span id="currentLangText">ID</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option" data-lang="id">
+                            <span class="fi fi-id"></span> Bahasa Indonesia
+                        </div>
+                        <div class="lang-option" data-lang="en">
+                            <span class="fi fi-us"></span> English
+                        </div>
+                    </div>
+                </div>
             </div>
         </header>
 
-        <!-- Stats HUD -->
-        <div class="hud-stats">
-            <div class="hud-item">
-                <div class="hud-icon coin"><i class="fa-solid fa-coins"></i></div>
-                <span id="coinBalanceDisplay">0</span>
-            </div>
-            <div class="hud-item">
-                <div class="hud-icon gem"><i class="fa-solid fa-gem"></i></div>
-                <span id="gemBalanceDisplay">0</span>
-            </div>
-        </div>
+        <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
 
-        <!-- Main Content Area -->
-        <div class="panel-dark" style="margin-top: 2rem;">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #FFC107;">
-                <h3 style="color: #FFCA28; margin: 0;"><i class="fa-solid fa-clock-rotate-left"></i> Riwayat Petualangan</h3>
-                <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.8rem;" onclick="loadTransactions()">
-                    <i class="fa-solid fa-rotate"></i>
-                </button>
+        <section class="panel-dark dashboard-hero">
+            <div>
+                <p class="section-label" data-i18n="dashboard.welcome_label">Selamat datang kembali</p>
+                <h2 id="welcomeName" class="dashboard-hero-name">Petualang</h2>
+                <p class="dashboard-hero-copy" data-i18n="dashboard.subtitle">Pantau saldo, permata, dan riwayat transaksi akun Anda.</p>
             </div>
-            <ul class="transaction-list" id="transactionList">
-                <li style="text-align: center; color: #999; padding: 2rem;">
-                    <i class="fa-solid fa-spinner fa-spin"></i> Memuat catatan perjalanan...
-                </li>
-            </ul>
-        </div>
-    </div>
+            <button class="btn btn-accent" type="button" onclick="logout()" data-i18n="dashboard.actions.logout">Logout</button>
+        </section>
 
-    <!-- Navigation Dock -->
-    <div class="nav-dock">
-        <a href="topup.html" class="nav-btn primary">
-            <i class="fa-solid fa-cart-plus"></i>
-            <span>Top Up</span>
-        </a>
-        <a href="#" class="nav-btn secondary" onclick="openProfile()">
-            <i class="fa-solid fa-user"></i>
-            <span>Profil</span>
-        </a>
-        <a href="#" class="nav-btn tertiary">
-            <i class="fa-solid fa-scroll"></i>
-            <span>Misi</span>
-        </a>
-    </div>
-
-    <!-- Profile Modal (Hidden by default) -->
-    <div id="profileModal" class="profile-modal hidden">
-        <div class="profile-content panel-dark">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
-                <h2 style="color: #FFCA28; margin: 0;">PROFIL PEMAIN</h2>
-                <button class="btn btn-accent" style="padding: 5px 10px; border-radius: 50%; width: 40px; height: 40px;" onclick="closeProfile()">X</button>
-            </div>
-            
-            <div style="display: flex; gap: 1.5rem; align-items: center; margin-bottom: 2rem;">
-                <div class="avatar-container" style="width: 100px; height: 100px; border: 4px solid #FFC107; background: #333;">
-                    <img src="assets/placeholder.svg" alt="Avatar" style="width: 100%; height: 100%;">
-                </div>
-                <div>
-                    <h3 id="profileName" style="color: white; margin: 0; font-size: 1.5rem;">PLAYER</h3>
-                    <div style="color: #ccc;">Level 1 Novice</div>
-                    <div style="margin-top: 5px; background: #333; height: 10px; width: 150px; border-radius: 5px; border: 1px solid #555;">
-                        <div style="background: #76D629; height: 100%; width: 30%; border-radius: 5px;"></div>
+        <div class="dashboard-grid">
+            <aside class="panel-dark account-summary-card">
+                <div class="section-heading">
+                    <div class="step-badge">1</div>
+                    <div>
+                        <p class="section-label" data-i18n="dashboard.account.label">Profil</p>
+                        <h2 data-i18n="dashboard.account.title">Akun saya</h2>
                     </div>
-                    <small style="color: #76D629;">300 / 1000 XP</small>
                 </div>
-            </div>
 
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
-                <button class="btn btn-secondary">Ganti Avatar</button>
-                <button class="btn btn-tertiary">Edit Profil</button>
-            </div>
-            
-            <button onclick="logout()" class="btn" style="background: #ef5350; width: 100%; margin-top: 1rem; border: 2px solid #b71c1c;">
-                <i class="fa-solid fa-right-from-bracket"></i> LOGOUT
-            </button>
+                <div class="account-row">
+                    <span data-i18n="dashboard.account.username">Username</span>
+                    <strong id="profileName">-</strong>
+                </div>
+                <div class="account-row">
+                    <span data-i18n="dashboard.account.user_id">User ID</span>
+                    <strong id="profileId">-</strong>
+                </div>
+                <div class="account-row">
+                    <span data-i18n="dashboard.account.role">Peran</span>
+                    <strong id="profileRole">-</strong>
+                </div>
+
+                <div class="account-grid">
+                    <div class="metric-card">
+                        <span data-i18n="dashboard.stats.balance">Saldo</span>
+                        <strong id="balanceDisplay">Rp 0</strong>
+                    </div>
+                    <div class="metric-card">
+                        <span data-i18n="dashboard.stats.gems">Permata</span>
+                        <strong id="gemsDisplay">0</strong>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="panel-dark history-card">
+                <div class="section-heading section-heading-inline">
+                    <div>
+                        <p class="section-label" data-i18n="dashboard.history.label">Aktivitas</p>
+                        <h2 data-i18n="dashboard.history.title">Riwayat transaksi</h2>
+                    </div>
+                    <button class="btn btn-secondary" type="button" onclick="loadTransactions()" data-i18n="dashboard.history.refresh">
+                        Muat ulang
+                    </button>
+                </div>
+
+                <ul class="transaction-list" id="transactionList">
+                    <li class="transaction-empty" data-i18n="dashboard.history.loading">Memuat transaksi...</li>
+                </ul>
+            </section>
         </div>
     </div>
 
-    <script src="js/landing.js"></script>
-    <script src="js/dashboard.js"></script>
     <script src="js/language.js"></script>
-    <script>
-        // Profile Modal Logic
-        function openProfile() {
-            document.getElementById('profileModal').classList.remove('hidden');
-            const user = JSON.parse(localStorage.getItem('user'));
-            if (user) {
-                document.getElementById('profileName').innerText = user.username || 'PLAYER';
-            }
-        }
-
-        function closeProfile() {
-            document.getElementById('profileModal').classList.add('hidden');
-        }
-
-        // Welcome name logic
-        document.addEventListener('DOMContentLoaded', () => {
-            const user = JSON.parse(localStorage.getItem('user'));
-            if (user && user.username) {
-                document.getElementById('welcomeName').innerText = user.username;
-            }
-        });
-    </script>
+    <script src="js/dashboard.js"></script>
 </body>
 </html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Airwallex Checkout</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container" style="padding: 48px 0;">
+        <div class="panel-dark" style="max-width: 720px; margin: 0 auto;">
+            <p class="page-kicker">Development Mock</p>
+            <h1 class="page-title" style="margin-bottom: 16px;">Airwallex Checkout</h1>
+            <p id="mockCheckoutText" style="margin-bottom: 24px; color: var(--text-muted);">
+                Mock checkout page.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="topup.html" class="btn btn-primary">Back To Top Up</a>
+                <a href="dashboard.html" class="btn btn-secondary">Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const orderId = params.get('order_id') || '-';
+        document.getElementById('mockCheckoutText').textContent =
+            `Mock Airwallex checkout for order ${orderId}. Use the simulate button in the top-up page to complete settlement during development.`;
+    </script>
+</body>
+</html>

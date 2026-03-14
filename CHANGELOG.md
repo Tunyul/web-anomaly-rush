@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-03-14
+### Added
+- Airwallex-ready global web top-up flow with provider session creation, checkout URL handling, and mock checkout fallback for development.
+- Real user transaction history endpoint and automated API tests for auth, pending orders, webhook settlement, idempotency, and development simulation.
+- Product and reference documentation for the mobile-game companion portal direction, landing data source, and Airwallex deployment setup.
+
+### Changed
+- Locked top-up flow to the signed-in account and aligned frontend pages with real wallet, transaction, and order data from the backend.
+- Reworked the landing page into a data-driven portal structure with hero slide rotation, update board, cleaner CTA flow, and normalized store badge handling.
+- Switched top-up payment options to global browser-friendly methods: card, Apple Pay, Google Pay, and bank transfer.
+- Synced environment examples and deployment docs to the current Airwallex configuration model.
+
+### Security
+- Enforced webhook signature verification with raw request body capture and moved settlement execution to a server-side service used by both webhook and development simulator.
+- Prevented duplicate grants by keeping settlement idempotent and disabling development simulation when live Airwallex mode is active.
+
 ## [1.2.0] - 2026-03-13
 ### Refactored
 - **Clean Code Architecture**: Modularized codebase with dedicated `config/`, `middleware/`, and `controllers/`.

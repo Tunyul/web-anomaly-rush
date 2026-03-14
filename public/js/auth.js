@@ -1,5 +1,16 @@
 const API_URL = '/api/v1';
 
+function t(key, fallback) {
+    if (typeof i18next !== 'undefined') {
+        const translated = i18next.t(key);
+        if (translated && translated !== key) {
+            return translated;
+        }
+    }
+
+    return fallback;
+}
+
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const identifier = document.getElementById('identifier').value;
@@ -24,16 +35,18 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
             const redirect = urlParams.get('redirect');
             window.location.href = redirect || 'dashboard.html';
         } else {
-            errorMsg.innerText = data.error || 'Login gagal';
+            errorMsg.innerText = data.error || t('login.error_failed', 'Login gagal');
             errorMsg.style.display = 'block';
         }
     } catch (err) {
         console.error(err);
-        errorMsg.innerText = 'Server Error';
+        errorMsg.innerText = t('login.error_server', 'Server Error');
         errorMsg.style.display = 'block';
     }
 });
 
 function toggleAuthMode() {
-    alert('Fitur Register via Frontend akan segera hadir! Gunakan API Postman untuk register user pertama.');
+    const registerNote = document.getElementById('registerNote');
+    registerNote.textContent = t('login.register_note', 'Pendaftaran frontend belum aktif. Gunakan endpoint register API.');
+    registerNote.className = 'status-banner status-warning';
 }

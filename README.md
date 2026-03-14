@@ -9,6 +9,7 @@
 
 - **User Authentication**: Secure login and registration with bcrypt hashing and JWT.
 - **Top-up System**: Easy and secure mechanism for game currency top-ups.
+- **Global Payments**: Airwallex-ready payment flow for browser-based top-up.
 - **Dashboard**: User-friendly dashboard to manage profiles and view transaction history.
 - **Localization**: Multi-language support (English & Indonesian).
 - **Security**: Implemented with Helmet, Express Rate Limit, and Input Validation.
@@ -17,6 +18,7 @@
 
 - **Backend**: Node.js, Express.js
 - **Database**: SQLite with Sequelize ORM
+- **Payments**: Airwallex Payments API
 - **Security**: Helmet, bcrypt, jsonwebtoken, express-validator
 - **Logging**: Winston, Morgan
 - **Internationalization**: i18next
@@ -66,6 +68,7 @@ web-anomaly-rush/
     cp .env.example .env
     ```
     Update `.env` with your specific configuration.
+    For live web top-up, configure Airwallex credentials and webhook secret.
 
 4.  **Run the application**
     - Development mode:
@@ -79,6 +82,12 @@ web-anomaly-rush/
 
 5.  **Access the application**
     Open your browser and navigate to `http://localhost:3000` (or your configured port).
+
+## Payment Setup
+
+- Airwallex environment variables are documented in [.env.example](/home/tayo/projects/web-anomaly-rush/.env.example)
+- Deployment notes are in [DEPLOYMENT.md](/home/tayo/projects/web-anomaly-rush/DEPLOYMENT.md)
+- Product and reference analysis are in [docs/mobile-game-web-topup-reference-analysis.md](/home/tayo/projects/web-anomaly-rush/docs/mobile-game-web-topup-reference-analysis.md)
 
 ## 🤝 Contributing
 

@@ -5,7 +5,7 @@ module.exports = [
         amount: 100, // gems amount
         price: 10000,
         currency: 'IDR',
-        icon: '💎',
+        icon_class: 'fa-solid fa-gem',
         bonus: null
     },
     {
@@ -14,7 +14,7 @@ module.exports = [
         amount: 550,
         price: 50000,
         currency: 'IDR',
-        icon: '💎',
+        icon_class: 'fa-solid fa-gem',
         bonus: 'HOT'
     },
     {
@@ -23,7 +23,7 @@ module.exports = [
         amount: 1200,
         price: 100000,
         currency: 'IDR',
-        icon: '💎',
+        icon_class: 'fa-solid fa-gem',
         bonus: '+10%'
     },
     {
@@ -32,7 +32,7 @@ module.exports = [
         amount: 6500,
         price: 500000,
         currency: 'IDR',
-        icon: '👑',
+        icon_class: 'fa-solid fa-crown',
         bonus: 'BEST'
     }
 ];

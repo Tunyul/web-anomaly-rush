@@ -3,168 +3,202 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anomaly Store</title>
     <link rel="icon" type="image/x-icon" href="assets/logo.svg">
     <meta name="theme-color" content="#42A5F5">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/topup.css">
-    <style>
-        body {
-            background-color: #81D4FA;
-            background-image: url('assets/bg-pattern.svg'); /* Need to ensure this exists or use a CSS pattern */
-            background-size: 200px;
-            /* Fallback pattern if image missing */
-            background-image: radial-gradient(#4FC3F7 20%, transparent 20%), radial-gradient(#4FC3F7 20%, transparent 20%);
-            background-position: 0 0, 100px 100px;
-        }
-
-        .topup-header {
-            text-align: center;
-            padding: 2rem 0;
-            margin-bottom: 1rem;
-        }
-
-        .store-logo {
-            font-size: 2.5rem;
-            color: #fff;
-            -webkit-text-stroke: 1.5px black;
-            text-shadow: 3px 3px 0 #000;
-            font-family: 'Fredoka', sans-serif;
-            margin: 0;
-        }
-
-        .step-title {
-            color: #FFCA28;
-            -webkit-text-stroke: 1px black;
-            text-shadow: 2px 2px 0 #000;
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .step-number {
-            background: #FFCA28;
-            color: #000;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 2px solid #000;
-            font-size: 1rem;
-        }
-
-        /* Override validation card to be panel-dark */
-        .user-validation-card {
-            background: rgba(33, 33, 33, 0.9) !important;
-            border: 2px solid #FFC107 !important;
-            color: white;
-        }
-        
-        .user-validation-card label {
-            color: #FFCA28;
-        }
-        
-        .user-validation-card input {
-            background: #444;
-            color: white;
-            border-color: #666;
-        }
-        
-        .user-validation-card input:focus {
-            background: #555;
-            border-color: #FFCA28;
-            box-shadow: 0 0 0 2px rgba(255, 202, 40, 0.3);
-        }
-    </style>
+    <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
+    <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
+    <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
 </head>
-<body>
-    <div class="container">
-        <header class="topup-header">
-            <h1 class="store-logo">ANOMALY STORE</h1>
-            <a href="dashboard.html" class="btn btn-secondary" style="position: absolute; top: 20px; left: 20px;">
-                <i class="fa-solid fa-arrow-left"></i> KEMBALI
-            </a>
+<body class="store-page">
+    <div class="store-pattern"></div>
+    <div class="container page-shell">
+        <header class="page-header store-header">
+            <div class="page-header-main">
+                <a href="dashboard.html" class="btn btn-secondary header-back" data-i18n="common.back">Kembali</a>
+                <div>
+                    <p class="page-kicker" data-i18n="topup.kicker">Top-up pribadi</p>
+                    <h1 class="page-title">ANOMALY STORE</h1>
+                </div>
+            </div>
+            <div class="page-header-actions">
+                <a href="index.html" class="btn btn-accent header-home" data-i18n="common.home">Beranda</a>
+                <div class="language-selector">
+                    <button class="lang-btn" type="button">
+                        <span class="fi fi-id" id="currentLangFlag"></span>
+                        <span id="currentLangText">ID</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="lang-dropdown">
+                        <div class="lang-option" data-lang="id">
+                            <span class="fi fi-id"></span> Bahasa Indonesia
+                        </div>
+                        <div class="lang-option" data-lang="en">
+                            <span class="fi fi-us"></span> English
+                        </div>
+                    </div>
+                </div>
+            </div>
         </header>
 
-        <div class="topup-section">
-            <!-- STEP 1: User Validation -->
-            <div class="user-validation-card panel-dark">
-                <div class="step-title">
-                    <div class="step-number">1</div>
-                    <span>Data Akun</span>
-                </div>
-                
-                <div class="form-group">
-                    <label>User ID</label>
-                    <input type="text" id="targetUserId" placeholder="12345678" onblur="validateUser()">
-                </div>
-                
-                <div class="form-group">
-                    <label>Zone ID</label>
-                    <input type="text" placeholder="2024">
-                </div>
-                
-                <div id="validationResult" class="validation-status hidden"></div>
-                
-                <div style="margin-top: 1rem; font-size: 0.8rem; color: #aaa; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px;">
-                    <i class="fa-solid fa-circle-info"></i> ID ada di profil game pojok kiri atas.
-                </div>
-            </div>
+        <div id="pageFeedback" class="status-banner hidden" role="status"></div>
 
-            <!-- STEP 2 & 3: Items & Payment -->
-            <div>
-                <!-- Items -->
-                <div class="step-title">
-                    <div class="step-number">2</div>
-                    <span>Pilih Item</span>
-                </div>
-                
-                <div class="topup-container" id="productsGrid">
-                    <!-- Products loaded via JS -->
-                    <div style="grid-column: 1/-1; text-align: center; padding: 3rem; color: white;">
-                        <i class="fa-solid fa-spinner fa-spin fa-2x"></i>
+        <div class="topup-layout">
+            <aside class="panel-dark account-panel">
+                <div class="section-heading">
+                    <div class="step-badge">1</div>
+                    <div>
+                        <p class="section-label" data-i18n="topup.account.label">Akun saya</p>
+                        <h2 data-i18n="topup.account.title">Ringkasan pemain</h2>
                     </div>
                 </div>
 
-                <!-- Payment -->
-                <div style="margin-top: 2rem;">
-                    <div class="step-title">
-                        <div class="step-number">3</div>
-                        <span>Pembayaran</span>
+                <div id="accountSignedIn" class="account-summary hidden">
+                    <div class="account-row">
+                        <span data-i18n="topup.account.player">Pemain</span>
+                        <strong id="accountUsername">-</strong>
                     </div>
-                    
+                    <div class="account-row">
+                        <span data-i18n="topup.account.id">User ID</span>
+                        <strong id="accountUserId">-</strong>
+                    </div>
+                    <div class="account-grid">
+                        <div class="metric-card">
+                            <span data-i18n="dashboard.stats.balance">Saldo</span>
+                            <strong id="accountBalance">Rp 0</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span data-i18n="dashboard.stats.gems">Permata</span>
+                            <strong id="accountGems">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="accountSignedOut" class="account-guest hidden">
+                    <p data-i18n="topup.account.login_required">Login diperlukan untuk membuat pesanan top-up.</p>
+                    <a href="login.html?redirect=topup.html" class="btn btn-primary" data-i18n="topup.account.login_cta">Login untuk melanjutkan</a>
+                </div>
+
+                <div class="helper-note">
+                    <i class="fa-solid fa-shield-heart"></i>
+                    <span data-i18n="topup.account.note">Pesanan selalu dikreditkan ke wallet akun yang sedang login.</span>
+                </div>
+            </aside>
+
+            <section class="store-main">
+                <div class="panel-dark store-section">
+                    <div class="section-heading">
+                        <div class="step-badge">2</div>
+                        <div>
+                            <p class="section-label" data-i18n="topup.products.label">Paket</p>
+                            <h2 data-i18n="topup.products.title">Pilih item top-up</h2>
+                        </div>
+                    </div>
+                    <div class="topup-container" id="productsGrid">
+                        <div class="grid-loading">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-dark store-section">
+                    <div class="section-heading">
+                        <div class="step-badge">3</div>
+                        <div>
+                            <p class="section-label" data-i18n="topup.payment.label">Pembayaran</p>
+                            <h2 data-i18n="topup.payment.title">Pilih metode pembayaran</h2>
+                        </div>
+                    </div>
+
                     <div class="payment-methods">
-                        <div class="payment-option selected" onclick="selectPayment(this, 'qris')">
-                            <i class="fa-solid fa-qrcode fa-2x" style="margin-bottom: 5px;"></i>
-                            <div>QRIS</div>
+                        <button class="payment-option selected" data-payment="card" type="button">
+                            <i class="fa-regular fa-credit-card"></i>
+                            <span data-i18n="topup.payment.card">Card</span>
+                        </button>
+                        <button class="payment-option" data-payment="apple_pay" type="button">
+                            <i class="fa-brands fa-apple-pay"></i>
+                            <span data-i18n="topup.payment.apple_pay">Apple Pay</span>
+                        </button>
+                        <button class="payment-option" data-payment="google_pay" type="button">
+                            <i class="fa-brands fa-google-pay"></i>
+                            <span data-i18n="topup.payment.google_pay">Google Pay</span>
+                        </button>
+                        <button class="payment-option" data-payment="bank_transfer" type="button">
+                            <i class="fa-solid fa-building-columns"></i>
+                            <span data-i18n="topup.payment.bank_transfer">Bank Transfer</span>
+                        </button>
+                    </div>
+
+                    <div class="selection-summary">
+                        <div class="summary-row">
+                            <span data-i18n="topup.summary.package">Paket</span>
+                            <strong id="selectedPackage">-</strong>
                         </div>
-                        <div class="payment-option" onclick="selectPayment(this, 'gopay')">
-                            <i class="fa-solid fa-wallet fa-2x" style="margin-bottom: 5px;"></i>
-                            <div>GoPay</div>
+                        <div class="summary-row">
+                            <span data-i18n="topup.summary.payment">Pembayaran</span>
+                            <strong id="selectedPayment">Card</strong>
                         </div>
-                        <div class="payment-option" onclick="selectPayment(this, 'ovo')">
-                            <i class="fa-solid fa-money-bill-transfer fa-2x" style="margin-bottom: 5px;"></i>
-                            <div>OVO</div>
-                        </div>
-                        <div class="payment-option" onclick="selectPayment(this, 'va')">
-                            <i class="fa-solid fa-building-columns fa-2x" style="margin-bottom: 5px;"></i>
-                            <div>Virtual Account</div>
+                        <div class="summary-row total">
+                            <span data-i18n="topup.summary.total">Total</span>
+                            <strong id="selectedTotal">Rp 0</strong>
                         </div>
                     </div>
 
-                    <button id="btnPay" class="btn btn-primary" style="width: 100%; margin-top: 2rem; padding: 1.5rem; font-size: 1.5rem;" onclick="processTopup()">
-                        <i class="fa-solid fa-bolt"></i> BAYAR SEKARANG
+                    <button id="btnPay" class="btn btn-primary pay-button" type="button" data-i18n="topup.payment.submit">
+                        Buat Pesanan
                     </button>
                 </div>
-            </div>
+
+                <section id="orderCard" class="panel-dark store-section hidden">
+                    <div class="section-heading">
+                        <div class="step-badge">4</div>
+                        <div>
+                            <p class="section-label" data-i18n="topup.order.label">Status</p>
+                            <h2 data-i18n="topup.order.title">Pesanan terbaru</h2>
+                        </div>
+                    </div>
+
+                    <div class="order-grid">
+                        <div class="metric-card">
+                            <span data-i18n="topup.order.order_id">Order ID</span>
+                            <strong id="orderIdValue">-</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span data-i18n="topup.order.status">Status</span>
+                            <strong id="orderStatusValue">-</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span data-i18n="topup.order.amount">Nominal</span>
+                            <strong id="orderAmountValue">-</strong>
+                        </div>
+                    </div>
+
+                    <p class="order-note" data-i18n="topup.order.note">
+                        Order tetap berstatus pending sampai server menerima konfirmasi pembayaran.
+                    </p>
+
+                    <div class="order-actions">
+                        <a id="paymentLink" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer" data-i18n="topup.order.payment_link">
+                            Buka link pembayaran
+                        </a>
+                        <button id="simulateButton" class="btn btn-accent hidden" type="button" data-i18n="topup.order.simulate">
+                            Simulasikan sukses
+                        </button>
+                        <a href="dashboard.html" class="btn btn-primary" data-i18n="topup.order.dashboard">
+                            Ke dashboard
+                        </a>
+                    </div>
+                </section>
+            </section>
         </div>
     </div>
 
+    <script src="js/language.js"></script>
     <script src="js/topup.js"></script>
 </body>
 </html>

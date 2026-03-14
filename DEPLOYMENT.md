@@ -62,5 +62,11 @@ Di server production (VPS Ubuntu/Debian), lakukan langkah berikut:
 ## 4. Environment Variables (.env)
 Pastikan di production:
 - `NODE_ENV=production`
-- `AIRWALLET_SECRET_KEY` diisi dengan key rahasia yang panjang dan acak.
+- `APP_BASE_URL` mengarah ke domain resmi web.
+- `AIRWALLEX_ENABLED=true`
+- `AIRWALLEX_MODE=prod`
+- `AIRWALLEX_CLIENT_ID` diisi dari dashboard Airwallex.
+- `AIRWALLEX_API_KEY` diisi dari dashboard Airwallex.
+- `AIRWALLEX_WEBHOOK_SECRET` diisi dengan key rahasia webhook Airwallex.
+- `AIRWALLEX_RETURN_URL` mengarah ke halaman top-up web resmi.
 - `JWT_SECRET` diganti dengan string acak yang kuat.

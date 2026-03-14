@@ -24,7 +24,13 @@ app.use(helmet({
   contentSecurityPolicy: false, // Disable CSP for development
 }));
 app.use(cors());
-app.use(express.json());
+app.use(express.json({
+  verify: (req, res, buffer) => {
+    if (req.originalUrl === '/api/v1/topup/webhook') {
+      req.rawBody = buffer.toString('utf8');
+    }
+  },
+}));
 
 // I18n Middleware
 app.use(i18nextMiddleware.handle(i18next));

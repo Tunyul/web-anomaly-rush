@@ -11,7 +11,7 @@ i18next
       loadPath: path.join(__dirname, '../../public/locales/{{lng}}/translation.json')
     },
     fallbackLng: 'en',
-    preload: ['en', 'id', 'es', 'zh'],
+    preload: ['en', 'id'],
     detection: {
       order: ['querystring', 'cookie', 'header'],
       caches: ['cookie']

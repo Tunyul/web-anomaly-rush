@@ -1,5 +1,6 @@
-const { User, Wallet } = require('../models');
+const { User, Wallet, TopupTransaction, GrantLedger } = require('../models');
 const { Op } = require('sequelize');
+const { serializeTransaction } = require('../services/topupSettlementService');
 
 exports.checkUser = async (req, res, next) => {
   try {
@@ -45,6 +46,26 @@ exports.getWallet = async (req, res, next) => {
       gems: wallet.gems,
       currency: wallet.currency,
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.getTransactions = async (req, res, next) => {
+  try {
+    const transactions = await TopupTransaction.findAll({
+      where: { user_id: req.user.id },
+      include: [
+        {
+          model: GrantLedger,
+          as: 'ledger_entry',
+          required: false,
+        },
+      ],
+      order: [['createdAt', 'DESC']],
+    });
+
+    res.json(transactions.map(serializeTransaction));
   } catch (error) {
     next(error);
   }

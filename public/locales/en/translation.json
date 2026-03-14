@@ -1,8 +1,15 @@
 {
+  "common": {
+    "home": "Home",
+    "back": "Back"
+  },
   "welcome": "Welcome to Web Anomaly Rush",
   "nav": {
     "home": "Home",
+    "features": "Features",
     "news": "News",
+    "updates": "Updates",
+    "community": "Community",
     "topup": "Top Up",
     "login": "Login",
     "dashboard": "Dashboard"
@@ -38,9 +45,101 @@
     "label_id": "Player ID / Email",
     "placeholder_id": "Ex: player123",
     "label_pass": "Password",
-    "btn": "LOGIN",
+    "btn": "Login",
     "footer": "Don't have an account?",
-    "register": "Start New Adventure"
+    "register": "Start New Adventure",
+    "register_note": "Frontend registration is not active yet. Use the register API endpoint.",
+    "error_failed": "Login failed",
+    "error_server": "Server error"
+  },
+  "topup": {
+    "kicker": "Self top-up",
+    "account": {
+      "label": "My account",
+      "title": "Player summary",
+      "player": "Player",
+      "id": "User ID",
+      "login_required": "Login is required before creating a top-up order.",
+      "login_cta": "Login to continue",
+      "note": "Orders are always credited to the wallet of the logged-in account."
+    },
+    "products": {
+      "label": "Packages",
+      "title": "Choose a top-up item",
+      "error": "Top-up packages failed to load."
+    },
+    "payment": {
+      "label": "Payment",
+      "title": "Choose a global payment method",
+      "card": "Card",
+      "apple_pay": "Apple Pay",
+      "google_pay": "Google Pay",
+      "bank_transfer": "Bank Transfer",
+      "submit": "Create Order"
+    },
+    "summary": {
+      "package": "Package",
+      "payment": "Payment",
+      "total": "Total"
+    },
+    "order": {
+      "label": "Status",
+      "title": "Latest order",
+      "order_id": "Order ID",
+      "status": "Status",
+      "amount": "Amount",
+      "note": "The order stays pending until the server receives payment confirmation.",
+      "payment_link": "Open payment link",
+      "simulate": "Simulate success",
+      "dashboard": "Go to dashboard"
+    },
+    "feedback": {
+      "wallet_failed": "Failed to load wallet summary.",
+      "login_required": "Login is required before creating an order.",
+      "select_package": "Select a top-up package first.",
+      "order_failed": "Failed to create order.",
+      "order_created": "Order created successfully and waiting for payment.",
+      "simulate_unavailable": "Payment simulator is unavailable.",
+      "simulate_success": "Payment simulation completed. Wallet has been updated."
+    }
+  },
+  "dashboard": {
+    "kicker": "Player dashboard",
+    "welcome_label": "Welcome back",
+    "subtitle": "Track your balance, gems, and transaction history.",
+    "actions": {
+      "topup": "Top Up",
+      "logout": "Logout"
+    },
+    "account": {
+      "label": "Profile",
+      "title": "My account",
+      "username": "Username",
+      "user_id": "User ID",
+      "role": "Role"
+    },
+    "stats": {
+      "balance": "Balance",
+      "gems": "Gems"
+    },
+    "history": {
+      "label": "Activity",
+      "title": "Transaction history",
+      "refresh": "Refresh",
+      "loading": "Loading transactions...",
+      "error": "Transaction history failed to load.",
+      "empty": "No transactions yet.",
+      "default_title": "Wallet top-up",
+      "status": {
+        "success": "Success",
+        "pending": "Pending",
+        "failed": "Failed",
+        "expired": "Expired"
+      }
+    },
+    "feedback": {
+      "wallet_failed": "Failed to load wallet."
+    }
   },
   "error": {
     "internal": "Internal Server Error",

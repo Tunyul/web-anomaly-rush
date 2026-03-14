@@ -35,6 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (err) return console.error('Error changing language:', err);
                 updateContent();
                 updateActiveLanguage(lng);
+                document.dispatchEvent(new CustomEvent('app:language-changed', { detail: { language: lng } }));
                 
                 // Update URL without reload (optional)
                 const url = new URL(window.location);
@@ -49,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const key = element.getAttribute('data-i18n');
                 const translation = i18next.t(key);
                 if (translation !== key) {
-                    element.innerHTML = translation;
+                    element.textContent = translation;
                 }
             });
             
@@ -71,6 +72,7 @@ document.addEventListener('DOMContentLoaded', () => {
         function updateActiveLanguage(lng) {
             // Clean up language code (e.g. en-US -> en)
             const shortLng = lng.split('-')[0]; 
+            document.documentElement.lang = shortLng;
             if (currentLangText) currentLangText.textContent = shortLng.toUpperCase();
             if (currentLangFlag) {
                 currentLangFlag.className = `fi fi-${shortLng === 'en' ? 'us' : shortLng}`;

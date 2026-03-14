@@ -1,22 +1,17 @@
-const { TopupTransaction, GrantLedger, Wallet, AuditLog, sequelize } = require('../models');
-const crypto = require('crypto');
+const { TopupTransaction, AuditLog, sequelize } = require('../models');
 const products = require('../utils/products');
 const logger = require('../config/logger');
 const config = require('../config/env');
-
-// --- Helper: Verify AirWallet Signature ---
-const verifySignature = (payload, signature) => {
-  const secret = config.airwalletSecret;
-  if (!secret) return false;
-
-  const hmac = crypto.createHmac('sha256', secret);
-  const calculatedSignature = hmac.update(JSON.stringify(payload)).digest('hex');
-  
-  return crypto.timingSafeEqual(
-    Buffer.from(signature), 
-    Buffer.from(calculatedSignature)
-  );
-};
+const {
+  settleTopup,
+} = require('../services/topupSettlementService');
+const {
+  createPaymentSession,
+  verifyWebhookSignature,
+  extractWebhookData,
+  isAirwallexConfigured,
+  isAirwallexMockMode,
+} = require('../services/airwallexService');
 
 // --- 1. Create Top-up Order ---
 exports.createOrder = async (req, res, next) => {
@@ -34,20 +29,40 @@ exports.createOrder = async (req, res, next) => {
   try {
     // Generate Unique Order ID
     const orderId = `TOPUP-${Date.now()}-${userId}`;
+    const selectedPaymentMethod = payment_method || 'card';
+    const paymentSession = await createPaymentSession({
+      orderId,
+      amount: product.price,
+      currency: product.currency,
+      userId,
+      product,
+      paymentMethod: selectedPaymentMethod,
+    });
+
+    if (!paymentSession.paymentUrl && !paymentSession.metadata?.mock) {
+      const providerError = new Error('Airwallex checkout URL was not returned');
+      providerError.statusCode = 502;
+      throw providerError;
+    }
 
     // Create Pending Transaction
     await TopupTransaction.create({
       user_id: userId,
       order_id: orderId,
-      amount: product.price, 
+      amount: product.price,
+      currency: product.currency,
       status: 'pending',
-      payment_method: payment_method || 'airwallet',
-      metadata: JSON.stringify({ 
-          provider: 'airwallet',
-          product_id: product.id,
-          product_name: product.name,
-          gems_amount: product.amount
-      })
+      payment_method: selectedPaymentMethod,
+      external_ref: paymentSession.providerReference || null,
+      metadata: JSON.stringify({
+        provider: 'airwallex',
+        product_id: product.id,
+        product_name: product.name,
+        gems_amount: product.amount,
+        payment_url: paymentSession.paymentUrl,
+        provider_reference: paymentSession.providerReference,
+        provider_mock: Boolean(paymentSession.metadata?.mock),
+      }),
     }, { transaction: t });
 
     // Log Audit
@@ -64,14 +79,14 @@ exports.createOrder = async (req, res, next) => {
 
     logger.info(`Topup order created: ${orderId} by user ${userId}`);
 
-    // Simulation Response
     res.status(201).json({
-      message: 'Order created successfully',
-      data: {
-        order_id: orderId,
-        amount: product.price,
-        payment_url: `https://airwallet-dummy-url.com/pay?order_id=${orderId}`
-      }
+      order_id: orderId,
+      amount: product.price,
+      currency: product.currency,
+      payment_url: paymentSession.paymentUrl,
+      status: 'pending',
+      provider: 'airwallex',
+      mock_mode: Boolean(paymentSession.metadata?.mock),
     });
 
   } catch (error) {
@@ -80,100 +95,88 @@ exports.createOrder = async (req, res, next) => {
   }
 };
 
-// --- 2. Webhook Handler (Callback from AirWallet) ---
+// --- 2. Webhook Handler (Callback from Airwallex) ---
 exports.handleWebhook = async (req, res, next) => {
   const payload = req.body;
-  const signature = req.headers['x-airwallet-signature'];
 
-  // 1. Validate Signature
-  // if (!verifySignature(payload, signature)) {
-  //   logger.warn('Invalid webhook signature attempt');
-  //   return res.status(403).json({ error: 'Invalid Signature' });
-  // }
+  if (!verifyWebhookSignature({
+    rawBody: req.rawBody,
+    headers: req.headers,
+    payload,
+  })) {
+    logger.warn('Invalid webhook signature attempt');
+    return res.status(403).json({ error: 'Invalid signature' });
+  }
 
-  const { reference_id, status, amount } = payload; 
-  
-  logger.info(`Webhook received: ${reference_id} - ${status}`);
+  const {
+    referenceId,
+    providerStatus,
+    providerAmount,
+    externalRef,
+  } = extractWebhookData(payload);
+
+  if (!referenceId || !providerStatus) {
+    return res.status(400).json({ error: 'Unsupported webhook payload' });
+  }
+
+  logger.info(`Webhook received: ${referenceId} - ${providerStatus}`);
 
   try {
-    const transaction = await TopupTransaction.findOne({ 
-        where: { order_id: reference_id } 
+    const result = await settleTopup({
+      referenceId,
+      providerStatus,
+      providerAmount,
+      externalRef: externalRef || 'airwallex-ref',
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
+    });
+
+    if (result.state === 'already_processed') {
+      return res.status(200).json({ status: 'ok', state: 'already_processed' });
+    }
+
+    res.status(200).json({ status: 'ok', state: result.state });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.simulateSuccess = async (req, res, next) => {
+  if (config.env !== 'development' || (!isAirwallexMockMode() && isAirwallexConfigured())) {
+    return res.status(404).json({ error: 'Not found' });
+  }
+
+  const { order_id } = req.body;
+
+  if (!order_id) {
+    return res.status(400).json({ error: 'order_id is required' });
+  }
+
+  try {
+    const transaction = await TopupTransaction.findOne({
+      where: {
+        order_id,
+        user_id: req.user.id,
+      },
     });
 
     if (!transaction) {
-        return res.status(404).json({ error: 'Transaction not found' });
+      return res.status(404).json({ error: 'Transaction not found' });
     }
 
-    if (transaction.status === 'success') {
-        return res.status(200).json({ message: 'Transaction already processed' });
-    }
+    const result = await settleTopup({
+      referenceId: transaction.order_id,
+      providerStatus: 'SUCCESS',
+      providerAmount: Number(transaction.amount),
+      externalRef: `DEV-${Date.now()}`,
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
+    });
 
-    const t = await sequelize.transaction();
-
-    try {
-        if (status === 'PAID' || status === 'SUCCESS') {
-            // 2. Update Transaction Status
-            transaction.status = 'success';
-            transaction.external_ref = payload.transaction_id || 'airwallet-ref';
-            await transaction.save({ transaction: t });
-
-            // 3. Grant Balance/Gems
-            const wallet = await Wallet.findOne({ where: { user_id: transaction.user_id } });
-            
-            const metadata = JSON.parse(transaction.metadata || '{}');
-            let grantAmount = 0;
-            let grantType = 'balance';
-
-            if (metadata.product_id) {
-                // Gems Purchase
-                const product = products.find(p => p.id === metadata.product_id);
-                grantAmount = product ? product.amount : (metadata.gems_amount || 0);
-                grantType = 'gems';
-                await wallet.increment('gems', { by: grantAmount, transaction: t });
-            } else {
-                // Balance Topup
-                grantAmount = amount;
-                await wallet.increment('balance', { by: grantAmount, transaction: t });
-            }
-
-            // 4. Ledger Entry
-            await GrantLedger.create({
-                transaction_id: transaction.id,
-                wallet_id: wallet.id,
-                amount: grantAmount,
-                type: 'credit',
-                reference: `TOPUP_AIRWALLET_${reference_id}`,
-                description: `Top-up ${grantType} via AirWallet`
-            }, { transaction: t });
-
-            // 5. Audit Log
-            await AuditLog.create({
-                user_id: transaction.user_id,
-                action: 'TOPUP_SUCCESS',
-                entity_type: 'Wallet',
-                entity_id: wallet.id.toString(),
-                changes: JSON.stringify({ amount_added: grantAmount, type: grantType }),
-                ip_address: req.ip
-            }, { transaction: t });
-
-        } else if (status === 'FAILED' || status === 'EXPIRED') {
-            transaction.status = 'failed';
-            await transaction.save({ transaction: t });
-        }
-
-        await t.commit();
-        res.status(200).json({ status: 'ok' });
-
-    } catch (error) {
-        await t.rollback();
-        // Handle duplicate entry gracefully
-        if (error.name === 'SequelizeUniqueConstraintError') {
-           logger.warn(`Duplicate webhook processing for ${reference_id}`);
-           return res.status(200).json({ message: 'Event already processed' });
-        }
-        throw error; // Re-throw to outer catch
-    }
-
+    res.json({
+      status: result.state,
+      order_id: transaction.order_id,
+    });
   } catch (error) {
     next(error);
   }
