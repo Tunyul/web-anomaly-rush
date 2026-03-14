@@ -24,7 +24,7 @@ const localize = (value) => {
 
 const renderPlatformButtons = () =>
     window.landingData.platforms.map((platform) => `
-        <a href="${platform.href}" class="platform-chip platform-chip--${platform.key}">
+        <a href="${platform.href}" class="platform-chip platform-chip--${platform.key}" target="_blank" rel="noopener noreferrer" aria-label="${localize(platform.label)}">
             <img src="${platform.badge}" alt="${localize(platform.label)}" class="platform-badge platform-badge--${platform.key}">
         </a>
     `).join('');

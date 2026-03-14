@@ -31,24 +31,27 @@
     top: 0;
     left: 0;
     width: 100%;
-    padding: 18px 0;
-    background: linear-gradient(180deg, rgba(7, 11, 7, 0.88), rgba(7, 11, 7, 0.58));
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(16px);
-    transition: padding 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    padding: 16px 0;
+    background: transparent;
+    transition: padding 0.2s ease;
 }
 
 .landing-nav.scrolled {
     padding: 12px 0;
-    background: linear-gradient(180deg, rgba(7, 11, 7, 0.94), rgba(7, 11, 7, 0.8));
-    box-shadow: 0 18px 36px rgba(2, 6, 2, 0.24);
 }
 
 .landing-nav-inner {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    background: linear-gradient(180deg, rgba(7, 11, 7, 0.9), rgba(7, 11, 7, 0.72));
+    box-shadow: 0 18px 36px rgba(2, 6, 2, 0.24);
+    backdrop-filter: blur(16px);
 }
 
 .landing-brand {
@@ -87,7 +90,7 @@
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     margin-left: auto;
 }
 
@@ -95,19 +98,20 @@
     display: inline-flex;
     align-items: center;
     min-height: 48px;
-    padding: 0 18px;
+    padding: 0 20px;
     border-radius: 999px;
     color: rgba(255, 255, 255, 0.84);
     text-decoration: none;
     font-family: 'Fredoka', sans-serif;
     font-size: 0.96rem;
-    transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    transition: color 0.15s ease, background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .nav-links > a:hover,
 .nav-links > a.active {
     color: #fff6d9;
     background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 .nav-links > a.highlight {
@@ -122,6 +126,7 @@
 
 .landing-nav .language-selector {
     margin-left: 8px;
+    flex-shrink: 0;
 }
 
 .landing-nav .lang-btn {
@@ -309,53 +314,57 @@
 .hero-footer {
     width: min(1180px, calc(100% - 32px));
     margin: 0 auto;
-    padding-bottom: 42px;
+    padding-bottom: 34px;
 }
 
 .platform-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-    max-width: 640px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
 }
 
 .platform-chip {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    min-height: 104px;
-    padding: 14px 18px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 22px;
-    background: linear-gradient(180deg, rgba(8, 14, 8, 0.72), rgba(8, 14, 8, 0.54));
-    box-shadow: 0 20px 34px rgba(2, 6, 2, 0.2);
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
     text-decoration: none;
-    transition: transform 0.15s ease, filter 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    transition: transform 0.15s ease, filter 0.15s ease;
 }
 
 .platform-chip:hover {
     transform: translateY(-2px);
-    filter: brightness(1.05);
-    border-color: rgba(255, 224, 130, 0.34);
-    background: linear-gradient(180deg, rgba(12, 19, 12, 0.82), rgba(12, 19, 12, 0.62));
+    filter: brightness(1.06);
 }
 
 .platform-badge {
     display: block;
-    width: auto;
-    max-width: min(100%, 228px);
-    max-height: 60px;
-    object-fit: contain;
+    width: 100%;
+    height: auto;
     filter: drop-shadow(0 16px 24px rgba(2, 6, 2, 0.22));
 }
 
+.platform-chip--google-play {
+    width: 228px;
+}
+
+.platform-chip--app-store {
+    width: 192px;
+}
+
 .platform-badge--google-play {
-    max-height: 70px;
+    aspect-ratio: 646 / 250;
 }
 
 .platform-badge--app-store {
-    max-height: 56px;
+    aspect-ratio: 250 / 83;
 }
 
 .hero-controls {
@@ -733,7 +742,8 @@
     }
 
     .platform-row {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: flex-start;
     }
 
     .feature-showcase-item {
@@ -787,6 +797,11 @@
 @media (max-width: 560px) {
     .landing-nav {
         padding: 14px 0;
+    }
+
+    .landing-nav-inner {
+        padding: 12px 14px;
+        border-radius: 24px;
     }
 
     .landing-brand-mark {
