@@ -284,6 +284,37 @@ const startHeroAutoplay = () => {
     }, 6200);
 };
 
+const setActiveNavLink = (activeHash) => {
+    document.querySelectorAll('.nav-links > a[href^="#"]').forEach((link) => {
+        link.classList.toggle('active', link.getAttribute('href') === activeHash);
+    });
+};
+
+const scrollToSection = (hash, pushHistory = true) => {
+    const target = document.querySelector(hash);
+    const navbar = document.querySelector('.landing-nav');
+
+    if (!target || !navbar) {
+        return;
+    }
+
+    const navOffset = navbar.offsetHeight + 12;
+    const targetTop = hash === '#heroSection'
+        ? 0
+        : Math.max(window.scrollY + target.getBoundingClientRect().top - navOffset, 0);
+
+    window.scrollTo({
+        top: targetTop,
+        behavior: 'smooth'
+    });
+
+    if (pushHistory) {
+        window.history.pushState({}, '', hash);
+    }
+
+    setActiveNavLink(hash);
+};
+
 const syncAuthLink = () => {
     const authLink = document.querySelector('.nav-auth-link');
     const user = JSON.parse(localStorage.getItem('user') || 'null');
@@ -309,12 +340,12 @@ const bindNavigation = () => {
     const navbar = document.querySelector('.landing-nav');
     const mobileButton = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
-    const navAnchors = document.querySelectorAll('.nav-links > a[href^="#"]');
+    const navAnchors = [...document.querySelectorAll('.nav-links > a[href^="#"]')];
 
-    window.addEventListener('scroll', () => {
+    const updateNavState = () => {
         navbar.classList.toggle('scrolled', window.scrollY > 24);
 
-        const currentSection = [...navAnchors].find((link) => {
+        const currentSection = navAnchors.find((link) => {
             const target = document.querySelector(link.getAttribute('href'));
             if (!target) {
                 return false;
@@ -324,10 +355,28 @@ const bindNavigation = () => {
             return top <= 180 && top > -target.clientHeight + 180;
         });
 
-        navAnchors.forEach((link) => {
-            link.classList.toggle('active', currentSection ? currentSection === link : link.getAttribute('href') === '#heroSection');
+        setActiveNavLink(currentSection ? currentSection.getAttribute('href') : '#heroSection');
+    };
+
+    navAnchors.forEach((link) => {
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+
+            const targetHash = link.getAttribute('href');
+            scrollToSection(targetHash);
+
+            if (navLinks) {
+                navLinks.classList.remove('active');
+            }
+
+            if (mobileButton) {
+                mobileButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
         });
     });
+
+    window.addEventListener('scroll', updateNavState);
+    updateNavState();
 
     if (mobileButton && navLinks) {
         mobileButton.addEventListener('click', () => {
@@ -357,8 +406,14 @@ const renderLanding = () => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    bindNavigation();
     renderLanding();
+    bindNavigation();
+
+    if (window.location.hash) {
+        window.requestAnimationFrame(() => {
+            scrollToSection(window.location.hash, false);
+        });
+    }
 });
 
 document.addEventListener('app:language-changed', () => {
