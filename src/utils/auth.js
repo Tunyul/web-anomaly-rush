@@ -10,11 +10,10 @@ const generateTokens = (user) => {
   );
 
   // Refresh Token (Simplified for now, can be expanded)
-  // Assuming we might want a different secret for refresh tokens in the future
   const refreshToken = jwt.sign(
     { id: user.id },
-    config.jwtSecret, // Ideally different secret
-    { expiresIn: '7d' }
+    config.jwtRefreshSecret || config.jwtSecret,
+    { expiresIn: config.jwtRefreshExpiration || '7d' }
   );
 
   return { accessToken, refreshToken };

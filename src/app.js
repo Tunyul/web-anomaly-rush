@@ -1,6 +1,7 @@
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
+const compression = require('compression');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
@@ -20,11 +21,64 @@ const productRoutes = require('./routes/productRoutes');
 
 const app = express();
 
+const buildHelmetOptions = () => {
+  if (config.env !== 'production') {
+    return {
+      contentSecurityPolicy: false,
+      crossOriginEmbedderPolicy: false,
+    };
+  }
+
+  return {
+    crossOriginEmbedderPolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        baseUri: ["'self'"],
+        objectSrc: ["'none'"],
+        frameAncestors: ["'self'"],
+        formAction: ["'self'"],
+        scriptSrc: ["'self'", 'https://unpkg.com'],
+        scriptSrcAttr: ["'none'"],
+        styleSrc: [
+          "'self'",
+          "'unsafe-inline'",
+          'https://fonts.googleapis.com',
+          'https://cdnjs.cloudflare.com',
+          'https://cdn.jsdelivr.net',
+        ],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'https://cdnjs.cloudflare.com', 'data:'],
+        imgSrc: ["'self'", 'data:', 'https:'],
+        connectSrc: ["'self'", 'https://api.airwallex.com', 'https://api-demo.airwallex.com'],
+        upgradeInsecureRequests: [],
+      },
+    },
+  };
+};
+
+const buildCorsOptions = () => {
+  if (!config.cors.origins.length) {
+    return {
+      origin: config.env === 'production' ? false : true,
+    };
+  }
+
+  return {
+    origin(origin, callback) {
+      if (!origin || config.cors.origins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error('Origin not allowed by CORS'));
+    },
+  };
+};
+
 // Security Middleware
-app.use(helmet({
-  contentSecurityPolicy: false, // Disable CSP for development
-}));
-app.use(cors());
+app.use(helmet(buildHelmetOptions()));
+app.use(cors(buildCorsOptions()));
+app.use(compression());
 app.use(express.json({
   verify: (req, res, buffer) => {
     if (req.originalUrl === '/api/v1/topup/webhook') {
@@ -52,6 +106,17 @@ const limiter = rateLimit({
   legacyHeaders: false,
 });
 app.use('/api', limiter); // Apply only to API routes
+
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: config.env === 'production' ? 10 : 50,
+  skipSuccessfulRequests: true,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Too many authentication attempts. Please try again later.' },
+});
+app.use('/api/v1/auth/login', authLimiter);
+app.use('/api/v1/auth/register', authLimiter);
 
 // Health Check
 /**

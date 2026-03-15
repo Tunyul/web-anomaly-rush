@@ -78,7 +78,7 @@ window.landingData = {
                 en: 'Check key updates, open the official top-up flow, and continue to the player dashboard from one clear portal.'
             },
             panelLabel: { id: 'Status pemain', en: 'Player status' },
-            panelMeta: { id: 'Build beta  v1.4.0-beta.2', en: 'Beta build  v1.4.0-beta.2' },
+            panelMeta: { id: 'Build beta  v1.4.0-beta.4', en: 'Beta build  v1.4.0-beta.4' },
             brief: [
                 {
                     label: { id: 'Update resmi', en: 'Official updates' },

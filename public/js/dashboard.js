@@ -9,6 +9,7 @@ if (!token || !user) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    bindActionEvents();
     hydrateProfile();
     fetchWallet();
     fetchGameUidStatus();
@@ -44,6 +45,11 @@ function setFeedback(type, message) {
     const feedback = document.getElementById('dashboardFeedback');
     feedback.textContent = message;
     feedback.className = `status-banner status-${type}`;
+}
+
+function bindActionEvents() {
+    document.getElementById('logoutButton').addEventListener('click', logout);
+    document.getElementById('refreshTransactionsButton').addEventListener('click', fetchTransactions);
 }
 
 function bindUidEvents() {

@@ -25,7 +25,6 @@
                 <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark">
                 <div class="landing-brand-copy">
                     <strong>ANOMALY RUSH</strong>
-                    <span>Official Portal</span>
                 </div>
             </a>
 
@@ -82,7 +81,7 @@
             </div>
             <div class="dashboard-hero-actions">
                 <a href="topup.html" class="btn btn-primary" data-i18n="nav.topup">Top Up</a>
-                <button class="btn btn-accent" type="button" onclick="logout()" data-i18n="dashboard.actions.logout">Logout</button>
+                <button id="logoutButton" class="btn btn-accent" type="button" data-i18n="dashboard.actions.logout">Logout</button>
             </div>
         </section>
 
@@ -178,7 +177,7 @@
                         <p class="section-label" data-i18n="dashboard.history.label">Aktivitas</p>
                         <h2 data-i18n="dashboard.history.title">Riwayat transaksi</h2>
                     </div>
-                    <button class="btn btn-secondary" type="button" onclick="loadTransactions()" data-i18n="dashboard.history.refresh">
+                    <button id="refreshTransactionsButton" class="btn btn-secondary" type="button" data-i18n="dashboard.history.refresh">
                         Muat ulang
                     </button>
                 </div>

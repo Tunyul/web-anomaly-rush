@@ -45,6 +45,15 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
     }
 });
 
+const toggleAuthModeLink = document.getElementById('toggleAuthModeLink');
+
+if (toggleAuthModeLink) {
+    toggleAuthModeLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        toggleAuthMode();
+    });
+}
+
 function toggleAuthMode() {
     const registerNote = document.getElementById('registerNote');
     registerNote.textContent = t('login.register_note', 'Pendaftaran frontend belum aktif. Gunakan endpoint register API.');

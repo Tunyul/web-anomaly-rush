@@ -12,12 +12,12 @@
 - **Global Payments**: Airwallex-ready payment flow for browser-based top-up.
 - **Dashboard**: User-friendly dashboard to manage profiles and view transaction history.
 - **Localization**: Multi-language support (English & Indonesian).
-- **Security**: Implemented with Helmet, Express Rate Limit, and Input Validation.
+- **Security**: Implemented with Helmet, route-specific auth rate limiting, compression, and input validation.
 
 ## 🛠 Tech Stack
 
 - **Backend**: Node.js, Express.js
-- **Database**: SQLite with Sequelize ORM
+- **Database**: SQLite for local development, with PostgreSQL/MySQL support via Sequelize ORM
 - **Payments**: Airwallex Payments API
 - **Security**: Helmet, bcrypt, jsonwebtoken, express-validator
 - **Logging**: Winston, Morgan
@@ -69,6 +69,7 @@ web-anomaly-rush/
     ```
     Update `.env` with your specific configuration.
     For live web top-up, configure Airwallex credentials and webhook secret.
+    For production, set secure JWT secrets, a database server config or `DATABASE_URL`, and `CORS_ORIGINS`.
 
 4.  **Run the application**
     - Development mode:
@@ -88,6 +89,13 @@ web-anomaly-rush/
 - Airwallex environment variables are documented in [.env.example](/home/tayo/projects/web-anomaly-rush/.env.example)
 - Deployment notes are in [DEPLOYMENT.md](/home/tayo/projects/web-anomaly-rush/DEPLOYMENT.md)
 - Product and reference analysis are in [docs/mobile-game-web-topup-reference-analysis.md](/home/tayo/projects/web-anomaly-rush/docs/mobile-game-web-topup-reference-analysis.md)
+
+## Database Notes
+
+- `SQLite` remains the default for local development and lightweight single-instance usage.
+- `PostgreSQL` is the recommended production target for multi-user order and payment flows.
+- `MySQL` is also supported when your hosting or team is already standardized on `InnoDB`.
+- You can configure database connectivity either with `DATABASE_URL` or the `DB_*` variables in [.env.example](/home/tayo/projects/web-anomaly-rush/.env.example).
 
 ## API Docs
 

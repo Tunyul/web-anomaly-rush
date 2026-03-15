@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0-beta.4] - 2026-03-15
+### Added
+- Browser smoke-test foundation with Playwright, local Chromium setup, reusable `test:e2e` scripts, and baseline coverage for landing, login, top-up, and dashboard auth-gate flows.
+- Database-driver readiness for production deployment through PostgreSQL and MySQL support alongside the existing SQLite local-development flow.
+- Master planning note for web hardening, stability, smoothness, and near-term implementation priorities.
+
+### Changed
+- Strengthened runtime configuration so production now validates JWT secrets, supports explicit CORS allowlists, and can read database connectivity from `DATABASE_URL` or `DB_*` environment variables.
+- Extended Sequelize database bootstrap to handle `sqlite`, `postgres`, and `mysql` dialects without breaking the current local workflow.
+- Updated landing and portal branding polish by removing the old `Official Portal` sublabel, refreshing the temporary local logo, and syncing the visible beta build label to `1.4.0-beta.4`.
+- Refined public-page event binding so login and dashboard controls no longer rely on inline `onclick` handlers, making later CSP tightening safer.
+- Expanded project documentation for production setup, database recommendations, and current hardening progress.
+
+### Security
+- Enabled a production CSP baseline, environment-driven CORS restrictions, route-specific auth rate limiting, and production fail-fast checks for weak JWT secrets.
+- Added response compression and preserved verification coverage through both API tests and Playwright smoke checks.
+
 ## [1.4.0-beta.3] - 2026-03-15
 ### Added
 - Game-first landing references and internal product docs, including screenshot-based visual analysis, portal benchmark notes, and solo-dev top-up planning updates for the next implementation steps.
