@@ -25,6 +25,24 @@ const User = sequelize.define('User', {
     type: DataTypes.STRING,
     allowNull: false,
   },
+  game_uid: {
+    type: DataTypes.STRING,
+    allowNull: true,
+  },
+  game_uid_verified: {
+    type: DataTypes.BOOLEAN,
+    allowNull: false,
+    defaultValue: false,
+  },
+  game_uid_verified_at: {
+    type: DataTypes.DATE,
+    allowNull: true,
+  },
+  game_uid_link_method: {
+    type: DataTypes.STRING,
+    allowNull: false,
+    defaultValue: 'challenge',
+  },
   role: {
     type: DataTypes.STRING,
     defaultValue: 'user', // 'user', 'admin'

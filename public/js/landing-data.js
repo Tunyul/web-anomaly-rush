@@ -1,4 +1,59 @@
 window.landingData = {
+    hub: {
+        features: {
+            kicker: { id: 'Sorotan portal', en: 'Portal highlights' },
+            title: {
+                id: 'Masuk ke update, top-up, dan dashboard tanpa muter.',
+                en: 'Reach updates, top-up, and the dashboard without the detour.'
+            }
+        },
+        updates: {
+            kicker: { id: 'Update terbaru', en: 'Latest updates' },
+            title: {
+                id: 'Yang lagi aktif di portal resmi.',
+                en: 'What is active on the official portal right now.'
+            }
+        }
+    },
+    socials: [
+        {
+            href: 'https://instagram.com/',
+            icon: 'fa-brands fa-instagram',
+            label: { id: 'Instagram', en: 'Instagram' }
+        },
+        {
+            href: 'https://discord.com/',
+            icon: 'fa-brands fa-discord',
+            label: { id: 'Discord', en: 'Discord' }
+        },
+        {
+            href: 'https://youtube.com/',
+            icon: 'fa-brands fa-youtube',
+            label: { id: 'YouTube', en: 'YouTube' }
+        },
+        {
+            href: 'https://tiktok.com/',
+            icon: 'fa-brands fa-tiktok',
+            label: { id: 'TikTok', en: 'TikTok' }
+        }
+    ],
+    trustHighlights: [
+        {
+            icon: 'fa-solid fa-id-badge',
+            label: { id: 'Game UID', en: 'Game UID' },
+            value: { id: 'Verified sebelum bayar', en: 'Verified before checkout' }
+        },
+        {
+            icon: 'fa-solid fa-bolt',
+            label: { id: 'Top-up resmi', en: 'Official top-up' },
+            value: { id: 'Masuk dari jalur resmi portal', en: 'Open it from the official portal path' }
+        },
+        {
+            icon: 'fa-solid fa-shield-heart',
+            label: { id: 'Dashboard', en: 'Dashboard' },
+            value: { id: 'Riwayat order tetap kebaca', en: 'Your order history stays readable' }
+        }
+    ],
     platforms: [
         {
             key: 'google-play',
@@ -16,47 +71,51 @@ window.landingData = {
     heroSlides: [
         {
             image: 'assets/landing1.png',
-            badge: { id: 'Official game portal', en: 'Official game portal' },
+            badge: { id: 'Portal resmi pemain', en: 'Official player portal' },
             title: { id: 'ANOMALY RUSH', en: 'ANOMALY RUSH' },
             body: {
-                id: 'Portal resmi untuk update live, self top-up, dan akses akun dalam satu command hub yang lebih bersih.',
-                en: 'The official portal for live updates, self top-up, and account access inside one cleaner command hub.'
+                id: 'Cek update penting, buka top-up resmi, dan lanjut ke dashboard pemain dari satu portal yang gampang dibaca.',
+                en: 'Check key updates, open the official top-up flow, and continue to the player dashboard from one clear portal.'
             },
+            panelLabel: { id: 'Status pemain', en: 'Player status' },
+            panelMeta: { id: 'Build beta  v1.4.0-beta.2', en: 'Beta build  v1.4.0-beta.2' },
             brief: [
                 {
-                    label: { id: 'Status', en: 'Status' },
-                    value: { id: 'Portal live', en: 'Portal live' }
+                    label: { id: 'Update resmi', en: 'Official updates' },
+                    value: { id: 'Patch, event, dan notice utama', en: 'Patches, events, and major notices' }
                 },
                 {
-                    label: { id: 'Event', en: 'Event' },
-                    value: { id: 'Frontier active', en: 'Frontier active' }
+                    label: { id: 'Top-up resmi', en: 'Official top-up' },
+                    value: { id: 'UID verified sebelum checkout', en: 'Verified UID before checkout' }
                 },
                 {
-                    label: { id: 'Flow', en: 'Flow' },
-                    value: { id: 'Self wallet top-up', en: 'Self wallet top-up' }
+                    label: { id: 'Dashboard', en: 'Dashboard' },
+                    value: { id: 'Riwayat order tetap jelas', en: 'Order history stays clear' }
                 }
             ]
         },
         {
             image: 'assets/landing2.png',
-            badge: { id: 'Live event window', en: 'Live event window' },
-            title: { id: 'SOLAR FRONTIER', en: 'SOLAR FRONTIER' },
+            badge: { id: 'Jalur resmi update dan top-up', en: 'The official updates and top-up path' },
+            title: { id: 'UPDATE & TOP UP', en: 'UPDATE & TOP UP' },
             body: {
-                id: 'Hero dibuat visual-first dengan fade transition agar terasa seperti homepage game live-service, bukan dashboard card biasa.',
-                en: 'The hero is visual-first with a fade transition so it feels like a live-service game homepage instead of a generic dashboard card.'
+                id: 'Portal ini jadi jalur resmi ke berita game, top-up akun, dan akses dashboard tanpa bikin pemain muter.',
+                en: 'This portal is the official path to game news, account top-up, and dashboard access without making players take the long way around.'
             },
+            panelLabel: { id: 'Status portal', en: 'Portal status' },
+            panelMeta: { id: 'UID verified  Airwallex  Dashboard', en: 'UID verified  Airwallex  Dashboard' },
             brief: [
                 {
-                    label: { id: 'Board', en: 'Board' },
-                    value: { id: 'Patch + event', en: 'Patch + event' }
+                    label: { id: 'Beranda', en: 'Home' },
+                    value: { id: 'Masuk cepat ke jalur utama', en: 'Fast entry to the main player path' }
                 },
                 {
-                    label: { id: 'Scene', en: 'Scene' },
-                    value: { id: 'landing2.png', en: 'landing2.png' }
+                    label: { id: 'Status order', en: 'Order status' },
+                    value: { id: 'Pantau dari dashboard pemain', en: 'Track it from the player dashboard' }
                 },
                 {
-                    label: { id: 'Layout', en: 'Layout' },
-                    value: { id: 'Visual-first', en: 'Visual-first' }
+                    label: { id: 'Channel resmi', en: 'Official channels' },
+                    value: { id: 'Tetap rapi dan tidak ganggu CTA', en: 'Still tidy and secondary to the CTA' }
                 }
             ]
         }
@@ -64,26 +123,26 @@ window.landingData = {
     features: [
         {
             image: 'assets/landing1.png',
-            kicker: { id: 'World preview', en: 'World preview' },
+            kicker: { id: 'Menu utama', en: 'Main menu' },
             title: {
-                id: 'Scene utama halaman depan menampilkan area eksplorasi dan rasa dunia game.',
-                en: 'The front-page hero uses exploration art to establish the game world immediately.'
+                id: 'Beranda membawa rasa menu utama: logo dominan, tombol besar, dan jalur masuk yang gampang dipahami.',
+                en: 'The homepage carries the main menu feeling: a dominant logo, large buttons, and an easy-to-read entry path.'
             },
             body: {
-                id: 'Visual utama dibuat penuh dan dominan agar halaman langsung terasa seperti website game.',
-                en: 'The key visual is shown large and dominant so the page reads like a game website from the first screen.'
+                id: 'Yang dibawa ke web adalah rasa UI-nya: fun, cerah, dan langsung kebaca saat pertama dibuka.',
+                en: 'What carries over to the web is the UI feeling: fun, bright, and immediately readable from the first open.'
             }
         },
         {
             image: 'assets/landing2.png',
-            kicker: { id: 'Encounter preview', en: 'Encounter preview' },
+            kicker: { id: 'Dashboard dan top-up', en: 'Dashboard and top-up' },
             title: {
-                id: 'Visual kedua dipakai untuk menjaga ritme hero dan blok feature di bawahnya.',
-                en: 'The second visual keeps the hero rhythm moving and supports the feature block below.'
+                id: 'Dashboard dan top-up diarahkan mengikuti panel profil, toko, dan misi dari game asli.',
+                en: 'Dashboard and top-up follow the profile, store, and mission panels from the original game.'
             },
             body: {
-                id: 'Landing hanya memakai dua gambar inti agar lebih fokus dan tidak terasa penuh noise.',
-                en: 'The landing uses only two core images so it stays focused instead of noisy.'
+                id: 'Panel gelap dan aksen cyan-lime menjaga web tetap terasa satu universe dengan client game.',
+                en: 'Dark panels and cyan-lime accents keep the web in the same universe as the game client.'
             }
         }
     ],
@@ -91,32 +150,32 @@ window.landingData = {
         {
             tag: { id: 'Version', en: 'Version' },
             title: {
-                id: 'Patch v1.2 membuka frontier route baru dan pembaruan command board.',
-                en: 'Patch v1.2 opens a new frontier route and updates the command board.'
+                id: 'Portal beta sekarang lebih fokus ke jalur utama pemain dan first screen terasa lebih bersih.',
+                en: 'The beta portal is now more focused on the main player path and the first screen feels cleaner.'
             },
             date: '2026.03.14'
         },
         {
             tag: { id: 'Event', en: 'Event' },
             title: {
-                id: 'Event mingguan aktif dengan bonus top-up dan hadiah login.',
-                en: 'The weekly event is live with top-up bonuses and login rewards.'
+                id: 'Event mingguan tetap mudah dibuka tanpa mencampur jalur top-up dan dashboard pemain.',
+                en: 'Weekly events stay easy to open without mixing the top-up path and player dashboard.'
             },
             date: '2026.03.12'
         },
         {
             tag: { id: 'Notice', en: 'Notice' },
             title: {
-                id: 'Maintenance berikutnya dijadwalkan untuk balancing dan rotasi konten.',
-                en: 'The next maintenance is scheduled for balancing and content rotation.'
+                id: 'Checkout resmi kini dikunci ke Game UID yang sudah linked dan terverifikasi.',
+                en: 'The official checkout is now locked to a linked and verified Game UID.'
             },
             date: '2026.03.10'
         },
         {
             tag: { id: 'Guide', en: 'Guide' },
             title: {
-                id: 'Ringkasan portal baru: update, top-up, dan dashboard kini dipisah lebih jelas.',
-                en: 'New portal summary: updates, top-up, and dashboard are now separated more clearly.'
+                id: 'Navigasi portal dipisah jelas: beranda, update, top-up, dan dashboard pemain.',
+                en: 'Portal navigation is clearly split into home, updates, top-up, and the player dashboard.'
             },
             date: '2026.03.08'
         }
@@ -124,38 +183,38 @@ window.landingData = {
     systems: [
         {
             icon: 'fa-solid fa-gem',
-            title: { id: 'Top-up lebih konsisten', en: 'More consistent top-up' },
+            title: { id: 'Top-up terasa resmi', en: 'Official-feeling top-up' },
             body: {
-                id: 'Order terkunci ke akun login agar flow pembelian dan dashboard tetap sejalan.',
-                en: 'Orders stay locked to the signed-in account so purchase flow and dashboard stay aligned.'
+                id: 'Bayar ke akun sendiri lewat Game UID yang sudah verified.',
+                en: 'Pay to your own account through a verified Game UID.'
             }
         },
         {
             icon: 'fa-solid fa-scroll',
-            title: { id: 'Board update lebih jelas', en: 'Clearer update board' },
+            title: { id: 'Update lebih kebaca', en: 'More readable updates' },
             body: {
-                id: 'Patch note, event, dan notice dibaca cepat tanpa tenggelam di layout yang terlalu ramai.',
-                en: 'Patch notes, events, and notices can be scanned quickly without a crowded layout.'
+                id: 'Lihat patch, notice, dan event tanpa masuk ke dashboard.',
+                en: 'See patches, notices, and events without entering the dashboard.'
             }
         },
         {
-            icon: 'fa-solid fa-layer-group',
-            title: { id: 'Struktur lebih rapi', en: 'Cleaner structure' },
+            icon: 'fa-solid fa-shield-heart',
+            title: { id: 'Dashboard lebih jelas', en: 'A clearer dashboard' },
             body: {
-                id: 'Halaman tidak lagi bergantung pada HTML panjang; isi section dirender dari data.',
-                en: 'The page no longer depends on long static HTML; section content is rendered from data.'
+                id: 'Cek status order dan riwayat pembelian dari satu tempat.',
+                en: 'Check order status and purchase history from one place.'
             }
         }
     ],
     cta: {
         kicker: { id: 'Portal access', en: 'Portal access' },
         title: {
-            id: 'Buka top-up atau masuk ke dashboard pemain.',
-            en: 'Open top-up or enter the player dashboard.'
+            id: 'Buka top-up resmi atau lanjut ke dashboard pemain.',
+            en: 'Open the official top-up flow or continue to the player dashboard.'
         },
         body: {
-            id: 'Bagian yang tidak penting dipotong. Yang tersisa hanya visual hero, board update, dan jalur masuk utama.',
-            en: 'Non-essential parts are removed. What stays is the visual hero, update board, and the main entry path.'
+            id: 'Satu jalur resmi untuk update penting, top-up akun, dan akses dashboard pemain.',
+            en: 'One official path for key updates, account top-up, and player dashboard access.'
         },
         primary: {
             href: 'topup.html',
@@ -173,9 +232,39 @@ window.landingData = {
             id: 'Portal resmi untuk update, top-up, dan akses akun Anomaly Rush.',
             en: 'The official portal for Anomaly Rush updates, top-up, and account access.'
         },
+        socialLabel: {
+            id: 'Channel resmi',
+            en: 'Official channels'
+        },
+        quickLabel: {
+            id: 'Jalur cepat',
+            en: 'Quick access'
+        },
+        socialLinks: [
+            {
+                href: 'https://instagram.com/',
+                icon: 'fa-brands fa-instagram',
+                label: { id: 'Instagram', en: 'Instagram' }
+            },
+            {
+                href: 'https://discord.com/',
+                icon: 'fa-brands fa-discord',
+                label: { id: 'Discord', en: 'Discord' }
+            },
+            {
+                href: 'https://youtube.com/',
+                icon: 'fa-brands fa-youtube',
+                label: { id: 'YouTube', en: 'YouTube' }
+            },
+            {
+                href: 'https://tiktok.com/',
+                icon: 'fa-brands fa-tiktok',
+                label: { id: 'TikTok', en: 'TikTok' }
+            }
+        ],
         quickLinks: [
             { href: '#heroSection', label: { id: 'Beranda', en: 'Home' } },
-            { href: '#featureSection', label: { id: 'Fitur', en: 'Features' } },
+            { href: '#featureSection', label: { id: 'Sorotan', en: 'Highlights' } },
             { href: '#updateSection', label: { id: 'Update', en: 'Updates' } },
             { href: 'topup.html', label: { id: 'Top Up', en: 'Top Up' } }
         ]

@@ -61,7 +61,7 @@
       "id": "User ID",
       "login_required": "Login diperlukan untuk membuat pesanan top-up.",
       "login_cta": "Login untuk melanjutkan",
-      "note": "Pesanan selalu dikreditkan ke wallet akun yang sedang login."
+      "note": "Top-up dikunci sampai Game UID akun ini terverifikasi."
     },
     "products": {
       "label": "Paket",
@@ -96,12 +96,37 @@
     "feedback": {
       "wallet_failed": "Gagal memuat ringkasan wallet.",
       "login_required": "Login diperlukan untuk membuat pesanan.",
+      "uid_required": "Link dan verifikasi Game UID dulu sebelum top-up.",
       "select_package": "Pilih paket top-up terlebih dahulu.",
       "order_failed": "Pesanan gagal dibuat.",
       "order_created": "Pesanan berhasil dibuat dan menunggu pembayaran.",
       "simulate_unavailable": "Simulator pembayaran tidak tersedia.",
       "simulate_success": "Pembayaran berhasil disimulasikan. Wallet diperbarui."
     }
+  },
+  "uid": {
+    "label": "Game UID",
+    "status_label": "Status UID",
+    "input_label": "Masukkan Game UID",
+    "placeholder": "Contoh: AR123456",
+    "link_button": "Tautkan UID",
+    "verify_button": "Konfirmasi verifikasi",
+    "challenge_label": "Challenge",
+    "not_linked": "Belum tertaut",
+    "pending": "Menunggu verifikasi",
+    "verified": "Terverifikasi",
+    "link_required": "Link Game UID dulu sebelum top-up dibuka.",
+    "verification_required": "Selesaikan challenge lalu konfirmasi verifikasi agar top-up aktif.",
+    "verified_note": "Top-up akan diarahkan ke Game UID terverifikasi ini.",
+    "challenge_help": "Gunakan kode challenge ini lalu konfirmasi verifikasi.",
+    "input_required": "Game UID wajib diisi.",
+    "status_failed": "Gagal memuat status Game UID.",
+    "link_success": "Game UID berhasil ditautkan. Selesaikan challenge lalu konfirmasi verifikasi.",
+    "link_failed": "Gagal menautkan Game UID.",
+    "verify_success": "Game UID berhasil diverifikasi.",
+    "verify_failed": "Verifikasi Game UID gagal.",
+    "challenge_missing": "Mulai link Game UID dulu sebelum verifikasi.",
+    "topup_locked": "Link dan verifikasi Game UID dulu sebelum top-up."
   },
   "dashboard": {
     "kicker": "Dashboard pemain",
@@ -133,7 +158,11 @@
       "status": {
         "success": "Berhasil",
         "pending": "Pending",
+        "paid": "Paid",
+        "granting": "Granting",
         "failed": "Gagal",
+        "cancelled": "Dibatalkan",
+        "needs_manual_review": "Perlu review manual",
         "expired": "Kedaluwarsa"
       }
     },

@@ -89,6 +89,40 @@ web-anomaly-rush/
 - Deployment notes are in [DEPLOYMENT.md](/home/tayo/projects/web-anomaly-rush/DEPLOYMENT.md)
 - Product and reference analysis are in [docs/mobile-game-web-topup-reference-analysis.md](/home/tayo/projects/web-anomaly-rush/docs/mobile-game-web-topup-reference-analysis.md)
 
+## API Docs
+
+Swagger / OpenAPI docs are available after the app starts:
+
+```bash
+http://127.0.0.1:3000/api-docs
+```
+
+Raw spec:
+
+```bash
+http://127.0.0.1:3000/api-docs.json
+```
+
+## Timeline Sync
+
+To push the timeline CSV into a Google Apps Script web app, use:
+
+```bash
+npm run sync:timeline -- --endpoint "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec"
+```
+
+You can also store the endpoint in `.env` as `TIMELINE_SHEET_WEBHOOK_URL` and then run:
+
+```bash
+npm run sync:timeline
+```
+
+Useful flags:
+
+- `--dry-run` to print payloads without sending requests
+- `--limit 5` to send only the first 5 rows
+- `--csv docs/global-topup-project-timeline-2026.csv` to choose another CSV file
+
 ## 🤝 Contributing
 
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.

@@ -7,6 +7,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0-beta.3] - 2026-03-15
+### Added
+- Game-first landing references and internal product docs, including screenshot-based visual analysis, portal benchmark notes, and solo-dev top-up planning updates for the next implementation steps.
+- Google Sheets timeline sync support with Apps Script webhook configuration, CSV push tooling, and timeline reference cleanup for the web-development schedule.
+- Shared motion layer for public pages using a local Lenis vendor bundle and `app-motion.js`, so landing, login, top-up, and dashboard can use the same smooth-scroll foundation without adding another CDN dependency.
+
+### Changed
+- Rebuilt the landing experience to be more player-facing and closer to the in-game visual language: cleaner hero composition, stronger section hierarchy, compact sticky navigation, official social-channel placement, and improved responsive behavior across desktop and mobile.
+- Refined landing copy, data structure, and renderer rules so section labels, hero support panels, update summaries, CTA blocks, and footer content all come from the same maintainable source of truth.
+- Continued aligning top-up and dashboard surfaces with the UID-verified flow and the game-inspired panel system so the portal reads as one connected player experience.
+
+### Fixed
+- Smoothed section transitions, anchor scrolling, and reduced-motion behavior for the landing page after adding sticky/floating navigation and motion polish.
+- Resolved hero-control overlap issues with the next section and toned down the double-outline / double-shadow feeling on navigation, CTA, and landing surface elements.
+
+## [1.4.0-beta.2] - 2026-03-15
+### Added
+- Game UID foundation for Phase 1: user-level `game_uid` fields, verified UID flow, protected UID endpoints, stub challenge contract, and SQLite migration script for existing local data.
+- Minimal player-facing UID UI on dashboard and top-up pages so users can link, verify, and understand why top-up stays locked until verification succeeds.
+- Live Swagger / OpenAPI docs at `/api-docs` and raw spec at `/api-docs.json` for auth, UID, wallet, transaction, product, and top-up endpoints.
+- Internal delivery docs for the T01 scope freeze/auth decision and the game-backend stub contract to guide later integration work.
+
+### Changed
+- Locked top-up order creation to `game_uid_verified=true` and stored `game_uid` directly on new transactions so the target account is explicit from order creation onward.
+- Expanded transaction serialization and status handling groundwork to support the later payment-to-grant pipeline without breaking legacy transaction reads.
+- Refreshed landing navigation and footer treatment with a tighter topbar, stronger bottom bar layout, and official social-channel shortcuts on the left side.
+- Updated project scripts and dependency graph to include the UID migration entry point plus Swagger/OpenAPI tooling.
+
+### Fixed
+- Preserved compatibility for legacy transactions that do not yet have `game_uid` so dashboard/history rendering does not crash during the transition.
+- Kept auth, pending order, webhook settlement, duplicate webhook handling, and development simulator behavior covered by updated API tests after the UID gate was introduced.
+
 ## [1.4.0-beta.1] - 2026-03-14
 ### Added
 - Shared portal topbar stylesheet and navigation behavior for landing, login, top-up, and dashboard pages, including mobile menu state handling and auth-link sync.

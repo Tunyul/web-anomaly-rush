@@ -21,7 +21,9 @@ Peran halaman beranda:
 
 Dokumen analisis referensi eksternal ada di:
 
+- [docs/game-ui-screenshot-reference.md](/home/tayo/projects/web-anomaly-rush/docs/game-ui-screenshot-reference.md)
 - [docs/mobile-game-web-topup-reference-analysis.md](/home/tayo/projects/web-anomaly-rush/docs/mobile-game-web-topup-reference-analysis.md)
+- [docs/the-ants-similar-portal-reference-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/the-ants-similar-portal-reference-2026-03-15.md)
 
 Dokumen backup snapshot data landing ada di:
 
@@ -53,6 +55,7 @@ Fungsi renderer:
 - merender feature showcase
 - merender update board
 - merender CTA dan footer
+- merender cluster social/community sekunder bila ada di data
 
 Renderer tidak boleh menjadi tempat penyimpanan isi konten.
 
@@ -75,6 +78,7 @@ Aturan:
 
 Field yang dipakai:
 
+- `hub`
 - `platforms`
 - `heroSlides`
 - `features`
@@ -83,12 +87,21 @@ Field yang dipakai:
 - `cta`
 - `footer`
 
+Field tambahan yang boleh dipakai bila dibutuhkan:
+
+- `socials`
+- `trustHighlights`
+
 Prinsip:
 
+- `hub` hanya untuk label dan heading section landing
 - `heroSlides` hanya untuk visual hero utama
+- `heroSlides.panelLabel` dan `heroSlides.panelMeta` dipakai untuk panel pendukung di sisi hero
 - `features` hanya untuk blok showcase visual
 - `updates` hanya untuk board berita/notice
 - `systems` hanya untuk ringkasan value proposition singkat
+- `socials` hanya untuk channel resmi sekunder
+- `trustHighlights` hanya untuk cue resmi seperti support, keamanan, atau official value, dan boleh diturunkan prioritas tampilnya
 
 ## Aturan Produk
 
@@ -97,13 +110,20 @@ Prinsip:
 - landing adalah gerbang resmi ke informasi dan top-up
 - top-up detail tetap berada di halaman terpisah
 - history dan status akun tetap berada di dashboard
+- CTA utama landing hanya `Top Up` dan `Masuk / Dashboard`
+- social/community boleh tampil, tetapi harus sekunder
+- update/news harus terlihat cukup dekat ke area atas halaman
 
 ## Aturan Referensi
 
+- referensi visual utama wajib datang dari screenshot game asli
 - referensi boleh dipakai untuk struktur dan pola
+- referensi eksternal dipakai terutama untuk struktur, flow, dan prioritas halaman
 - referensi tidak boleh dicopy visualnya mentah
 - yang diambil adalah pola IA, flow, dan prioritas section
 - acuan utama: hero visual, update board, top-up entry, support/trust cues
+- acuan IA utama saat ini: `The Ants` dan `Last Land`
+- acuan trust/commercial behavior: `Supercell Store` dan `EA FC Mobile Webstore`
 
 ## Larangan
 
@@ -112,6 +132,8 @@ Prinsip:
 - jangan pakai icon store dari Font Awesome atau library font lain
 - jangan ganti badge online store ke SVG lokal tanpa alasan teknis yang jelas
 - jangan menyebar data landing ke banyak file tanpa alasan teknis kuat
+- jangan menjadikan social link sebagai isi utama hero
+- jangan mencampur detail transaksi top-up penuh ke landing
 
 ## Tujuan Desain
 
@@ -121,3 +143,13 @@ Halaman ini harus tetap:
 - sederhana
 - terasa seperti portal game resmi
 - mudah dipelihara dari satu sumber data
+
+## Struktur Prioritas Landing
+
+Urutan prioritas yang harus dijaga:
+
+1. identitas game
+2. CTA `Top Up` dan `Masuk / Dashboard`
+3. update / notice ringkas
+4. trust cue resmi
+5. social/community sekunder

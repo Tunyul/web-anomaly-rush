@@ -78,6 +78,7 @@ const serializeTransaction = (transaction) => {
     currency: transaction.currency,
     payment_method: transaction.payment_method,
     external_ref: transaction.external_ref,
+    game_uid: transaction.game_uid || null,
     product_id: metadata.product_id || null,
     product_name: metadata.product_name || null,
     granted_amount: ledgerEntry ? Number(ledgerEntry.amount || 0) : 0,

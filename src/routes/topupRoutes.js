@@ -4,12 +4,100 @@ const topupController = require('../controllers/topupController');
 const { verifyToken } = require('../middleware/auth');
 
 // Endpoint untuk User membuat order (Butuh Login)
+/**
+ * @openapi
+ * /api/v1/topup/create-order:
+ *   post:
+ *     tags: [Topup]
+ *     summary: Create a top-up order for a verified Game UID
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/CreateOrderRequest'
+ *     responses:
+ *       201:
+ *         description: Order created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/CreateOrderResponse'
+ *       400:
+ *         description: Invalid product or request
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       403:
+ *         description: Verified Game UID required
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ */
 router.post('/create-order', verifyToken, topupController.createOrder);
 
 // Endpoint untuk simulasi pembayaran di development
+/**
+ * @openapi
+ * /api/v1/topup/dev/simulate-success:
+ *   post:
+ *     tags: [Topup]
+ *     summary: Simulate a successful payment in development mode
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/SimulateSuccessRequest'
+ *     responses:
+ *       200:
+ *         description: Simulation succeeded
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/SimulateSuccessResponse'
+ *       404:
+ *         description: Simulation unavailable
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ */
 router.post('/dev/simulate-success', verifyToken, topupController.simulateSuccess);
 
 // Endpoint untuk Webhook (Dipanggil oleh Server Airwallex, tidak butuh login user tapi butuh validasi signature)
+/**
+ * @openapi
+ * /api/v1/topup/webhook:
+ *   post:
+ *     tags: [Topup]
+ *     summary: Receive Airwallex webhook
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/WebhookPayload'
+ *     responses:
+ *       200:
+ *         description: Webhook accepted
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/WebhookResponse'
+ *       403:
+ *         description: Invalid signature
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ */
 router.post('/webhook', topupController.handleWebhook);
 
 module.exports = router;

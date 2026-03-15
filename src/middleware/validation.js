@@ -17,7 +17,27 @@ const loginValidation = [
   body('password').notEmpty().withMessage('Password wajib diisi'),
 ];
 
+const gameUidLinkValidation = [
+  body('game_uid')
+    .trim()
+    .notEmpty()
+    .withMessage('Game UID wajib diisi')
+    .isLength({ min: 4, max: 32 })
+    .withMessage('Game UID harus 4-32 karakter')
+    .matches(/^[a-zA-Z0-9_-]+$/)
+    .withMessage('Game UID hanya boleh huruf, angka, dash, dan underscore'),
+];
+
+const gameUidVerifyValidation = [
+  body('challenge_token')
+    .trim()
+    .notEmpty()
+    .withMessage('Challenge token wajib diisi'),
+];
+
 module.exports = {
   registerValidation,
   loginValidation,
+  gameUidLinkValidation,
+  gameUidVerifyValidation,
 };

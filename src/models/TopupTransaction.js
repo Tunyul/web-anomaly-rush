@@ -25,7 +25,16 @@ const TopupTransaction = sequelize.define('TopupTransaction', {
     defaultValue: 'IDR',
   },
   status: {
-    type: DataTypes.ENUM('pending', 'success', 'failed', 'expired'),
+    type: DataTypes.ENUM(
+      'pending',
+      'paid',
+      'granting',
+      'success',
+      'failed',
+      'cancelled',
+      'needs_manual_review',
+      'expired'
+    ),
     defaultValue: 'pending',
   },
   payment_method: {
@@ -34,6 +43,10 @@ const TopupTransaction = sequelize.define('TopupTransaction', {
   },
   external_ref: {
     type: DataTypes.STRING, // Reference from payment gateway
+    allowNull: true,
+  },
+  game_uid: {
+    type: DataTypes.STRING,
     allowNull: true,
   },
   metadata: {

@@ -1,0 +1,282 @@
+const path = require('path');
+const swaggerJsdoc = require('swagger-jsdoc');
+const swaggerUi = require('swagger-ui-express');
+const config = require('./env');
+
+const options = {
+  definition: {
+    openapi: '3.0.3',
+    info: {
+      title: 'Web Anomaly Rush API',
+      version: '1.0.0',
+      description:
+        'API docs for auth, Game UID verification, top-up flow, and supporting endpoints.',
+    },
+    servers: [
+      {
+        url: config.appBaseUrl,
+        description: `${config.env} server`,
+      },
+    ],
+    tags: [
+      { name: 'Health', description: 'Service health check' },
+      { name: 'Auth', description: 'Authentication endpoints' },
+      { name: 'Users', description: 'User profile, wallet, Game UID, and transactions' },
+      { name: 'Topup', description: 'Top-up order, webhook, and development simulator' },
+      { name: 'Products', description: 'Top-up catalog' },
+    ],
+    components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+        },
+      },
+      schemas: {
+        ErrorResponse: {
+          type: 'object',
+          properties: {
+            error: {
+              type: 'string',
+            },
+          },
+        },
+        ValidationErrorResponse: {
+          type: 'object',
+          properties: {
+            errors: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  msg: { type: 'string' },
+                  path: { type: 'string' },
+                  location: { type: 'string' },
+                },
+              },
+            },
+          },
+        },
+        AuthUser: {
+          type: 'object',
+          properties: {
+            id: { type: 'integer', example: 1 },
+            username: { type: 'string', example: 'ranger_01' },
+            email: { type: 'string', example: 'ranger@example.com' },
+            role: { type: 'string', example: 'user' },
+          },
+        },
+        AuthTokens: {
+          type: 'object',
+          properties: {
+            accessToken: { type: 'string' },
+            refreshToken: { type: 'string' },
+          },
+        },
+        RegisterRequest: {
+          type: 'object',
+          required: ['email', 'username', 'password'],
+          properties: {
+            email: { type: 'string', format: 'email' },
+            username: { type: 'string', minLength: 3 },
+            password: { type: 'string', minLength: 6 },
+          },
+        },
+        LoginRequest: {
+          type: 'object',
+          required: ['identifier', 'password'],
+          properties: {
+            identifier: { type: 'string', example: 'ranger_01' },
+            password: { type: 'string', example: 'password123' },
+          },
+        },
+        AuthSuccessResponse: {
+          type: 'object',
+          properties: {
+            message: { type: 'string' },
+            user: {
+              $ref: '#/components/schemas/AuthUser',
+            },
+            accessToken: { type: 'string' },
+            refreshToken: { type: 'string' },
+          },
+        },
+        GameUidPlayerSummary: {
+          type: 'object',
+          properties: {
+            player_name: { type: 'string', example: 'Ranger-ABCD' },
+            game_uid: { type: 'string', example: 'AR123456' },
+            region: { type: 'string', example: 'SEA' },
+            level: { type: 'integer', example: 27 },
+          },
+        },
+        GameUidChallenge: {
+          type: 'object',
+          properties: {
+            game_uid: { type: 'string', example: 'AR123456' },
+            challenge_token: { type: 'string', example: 'stub_1234567890abcdef12345678' },
+            challenge_code: { type: 'string', example: 'AR-12AB34' },
+            instructions: { type: 'string' },
+            player_summary: {
+              $ref: '#/components/schemas/GameUidPlayerSummary',
+            },
+          },
+        },
+        GameUidStatusResponse: {
+          type: 'object',
+          properties: {
+            game_uid: { type: 'string', nullable: true, example: 'AR123456' },
+            linked: { type: 'boolean', example: true },
+            verified: { type: 'boolean', example: false },
+            verified_at: { type: 'string', format: 'date-time', nullable: true },
+            link_method: { type: 'string', nullable: true, example: 'challenge' },
+            topup_locked: { type: 'boolean', example: true },
+            player_summary: {
+              allOf: [{ $ref: '#/components/schemas/GameUidPlayerSummary' }],
+              nullable: true,
+            },
+            challenge: {
+              allOf: [{ $ref: '#/components/schemas/GameUidChallenge' }],
+              nullable: true,
+            },
+          },
+        },
+        LinkGameUidRequest: {
+          type: 'object',
+          required: ['game_uid'],
+          properties: {
+            game_uid: { type: 'string', example: 'AR123456' },
+          },
+        },
+        VerifyGameUidRequest: {
+          type: 'object',
+          required: ['challenge_token'],
+          properties: {
+            challenge_token: { type: 'string', example: 'stub_1234567890abcdef12345678' },
+          },
+        },
+        WalletResponse: {
+          type: 'object',
+          properties: {
+            balance: { type: 'number', example: 0 },
+            gems: { type: 'integer', example: 0 },
+            currency: { type: 'string', example: 'IDR' },
+          },
+        },
+        TransactionResponse: {
+          type: 'object',
+          properties: {
+            order_id: { type: 'string', example: 'TOPUP-1710000000000-1' },
+            status: { type: 'string', example: 'pending' },
+            amount: { type: 'number', example: 10000 },
+            currency: { type: 'string', example: 'IDR' },
+            payment_method: { type: 'string', example: 'card' },
+            external_ref: { type: 'string', nullable: true },
+            game_uid: { type: 'string', nullable: true, example: 'AR123456' },
+            product_id: { type: 'string', nullable: true, example: 'gem_100' },
+            product_name: { type: 'string', nullable: true, example: '100 Permata' },
+            granted_amount: { type: 'number', example: 100 },
+            requested_grant_amount: { type: 'number', example: 100 },
+            grant_type: { type: 'string', example: 'gems' },
+            created_at: { type: 'string', format: 'date-time' },
+            updated_at: { type: 'string', format: 'date-time' },
+            settled_at: { type: 'string', format: 'date-time', nullable: true },
+          },
+        },
+        ProductResponse: {
+          type: 'object',
+          properties: {
+            id: { type: 'string', example: 'gem_100' },
+            name: { type: 'string', example: '100 Permata' },
+            amount: { type: 'integer', example: 100 },
+            price: { type: 'number', example: 10000 },
+            currency: { type: 'string', example: 'IDR' },
+            icon_class: { type: 'string', example: 'fa-solid fa-gem' },
+            bonus: { type: 'string', nullable: true, example: 'HOT' },
+          },
+        },
+        CreateOrderRequest: {
+          type: 'object',
+          required: ['product_id'],
+          properties: {
+            product_id: { type: 'string', example: 'gem_100' },
+            payment_method: { type: 'string', example: 'card' },
+          },
+        },
+        CreateOrderResponse: {
+          type: 'object',
+          properties: {
+            order_id: { type: 'string', example: 'TOPUP-1710000000000-1' },
+            amount: { type: 'number', example: 10000 },
+            currency: { type: 'string', example: 'IDR' },
+            payment_url: { type: 'string', example: 'https://checkout-demo.airwallex.com/...' },
+            status: { type: 'string', example: 'pending' },
+            provider: { type: 'string', example: 'airwallex' },
+            game_uid: { type: 'string', example: 'AR123456' },
+            mock_mode: { type: 'boolean', example: true },
+          },
+        },
+        SimulateSuccessRequest: {
+          type: 'object',
+          required: ['order_id'],
+          properties: {
+            order_id: { type: 'string', example: 'TOPUP-1710000000000-1' },
+          },
+        },
+        SimulateSuccessResponse: {
+          type: 'object',
+          properties: {
+            status: { type: 'string', example: 'success' },
+            order_id: { type: 'string', example: 'TOPUP-1710000000000-1' },
+          },
+        },
+        WebhookPayload: {
+          type: 'object',
+          properties: {
+            reference_id: { type: 'string', example: 'TOPUP-1710000000000-1' },
+            status: { type: 'string', example: 'SUCCESS' },
+            amount: { type: 'number', example: 50000 },
+            transaction_id: { type: 'string', example: 'gw-ref-1' },
+          },
+        },
+        WebhookResponse: {
+          type: 'object',
+          properties: {
+            status: { type: 'string', example: 'ok' },
+            state: { type: 'string', example: 'success' },
+          },
+        },
+        HealthResponse: {
+          type: 'object',
+          properties: {
+            status: { type: 'string', example: 'ok' },
+            timestamp: { type: 'string', format: 'date-time' },
+          },
+        },
+      },
+    },
+  },
+  apis: [
+    path.join(__dirname, '../app.js'),
+    path.join(__dirname, '../routes/*.js'),
+  ],
+};
+
+const openApiSpec = swaggerJsdoc(options);
+
+const registerOpenApi = (app) => {
+  app.get('/api-docs.json', (req, res) => {
+    res.json(openApiSpec);
+  });
+
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, {
+    explorer: true,
+    customSiteTitle: 'Web Anomaly Rush API Docs',
+  }));
+};
+
+module.exports = {
+  openApiSpec,
+  registerOpenApi,
+};

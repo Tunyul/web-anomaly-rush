@@ -38,6 +38,10 @@ const nextIdentity = () => {
   };
 };
 
+const authHeaders = (token) => ({
+  Authorization: `Bearer ${token}`,
+});
+
 const signPayload = (payload) =>
   crypto
     .createHmac('sha256', process.env.AIRWALLEX_WEBHOOK_SECRET)
@@ -76,6 +80,33 @@ const registerUser = async () => {
     user: registerResult.body.user,
     token: registerResult.body.accessToken,
   };
+};
+
+const linkAndVerifyUid = async (registered, gameUid) => {
+  const linkResult = await request('/api/v1/users/game-uid/link', {
+    method: 'POST',
+    headers: authHeaders(registered.token),
+    body: {
+      game_uid: gameUid,
+    },
+  });
+
+  assert.equal(linkResult.response.status, 200);
+  assert.equal(linkResult.body.verified, false);
+  assert.ok(linkResult.body.challenge.challenge_token);
+
+  const verifyResult = await request('/api/v1/users/game-uid/verify', {
+    method: 'POST',
+    headers: authHeaders(registered.token),
+    body: {
+      challenge_token: linkResult.body.challenge.challenge_token,
+    },
+  });
+
+  assert.equal(verifyResult.response.status, 200);
+  assert.equal(verifyResult.body.verified, true);
+
+  return verifyResult.body;
 };
 
 before(async () => {
@@ -138,16 +169,94 @@ test('register creates wallet and audit log, login accepts username and email', 
   assert.equal(loginByEmail.body.user.username, identity.username);
 });
 
-test('create-order rejects invalid products and leaves wallet unchanged while order is pending', async () => {
+test('game uid flow links, verifies, and rejects another users challenge token', async () => {
+  const registeredA = await registerUser();
+  const registeredB = await registerUser();
+
+  const initialStatus = await request('/api/v1/users/game-uid', {
+    headers: authHeaders(registeredA.token),
+  });
+
+  assert.equal(initialStatus.response.status, 200);
+  assert.equal(initialStatus.body.linked, false);
+  assert.equal(initialStatus.body.verified, false);
+
+  const linkResultA = await request('/api/v1/users/game-uid/link', {
+    method: 'POST',
+    headers: authHeaders(registeredA.token),
+    body: {
+      game_uid: 'ar-test-1001',
+    },
+  });
+
+  assert.equal(linkResultA.response.status, 200);
+  assert.equal(linkResultA.body.game_uid, 'AR-TEST-1001');
+  assert.equal(linkResultA.body.verified, false);
+  assert.ok(linkResultA.body.challenge.challenge_token);
+
+  const linkResultB = await request('/api/v1/users/game-uid/link', {
+    method: 'POST',
+    headers: authHeaders(registeredB.token),
+    body: {
+      game_uid: 'ar-test-2002',
+    },
+  });
+
+  assert.equal(linkResultB.response.status, 200);
+
+  const verifyByWrongUser = await request('/api/v1/users/game-uid/verify', {
+    method: 'POST',
+    headers: authHeaders(registeredB.token),
+    body: {
+      challenge_token: linkResultA.body.challenge.challenge_token,
+    },
+  });
+
+  assert.equal(verifyByWrongUser.response.status, 403);
+
+  const verifyByOwner = await request('/api/v1/users/game-uid/verify', {
+    method: 'POST',
+    headers: authHeaders(registeredA.token),
+    body: {
+      challenge_token: linkResultA.body.challenge.challenge_token,
+    },
+  });
+
+  assert.equal(verifyByOwner.response.status, 200);
+  assert.equal(verifyByOwner.body.verified, true);
+
+  const finalStatus = await request('/api/v1/users/game-uid', {
+    headers: authHeaders(registeredA.token),
+  });
+
+  assert.equal(finalStatus.response.status, 200);
+  assert.equal(finalStatus.body.game_uid, 'AR-TEST-1001');
+  assert.equal(finalStatus.body.verified, true);
+  assert.equal(finalStatus.body.challenge, null);
+});
+
+test('create-order requires a verified game uid and stores the target uid on new transactions', async () => {
   const registered = await registerUser();
 
   const walletBefore = await Wallet.findOne({ where: { user_id: registered.user.id } });
 
+  const blockedOrder = await request('/api/v1/topup/create-order', {
+    method: 'POST',
+    headers: authHeaders(registered.token),
+    body: {
+      product_id: 'gem_100',
+      payment_method: 'card',
+    },
+  });
+
+  assert.equal(blockedOrder.response.status, 403);
+
+  const verifiedStatus = await linkAndVerifyUid(registered, 'ar-order-3003');
+  assert.equal(verifiedStatus.game_uid, 'AR-ORDER-3003');
+
   const invalidOrder = await request('/api/v1/topup/create-order', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${registered.token}`,
-    },
+    headers: authHeaders(registered.token),
     body: {
       product_id: 'unknown_product',
       payment_method: 'card',
@@ -158,9 +267,7 @@ test('create-order rejects invalid products and leaves wallet unchanged while or
 
   const validOrder = await request('/api/v1/topup/create-order', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${registered.token}`,
-    },
+    headers: authHeaders(registered.token),
     body: {
       product_id: 'gem_100',
       payment_method: 'card',
@@ -170,6 +277,7 @@ test('create-order rejects invalid products and leaves wallet unchanged while or
   assert.equal(validOrder.response.status, 201);
   assert.equal(validOrder.body.status, 'pending');
   assert.equal(validOrder.body.currency, 'IDR');
+  assert.equal(validOrder.body.game_uid, 'AR-ORDER-3003');
 
   const walletAfter = await Wallet.findOne({ where: { user_id: registered.user.id } });
   const transaction = await TopupTransaction.findOne({
@@ -179,16 +287,16 @@ test('create-order rejects invalid products and leaves wallet unchanged while or
   assert.equal(Number(walletBefore.balance), Number(walletAfter.balance));
   assert.equal(walletBefore.gems, walletAfter.gems);
   assert.equal(transaction.status, 'pending');
+  assert.equal(transaction.game_uid, 'AR-ORDER-3003');
 });
 
-test('webhook requires a valid signature, settles only once, and user transactions return real data', async () => {
+test('webhook requires a valid signature, settles once, and transactions include stored game uid', async () => {
   const registered = await registerUser();
+  const verifiedStatus = await linkAndVerifyUid(registered, 'ar-webhook-4004');
 
   const orderResult = await request('/api/v1/topup/create-order', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${registered.token}`,
-    },
+    headers: authHeaders(registered.token),
     body: {
       product_id: 'gem_550',
       payment_method: 'google_pay',
@@ -250,11 +358,10 @@ test('webhook requires a valid signature, settles only once, and user transactio
   assert.equal(wallet.gems, 550);
   assert.equal(ledgerEntries.length, 1);
   assert.equal(transaction.status, 'success');
+  assert.equal(transaction.game_uid, verifiedStatus.game_uid);
 
   const transactionsResponse = await request('/api/v1/users/transactions', {
-    headers: {
-      Authorization: `Bearer ${registered.token}`,
-    },
+    headers: authHeaders(registered.token),
   });
 
   assert.equal(transactionsResponse.response.status, 200);
@@ -262,16 +369,38 @@ test('webhook requires a valid signature, settles only once, and user transactio
   assert.equal(transactionsResponse.body[0].status, 'success');
   assert.equal(transactionsResponse.body[0].granted_amount, 550);
   assert.equal(transactionsResponse.body[0].payment_method, 'google_pay');
+  assert.equal(transactionsResponse.body[0].game_uid, verifiedStatus.game_uid);
+});
+
+test('legacy transactions without game uid still serialize safely', async () => {
+  const registered = await registerUser();
+
+  await TopupTransaction.create({
+    user_id: registered.user.id,
+    order_id: `LEGACY-${Date.now()}`,
+    amount: 10000,
+    currency: 'IDR',
+    status: 'pending',
+    payment_method: 'card',
+    metadata: JSON.stringify({ product_name: 'Legacy top-up' }),
+  });
+
+  const transactionsResponse = await request('/api/v1/users/transactions', {
+    headers: authHeaders(registered.token),
+  });
+
+  assert.equal(transactionsResponse.response.status, 200);
+  assert.equal(transactionsResponse.body.length, 1);
+  assert.equal(transactionsResponse.body[0].game_uid, null);
 });
 
 test('dev simulator is disabled outside development and uses the same settlement flow in development', async () => {
   const registered = await registerUser();
+  await linkAndVerifyUid(registered, 'ar-dev-5005');
 
   const orderResult = await request('/api/v1/topup/create-order', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${registered.token}`,
-    },
+    headers: authHeaders(registered.token),
     body: {
       product_id: 'gem_1200',
       payment_method: 'bank_transfer',
@@ -285,9 +414,7 @@ test('dev simulator is disabled outside development and uses the same settlement
 
   const blockedSimulation = await request('/api/v1/topup/dev/simulate-success', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${registered.token}`,
-    },
+    headers: authHeaders(registered.token),
     body: {
       order_id: orderResult.body.order_id,
     },
@@ -299,9 +426,7 @@ test('dev simulator is disabled outside development and uses the same settlement
 
   const simulated = await request('/api/v1/topup/dev/simulate-success', {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${registered.token}`,
-    },
+    headers: authHeaders(registered.token),
     body: {
       order_id: orderResult.body.order_id,
     },

@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
+    <link rel="stylesheet" href="vendor/lenis/lenis.css">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/portal-nav.css">
     <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
@@ -71,12 +72,33 @@
         <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
 
         <section class="panel-dark dashboard-hero">
-            <div>
-                <p class="section-label" data-i18n="dashboard.welcome_label">Selamat datang kembali</p>
-                <h2 id="welcomeName" class="dashboard-hero-name">Petualang</h2>
-                <p class="dashboard-hero-copy" data-i18n="dashboard.subtitle">Pantau saldo, permata, dan riwayat transaksi akun Anda.</p>
+            <div class="dashboard-hero-main">
+                <div id="dashboardAvatar" class="dashboard-avatar">AR</div>
+                <div>
+                    <p class="section-label" data-i18n="dashboard.welcome_label">Selamat datang kembali</p>
+                    <h2 id="welcomeName" class="dashboard-hero-name">Petualang</h2>
+                    <p class="dashboard-hero-copy" data-i18n="dashboard.subtitle">Pantau saldo, permata, dan riwayat transaksi akun Anda.</p>
+                </div>
             </div>
-            <button class="btn btn-accent" type="button" onclick="logout()" data-i18n="dashboard.actions.logout">Logout</button>
+            <div class="dashboard-hero-actions">
+                <a href="topup.html" class="btn btn-primary" data-i18n="nav.topup">Top Up</a>
+                <button class="btn btn-accent" type="button" onclick="logout()" data-i18n="dashboard.actions.logout">Logout</button>
+            </div>
+        </section>
+
+        <section class="dashboard-hero-stats">
+            <article class="metric-card">
+                <span data-i18n="dashboard.account.user_id">User ID</span>
+                <strong id="heroUserId">-</strong>
+            </article>
+            <article class="metric-card">
+                <span data-i18n="uid.label">Game UID</span>
+                <strong id="heroUidValue">-</strong>
+            </article>
+            <article class="metric-card">
+                <span data-i18n="uid.status_label">Status</span>
+                <strong id="heroUidStatus">-</strong>
+            </article>
         </section>
 
         <div class="dashboard-grid">
@@ -101,6 +123,42 @@
                     <span data-i18n="dashboard.account.role">Peran</span>
                     <strong id="profileRole">-</strong>
                 </div>
+
+                <section id="uidPanel" class="uid-card">
+                    <div class="account-row">
+                        <span data-i18n="uid.label">Game UID</span>
+                        <strong id="uidValue">-</strong>
+                    </div>
+                    <div class="account-row">
+                        <span data-i18n="uid.status_label">Status</span>
+                        <strong id="uidStatusValue">-</strong>
+                    </div>
+                    <p id="uidPlayerSummary" class="uid-summary hidden"></p>
+                    <div id="uidBanner" class="status-banner hidden" role="status"></div>
+
+                    <form id="linkUidForm" class="uid-form">
+                        <label for="gameUidInput" data-i18n="uid.input_label">Game UID</label>
+                        <input
+                            type="text"
+                            id="gameUidInput"
+                            autocomplete="off"
+                            placeholder="AR123456"
+                            data-i18n-placeholder="uid.placeholder"
+                        >
+                        <button id="linkUidButton" class="btn btn-secondary" type="submit" data-i18n="uid.link_button">
+                            Tautkan UID
+                        </button>
+                    </form>
+
+                    <div id="uidChallengeCard" class="uid-challenge hidden">
+                        <span class="section-label" data-i18n="uid.challenge_label">Challenge</span>
+                        <strong id="uidChallengeCode" class="uid-code">-</strong>
+                        <p id="uidChallengeInstructions" class="uid-summary"></p>
+                        <button id="verifyUidButton" class="btn btn-primary" type="button" data-i18n="uid.verify_button">
+                            Konfirmasi verifikasi
+                        </button>
+                    </div>
+                </section>
 
                 <div class="account-grid">
                     <div class="metric-card">
@@ -132,8 +190,11 @@
         </div>
     </div>
 
+    <script src="vendor/lenis/lenis.min.js"></script>
+    <script src="js/app-motion.js"></script>
     <script src="js/portal-nav.js"></script>
     <script src="js/language.js"></script>
+    <script src="js/game-uid.js"></script>
     <script src="js/dashboard.js"></script>
 </body>
 </html>

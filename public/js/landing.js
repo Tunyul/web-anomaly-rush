@@ -1,8 +1,12 @@
 const landingState = {
     heroIndex: 0,
     heroTimer: null,
-    observer: null
+    observer: null,
+    navFrame: null
 };
+
+const prefersReducedMotion = () =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const getLanguage = () => {
     const language = (window.i18next && i18next.language) || document.documentElement.lang || 'id';
@@ -37,6 +41,32 @@ const renderHeroBriefItems = (brief) =>
         </div>
     `).join('');
 
+const renderHeroSocialLinks = () =>
+    (window.landingData.socials || []).map((link) => `
+        <a href="${link.href}" class="hero-social-link" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
+            <i class="${link.icon}"></i>
+            <span>${localize(link.label)}</span>
+        </a>
+    `).join('');
+
+const renderFloatingSocialRail = () => {
+    let rail = document.getElementById('landingFloatRail');
+
+    if (!rail) {
+        rail = document.createElement('aside');
+        rail.id = 'landingFloatRail';
+        rail.className = 'landing-float-rail';
+        document.body.appendChild(rail);
+    }
+
+    rail.setAttribute('aria-label', getLanguage() === 'en' ? 'Official channels' : 'Channel resmi');
+    rail.innerHTML = `
+        <div class="landing-float-rail-inner">
+            ${renderHeroSocialLinks()}
+        </div>
+    `;
+};
+
 const updateHeroSection = () => {
     const section = document.getElementById('heroSection');
     const slides = window.landingData.heroSlides;
@@ -49,7 +79,8 @@ const updateHeroSection = () => {
     section.querySelector('.hero-kicker').textContent = localize(slide.badge);
     section.querySelector('.hero-title').textContent = localize(slide.title);
     section.querySelector('.hero-body').textContent = localize(slide.body);
-    section.querySelector('.hero-panel-label').textContent = getLanguage() === 'en' ? 'Live brief' : 'Live brief';
+    section.querySelector('.hero-panel-label').textContent = localize(slide.panelLabel);
+    section.querySelector('.hero-panel-meta').textContent = localize(slide.panelMeta);
     section.querySelector('.hero-brief-list').innerHTML = renderHeroBriefItems(slide.brief);
     section.querySelector('[data-hero-cta="topup"]').textContent = getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang';
     section.querySelector('[data-hero-cta="updates"]').textContent = getLanguage() === 'en' ? 'View Updates' : 'Lihat Update';
@@ -96,18 +127,28 @@ const renderHeroSection = () => {
                         <a href="topup.html" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang'}</a>
                         <a href="#updateSection" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Updates' : 'Lihat Update'}</a>
                     </div>
+                    <div class="hero-platform-stack">
+                        <span class="hero-platform-label">${getLanguage() === 'en' ? 'Available on' : 'Tersedia di'}</span>
+                        <div class="platform-row">
+                            ${renderPlatformButtons()}
+                        </div>
+                    </div>
                 </div>
                 <aside class="hero-panel reveal">
-                    <span class="hero-panel-label">${getLanguage() === 'en' ? 'Live brief' : 'Live brief'}</span>
+                    <div class="hero-panel-top">
+                        <span class="hero-panel-label">${localize(slide.panelLabel)}</span>
+                        <span class="hero-panel-meta">${localize(slide.panelMeta)}</span>
+                    </div>
                     <div class="hero-brief-list">
                         ${renderHeroBriefItems(slide.brief)}
                     </div>
+                    <div class="hero-panel-footer">
+                        <a href="dashboard.html" class="hero-panel-link">
+                            <span>${getLanguage() === 'en' ? 'Open dashboard' : 'Buka dashboard'}</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
                 </aside>
-            </div>
-            <div class="container hero-footer reveal">
-                <div class="platform-row">
-                    ${renderPlatformButtons()}
-                </div>
             </div>
             <div class="hero-controls">
                 <button type="button" class="hero-arrow" data-hero-direction="-1" aria-label="Previous slide">
@@ -149,8 +190,8 @@ const renderHubSection = () => {
             <div class="hub-grid">
                 <section id="featureSection" class="hub-panel media-panel reveal">
                     <div class="panel-header">
-                        <span class="section-kicker">${getLanguage() === 'en' ? 'Feature showcase' : 'Feature showcase'}</span>
-                        <h2>${getLanguage() === 'en' ? 'Visual-first portal sections' : 'Section portal yang visual-first'}</h2>
+                        <span class="section-kicker">${localize(window.landingData.hub.features.kicker)}</span>
+                        <h2>${localize(window.landingData.hub.features.title)}</h2>
                     </div>
                     <div class="feature-showcase-list">
                         ${window.landingData.features.map((item) => `
@@ -168,12 +209,12 @@ const renderHubSection = () => {
 
                 <section id="updateSection" class="hub-panel update-panel reveal">
                     <div class="panel-header">
-                        <span class="section-kicker">${getLanguage() === 'en' ? 'Latest updates' : 'Update terbaru'}</span>
-                        <h2>${getLanguage() === 'en' ? 'Command board' : 'Command board'}</h2>
+                        <span class="section-kicker">${localize(window.landingData.hub.updates.kicker)}</span>
+                        <h2>${localize(window.landingData.hub.updates.title)}</h2>
                     </div>
                     <div class="update-list">
                         ${window.landingData.updates.map((item, index) => `
-                            <article class="update-item${index === 0 ? ' is-featured' : ''}">
+                            <article class="update-item${index === 0 ? ' is-featured' : ' is-compact'}">
                                 <div class="update-meta">
                                     <span class="update-tag">${localize(item.tag)}</span>
                                     <time>${item.date}</time>
@@ -229,21 +270,36 @@ const renderCtaSection = () => {
 
 const renderFooter = () => {
     const footer = document.getElementById('landingFooter');
+    const footerData = window.landingData.footer;
 
     footer.innerHTML = `
         <div class="container footer-shell">
+            <section class="footer-social">
+                <span class="footer-section-label">${localize(footerData.socialLabel)}</span>
+                <div class="footer-social-links">
+                    ${footerData.socialLinks.map((link) => `
+                        <a href="${link.href}" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
+                            <i class="${link.icon}"></i>
+                            <span>${localize(link.label)}</span>
+                        </a>
+                    `).join('')}
+                </div>
+            </section>
             <div class="footer-brand">
                 <img src="assets/logo.svg" alt="Anomaly Rush">
                 <div>
                     <strong>ANOMALY RUSH</strong>
-                    <p>${localize(window.landingData.footer.tagline)}</p>
+                    <p>${localize(footerData.tagline)}</p>
                 </div>
             </div>
-            <div class="footer-links">
-                ${window.landingData.footer.quickLinks.map((link) => `
-                    <a href="${link.href}">${localize(link.label)}</a>
-                `).join('')}
-            </div>
+            <section class="footer-link-cluster">
+                <span class="footer-section-label">${localize(footerData.quickLabel)}</span>
+                <div class="footer-links">
+                    ${footerData.quickLinks.map((link) => `
+                        <a href="${link.href}">${localize(link.label)}</a>
+                    `).join('')}
+                </div>
+            </section>
         </div>
     `;
 };
@@ -278,6 +334,10 @@ const stopHeroAutoplay = () => {
 };
 
 const startHeroAutoplay = () => {
+    if (prefersReducedMotion()) {
+        return;
+    }
+
     stopHeroAutoplay();
     landingState.heroTimer = setInterval(() => {
         setHeroIndex(landingState.heroIndex + 1);
@@ -302,11 +362,23 @@ const scrollToSection = (hash, pushHistory = true) => {
     const targetTop = hash === '#heroSection'
         ? 0
         : Math.max(window.scrollY + target.getBoundingClientRect().top - navOffset, 0);
+    const lenis = window.__appLenis;
 
-    window.scrollTo({
-        top: targetTop,
-        behavior: 'smooth'
-    });
+    if (lenis && !prefersReducedMotion()) {
+        if (hash === '#heroSection') {
+            lenis.scrollTo(0, { duration: 0.9 });
+        } else {
+            lenis.scrollTo(target, {
+                offset: -navOffset,
+                duration: 0.9
+            });
+        }
+    } else {
+        window.scrollTo({
+            top: targetTop,
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+        });
+    }
 
     if (pushHistory) {
         window.history.pushState({}, '', hash);
@@ -353,7 +425,23 @@ const bindNavigation = () => {
     };
 
     const updateNavState = () => {
+        const heroSection = document.getElementById('heroSection');
+        const ctaSection = document.getElementById('ctaSection');
+        const floatingRail = document.getElementById('landingFloatRail');
+        const compactThreshold = heroSection
+            ? Math.max(Math.min(heroSection.offsetHeight * 0.26, 220), 110)
+            : 140;
+
         navbar.classList.toggle('scrolled', window.scrollY > 24);
+        navbar.classList.toggle('compact', window.scrollY > compactThreshold);
+
+        if (floatingRail && ctaSection) {
+            const hideForCta = ctaSection.getBoundingClientRect().top <= window.innerHeight * 0.78;
+            const shouldShowRail = window.innerWidth > 980 && !hideForCta;
+
+            floatingRail.classList.toggle('is-active', shouldShowRail);
+            floatingRail.classList.toggle('is-compact', window.scrollY > compactThreshold);
+        }
 
         const currentSection = navAnchors.find((link) => {
             const target = document.querySelector(link.getAttribute('href'));
@@ -368,18 +456,33 @@ const bindNavigation = () => {
         setActiveNavLink(currentSection ? currentSection.getAttribute('href') : '#heroSection');
     };
 
-    navAnchors.forEach((link) => {
-        link.addEventListener('click', (event) => {
-            event.preventDefault();
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
 
-            const targetHash = link.getAttribute('href');
-            scrollToSection(targetHash);
+        if (!link || link.getAttribute('href') === '#') {
+            return;
+        }
 
+        event.preventDefault();
+        scrollToSection(link.getAttribute('href'));
+
+        if (navLinks && navLinks.contains(link)) {
             closeMobileMenu();
-        });
+        }
     });
 
-    window.addEventListener('scroll', updateNavState);
+    const requestNavRefresh = () => {
+        if (landingState.navFrame) {
+            return;
+        }
+
+        landingState.navFrame = window.requestAnimationFrame(() => {
+            landingState.navFrame = null;
+            updateNavState();
+        });
+    };
+
+    window.addEventListener('scroll', requestNavRefresh, { passive: true });
     updateNavState();
 
     if (mobileButton && navLinks) {
@@ -412,11 +515,14 @@ const bindNavigation = () => {
             if (window.innerWidth > 980) {
                 closeMobileMenu();
             }
+
+            requestNavRefresh();
         });
     }
 };
 
 const renderLanding = () => {
+    renderFloatingSocialRail();
     renderHeroSection();
     renderHubSection();
     renderCtaSection();

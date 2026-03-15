@@ -61,7 +61,7 @@
       "id": "User ID",
       "login_required": "Login is required before creating a top-up order.",
       "login_cta": "Login to continue",
-      "note": "Orders are always credited to the wallet of the logged-in account."
+      "note": "Top-up stays locked until this account has a verified Game UID."
     },
     "products": {
       "label": "Packages",
@@ -96,12 +96,37 @@
     "feedback": {
       "wallet_failed": "Failed to load wallet summary.",
       "login_required": "Login is required before creating an order.",
+      "uid_required": "Link and verify your Game UID before topping up.",
       "select_package": "Select a top-up package first.",
       "order_failed": "Failed to create order.",
       "order_created": "Order created successfully and waiting for payment.",
       "simulate_unavailable": "Payment simulator is unavailable.",
       "simulate_success": "Payment simulation completed. Wallet has been updated."
     }
+  },
+  "uid": {
+    "label": "Game UID",
+    "status_label": "UID status",
+    "input_label": "Enter Game UID",
+    "placeholder": "Example: AR123456",
+    "link_button": "Link UID",
+    "verify_button": "Confirm verification",
+    "challenge_label": "Challenge",
+    "not_linked": "Not linked",
+    "pending": "Pending verification",
+    "verified": "Verified",
+    "link_required": "Link your Game UID before top-up is unlocked.",
+    "verification_required": "Complete the challenge and confirm verification to unlock top-up.",
+    "verified_note": "Top-up will target this verified Game UID.",
+    "challenge_help": "Use this challenge code and then confirm verification.",
+    "input_required": "Game UID is required.",
+    "status_failed": "Failed to load Game UID status.",
+    "link_success": "Game UID linked successfully. Complete the challenge and confirm verification.",
+    "link_failed": "Failed to link Game UID.",
+    "verify_success": "Game UID verified successfully.",
+    "verify_failed": "Game UID verification failed.",
+    "challenge_missing": "Start by linking a Game UID before verifying it.",
+    "topup_locked": "Link and verify your Game UID before top-up."
   },
   "dashboard": {
     "kicker": "Player dashboard",
@@ -133,7 +158,11 @@
       "status": {
         "success": "Success",
         "pending": "Pending",
+        "paid": "Paid",
+        "granting": "Granting",
         "failed": "Failed",
+        "cancelled": "Cancelled",
+        "needs_manual_review": "Needs manual review",
         "expired": "Expired"
       }
     },

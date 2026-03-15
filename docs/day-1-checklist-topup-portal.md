@@ -12,6 +12,8 @@ Tujuan hari ini bukan coding UI. Tujuan hari ini adalah mengunci keputusan yang 
 
 Putuskan bahwa `Phase 1` hanya mencakup:
 
+- homepage portal resmi yang sederhana
+- update / notice board dasar
 - login web aman
 - link akun web ke `game UID`
 - verifikasi `game UID`
@@ -61,6 +63,7 @@ Minimal pakai status ini:
 Halaman minimum:
 
 - `Beranda`
+- `Update`
 - `Top Up`
 - `Login`
 - `Dashboard`
@@ -68,6 +71,13 @@ Halaman minimum:
 - `Privacy Policy`
 - `Terms of Service`
 - `Refund Policy`
+
+Aturan halaman:
+
+- `Beranda` = official portal, bukan dashboard
+- `Top Up` = halaman transaksi khusus
+- `Dashboard` = akun dan history
+- social/community hanya pendukung sekunder
 
 ### 6. Lock API Boundary Antara Web dan Game Backend
 
@@ -80,6 +90,15 @@ Game backend wajib punya endpoint internal untuk:
 
 Kalau endpoint ini belum ada, catat sebagai blocker utama.
 
+### 7. Lock Information Architecture Awal
+
+Putuskan sejak hari pertama:
+
+- top-up harus ada di navigasi utama
+- update/news harus terlihat dekat area atas landing
+- CTA utama homepage hanya `Top Up` dan `Masuk / Dashboard`
+- social/community boleh tampil, tapi tidak boleh mengambil fokus hero
+
 ## Deliverable Konkret Hari Ini
 
 Hari ini minimal harus keluar 1 dokumen internal yang berisi:
@@ -91,6 +110,7 @@ Hari ini minimal harus keluar 1 dokumen internal yang berisi:
 - order status list final
 - web-to-game API list final
 - blocker list
+- struktur halaman final
 
 ## Jangan Dikerjakan Hari Ini
 
@@ -109,3 +129,4 @@ Hari pertama selesai kalau:
 - sudah jelas siapa sumber kebenaran `game UID`
 - sudah jelas siapa yang melakukan grant
 - sudah jelas kapan order boleh menjadi `success`
+- sudah jelas bentuk portal dan jalur masuk ke top-up

@@ -10,6 +10,7 @@ const i18nextMiddleware = require('i18next-http-middleware');
 const config = require('./config/env');
 const logger = require('./config/logger');
 const errorHandler = require('./middleware/errorHandler');
+const { registerOpenApi } = require('./config/openapi');
 
 // Routes
 const authRoutes = require('./routes/authRoutes');
@@ -53,9 +54,25 @@ const limiter = rateLimit({
 app.use('/api', limiter); // Apply only to API routes
 
 // Health Check
+/**
+ * @openapi
+ * /health:
+ *   get:
+ *     tags: [Health]
+ *     summary: Check service health
+ *     responses:
+ *       200:
+ *         description: Health check succeeded
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/HealthResponse'
+ */
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', timestamp: new Date() });
 });
+
+registerOpenApi(app);
 
 // API Routes
 app.use('/api/v1/auth', authRoutes);

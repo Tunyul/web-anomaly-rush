@@ -28,6 +28,8 @@ Kalau nomor `1-3` belum benar, website belum layak dipasarkan.
 
 ### Wajib
 
+- homepage portal resmi yang sederhana
+- update / notice board dasar
 - login / register web
 - link akun web ke `game UID`
 - verifikasi bahwa user benar pemilik `game UID`
@@ -44,11 +46,36 @@ Kalau nomor `1-3` belum benar, website belum layak dipasarkan.
 - referral
 - loyalty / reward browser
 - CMS admin penuh
-- social/community feature
+- social/community feature interaktif
 - multi-language selain `id` dan `en`
 - marketing microsite yang berat
 
+Catatan:
+
+- icon atau link channel resmi boleh ada sebagai trust cue sekunder
+- yang ditunda adalah feature komunitas interaktif penuh, bukan keberadaan link channel resmi
+
 ## Arsitektur Minimum Yang Benar
+
+### 0. Official Portal Layer
+
+Website harus terasa seperti `official portal`, bukan seperti admin panel atau toko pihak ketiga.
+
+Minimum bentuk portal:
+
+- `Beranda`
+- `Update`
+- `Top Up`
+- `Dashboard`
+- `Help`
+
+Prinsip:
+
+- homepage membangun trust dan identitas
+- top-up menjadi jalur primer di navigasi
+- update terlihat dekat area atas
+- dashboard tidak dijadikan landing utama
+- social/community hanya jadi elemen sekunder
 
 ### 1. Website Backend
 
@@ -108,6 +135,10 @@ Flow:
 - backend menyimpan mapping `web_user_id -> game_uid`
 
 Tanpa salah satu dua model ini, top-up rawan salah target dan fraud.
+
+Untuk Phase 1 saat ini, default yang dipakai adalah:
+
+- `web login + UID challenge verification`
 
 ## Flow Aman Yang Harus Dipakai
 
@@ -177,6 +208,7 @@ Website baru layak dipasarkan jika semua ini sudah benar:
 - ada halaman bantuan dan policy
 - ada flow penanganan refund / failed order / pending order
 - ada monitoring untuk webhook dan grant
+- landing/homepage terasa resmi dan tidak menyesatkan user soal posisi top-up
 
 ## Rekomendasi Praktis Untuk Solo Developer
 
@@ -184,15 +216,18 @@ Website baru layak dipasarkan jika semua ini sudah benar:
 - batasi market awal ke sedikit negara dulu
 - batasi metode pembayaran awal ke yang paling stabil
 - pakai `id` dan `en` saja dulu
+- buat homepage portal minimal, jangan dekoratif berlebihan
 - buat dashboard minimal, jangan dekoratif
 - prioritaskan observability lebih tinggi dari desain tambahan
 - siapkan manual reconciliation sejak awal
+- letakkan social/community di footer atau rail sekunder, bukan di hero utama
 
 ## Kesimpulan
 
 Kalau dikerjakan solo, produk yang paling masuk akal untuk cepat aman dan layak jual adalah:
 
 - `official top-up portal`
+- `official companion portal` dengan homepage yang jelas
 - `secure login`
 - `verified game UID link`
 - `Airwallex checkout`

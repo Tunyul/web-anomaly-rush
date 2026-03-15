@@ -1,4 +1,4 @@
-const { TopupTransaction, AuditLog, sequelize } = require('../models');
+const { TopupTransaction, AuditLog, User, sequelize } = require('../models');
 const products = require('../utils/products');
 const logger = require('../config/logger');
 const config = require('../config/env');
@@ -27,6 +27,20 @@ exports.createOrder = async (req, res, next) => {
   const t = await sequelize.transaction();
 
   try {
+    const user = await User.findByPk(userId);
+
+    if (!user) {
+      await t.rollback();
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    if (!user.game_uid || !user.game_uid_verified) {
+      await t.rollback();
+      return res.status(403).json({
+        error: 'Verified game UID is required before creating an order.',
+      });
+    }
+
     // Generate Unique Order ID
     const orderId = `TOPUP-${Date.now()}-${userId}`;
     const selectedPaymentMethod = payment_method || 'card';
@@ -54,11 +68,13 @@ exports.createOrder = async (req, res, next) => {
       status: 'pending',
       payment_method: selectedPaymentMethod,
       external_ref: paymentSession.providerReference || null,
+      game_uid: user.game_uid,
       metadata: JSON.stringify({
         provider: 'airwallex',
         product_id: product.id,
         product_name: product.name,
         gems_amount: product.amount,
+        game_uid: user.game_uid,
         payment_url: paymentSession.paymentUrl,
         provider_reference: paymentSession.providerReference,
         provider_mock: Boolean(paymentSession.metadata?.mock),
@@ -86,6 +102,7 @@ exports.createOrder = async (req, res, next) => {
       payment_url: paymentSession.paymentUrl,
       status: 'pending',
       provider: 'airwallex',
+      game_uid: user.game_uid,
       mock_mode: Boolean(paymentSession.metadata?.mock),
     });
 

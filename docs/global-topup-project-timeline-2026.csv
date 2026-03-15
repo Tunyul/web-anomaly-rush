@@ -1,16 +1,88 @@
 Tanggal,Tugas Utama,Detail Aktivitas,Jenis Pekerjaan,Status
-15 Apr 2026 - 26 Apr 2026,T01 Scope freeze dan blueprint portal,"[4 hari aktif] Lock scope produk, sitemap Home/Update/Top Up/Dashboard/Help, blueprint arsitektur backend/frontend/payment, dependency map. Durasi ini sudah memuat toleransi rework awal.",Review/Plan,Pending
-27 Apr 2026 - 1 May 2026,T02 Compliance, policy, dan market scope,"[4 hari aktif] Siapkan scope market awal, requirement KYB/KYC Airwallex, supported countries, draft ToS/Privacy/Refund, dan risk boundary market. Ada buffer untuk revisi legal/policy.",Admin/Setup,Pending
-2 May 2026 - 6 May 2026,T03 Catalog, pricing, dan currency model,"[4 hari aktif] Finalisasi mapping SKU game ke SKU web, pricing matrix, currency rule, bonus dasar, dan source of truth catalog. Buffer dipakai untuk penyesuaian price/currency.",Review/Plan,Pending
-7 May 2026 - 11 May 2026,T04 Secure login, session, dan game UID linking,"[5 hari aktif] Kerjakan login aman, route guard, session policy, link akun web ke game UID, verifikasi kepemilikan UID, dan validasi invalid UID mapping. Ini task berat, jadi dipasang durasi maksimum.",Coding,Pending
-13 May 2026 - 17 May 2026,T05 Airwallex checkout dan create-order live flow,"[5 hari aktif] Implement auth Airwallex, create-order pending, payment intent, return URL, provider metadata, live/mock switch, dan error handling checkout. Ada buffer untuk gap integrasi provider.",Coding,Pending
-18 May 2026 - 23 May 2026,T06 Webhook, settlement, dan grant ke game server,"[5 hari aktif] Aktifkan raw body capture, signature verification, idempotent settlement, validasi amount, grant callback ke game server, dan status manual review jika payment sukses tapi grant gagal. Ini task paling kritis.",Coding,Pending
-24 May 2026 - 28 May 2026,T07 Top-up storefront global dan responsive UX,"[4 hari aktif] Rapikan halaman top-up: package grid, payment methods global, order summary, feedback state, responsive layout, dan i18n dasar. Ada buffer untuk bug UI dan alur transaksi.",Coding,Pending
-29 May 2026 - 1 Jun 2026,T08 Dashboard, receipt, dan transaction history,"[4 hari aktif] Tampilkan data akun, game UID, wallet, receipt, granted amount, dan riwayat transaksi nyata dari backend. Buffer dipakai untuk sinkronisasi state order.",Coding,Pending
-3 Jun 2026 - 6 Jun 2026,T09 Landing info, help, legal, dan trust content,"[4 hari aktif] Jadikan website cukup jelas untuk dipasarkan: landing trust-first, help center, legal pages, refund/privacy links, dan official wording. Bukan fokus kosmetik.",Creative/Aset,Pending
-7 Jun 2026 - 11 Jun 2026,T10 Risk, fraud, refund, dan support operations,"[4 hari aktif] Siapkan manual review flow, refund SOP, support macro, abuse checklist, chargeback handling dasar, dan rule pending/failed order. Buffer dipakai untuk ops refinement.",Review/Plan,Pending
-12 Jun 2026 - 15 Jun 2026,T11 Infra production, monitoring, dan backup,"[4 hari aktif] Finalisasi domain, SSL, env secret, logging, health check, backup, alert dasar, dan deployment checklist. Ada toleransi untuk setup infra dan observability.",Admin/Setup,Pending
-17 Jun 2026 - 21 Jun 2026,T12 QA, UAT, hardening, dan bug closure,"[5 hari aktif] Jalankan cross-browser QA, payment scenario tests, UID/grant edge cases, localization check, lalu tutup blocker prioritas tinggi. Ini task berat kedua sesudah settlement.",Testing,Pending
-22 Jun 2026 - 26 Jun 2026,T13 Launch prep, live credential, dan rollback,"[4 hari aktif] Isi live credentials, register webhook production, smoke test full flow, verifikasi rollback plan, dan final go-live checklist. Buffer dipakai untuk issue cutover.",Admin/Setup,Pending
-27 Jun 2026 - 29 Jun 2026,T14 Go-live dan hypercare awal,"[3 hari aktif] Buka live, monitor webhook/order/grant, tangani issue cepat, dan jaga support awal. Task ini pendek tapi fokus penuh ke monitoring.",Bug Fixing,Pending
-1 Jul 2026 - 5 Jul 2026,T15 Stabilization buffer dan manual reconciliation,"[5 hari aktif] Sisakan blok toleransi untuk AI error, bug pasca-launch, manual reconciliation, support escalation, dan phase-2 backlog freeze. Ini buffer resmi, bukan task kosmetik.",Bug Fixing,Pending
+14 Mar 2026,Update Development,T01 Scope Freeze: Lock scope MVP web top-up dan batas Phase 1 yang benar-benar wajib.,Review/Plan,Completed
+15 Mar 2026,Manual Log,T01 Scope Freeze: Putuskan model login final dan metode verifikasi game UID.,Review/Plan,Completed
+16 Mar 2026,Manual Log,T01 Scope Freeze: Finalisasi sitemap portal serta dependency map antar modul inti.,Review/Plan,Pending
+25 Mar 2026,Manual Log,"T01 Scope Freeze: Tutup order lifecycle, status order, boundary API web ke game backend, dan blocker list awal.",Review/Plan,Pending
+26 Mar 2026,Update Development,T02 Compliance: Tetapkan market awal dan batas rollout Phase 1.,Admin/Setup,Pending
+27 Mar 2026,Manual Log,T02 Compliance: Review kebutuhan KYB/KYC Airwallex dan dokumen operasional minimum.,Admin/Setup,Pending
+28 Mar 2026,Manual Log,"T02 Compliance: Draft Terms, Privacy, dan Refund Policy untuk kebutuhan Phase 1.",Admin/Setup,Pending
+29 Mar 2026,Manual Log,T02 Compliance: Finalisasi risk boundary market dan daftar blocker legal atau operasional.,Admin/Setup,Pending
+30 Mar 2026,Update Development,T03 Catalog: Mapping SKU game ke SKU web dan struktur katalog awal.,Review/Plan,Pending
+1 Apr 2026,Manual Log,T03 Catalog: Tetapkan pricing matrix bonus dasar dan aturan currency awal.,Review/Plan,Pending
+2 Apr 2026,Manual Log,T03 Catalog: Finalisasi model status order internal dan mapping status provider.,Review/Plan,Pending
+3 Apr 2026,Manual Log,T03 Catalog: Tutup source of truth katalog dan metadata checkout yang dipakai backend.,Review/Plan,Pending
+4 Apr 2026,Update Development,T04 Auth Hardening: Siapkan fondasi login atau register yang aman untuk portal.,Coding,Pending
+5 Apr 2026,Manual Log,"T04 Auth Hardening: Implement password hashing, validasi input, dan aturan kredensial minimum.",Coding,Pending
+6 Apr 2026,Manual Log,T04 Auth Hardening: Bangun session flow atau JWT policy yang singkat dan aman.,Coding,Pending
+8 Apr 2026,Manual Log,"T04 Auth Hardening: Tambahkan rate limit untuk login, register, dan endpoint sensitif.",Coding,Pending
+9 Apr 2026,Manual Log,T04 Auth Hardening: Simpan audit log login dasar dan event autentikasi penting.,Coding,Pending
+10 Apr 2026,Manual Log,"T04 Auth Hardening: Pasang route guard untuk area Top Up, Dashboard, dan halaman akun.",Coding,Pending
+11 Apr 2026,Manual Log,"T04 Auth Hardening: Tutup pass hardening auth dengan smoke test login, logout, dan refresh session.",Testing,Pending
+12 Apr 2026,Update Development,T05 UID Linking: Mulai model link akun web ke game UID yang tervalidasi.,Coding,Pending
+13 Apr 2026,Manual Log,T05 UID Linking: Implement flow challenge atau ownership verification untuk game UID.,Coding,Pending
+15 Apr 2026,Manual Log,T05 UID Linking: Bangun endpoint verify UID dan ambil player summary dari game backend.,Coding,Pending
+16 Apr 2026,Manual Log,T05 UID Linking: Simpan mapping persisten antara web user dan game UID yang lolos verifikasi.,Coding,Pending
+17 Apr 2026,Manual Log,T05 UID Linking: Tambahkan guard agar checkout hanya bisa ke UID yang sudah linked dan verified.,Coding,Pending
+18 Apr 2026,Manual Log,T05 UID Linking: Rapikan kontrak request atau response internal antara web backend dan game backend.,Coding,Pending
+19 Apr 2026,Manual Log,"T05 UID Linking: Tutup foundation UID dengan uji skenario valid, mismatch, dan relink terbatas.",Testing,Pending
+20 Apr 2026,Update Development,"T06 Dependency Buffer: Audit credential Airwallex, webhook secret, dan callback URL.",Admin/Setup,Pending
+22 Apr 2026,Manual Log,T06 Dependency Buffer: Cek readiness endpoint game backend untuk verify UID dan grant item.,Admin/Setup,Pending
+23 Apr 2026,Manual Log,T06 Dependency Buffer: Finalisasi blocker integrasi yang harus clear sebelum payment flow penuh.,Admin/Setup,Pending
+24 Apr 2026,Update Development,T07 Airwallex Checkout: Mulai create order pending dan payment session dari backend.,Coding,Pending
+25 Apr 2026,Manual Log,T07 Airwallex Checkout: Sambungkan auth provider dan request checkout session Airwallex.,Coding,Pending
+26 Apr 2026,Manual Log,"T07 Airwallex Checkout: Simpan metadata order, amount, currency, dan ownership validation.",Coding,Pending
+27 Apr 2026,Manual Log,T07 Airwallex Checkout: Bangun return URL flow dari checkout ke halaman status order.,Coding,Pending
+29 Apr 2026,Manual Log,T07 Airwallex Checkout: Tambahkan idempotency key untuk create order dan create payment session.,Coding,Pending
+30 Apr 2026,Manual Log,T07 Airwallex Checkout: Validasi amount dan currency agar sinkron dengan catalog backend.,Coding,Pending
+1 May 2026,Manual Log,T07 Airwallex Checkout: Tutup flow pending-to-checkout dengan smoke test sandbox dasar.,Testing,Pending
+2 May 2026,Update Development,T08 Settlement Pipeline: Mulai webhook verification dan settlement order.,Coding,Pending
+3 May 2026,Manual Log,T08 Settlement Pipeline: Aktifkan raw body capture dan signature verification webhook Airwallex.,Coding,Pending
+4 May 2026,Manual Log,"T08 Settlement Pipeline: Map event provider ke status internal pending, paid, dan failed.",Coding,Pending
+6 May 2026,Manual Log,T08 Settlement Pipeline: Bangun pipeline grant ke game backend setelah payment settle.,Coding,Pending
+7 May 2026,Manual Log,"T08 Settlement Pipeline: Tambahkan state granting, success, dan needs_manual_review pada order.",Coding,Pending
+8 May 2026,Manual Log,T08 Settlement Pipeline: Lindungi duplicate event dan double grant dengan guard idempotent.,Coding,Pending
+9 May 2026,Manual Log,T08 Settlement Pipeline: Tutup end-to-end payment-to-grant dengan test lintas sistem dasar.,Testing,Pending
+10 May 2026,Update Development,"T09 Storefront UX: Rapikan halaman Top Up agar account, package, dan payment jelas.",Coding,Pending
+11 May 2026,Manual Log,T09 Storefront UX: Tampilkan player summary dan linked UID dengan trust cue yang tegas.,Coding,Pending
+13 May 2026,Manual Log,"T09 Storefront UX: Susun package grid, order summary, dan error state checkout yang rapi.",Coding,Pending
+14 May 2026,Manual Log,T09 Storefront UX: Finalisasi responsive behavior untuk desktop dan mobile checkout flow.,Creative/Aset,Pending
+15 May 2026,Update Development,"T10 Dashboard: Mulai history transaksi, receipt, dan status order user.",Coding,Pending
+16 May 2026,Manual Log,T10 Dashboard: Render daftar transaksi berdasarkan data backend yang benar.,Coding,Pending
+17 May 2026,Manual Log,"T10 Dashboard: Tambahkan detail receipt untuk amount, item, dan hasil grant.",Coding,Pending
+18 May 2026,Manual Log,T10 Dashboard: Finalisasi filter dasar dan tampilan status yang mudah dipahami user.,Coding,Pending
+20 May 2026,Update Development,"T11 Portal Content: Susun landing info, help, legal, dan trust cue resmi.",Creative/Aset,Pending
+21 May 2026,Manual Log,"T11 Portal Content: Rapikan hero portal, CTA top-up, dan entry dashboard yang konsisten.",Creative/Aset,Pending
+22 May 2026,Manual Log,"T11 Portal Content: Siapkan Help, Privacy, Terms, dan Refund page untuk Phase 1.",Creative/Aset,Pending
+23 May 2026,Manual Log,T11 Portal Content: Tambahkan update board ringan dan pesan trust untuk payment resmi.,Creative/Aset,Pending
+24 May 2026,Update Development,"T12 Support Ops: Mulai SOP failed order, refund, dan manual review.",Review/Plan,Pending
+25 May 2026,Manual Log,"T12 Support Ops: Susun macro support untuk pending payment, gagal grant, dan salah persepsi user.",Review/Plan,Pending
+27 May 2026,Manual Log,"T12 Support Ops: Tetapkan aturan refund, abuse check, dan escalation path operasional.",Review/Plan,Pending
+28 May 2026,Manual Log,T12 Support Ops: Finalisasi checklist manual review dan reconciliation dasar.,Review/Plan,Pending
+29 May 2026,Update Development,"T13 Infra Ops: Mulai domain, SSL, env secret, dan observability minimum.",Admin/Setup,Pending
+30 May 2026,Manual Log,"T13 Infra Ops: Rapikan health check, error log, dan backup baseline production.",Admin/Setup,Pending
+31 May 2026,Manual Log,"T13 Infra Ops: Tambahkan monitoring minimum untuk order, webhook, dan grant issue.",Admin/Setup,Pending
+1 Jun 2026,Manual Log,T13 Infra Ops: Tutup checklist deploy readiness dan recovery note dasar.,Admin/Setup,Pending
+3 Jun 2026,Update Development,"T14 Cross-system QA: Mulai UAT login, UID, checkout, dan history transaksi.",Testing,Pending
+4 Jun 2026,Manual Log,T14 Cross-system QA: Uji skenario payment success dan settlement normal sampai receipt muncul.,Testing,Pending
+5 Jun 2026,Manual Log,"T14 Cross-system QA: Uji pending payment, cancel flow, dan expired checkout handling.",Testing,Pending
+6 Jun 2026,Manual Log,"T14 Cross-system QA: Uji duplicate webhook, idempotency, dan guard double grant.",Testing,Pending
+7 Jun 2026,Manual Log,"T14 Cross-system QA: Uji grant gagal, needs_manual_review, dan recovery operasional awal.",Testing,Pending
+8 Jun 2026,Manual Log,"T14 Cross-system QA: Cek browser utama, mobile layout, dan copy error lintas halaman.",Testing,Pending
+10 Jun 2026,Manual Log,T14 Cross-system QA: Tutup hardening dengan defect fix list dan retest jalur kritikal.,Bug Fixing,Pending
+11 Jun 2026,Update Development,T15 Launch Buffer: Mulai dry run cutover dan verifikasi dependency terakhir.,Admin/Setup,Pending
+12 Jun 2026,Manual Log,"T15 Launch Buffer: Simulasikan rollback, smoke order, dan checklist credential live.",Admin/Setup,Pending
+13 Jun 2026,Manual Log,T15 Launch Buffer: Finalisasi cutover rehearsal dan readiness support awal.,Admin/Setup,Pending
+14 Jun 2026,Update Development,"T16 Launch Prep: Siapkan live webhook, env production, dan checklist go-live.",Admin/Setup,Pending
+15 Jun 2026,Manual Log,T16 Launch Prep: Masukkan live credential dan verifikasi callback production.,Admin/Setup,Pending
+17 Jun 2026,Manual Log,T16 Launch Prep: Review final rollback plan dan owner action saat incident awal.,Admin/Setup,Pending
+18 Jun 2026,Manual Log,"T16 Launch Prep: Tutup final go-live checklist untuk payment, grant, dan support.",Admin/Setup,Pending
+19 Jun 2026,Update Development,"T17 Go-Live: Aktifkan launch awal dan pantau order, webhook, serta grant.",Bug Fixing,Pending
+20 Jun 2026,Manual Log,T17 Go-Live: Tangani issue cepat yang berdampak langsung ke payment atau fulfillment.,Bug Fixing,Pending
+21 Jun 2026,Manual Log,T17 Go-Live: Jaga hypercare support dan pantau anomali transaksi hari-hari pertama.,Testing,Pending
+22 Jun 2026,Update Development,T18 Stabilization: Mulai manual reconciliation dan closure issue pasca-launch.,Bug Fixing,Pending
+24 Jun 2026,Manual Log,"T18 Stabilization: Review mismatch payment, receipt, atau grant yang butuh tindakan manual.",Bug Fixing,Pending
+25 Jun 2026,Manual Log,"T18 Stabilization: Rapikan logging, alert, dan recovery note berdasarkan kasus nyata.",Bug Fixing,Pending
+26 Jun 2026,Manual Log,T18 Stabilization: Selesaikan defect produksi severity tinggi yang memukul trust user.,Bug Fixing,Pending
+27 Jun 2026,Manual Log,"T18 Stabilization: Sinkronkan FAQ, refund guidance, dan support copy pasca-launch.",Creative/Aset,Pending
+28 Jun 2026,Manual Log,T18 Stabilization: Tutup backlog incident awal dan siapkan ringkasan kondisi Phase 1.,Review/Plan,Pending
+29 Jun 2026,Manual Log,T18 Stabilization: Finalisasi baseline iterasi berikutnya setelah masa stabilisasi awal.,Review/Plan,Pending

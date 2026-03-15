@@ -52,15 +52,16 @@ Field utama:
 ## Flow Backend
 
 1. user login
-2. user pilih paket top-up
-3. backend generate `order_id`
-4. backend buat payment session ke Airwallex
-5. backend simpan `TopupTransaction` status `pending`
-6. user diarahkan ke checkout URL
-7. Airwallex kirim webhook ke server
-8. server verifikasi signature webhook
-9. server settle transaksi
-10. wallet dan ledger diperbarui
+2. user harus punya `game UID` yang sudah linked dan verified
+3. user pilih paket top-up
+4. backend generate `order_id`
+5. backend buat payment session ke Airwallex
+6. backend simpan `TopupTransaction` status `pending`
+7. user diarahkan ke checkout URL
+8. Airwallex kirim webhook ke server
+9. server verifikasi signature webhook
+10. server settle transaksi
+11. target transaksi tetap mengacu ke `game_uid` yang tersimpan di order
 
 ## Flow Frontend
 
@@ -69,10 +70,12 @@ Homepage:
 - informasi game
 - update board
 - entry ke top-up
+- shortcut resmi sekunder seperti social/community boleh ada, tetapi tidak boleh menutupi CTA utama
 
 Top-up page:
 
 - account summary
+- status `game UID`
 - product selection
 - global payment method selection
 - payment link result
@@ -84,3 +87,4 @@ Top-up page:
 - signature verification webhook memakai raw request body
 - selected payment method di frontend sekarang diarahkan ke metode global
 - source of truth top-up tetap di backend, bukan di frontend
+- Airwallex hanya mengonfirmasi pembayaran, bukan memvalidasi target akun game

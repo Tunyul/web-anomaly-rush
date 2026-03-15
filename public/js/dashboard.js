@@ -2,6 +2,7 @@ const API_URL = '/api/v1';
 const token = localStorage.getItem('token');
 const user = JSON.parse(localStorage.getItem('user') || 'null');
 let latestTransactions = [];
+let latestUidStatus = null;
 
 if (!token || !user) {
     window.location.href = 'login.html?redirect=dashboard.html';
@@ -10,12 +11,15 @@ if (!token || !user) {
 document.addEventListener('DOMContentLoaded', () => {
     hydrateProfile();
     fetchWallet();
+    fetchGameUidStatus();
     fetchTransactions();
+    bindUidEvents();
 });
 
 document.addEventListener('app:language-changed', () => {
     hydrateProfile();
     renderTransactions(latestTransactions);
+    renderGameUidState();
 });
 
 window.loadTransactions = fetchTransactions;
@@ -42,11 +46,29 @@ function setFeedback(type, message) {
     feedback.className = `status-banner status-${type}`;
 }
 
+function bindUidEvents() {
+    document.getElementById('linkUidForm').addEventListener('submit', handleLinkUid);
+    document.getElementById('verifyUidButton').addEventListener('click', handleVerifyUid);
+}
+
 function hydrateProfile() {
-    document.getElementById('welcomeName').textContent = user.username || 'Petualang';
-    document.getElementById('profileName').textContent = user.username || '-';
+    const username = user.username || 'Petualang';
+    document.getElementById('welcomeName').textContent = username;
+    document.getElementById('profileName').textContent = username;
     document.getElementById('profileId').textContent = user.id || '-';
     document.getElementById('profileRole').textContent = user.role || '-';
+    document.getElementById('heroUserId').textContent = user.id || '-';
+    document.getElementById('dashboardAvatar').textContent = username.slice(0, 2).toUpperCase();
+}
+
+async function fetchGameUidStatus() {
+    try {
+        latestUidStatus = await window.gameUidApi.fetchStatus(token);
+        renderGameUidState();
+    } catch (error) {
+        console.error(error);
+        setFeedback('warning', t('uid.status_failed', 'Gagal memuat status Game UID.'));
+    }
 }
 
 async function fetchWallet() {
@@ -187,6 +209,111 @@ function renderTransactions(transactions) {
     });
 }
 
+function getUidStatusText(status) {
+    if (!status?.linked) {
+        return t('uid.not_linked', 'Belum tertaut');
+    }
+
+    if (status.verified) {
+        return t('uid.verified', 'Terverifikasi');
+    }
+
+    return t('uid.pending', 'Menunggu verifikasi');
+}
+
+function renderGameUidState() {
+    const uidValue = document.getElementById('uidValue');
+    const uidStatusValue = document.getElementById('uidStatusValue');
+    const uidPlayerSummary = document.getElementById('uidPlayerSummary');
+    const uidBanner = document.getElementById('uidBanner');
+    const uidChallengeCard = document.getElementById('uidChallengeCard');
+    const uidChallengeCode = document.getElementById('uidChallengeCode');
+    const uidChallengeInstructions = document.getElementById('uidChallengeInstructions');
+    const gameUidInput = document.getElementById('gameUidInput');
+    const status = latestUidStatus;
+
+    uidValue.textContent = status?.game_uid || t('uid.not_linked', 'Belum tertaut');
+    uidStatusValue.textContent = getUidStatusText(status);
+    document.getElementById('heroUidValue').textContent = status?.game_uid || t('uid.not_linked', 'Belum tertaut');
+    document.getElementById('heroUidStatus').textContent = getUidStatusText(status);
+    gameUidInput.value = status?.game_uid || '';
+
+    if (status?.player_summary) {
+        uidPlayerSummary.textContent = `${status.player_summary.player_name} • Lv ${status.player_summary.level} • ${status.player_summary.region}`;
+        uidPlayerSummary.classList.remove('hidden');
+    } else {
+        uidPlayerSummary.classList.add('hidden');
+    }
+
+    if (!status?.linked) {
+        uidBanner.textContent = t('uid.link_required', 'Link Game UID dulu sebelum top-up dibuka.');
+        uidBanner.className = 'status-banner status-warning';
+        uidChallengeCard.classList.add('hidden');
+    } else if (!status.verified) {
+        uidBanner.textContent = t('uid.verification_required', 'Selesaikan challenge lalu konfirmasi verifikasi agar top-up aktif.');
+        uidBanner.className = 'status-banner status-warning';
+        uidChallengeCard.classList.remove('hidden');
+        uidChallengeCode.textContent = status.challenge?.challenge_code || '-';
+        uidChallengeInstructions.textContent = status.challenge?.instructions || t('uid.challenge_help', 'Gunakan kode challenge ini lalu konfirmasi verifikasi.');
+    } else {
+        uidBanner.textContent = t('uid.verified_note', 'Top-up akan diarahkan ke Game UID terverifikasi ini.');
+        uidBanner.className = 'status-banner status-success';
+        uidChallengeCard.classList.add('hidden');
+    }
+
+    uidBanner.classList.remove('hidden');
+}
+
+async function handleLinkUid(event) {
+    event.preventDefault();
+
+    const nextGameUid = document.getElementById('gameUidInput').value.trim();
+
+    if (!nextGameUid) {
+        setFeedback('warning', t('uid.input_required', 'Game UID wajib diisi.'));
+        return;
+    }
+
+    try {
+        latestUidStatus = await window.gameUidApi.link(token, nextGameUid);
+        renderGameUidState();
+        setFeedback('success', t('uid.link_success', 'Game UID berhasil ditautkan. Selesaikan challenge lalu konfirmasi verifikasi.'));
+    } catch (error) {
+        console.error(error);
+
+        if (error.status === 401) {
+            logout();
+            return;
+        }
+
+        setFeedback('error', error.message || t('uid.link_failed', 'Gagal menautkan Game UID.'));
+    }
+}
+
+async function handleVerifyUid() {
+    const challengeToken = latestUidStatus?.challenge?.challenge_token;
+
+    if (!challengeToken) {
+        setFeedback('warning', t('uid.challenge_missing', 'Mulai link Game UID dulu sebelum verifikasi.'));
+        return;
+    }
+
+    try {
+        latestUidStatus = await window.gameUidApi.verify(token, challengeToken);
+        renderGameUidState();
+        setFeedback('success', t('uid.verify_success', 'Game UID berhasil diverifikasi.'));
+    } catch (error) {
+        console.error(error);
+
+        if (error.status === 401) {
+            logout();
+            return;
+        }
+
+        setFeedback('error', error.message || t('uid.verify_failed', 'Verifikasi Game UID gagal.'));
+    }
+}
+
 function formatDate(value) {
     const locale = document.documentElement.lang === 'en' ? 'en-US' : 'id-ID';
     return new Date(value).toLocaleDateString(locale, {
@@ -209,6 +336,22 @@ function formatStatus(status) {
 
     if (normalized === 'failed') {
         return t('dashboard.history.status.failed', 'Gagal');
+    }
+
+    if (normalized === 'paid') {
+        return t('dashboard.history.status.paid', 'Paid');
+    }
+
+    if (normalized === 'granting') {
+        return t('dashboard.history.status.granting', 'Granting');
+    }
+
+    if (normalized === 'cancelled') {
+        return t('dashboard.history.status.cancelled', 'Dibatalkan');
+    }
+
+    if (normalized === 'needs_manual_review') {
+        return t('dashboard.history.status.needs_manual_review', 'Perlu review manual');
     }
 
     if (normalized === 'expired') {
