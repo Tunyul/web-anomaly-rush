@@ -204,6 +204,7 @@
 
 .hero-copy h1 {
     max-width: 8ch;
+    min-height: var(--hero-title-min-height, 0px);
     margin-bottom: 18px;
     color: #ffd257;
     font-size: clamp(3.05rem, 6.8vw, 5.2rem);
@@ -220,6 +221,7 @@
 
 .hero-copy p {
     max-width: 34rem;
+    min-height: var(--hero-body-min-height, 0px);
     margin-bottom: 24px;
     color: rgba(255, 255, 255, 0.94);
     font-size: clamp(1rem, 1.5vw, 1.12rem);
@@ -319,6 +321,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-height: var(--hero-panel-top-min-height, 0px);
     margin-bottom: 16px;
 }
 
@@ -349,6 +352,7 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 5px;
+    min-height: var(--hero-brief-item-min-height, 0px);
     padding: 15px 16px;
     border-radius: 20px;
     border: 2px solid rgba(70, 191, 237, 0.3);

@@ -2,7 +2,8 @@ const landingState = {
     heroIndex: 0,
     heroTimer: null,
     observer: null,
-    navFrame: null
+    navFrame: null,
+    heroLayoutFrame: null
 };
 
 const prefersReducedMotion = () =>
@@ -65,6 +66,102 @@ const renderFloatingSocialRail = () => {
             ${renderHeroSocialLinks()}
         </div>
     `;
+};
+
+const stabilizeHeroLayout = () => {
+    const section = document.getElementById('heroSection');
+    const slides = window.landingData.heroSlides || [];
+    const copy = section?.querySelector('.hero-copy');
+    const panel = section?.querySelector('.hero-panel');
+
+    if (!section || !slides.length || !copy || !panel) {
+        return;
+    }
+
+    const copyWidth = Math.round(copy.getBoundingClientRect().width);
+    const panelWidth = Math.round(panel.getBoundingClientRect().width);
+
+    if (!copyWidth || !panelWidth) {
+        return;
+    }
+
+    const measureRoot = document.createElement('div');
+    measureRoot.setAttribute('aria-hidden', 'true');
+    measureRoot.style.position = 'absolute';
+    measureRoot.style.left = '-9999px';
+    measureRoot.style.top = '0';
+    measureRoot.style.visibility = 'hidden';
+    measureRoot.style.pointerEvents = 'none';
+    measureRoot.style.zIndex = '-1';
+    measureRoot.innerHTML = `
+        <div class="hero-copy">
+            <span class="section-kicker hero-kicker"></span>
+            <h1 class="hero-title"></h1>
+            <p class="hero-body"></p>
+        </div>
+        <aside class="hero-panel">
+            <div class="hero-panel-top">
+                <span class="hero-panel-label"></span>
+                <span class="hero-panel-meta"></span>
+            </div>
+            <div class="hero-brief-list"></div>
+        </aside>
+    `;
+
+    section.appendChild(measureRoot);
+
+    const measureCopy = measureRoot.querySelector('.hero-copy');
+    const measureKicker = measureRoot.querySelector('.hero-kicker');
+    const measureTitle = measureRoot.querySelector('.hero-title');
+    const measureBody = measureRoot.querySelector('.hero-body');
+    const measurePanel = measureRoot.querySelector('.hero-panel');
+    const measurePanelLabel = measureRoot.querySelector('.hero-panel-label');
+    const measurePanelMeta = measureRoot.querySelector('.hero-panel-meta');
+    const measurePanelTop = measureRoot.querySelector('.hero-panel-top');
+    const measureBriefList = measureRoot.querySelector('.hero-brief-list');
+
+    measureCopy.style.width = `${copyWidth}px`;
+    measurePanel.style.width = `${panelWidth}px`;
+
+    let maxTitleHeight = 0;
+    let maxBodyHeight = 0;
+    let maxPanelTopHeight = 0;
+    let maxBriefItemHeight = 0;
+
+    slides.forEach((slide) => {
+        measureKicker.textContent = localize(slide.badge);
+        measureTitle.textContent = localize(slide.title);
+        measureBody.textContent = localize(slide.body);
+        measurePanelLabel.textContent = localize(slide.panelLabel);
+        measurePanelMeta.textContent = localize(slide.panelMeta);
+        measureBriefList.innerHTML = renderHeroBriefItems(slide.brief);
+
+        maxTitleHeight = Math.max(maxTitleHeight, Math.ceil(measureTitle.getBoundingClientRect().height));
+        maxBodyHeight = Math.max(maxBodyHeight, Math.ceil(measureBody.getBoundingClientRect().height));
+        maxPanelTopHeight = Math.max(maxPanelTopHeight, Math.ceil(measurePanelTop.getBoundingClientRect().height));
+
+        measureBriefList.querySelectorAll('.hero-brief-item').forEach((item) => {
+            maxBriefItemHeight = Math.max(maxBriefItemHeight, Math.ceil(item.getBoundingClientRect().height));
+        });
+    });
+
+    measureRoot.remove();
+
+    section.style.setProperty('--hero-title-min-height', `${maxTitleHeight}px`);
+    section.style.setProperty('--hero-body-min-height', `${maxBodyHeight}px`);
+    section.style.setProperty('--hero-panel-top-min-height', `${maxPanelTopHeight}px`);
+    section.style.setProperty('--hero-brief-item-min-height', `${maxBriefItemHeight}px`);
+};
+
+const scheduleHeroLayoutStabilization = () => {
+    if (landingState.heroLayoutFrame) {
+        return;
+    }
+
+    landingState.heroLayoutFrame = window.requestAnimationFrame(() => {
+        landingState.heroLayoutFrame = null;
+        stabilizeHeroLayout();
+    });
 };
 
 const updateHeroSection = () => {
@@ -530,11 +627,19 @@ const renderLanding = () => {
     syncAuthLink();
     observeRevealItems();
     startHeroAutoplay();
+    scheduleHeroLayoutStabilization();
 };
 
 document.addEventListener('DOMContentLoaded', () => {
     renderLanding();
     bindNavigation();
+    window.addEventListener('resize', scheduleHeroLayoutStabilization, { passive: true });
+
+    if (document.fonts?.ready) {
+        document.fonts.ready.then(() => {
+            scheduleHeroLayoutStabilization();
+        });
+    }
 
     if (window.location.hash) {
         window.requestAnimationFrame(() => {
