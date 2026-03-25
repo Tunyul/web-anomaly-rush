@@ -121,7 +121,7 @@ web-anomaly-rush/
 - Keep commits focused and readable with Conventional Commits
 - Update release markers and `CHANGELOG.md` for release-worthy batches
 - Keep docs, checkpoint notes, and timeline evidence synchronized with the code
-- Keep the GitLab pipeline green with `npm test` as the minimum backend gate
+- Run `npm test` as the minimum backend verification before pushing meaningful changes
 - Avoid committing runtime-generated noise such as local log files
 
 Detailed workflow guidance lives in [`CONTRIBUTING.md`](./CONTRIBUTING.md).

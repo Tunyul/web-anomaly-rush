@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - A dedicated `docs/README.md` index and a `logs/README.md` note so GitLab readers can navigate project documentation and runtime log behavior more quickly.
-- A root `SECURITY.md` policy and a baseline `.gitlab-ci.yml` pipeline so the repo communicates security expectations and has a default backend test gate.
+- A root `SECURITY.md` policy so the repo communicates the current security posture, reporting expectations, and beta limitations.
 
 ### Changed
 - Reworked the root `README.md` to present a clearer GitLab-facing project snapshot, working/not-final status, quick-start path, and documentation map.
