@@ -17,7 +17,7 @@ Alasan dipilih:
 
 ## Konfigurasi Yang Dipakai
 
-Server ini dijalankan lewat `npx`:
+Server ini sekarang dipin ke package lokal yang sudah terpasang di repo, lalu dijalankan lewat `npx`:
 
 ```json
 {
@@ -25,11 +25,16 @@ Server ini dijalankan lewat `npx`:
     "playwright": {
       "type": "stdio",
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
+      "args": ["playwright-mcp"]
     }
   }
 }
 ```
+
+Package yang sudah terpasang saat ini:
+
+- `@playwright/mcp`
+- browser `Chromium` untuk Playwright
 
 ## Cara Pakai Di VS Code
 
@@ -37,6 +42,12 @@ Server ini dijalankan lewat `npx`:
 2. Jalankan command `MCP: Open Workspace Folder Configuration` jika ingin melihat konfigurasi.
 3. Saat VS Code mendeteksi server baru, review trust prompt lalu izinkan server jika kamu percaya.
 4. Setelah server aktif, tools Playwright akan tersedia untuk chat/agent yang mendukung MCP di VS Code.
+
+Kalau kamu ingin mengecek executable-nya dari terminal, bisa pakai:
+
+```bash
+npm run mcp:playwright -- --help
+```
 
 ## Kapan Ini Berguna
 
