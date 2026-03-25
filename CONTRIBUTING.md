@@ -48,7 +48,7 @@ Preferred style for this repo:
   - `fix: avoid rollback after register commit`
   - `docs: record t01 validation checkpoint`
   - `test: cover wallet and user lookup endpoints`
-  - `chore: release 1.4.0-beta.6`
+  - `chore: release 1.4.0-beta.7`
 
 ## Versioning And Release Notes
 

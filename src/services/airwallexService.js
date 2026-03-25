@@ -31,7 +31,7 @@ const parseJsonSafely = async (response) => {
 
   try {
     return raw ? JSON.parse(raw) : {};
-  } catch (error) {
+  } catch (_error) { // eslint-disable-line no-unused-vars
     return { raw };
   }
 };

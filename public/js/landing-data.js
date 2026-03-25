@@ -78,7 +78,7 @@ window.landingData = {
                 en: 'Check key updates, open the official top-up flow, and continue to the player dashboard from one clear portal.'
             },
             panelLabel: { id: 'Status pemain', en: 'Player status' },
-            panelMeta: { id: 'Build beta  v1.4.0-beta.6', en: 'Beta build  v1.4.0-beta.6' },
+            panelMeta: { id: 'Build beta  v1.4.0-beta.7', en: 'Beta build  v1.4.0-beta.7' },
             brief: [
                 {
                     label: { id: 'Update resmi', en: 'Official updates' },
@@ -106,7 +106,7 @@ window.landingData = {
             panelMeta: { id: 'UID verified  Airwallex  Dashboard', en: 'UID verified  Airwallex  Dashboard' },
             brief: [
                 {
-                    label: { id: 'Beranda', en: 'Home' },
+                    label: { id: 'Home', en: 'Home' },
                     value: { id: 'Masuk cepat ke jalur utama', en: 'Fast entry to the main player path' }
                 },
                 {
@@ -263,7 +263,7 @@ window.landingData = {
             }
         ],
         quickLinks: [
-            { href: '#heroSection', label: { id: 'Beranda', en: 'Home' } },
+            { href: '#heroSection', label: { id: 'Home', en: 'Home' } },
             { href: '#featureSection', label: { id: 'Sorotan', en: 'Highlights' } },
             { href: '#updateSection', label: { id: 'Update', en: 'Updates' } },
             { href: '/topup', label: { id: 'Top Up', en: 'Top Up' } }

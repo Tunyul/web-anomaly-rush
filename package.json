@@ -1,12 +1,14 @@
 {
   "name": "web-anomaly-rush",
-  "version": "1.4.0-beta.6",
+  "version": "1.4.0-beta.7",
   "description": "Secure game profile and web top-up platform",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js",
-    "test": "node --test",
+    "dev": "node scripts/dev-with-live.js",
+    "dev:server": "nodemon src/server.js",
+    "dev:live": "node ./node_modules/livereload/bin/livereload.js public --wait 100",
+    "test": "node --test test/*.test.js",
     "test:e2e": "playwright test",
     "test:e2e:dev": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 playwright test",
     "test:e2e:headed": "playwright test --headed",
@@ -19,6 +21,9 @@
     "mcp:git-info": "node scripts/mcp-git-info.js",
     "mcp:api-list": "node scripts/mcp-api-list.js",
     "mcp:logs": "node scripts/mcp-logs-tail.js",
+    "mcp:chrome-devtools": "node scripts/mcp-chrome-devtools.js",
+    "mcp:eslint": "node scripts/mcp-eslint.js",
+    "live": "livereload public --wait 100",
     "prepare": "husky"
   },
   "keywords": [],
@@ -51,9 +56,13 @@
   "devDependencies": {
     "@commitlint/cli": "^20.4.4",
     "@commitlint/config-conventional": "^20.4.4",
+    "@eslint/mcp": "^0.3.2",
     "@playwright/mcp": "^0.0.68",
     "@playwright/test": "^1.58.2",
+    "chrome-devtools-mcp": "^0.20.3",
+    "connect-livereload": "^0.6.1",
     "husky": "^9.1.7",
+    "livereload": "^0.10.3",
     "nodemon": "^3.0.2"
   }
 }

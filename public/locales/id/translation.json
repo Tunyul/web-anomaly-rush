@@ -1,11 +1,11 @@
 {
   "common": {
-    "home": "Beranda",
+    "home": "Home",
     "back": "Kembali"
   },
   "welcome": "Selamat datang di Web Anomaly Rush",
   "nav": {
-    "home": "Beranda",
+    "home": "Home",
     "features": "Fitur",
     "news": "Berita",
     "updates": "Update",

@@ -6,7 +6,46 @@ document.addEventListener('DOMContentLoaded', () => {
     const navbar = document.querySelector('.landing-nav');
     const mobileButton = document.querySelector('.mobile-menu-btn');
     const navLinks = document.querySelector('.nav-links');
-    const authLink = document.querySelector('.nav-auth-link');
+    const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+
+    const createNavAnchor = ({ href, key, label, className = '' }) => {
+        const link = document.createElement('a');
+        link.href = href;
+        link.setAttribute('data-i18n', key);
+        link.textContent = label;
+
+        if (className) {
+            link.className = className;
+        }
+
+        return link;
+    };
+
+    const hydrateSharedNav = () => {
+        if (!navLinks) {
+            return null;
+        }
+
+        const languageSelector = navLinks.querySelector('.language-selector');
+        const sharedLinks = [
+            createNavAnchor({ href: '/#heroSection', key: 'nav.home', label: 'Home' }),
+            createNavAnchor({ href: '/#featureSection', key: 'nav.features', label: 'Fitur' }),
+            createNavAnchor({ href: '/#updateSection', key: 'nav.updates', label: 'Update' }),
+            createNavAnchor({ href: '/topup', key: 'nav.topup', label: 'Top Up', className: 'highlight' }),
+            createNavAnchor({ href: '/login', key: 'nav.login', label: 'Masuk', className: 'nav-auth-link' }),
+        ];
+
+        navLinks.innerHTML = '';
+        sharedLinks.forEach((link) => navLinks.appendChild(link));
+
+        if (languageSelector) {
+            navLinks.appendChild(languageSelector);
+        }
+
+        return navLinks.querySelector('.nav-auth-link');
+    };
+
+    const authLink = hydrateSharedNav();
 
     const syncAuthLink = () => {
         const user = JSON.parse(localStorage.getItem('user') || 'null');
@@ -23,6 +62,16 @@ document.addEventListener('DOMContentLoaded', () => {
             authLink.href = '/login';
             authLink.setAttribute('data-i18n', 'nav.login');
             authLink.textContent = 'Masuk';
+        }
+
+        navLinks.querySelectorAll('a').forEach((link) => link.classList.remove('active'));
+
+        if (currentPath === '/topup') {
+            navLinks.querySelector('a[href="/topup"]')?.classList.add('active');
+        } else if (currentPath === '/dashboard' && user) {
+            authLink.classList.add('active');
+        } else if (currentPath === '/login' && !user) {
+            authLink.classList.add('active');
         }
 
         if (window.updateTranslations) {
@@ -86,4 +135,5 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
 });

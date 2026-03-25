@@ -1,4 +1,11 @@
 {
-  "ignore": ["database.sqlite", "database.sqlite-journal", "public/*"],
+  "ignore": [
+    "database.sqlite",
+    "database.sqlite-journal",
+    "logs/*",
+    "playwright-report/*",
+    "test-results/*",
+    "public/*"
+  ],
   "ext": "js,json"
 }

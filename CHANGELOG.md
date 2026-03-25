@@ -6,27 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.4.0-beta.7] - 2026-03-25
 ### Added
-- A dedicated `docs/README.md` index and a `logs/README.md` note so GitLab readers can navigate project documentation and runtime log behavior more quickly.
-- A root `SECURITY.md` policy so the repo communicates the current security posture, reporting expectations, and beta limitations.
-- A workspace VS Code MCP baseline with Playwright plus a setup note so browser-oriented AI assistance can be enabled without guessing the config.
-- The Playwright MCP package is now installed locally and the workspace config uses the pinned local executable instead of resolving `latest` on demand.
-- Five MCP helper scripts for daily development:
-  - `mcp-env-check.js` for environment variable validation with security masking.
-  - `mcp-git-info.js` for quick repository status, branches, commits, and tags inspection.
-  - `mcp-api-list.js` for endpoint reference across all route categories.
-  - `mcp-db-reset.js` for development-only fresh database initialization (blocked in production).
-  - `mcp-logs-tail.js` for real-time log streaming during webhook and error troubleshooting.
-- A `.vscode/copilot-instructions.md` guide so Copilot can assist with MCP helper invocation and provide context-aware development assistance.
-- A `MCP_SETUP.md` verification document listing all installed MCPs, test results, and timeline integration points for T02 onwards.
+- A dedicated `docs/README.md` index, `logs/README.md`, and root `SECURITY.md` so GitLab readers can navigate documentation, runtime logs, and the current security posture more cleanly.
+- A VS Code MCP baseline with Playwright plus local helper scripts for environment checks, API reference, git inspection, database reset, log tailing, Chrome DevTools, and ESLint-assisted review.
+- A local development runner that starts backend restart and browser live reload together, with verified client injection for the public pages.
+- Extra browser smoke coverage for the shared portal navbar so landing, login, top-up, and dashboard keep the same critical links after auth state changes.
 
 ### Changed
-- Reworked the root `README.md` to present a clearer GitLab-facing project snapshot, working/not-final status, quick-start path, and documentation map.
-- Replaced local absolute filesystem links in active project docs with repository-friendly relative links so references render cleanly in GitLab.
-- Updated `package.json` with five new `npm run mcp:*` scripts to expose helper utilities for environment validation, repository inspection, API reference, database management, and log monitoring.
+- Reworked the root `README.md` to present a clearer GitLab-facing snapshot, a cleaner quick-start path, and the current documentation map.
+- Synced the public portal navbar across landing, login, top-up, and dashboard so the menu structure no longer diverges by page.
+- Tightened desktop-midwidth navbar spacing and normalized the Indonesian primary nav copy so the shared topbar reads more consistently.
+- Updated the development workflow so `npm run dev` now represents the intended local experience instead of only running `nodemon`.
 
 ### Fixed
-- Runtime log files are now treated as generated local artifacts instead of repository content, reducing Git noise and keeping the repo view cleaner.
+- Eliminated the broken portal-nav script path that could leave portal pages blank when the shared navbar script failed at runtime.
+- Normalized browser language detection to `languageOnly`, preventing requests such as `en-US` from falling through to missing locale files.
+- Added safe SQLite development schema bootstrap so auth and related flows no longer fail just because a local database starts empty.
+- Reduced local Git and restart noise by treating runtime logs and generated test artifacts as ignored development output.
 
 ## [1.4.0-beta.6] - 2026-03-25
 ### Added

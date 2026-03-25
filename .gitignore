@@ -11,3 +11,4 @@ database.sqlite-*
 playwright-report/
 test-results/
 logs/*.log
+test-mcp.js

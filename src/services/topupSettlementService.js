@@ -26,7 +26,7 @@ const safeParseJson = (value) => {
 
   try {
     return JSON.parse(value);
-  } catch (error) {
+  } catch (_error) { // eslint-disable-line no-unused-vars
     return {};
   }
 };

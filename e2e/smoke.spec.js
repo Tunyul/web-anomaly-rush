@@ -25,6 +25,7 @@ test.describe('public smoke flows', () => {
     await expect(page).toHaveTitle(/Anomaly Rush/i);
     await expect(page.locator('.hero-title')).toContainText('ANOMALY');
     await expect(page.locator('[data-hero-cta="topup"]')).toBeVisible();
+    await expect(page.locator('.nav-links > a[href="#featureSection"]')).toBeVisible();
   });
 
   test('login page loads auth form', async ({ page }) => {
@@ -65,12 +66,31 @@ test.describe('public smoke flows', () => {
   test('login navbar buttons navigate to expected pages', async ({ page }) => {
     await page.goto('/login');
 
-    await page.getByRole('link', { name: 'Top Up' }).click();
+    await page.locator('.nav-links > a[href="/topup"]').click();
     await expect(page).toHaveURL(/\/topup$/);
 
     await page.goto('/login');
-    await page.getByRole('link', { name: 'Beranda' }).click();
+    await page.locator('.nav-links > a[href="/#heroSection"]').click();
     await expect(page).toHaveURL(/\/#heroSection$/);
+  });
+
+  test('shared portal navbar keeps feature link on dashboard after login', async ({ page, request }) => {
+    const user = await createTestUser(request);
+
+    await page.goto('/login');
+    await page.locator('#identifier').fill(user.email);
+    await page.locator('#password').fill(user.password);
+    await page.locator('#loginForm button[type="submit"]').click();
+
+    await expect(page).toHaveURL(/\/dashboard$/);
+
+    const primaryNav = page.locator('nav[aria-label="Primary"]');
+    await expect(primaryNav).toBeVisible();
+    await expect(primaryNav.locator('a[href="/#heroSection"]')).toBeVisible();
+    await expect(primaryNav.locator('a[href="/#featureSection"]')).toBeVisible();
+    await expect(primaryNav.locator('a[href="/#updateSection"]')).toBeVisible();
+    await expect(primaryNav.locator('a[href="/topup"]')).toBeVisible();
+    await expect(primaryNav.locator('a[href="/dashboard"]')).toContainText(/dashboard/i);
   });
 });
 

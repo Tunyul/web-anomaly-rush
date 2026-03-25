@@ -13,7 +13,7 @@ const verifyToken = (req, res, next) => {
     const decoded = jwt.verify(token, config.jwtSecret);
     req.user = decoded;
     next();
-  } catch (error) {
+  } catch (_error) { // eslint-disable-line no-unused-vars
     return res.status(403).json({ error: 'Invalid or expired token.' });
   }
 };

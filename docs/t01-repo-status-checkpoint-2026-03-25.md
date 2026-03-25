@@ -112,6 +112,23 @@ Catatan:
 - blok ini adalah hasil verifikasi otomatis dari test suite, bukan tambahan klik manual dari browser atau Postman
 - karena itu checklist manual di bawah tetap dibiarkan apa adanya jika memang belum kamu centang sendiri
 
+## Tambahan Sinkronisasi Dev Flow 25 Mar 2026
+
+Perapihan tambahan yang ditutup pada `25 Mar 2026`:
+
+- `npm run dev` sekarang menjalankan backend restart dan browser live reload sekaligus untuk file `public/*`
+- page route HTML sekarang menyisipkan client livereload saat mode development aktif, sehingga perubahan frontend bisa terlihat setelah satu refresh bootstrap awal
+- navbar portal untuk `landing`, `login`, `topup`, dan `dashboard` sekarang disinkronkan supaya struktur menu dan link `Fitur` tidak divergen
+- responsive navbar desktop menengah dirapikan agar label `Dashboard` tidak membuat komposisi nav cepat pecah
+- locale browser seperti `en-US` dinormalisasi ke `en` agar request locale tidak jatuh ke file yang tidak ada
+- bootstrap schema SQLite lokal sekarang aman untuk development kosong, sehingga auth flow tidak jatuh hanya karena tabel belum terbentuk
+
+Verifikasi tambahan yang sudah lolos:
+
+- live reload development terbukti memuat perubahan file `public/*` tanpa refresh manual setelah bootstrap awal
+- browser smoke suite lulus `12/12`
+- backend API suite tetap lulus `9/9`
+
 ### Checklist Test API Manual
 
 - [x] `POST /api/v1/auth/register` berhasil membuat akun baru

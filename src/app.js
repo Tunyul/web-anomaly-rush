@@ -5,6 +5,7 @@ const compression = require('compression');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
+const fs = require('node:fs/promises');
 const i18next = require('./config/i18n');
 const i18nextMiddleware = require('i18next-http-middleware');
 
@@ -21,6 +22,8 @@ const productRoutes = require('./routes/productRoutes');
 
 const app = express();
 const publicDir = path.join(__dirname, '../public');
+const liveReloadEnabled = config.env === 'development' && process.env.LIVE_RELOAD === '1';
+const liveReloadSnippet = '\n<script src="http://127.0.0.1:35729/livereload.js?snipver=1"></script>\n';
 
 const pageRoutes = new Map([
   ['/', 'index.html'],
@@ -97,6 +100,34 @@ const buildCorsOptions = () => {
   };
 };
 
+const injectLiveReloadSnippet = (html) => {
+  if (!liveReloadEnabled) {
+    return html;
+  }
+
+  if (html.includes('/livereload.js?snipver=1')) {
+    return html;
+  }
+
+  if (html.includes('</body>')) {
+    return html.replace('</body>', `${liveReloadSnippet}</body>`);
+  }
+
+  return `${html}${liveReloadSnippet}`;
+};
+
+const sendPage = async (res, fileName) => {
+  const filePath = path.join(publicDir, fileName);
+
+  if (!liveReloadEnabled) {
+    res.sendFile(filePath);
+    return;
+  }
+
+  const html = await fs.readFile(filePath, 'utf8');
+  res.type('html').send(injectLiveReloadSnippet(html));
+};
+
 // Security Middleware
 app.use(helmet(buildHelmetOptions()));
 app.use(cors(buildCorsOptions()));
@@ -138,8 +169,12 @@ legacyPageRedirects.forEach((targetPath, legacyPath) => {
 });
 
 pageRoutes.forEach((fileName, routePath) => {
-  app.get(routePath, (req, res) => {
-    res.sendFile(path.join(publicDir, fileName));
+  app.get(routePath, async (req, res, next) => {
+    try {
+      await sendPage(res, fileName);
+    } catch (error) {
+      next(error);
+    }
   });
 });
 
@@ -199,7 +234,7 @@ app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/products', productRoutes);
 
 // 404 Handler
-app.use((req, res, next) => {
+app.use((req, res) => {
   res.status(404).json({ error: 'Not Found' });
 });
 

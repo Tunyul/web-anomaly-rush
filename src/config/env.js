@@ -46,7 +46,7 @@ const inferDbDialect = () => {
   if (process.env.DATABASE_URL) {
     try {
       return normalizeDialect(new URL(process.env.DATABASE_URL).protocol.replace(':', ''));
-    } catch (error) {
+    } catch (_error) { // eslint-disable-line no-unused-vars
       return 'postgres';
     }
   }

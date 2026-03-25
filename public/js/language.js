@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
             .use(i18nextBrowserLanguageDetector)
             .init({
                 fallbackLng: 'en',
+                supportedLngs: ['id', 'en'],
+                nonExplicitSupportedLngs: true,
+                load: 'languageOnly',
                 debug: false,
                 backend: {
                     loadPath: 'locales/{{lng}}/translation.json',
@@ -21,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     order: ['querystring', 'cookie', 'localStorage', 'navigator'],
                     lookupQuerystring: 'lng',
                     lookupCookie: 'i18next',
+                    convertDetectedLanguage: (lng) => String(lng || 'en').split('-')[0],
                     caches: ['localStorage', 'cookie']
                 }
             }, function(err, t) {
