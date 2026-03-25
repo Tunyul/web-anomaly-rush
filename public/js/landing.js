@@ -221,7 +221,7 @@ const renderHeroSection = () => {
                     <h1 class="hero-title">${localize(slide.title)}</h1>
                     <p class="hero-body">${localize(slide.body)}</p>
                     <div class="hero-actions">
-                        <a href="topup.html" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang'}</a>
+                        <a href="/topup" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang'}</a>
                         <a href="#updateSection" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Updates' : 'Lihat Update'}</a>
                     </div>
                     <div class="hero-platform-stack">
@@ -240,7 +240,7 @@ const renderHeroSection = () => {
                         ${renderHeroBriefItems(slide.brief)}
                     </div>
                     <div class="hero-panel-footer">
-                        <a href="dashboard.html" class="hero-panel-link">
+                        <a href="/dashboard" class="hero-panel-link">
                             <span>${getLanguage() === 'en' ? 'Open dashboard' : 'Buka dashboard'}</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
@@ -493,10 +493,10 @@ const syncAuthLink = () => {
     }
 
     if (user) {
-        authLink.href = 'dashboard.html';
+        authLink.href = '/dashboard';
         authLink.setAttribute('data-i18n', 'nav.dashboard');
     } else {
-        authLink.href = 'login.html';
+        authLink.href = '/login';
         authLink.setAttribute('data-i18n', 'nav.login');
     }
 

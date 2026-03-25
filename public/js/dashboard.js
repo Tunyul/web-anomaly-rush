@@ -5,7 +5,7 @@ let latestTransactions = [];
 let latestUidStatus = null;
 
 if (!token || !user) {
-    window.location.href = 'login.html?redirect=dashboard.html';
+    window.location.href = '/login?redirect=/dashboard';
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -370,5 +370,5 @@ function formatStatus(status) {
 function logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    window.location.href = 'login.html?redirect=dashboard.html';
+    window.location.href = '/login?redirect=/dashboard';
 }

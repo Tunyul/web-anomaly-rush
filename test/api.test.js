@@ -354,11 +354,22 @@ test('webhook requires a valid signature, settles once, and transactions include
   const transaction = await TopupTransaction.findOne({
     where: { order_id: orderResult.body.order_id },
   });
+  const auditActions = await AuditLog.findAll({
+    where: { user_id: registered.user.id },
+    order: [['createdAt', 'ASC']],
+  });
+  const metadata = JSON.parse(transaction.metadata);
 
   assert.equal(wallet.gems, 550);
   assert.equal(ledgerEntries.length, 1);
   assert.equal(transaction.status, 'success');
   assert.equal(transaction.game_uid, verifiedStatus.game_uid);
+  assert.equal(metadata.payment.state, 'paid');
+  assert.equal(metadata.grant.state, 'success');
+  assert.ok(metadata.grant.grant_id);
+  assert.ok(auditActions.some((entry) => entry.action === 'TOPUP_PAID'));
+  assert.ok(auditActions.some((entry) => entry.action === 'TOPUP_GRANTING'));
+  assert.ok(auditActions.some((entry) => entry.action === 'TOPUP_SUCCESS'));
 
   const transactionsResponse = await request('/api/v1/users/transactions', {
     headers: authHeaders(registered.token),
@@ -370,6 +381,107 @@ test('webhook requires a valid signature, settles once, and transactions include
   assert.equal(transactionsResponse.body[0].granted_amount, 550);
   assert.equal(transactionsResponse.body[0].payment_method, 'google_pay');
   assert.equal(transactionsResponse.body[0].game_uid, verifiedStatus.game_uid);
+  assert.equal(transactionsResponse.body[0].grant_status, 'success');
+});
+
+test('cancelled webhook keeps the order cancelled and skips any grant', async () => {
+  const registered = await registerUser();
+  await linkAndVerifyUid(registered, 'ar-cancel-6006');
+
+  const orderResult = await request('/api/v1/topup/create-order', {
+    method: 'POST',
+    headers: authHeaders(registered.token),
+    body: {
+      product_id: 'gem_100',
+      payment_method: 'card',
+    },
+  });
+
+  assert.equal(orderResult.response.status, 201);
+
+  const webhookPayload = {
+    reference_id: orderResult.body.order_id,
+    status: 'CANCELLED',
+    amount: orderResult.body.amount,
+    transaction_id: 'gw-ref-cancel-1',
+  };
+
+  const cancelledWebhook = await request('/api/v1/topup/webhook', {
+    method: 'POST',
+    headers: {
+      'x-airwallex-signature': signPayload(webhookPayload),
+    },
+    body: webhookPayload,
+  });
+
+  assert.equal(cancelledWebhook.response.status, 200);
+  assert.equal(cancelledWebhook.body.state, 'cancelled');
+
+  const wallet = await Wallet.findOne({ where: { user_id: registered.user.id } });
+  const transaction = await TopupTransaction.findOne({
+    where: { order_id: orderResult.body.order_id },
+  });
+  const ledgerEntries = await GrantLedger.findAll({
+    where: { transaction_id: transaction.id },
+  });
+  const metadata = JSON.parse(transaction.metadata);
+
+  assert.equal(wallet.gems, 0);
+  assert.equal(transaction.status, 'cancelled');
+  assert.equal(metadata.payment.state, 'cancelled');
+  assert.equal(ledgerEntries.length, 0);
+});
+
+test('successful payment can fall back to manual review when grant acknowledgment is not safe', async () => {
+  const registered = await registerUser();
+  const verifiedStatus = await linkAndVerifyUid(registered, 'ar-review-7007');
+
+  const orderResult = await request('/api/v1/topup/create-order', {
+    method: 'POST',
+    headers: authHeaders(registered.token),
+    body: {
+      product_id: 'gem_100',
+      payment_method: 'card',
+    },
+  });
+
+  assert.equal(orderResult.response.status, 201);
+
+  const webhookPayload = {
+    reference_id: orderResult.body.order_id,
+    status: 'SUCCESS',
+    amount: orderResult.body.amount,
+    transaction_id: 'gw-ref-review-1',
+  };
+
+  const reviewWebhook = await request('/api/v1/topup/webhook', {
+    method: 'POST',
+    headers: {
+      'x-airwallex-signature': signPayload(webhookPayload),
+    },
+    body: webhookPayload,
+  });
+
+  assert.equal(reviewWebhook.response.status, 200);
+  assert.equal(reviewWebhook.body.state, 'needs_manual_review');
+
+  const wallet = await Wallet.findOne({ where: { user_id: registered.user.id } });
+  const transaction = await TopupTransaction.findOne({
+    where: { order_id: orderResult.body.order_id },
+  });
+  const transactionsResponse = await request('/api/v1/users/transactions', {
+    headers: authHeaders(registered.token),
+  });
+  const metadata = JSON.parse(transaction.metadata);
+
+  assert.equal(wallet.gems, 0);
+  assert.equal(transaction.game_uid, verifiedStatus.game_uid);
+  assert.equal(transaction.status, 'needs_manual_review');
+  assert.equal(metadata.payment.state, 'paid');
+  assert.equal(metadata.grant.state, 'needs_manual_review');
+  assert.ok(metadata.grant.grant_id);
+  assert.equal(transactionsResponse.body[0].status, 'needs_manual_review');
+  assert.equal(transactionsResponse.body[0].grant_status, 'needs_manual_review');
 });
 
 test('legacy transactions without game uid still serialize safely', async () => {

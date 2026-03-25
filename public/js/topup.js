@@ -488,5 +488,5 @@ async function simulateSuccess() {
 function logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
-    window.location.href = 'login.html?redirect=topup.html';
+    window.location.href = '/login?redirect=/topup';
 }

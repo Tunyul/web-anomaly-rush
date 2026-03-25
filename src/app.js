@@ -20,6 +20,28 @@ const userRoutes = require('./routes/userRoutes');
 const productRoutes = require('./routes/productRoutes');
 
 const app = express();
+const publicDir = path.join(__dirname, '../public');
+
+const pageRoutes = new Map([
+  ['/', 'index.html'],
+  ['/login', 'login.html'],
+  ['/topup', 'topup.html'],
+  ['/dashboard', 'dashboard.html'],
+  ['/mock-checkout', 'mock-checkout.html'],
+]);
+
+const legacyPageRedirects = new Map([
+  ['/index.html', '/'],
+  ['/login.html', '/login'],
+  ['/topup.html', '/topup'],
+  ['/dashboard.html', '/dashboard'],
+  ['/mock-checkout.html', '/mock-checkout'],
+]);
+
+const getQueryString = (req) => {
+  const queryIndex = req.originalUrl.indexOf('?');
+  return queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+};
 
 const buildHelmetOptions = () => {
   if (config.env !== 'production') {
@@ -90,8 +112,39 @@ app.use(express.json({
 // I18n Middleware
 app.use(i18nextMiddleware.handle(i18next));
 
+// Clean page URLs
+app.use((req, res, next) => {
+  if (!['GET', 'HEAD'].includes(req.method)) {
+    next();
+    return;
+  }
+
+  if (req.path.length > 1 && req.path.endsWith('/')) {
+    const normalizedPath = req.path.replace(/\/+$/, '');
+
+    if (pageRoutes.has(normalizedPath) || legacyPageRedirects.has(normalizedPath)) {
+      res.redirect(301, `${normalizedPath}${getQueryString(req)}`);
+      return;
+    }
+  }
+
+  next();
+});
+
+legacyPageRedirects.forEach((targetPath, legacyPath) => {
+  app.get(legacyPath, (req, res) => {
+    res.redirect(301, `${targetPath}${getQueryString(req)}`);
+  });
+});
+
+pageRoutes.forEach((fileName, routePath) => {
+  app.get(routePath, (req, res) => {
+    res.sendFile(path.join(publicDir, fileName));
+  });
+});
+
 // Static Files
-app.use(express.static(path.join(__dirname, '../public')));
+app.use(express.static(publicDir));
 
 // Logging
 if (config.env !== 'test') {

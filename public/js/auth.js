@@ -11,6 +11,17 @@ function t(key, fallback) {
     return fallback;
 }
 
+function getSafeRedirect(defaultPath = '/dashboard') {
+    const urlParams = new URLSearchParams(window.location.search);
+    const redirect = urlParams.get('redirect');
+
+    if (redirect && redirect.startsWith('/') && !redirect.startsWith('//')) {
+        return redirect;
+    }
+
+    return defaultPath;
+}
+
 document.getElementById('loginForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const identifier = document.getElementById('identifier').value;
@@ -31,9 +42,7 @@ document.getElementById('loginForm').addEventListener('submit', async (e) => {
             localStorage.setItem('token', data.accessToken);
             localStorage.setItem('user', JSON.stringify(data.user));
             // Check if there is a redirect URL
-            const urlParams = new URLSearchParams(window.location.search);
-            const redirect = urlParams.get('redirect');
-            window.location.href = redirect || 'dashboard.html';
+            window.location.href = getSafeRedirect();
         } else {
             errorMsg.innerText = data.error || t('login.error_failed', 'Login gagal');
             errorMsg.style.display = 'block';

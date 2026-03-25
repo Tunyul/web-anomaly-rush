@@ -85,7 +85,7 @@ const getAccessToken = async () => {
 };
 
 const getMockPaymentUrl = (orderId) =>
-  `${config.appBaseUrl}/mock-checkout.html?provider=airwallex&order_id=${encodeURIComponent(orderId)}`;
+  `${config.appBaseUrl}/mock-checkout?provider=airwallex&order_id=${encodeURIComponent(orderId)}`;
 
 const extractPaymentUrl = (payload) =>
   payload?.payment_url ||
@@ -277,7 +277,11 @@ const mapStatusFromEvent = (value) => {
     return 'FAILED';
   }
 
-  if (normalized === 'EXPIRED' || normalized === 'CANCELLED' || normalized === 'CANCELED') {
+  if (normalized === 'CANCELLED' || normalized === 'CANCELED') {
+    return 'CANCELLED';
+  }
+
+  if (normalized === 'EXPIRED') {
     return 'EXPIRED';
   }
 

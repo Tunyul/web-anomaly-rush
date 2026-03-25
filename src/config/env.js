@@ -103,7 +103,7 @@ const config = {
       (process.env.AIRWALLEX_MODE === 'prod'
         ? 'https://api.airwallex.com'
         : 'https://api-demo.airwallex.com'),
-    returnUrl: process.env.AIRWALLEX_RETURN_URL || `${process.env.APP_BASE_URL || `http://localhost:${process.env.PORT || 3000}`}/topup.html`,
+    returnUrl: process.env.AIRWALLEX_RETURN_URL || `${process.env.APP_BASE_URL || `http://localhost:${process.env.PORT || 3000}`}/topup`,
     mockMode:
       process.env.AIRWALLEX_MOCK_MODE != null
         ? process.env.AIRWALLEX_MOCK_MODE !== 'false'

@@ -22,7 +22,7 @@
 
     <nav class="landing-nav" aria-label="Primary">
         <div class="container landing-nav-inner">
-            <a href="index.html" class="landing-brand">
+            <a href="/" class="landing-brand">
                 <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark">
                 <div class="landing-brand-copy">
                     <strong>ANOMALY RUSH</strong>
@@ -30,11 +30,11 @@
             </a>
 
             <div class="nav-links" id="portalNavTopup">
-                <a href="index.html#heroSection" data-i18n="nav.home">Beranda</a>
-                <a href="index.html#featureSection" data-i18n="nav.features">Fitur</a>
-                <a href="index.html#updateSection" data-i18n="nav.updates">Update</a>
-                <a href="topup.html" class="highlight active" data-i18n="nav.topup">Top Up</a>
-                <a href="login.html" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
+                <a href="/#heroSection" data-i18n="nav.home">Beranda</a>
+                <a href="/#featureSection" data-i18n="nav.features">Fitur</a>
+                <a href="/#updateSection" data-i18n="nav.updates">Update</a>
+                <a href="/topup" class="highlight active" data-i18n="nav.topup">Top Up</a>
+                <a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
 
                 <div class="language-selector">
                     <button class="lang-btn" type="button">
@@ -62,7 +62,7 @@
     <div class="container page-shell">
         <header class="page-header store-header">
             <div class="page-header-main">
-                <a href="dashboard.html" class="btn btn-secondary header-back" data-i18n="common.back">Kembali</a>
+                <a href="/dashboard" class="btn btn-secondary header-back" data-i18n="common.back">Kembali</a>
                 <div>
                     <p class="page-kicker" data-i18n="topup.kicker">Top-up pribadi</p>
                     <h1 class="page-title">ANOMALY STORE</h1>
@@ -157,7 +157,7 @@
 
                 <div id="accountSignedOut" class="account-guest hidden">
                     <p data-i18n="topup.account.login_required">Login diperlukan untuk membuat pesanan top-up.</p>
-                    <a href="login.html?redirect=topup.html" class="btn btn-primary" data-i18n="topup.account.login_cta">Login untuk melanjutkan</a>
+                    <a href="/login?redirect=/topup" class="btn btn-primary" data-i18n="topup.account.login_cta">Login untuk melanjutkan</a>
                 </div>
 
                 <div class="helper-note">
@@ -265,7 +265,7 @@
                         <button id="simulateButton" class="btn btn-accent hidden" type="button" data-i18n="topup.order.simulate">
                             Simulasikan sukses
                         </button>
-                        <a href="dashboard.html" class="btn btn-primary" data-i18n="topup.order.dashboard">
+                        <a href="/dashboard" class="btn btn-primary" data-i18n="topup.order.dashboard">
                             Ke dashboard
                         </a>
                     </div>

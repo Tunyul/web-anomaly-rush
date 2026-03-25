@@ -217,12 +217,12 @@ window.landingData = {
             en: 'One official path for key updates, account top-up, and player dashboard access.'
         },
         primary: {
-            href: 'topup.html',
+            href: '/topup',
             icon: 'fa-solid fa-bolt',
             label: { id: 'Top Up Sekarang', en: 'Top Up Now' }
         },
         secondary: {
-            href: 'login.html',
+            href: '/login',
             icon: 'fa-solid fa-right-to-bracket',
             label: { id: 'Masuk Dashboard', en: 'Enter Dashboard' }
         }
@@ -266,7 +266,7 @@ window.landingData = {
             { href: '#heroSection', label: { id: 'Beranda', en: 'Home' } },
             { href: '#featureSection', label: { id: 'Sorotan', en: 'Highlights' } },
             { href: '#updateSection', label: { id: 'Update', en: 'Updates' } },
-            { href: 'topup.html', label: { id: 'Top Up', en: 'Top Up' } }
+            { href: '/topup', label: { id: 'Top Up', en: 'Top Up' } }
         ]
     }
 };

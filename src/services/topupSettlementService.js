@@ -6,10 +6,18 @@ const {
   sequelize,
 } = require('../models');
 const products = require('../utils/products');
+const { submitGrant } = require('./gameBackendService');
 
 const SUCCESS_STATUSES = new Set(['PAID', 'SUCCESS']);
 const FAILED_STATUSES = new Set(['FAILED']);
 const EXPIRED_STATUSES = new Set(['EXPIRED']);
+const CANCELLED_STATUSES = new Set(['CANCELLED', 'CANCELED']);
+
+const TERMINAL_AUDIT_ACTIONS = Object.freeze({
+  failed: 'TOPUP_FAILED',
+  expired: 'TOPUP_EXPIRED',
+  cancelled: 'TOPUP_CANCELLED',
+});
 
 const safeParseJson = (value) => {
   if (!value) {
@@ -21,6 +29,13 @@ const safeParseJson = (value) => {
   } catch (error) {
     return {};
   }
+};
+
+const getTransactionMetadata = (transaction) => safeParseJson(transaction.metadata);
+
+const setTransactionMetadata = (transaction, metadata) => {
+  transaction.metadata = JSON.stringify(metadata);
+  return metadata;
 };
 
 const normalizeProviderStatus = (status) => {
@@ -38,11 +53,78 @@ const normalizeProviderStatus = (status) => {
     return 'expired';
   }
 
+  if (CANCELLED_STATUSES.has(normalized)) {
+    return 'cancelled';
+  }
+
   return null;
 };
 
+const buildPaymentMetadata = ({
+  metadata,
+  state,
+  providerStatus,
+  providerAmount,
+  providerReference,
+  timestampKey,
+  timestampValue,
+}) => ({
+  ...metadata,
+  payment: {
+    ...(metadata.payment || {}),
+    state,
+    provider_status: String(providerStatus || '').toUpperCase(),
+    provider_amount: Number(providerAmount || 0),
+    provider_reference: providerReference || null,
+    [timestampKey]: timestampValue,
+  },
+});
+
+const buildGrantMetadata = ({ metadata, state, details = {} }) => ({
+  ...metadata,
+  grant: {
+    ...(metadata.grant || {}),
+    state,
+    ...details,
+  },
+});
+
+const saveTransaction = async ({
+  transaction,
+  transactionContext,
+  status,
+  externalRef,
+  metadata,
+}) => {
+  transaction.status = status;
+  transaction.external_ref = externalRef;
+  setTransactionMetadata(transaction, metadata);
+  await transaction.save({ transaction: transactionContext });
+};
+
+const writeAuditLog = ({
+  transaction,
+  transactionContext,
+  action,
+  changes,
+  ipAddress,
+  userAgent,
+}) =>
+  AuditLog.create(
+    {
+      user_id: transaction.user_id,
+      action,
+      entity_type: 'TopupTransaction',
+      entity_id: transaction.order_id,
+      changes: JSON.stringify(changes),
+      ip_address: ipAddress,
+      user_agent: userAgent,
+    },
+    { transaction: transactionContext }
+  );
+
 const getGrantDetails = (transaction, providerAmount) => {
-  const metadata = safeParseJson(transaction.metadata);
+  const metadata = getTransactionMetadata(transaction);
 
   if (metadata.product_id) {
     const product = products.find((item) => item.id === metadata.product_id);
@@ -51,7 +133,6 @@ const getGrantDetails = (transaction, providerAmount) => {
       grantType: 'gems',
       grantAmount: product ? product.amount : Number(metadata.gems_amount || 0),
       productId: metadata.product_id,
-      productName: metadata.product_name || (product && product.name) || null,
     };
   }
 
@@ -59,13 +140,14 @@ const getGrantDetails = (transaction, providerAmount) => {
     grantType: 'balance',
     grantAmount: Number(providerAmount || transaction.amount || 0),
     productId: null,
-    productName: null,
   };
 };
 
 const serializeTransaction = (transaction) => {
-  const metadata = safeParseJson(transaction.metadata);
+  const metadata = getTransactionMetadata(transaction);
   const ledgerEntry = transaction.ledger_entry || null;
+  const grantMetadata = metadata.grant || {};
+  const paymentMetadata = metadata.payment || {};
   const inferredGrantType = metadata.product_id ? 'gems' : 'balance';
   const requestedGrantAmount = metadata.product_id
     ? Number(metadata.gems_amount || 0)
@@ -84,9 +166,381 @@ const serializeTransaction = (transaction) => {
     granted_amount: ledgerEntry ? Number(ledgerEntry.amount || 0) : 0,
     requested_grant_amount: requestedGrantAmount,
     grant_type: inferredGrantType,
+    grant_status: grantMetadata.state || null,
+    grant_reference: grantMetadata.grant_id || null,
+    payment_state: paymentMetadata.state || null,
     created_at: transaction.createdAt,
     updated_at: transaction.updatedAt,
-    settled_at: ledgerEntry ? ledgerEntry.createdAt : null,
+    settled_at: grantMetadata.acknowledged_at || (ledgerEntry ? ledgerEntry.createdAt : null),
+  };
+};
+
+const findTransactionOrThrow = async ({ referenceId, transactionContext }) => {
+  const transaction = await TopupTransaction.findOne({
+    where: { order_id: referenceId },
+    transaction: transactionContext,
+  });
+
+  if (!transaction) {
+    const error = new Error('Transaction not found');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return transaction;
+};
+
+const findWalletOrThrow = async ({ userId, transactionContext }) => {
+  const wallet = await Wallet.findOne({
+    where: { user_id: userId },
+    transaction: transactionContext,
+  });
+
+  if (!wallet) {
+    const error = new Error('Wallet not found');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  return wallet;
+};
+
+const markTransactionPaid = async ({
+  transaction,
+  transactionContext,
+  providerStatus,
+  providerAmount,
+  providerReference,
+  occurredAt,
+  ipAddress,
+  userAgent,
+}) => {
+  const metadata = buildPaymentMetadata({
+    metadata: getTransactionMetadata(transaction),
+    state: 'paid',
+    providerStatus,
+    providerAmount,
+    providerReference,
+    timestampKey: 'paid_at',
+    timestampValue: occurredAt,
+  });
+
+  await saveTransaction({
+    transaction,
+    transactionContext,
+    status: 'paid',
+    externalRef: providerReference,
+    metadata,
+  });
+
+  await writeAuditLog({
+    transaction,
+    transactionContext,
+    action: 'TOPUP_PAID',
+    changes: {
+      status: 'paid',
+      provider_reference: providerReference,
+      provider_amount: Number(providerAmount || transaction.amount || 0),
+    },
+    ipAddress,
+    userAgent,
+  });
+};
+
+const markTransactionGranting = async ({
+  transaction,
+  transactionContext,
+  grantType,
+  grantAmount,
+  occurredAt,
+  ipAddress,
+  userAgent,
+}) => {
+  const metadata = buildGrantMetadata({
+    metadata: getTransactionMetadata(transaction),
+    state: 'granting',
+    details: {
+      requested_at: occurredAt,
+      requested_amount: grantAmount,
+      grant_type: grantType,
+    },
+  });
+
+  await saveTransaction({
+    transaction,
+    transactionContext,
+    status: 'granting',
+    externalRef: transaction.external_ref,
+    metadata,
+  });
+
+  await writeAuditLog({
+    transaction,
+    transactionContext,
+    action: 'TOPUP_GRANTING',
+    changes: {
+      status: 'granting',
+      game_uid: transaction.game_uid,
+      grant_type: grantType,
+      requested_amount: grantAmount,
+    },
+    ipAddress,
+    userAgent,
+  });
+
+  return metadata;
+};
+
+const markTransactionManualReview = async ({
+  transaction,
+  transactionContext,
+  grantResult,
+  ipAddress,
+  userAgent,
+}) => {
+  const metadata = buildGrantMetadata({
+    metadata: getTransactionMetadata(transaction),
+    state: grantResult.state || 'needs_manual_review',
+    details: {
+      grant_id: grantResult.grant_id || null,
+      acknowledged_at: null,
+      review_reason: grantResult.reason || 'grant_not_acknowledged',
+      player_summary: grantResult.player_summary || null,
+    },
+  });
+
+  await saveTransaction({
+    transaction,
+    transactionContext,
+    status: 'needs_manual_review',
+    externalRef: transaction.external_ref,
+    metadata,
+  });
+
+  await writeAuditLog({
+    transaction,
+    transactionContext,
+    action: 'TOPUP_NEEDS_MANUAL_REVIEW',
+    changes: {
+      status: 'needs_manual_review',
+      game_uid: transaction.game_uid,
+      grant_id: grantResult.grant_id || null,
+      reason: grantResult.reason || 'grant_not_acknowledged',
+    },
+    ipAddress,
+    userAgent,
+  });
+};
+
+const applyWalletGrant = async ({
+  wallet,
+  transaction,
+  transactionContext,
+  referenceId,
+  grantType,
+  grantAmount,
+}) => {
+  const walletField = grantType === 'gems' ? 'gems' : 'balance';
+
+  await wallet.increment(walletField, {
+    by: grantAmount,
+    transaction: transactionContext,
+  });
+
+  return GrantLedger.create(
+    {
+      transaction_id: transaction.id,
+      wallet_id: wallet.id,
+      amount: grantAmount,
+      type: 'credit',
+      reference: `TOPUP_AIRWALLEX_${referenceId}`,
+      description: `Top-up ${grantType} via Airwallex`,
+    },
+    { transaction: transactionContext }
+  );
+};
+
+const markTransactionSuccess = async ({
+  transaction,
+  transactionContext,
+  grantResult,
+  grantType,
+  grantAmount,
+  referenceId,
+  ipAddress,
+  userAgent,
+}) => {
+  const metadata = buildGrantMetadata({
+    metadata: getTransactionMetadata(transaction),
+    state: 'success',
+    details: {
+      grant_id: grantResult.grant_id,
+      acknowledged_at: grantResult.granted_at,
+      player_summary: grantResult.player_summary || null,
+      receipt: grantResult.receipt || null,
+    },
+  });
+
+  await saveTransaction({
+    transaction,
+    transactionContext,
+    status: 'success',
+    externalRef: transaction.external_ref,
+    metadata,
+  });
+
+  await writeAuditLog({
+    transaction,
+    transactionContext,
+    action: 'TOPUP_SUCCESS',
+    changes: {
+      amount_added: grantAmount,
+      type: grantType,
+      reference_id: referenceId,
+      grant_id: grantResult.grant_id,
+      game_uid: transaction.game_uid,
+    },
+    ipAddress,
+    userAgent,
+  });
+};
+
+const handleSuccessfulSettlement = async ({
+  transaction,
+  transactionContext,
+  providerStatus,
+  providerAmount,
+  providerReference,
+  referenceId,
+  ipAddress,
+  userAgent,
+}) => {
+  const wallet = await findWalletOrThrow({
+    userId: transaction.user_id,
+    transactionContext,
+  });
+  const { grantAmount, grantType, productId } = getGrantDetails(transaction, providerAmount);
+  const occurredAt = new Date().toISOString();
+
+  await markTransactionPaid({
+    transaction,
+    transactionContext,
+    providerStatus,
+    providerAmount,
+    providerReference,
+    occurredAt,
+    ipAddress,
+    userAgent,
+  });
+
+  const grantingMetadata = await markTransactionGranting({
+    transaction,
+    transactionContext,
+    grantType,
+    grantAmount,
+    occurredAt,
+    ipAddress,
+    userAgent,
+  });
+
+  const grantResult = await submitGrant({
+    orderId: transaction.order_id,
+    gameUid: transaction.game_uid,
+    grantType,
+    grantAmount,
+    productId,
+    currency: transaction.currency,
+    paymentProvider: grantingMetadata.provider || 'airwallex',
+    providerReference,
+  });
+
+  if (grantResult.state !== 'success') {
+    await markTransactionManualReview({
+      transaction,
+      transactionContext,
+      grantResult,
+      ipAddress,
+      userAgent,
+    });
+
+    return {
+      state: 'needs_manual_review',
+      transaction,
+      grantResult,
+    };
+  }
+
+  const ledgerEntry = await applyWalletGrant({
+    wallet,
+    transaction,
+    transactionContext,
+    referenceId,
+    grantType,
+    grantAmount,
+  });
+
+  await markTransactionSuccess({
+    transaction,
+    transactionContext,
+    grantResult,
+    grantType,
+    grantAmount,
+    referenceId,
+    ipAddress,
+    userAgent,
+  });
+
+  return {
+    state: 'success',
+    transaction,
+    ledgerEntry,
+  };
+};
+
+const handleNonSuccessSettlement = async ({
+  transaction,
+  transactionContext,
+  normalizedStatus,
+  providerStatus,
+  providerAmount,
+  providerReference,
+  referenceId,
+  ipAddress,
+  userAgent,
+}) => {
+  const metadata = buildPaymentMetadata({
+    metadata: getTransactionMetadata(transaction),
+    state: normalizedStatus,
+    providerStatus,
+    providerAmount,
+    providerReference,
+    timestampKey: 'updated_at',
+    timestampValue: new Date().toISOString(),
+  });
+
+  await saveTransaction({
+    transaction,
+    transactionContext,
+    status: normalizedStatus,
+    externalRef: providerReference,
+    metadata,
+  });
+
+  await writeAuditLog({
+    transaction,
+    transactionContext,
+    action: TERMINAL_AUDIT_ACTIONS[normalizedStatus] || 'TOPUP_FAILED',
+    changes: {
+      status: normalizedStatus,
+      reference_id: referenceId,
+    },
+    ipAddress,
+    userAgent,
+  });
+
+  return {
+    state: normalizedStatus,
+    transaction,
   };
 };
 
@@ -109,16 +563,10 @@ const settleTopup = async ({
   const transactionContext = await sequelize.transaction();
 
   try {
-    const transaction = await TopupTransaction.findOne({
-      where: { order_id: referenceId },
-      transaction: transactionContext,
+    const transaction = await findTransactionOrThrow({
+      referenceId,
+      transactionContext,
     });
-
-    if (!transaction) {
-      const error = new Error('Transaction not found');
-      error.statusCode = 404;
-      throw error;
-    }
 
     if (transaction.status === 'success') {
       await transactionContext.rollback();
@@ -129,100 +577,32 @@ const settleTopup = async ({
       };
     }
 
-    if (normalizedStatus === 'success') {
-      const wallet = await Wallet.findOne({
-        where: { user_id: transaction.user_id },
-        transaction: transactionContext,
+    const providerReference = externalRef || transaction.external_ref || null;
+    const result = normalizedStatus === 'success'
+      ? await handleSuccessfulSettlement({
+        transaction,
+        transactionContext,
+        providerStatus,
+        providerAmount,
+        providerReference,
+        referenceId,
+        ipAddress,
+        userAgent,
+      })
+      : await handleNonSuccessSettlement({
+        transaction,
+        transactionContext,
+        normalizedStatus,
+        providerStatus,
+        providerAmount,
+        providerReference,
+        referenceId,
+        ipAddress,
+        userAgent,
       });
 
-      if (!wallet) {
-        const error = new Error('Wallet not found');
-        error.statusCode = 404;
-        throw error;
-      }
-
-      const { grantAmount, grantType } = getGrantDetails(transaction, providerAmount);
-
-      transaction.status = 'success';
-      transaction.external_ref = externalRef || transaction.external_ref || null;
-      await transaction.save({ transaction: transactionContext });
-
-      if (grantType === 'gems') {
-        await wallet.increment('gems', {
-          by: grantAmount,
-          transaction: transactionContext,
-        });
-      } else {
-        await wallet.increment('balance', {
-          by: grantAmount,
-          transaction: transactionContext,
-        });
-      }
-
-      const ledgerEntry = await GrantLedger.create(
-        {
-          transaction_id: transaction.id,
-          wallet_id: wallet.id,
-          amount: grantAmount,
-          type: 'credit',
-          reference: `TOPUP_AIRWALLEX_${referenceId}`,
-          description: `Top-up ${grantType} via Airwallex`,
-        },
-        { transaction: transactionContext }
-      );
-
-      await AuditLog.create(
-        {
-          user_id: transaction.user_id,
-          action: 'TOPUP_SUCCESS',
-          entity_type: 'Wallet',
-          entity_id: wallet.id.toString(),
-          changes: JSON.stringify({
-            amount_added: grantAmount,
-            type: grantType,
-            reference_id: referenceId,
-          }),
-          ip_address: ipAddress,
-          user_agent: userAgent,
-        },
-        { transaction: transactionContext }
-      );
-
-      await transactionContext.commit();
-
-      return {
-        state: 'success',
-        transaction,
-        ledgerEntry,
-      };
-    }
-
-    transaction.status = normalizedStatus;
-    transaction.external_ref = externalRef || transaction.external_ref || null;
-    await transaction.save({ transaction: transactionContext });
-
-    await AuditLog.create(
-      {
-        user_id: transaction.user_id,
-        action: normalizedStatus === 'expired' ? 'TOPUP_EXPIRED' : 'TOPUP_FAILED',
-        entity_type: 'TopupTransaction',
-        entity_id: transaction.order_id,
-        changes: JSON.stringify({
-          status: normalizedStatus,
-          reference_id: referenceId,
-        }),
-        ip_address: ipAddress,
-        user_agent: userAgent,
-      },
-      { transaction: transactionContext }
-    );
-
     await transactionContext.commit();
-
-    return {
-      state: normalizedStatus,
-      transaction,
-    };
+    return result;
   } catch (error) {
     await transactionContext.rollback();
 

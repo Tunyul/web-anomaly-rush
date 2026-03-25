@@ -10,23 +10,30 @@ test.describe('public smoke flows', () => {
   });
 
   test('login page loads auth form', async ({ page }) => {
-    await page.goto('/login.html');
+    await page.goto('/login');
 
     await expect(page.locator('#loginForm')).toBeVisible();
     await expect(page.locator('h1[data-i18n="login.title"]')).toContainText(/Anomaly Rush/i);
   });
 
   test('top-up page loads product catalog', async ({ page }) => {
-    await page.goto('/topup.html');
+    await page.goto('/topup');
 
     await expect(page.locator('#productsGrid .item-card').first()).toBeVisible();
     await expect(page.locator('#btnPay')).toBeVisible();
   });
 
   test('dashboard keeps auth gate and redirects to login', async ({ page }) => {
-    await page.goto('/dashboard.html');
+    await page.goto('/dashboard');
 
-    await expect(page).toHaveURL(/login\.html\?redirect=dashboard\.html/);
+    await expect(page).toHaveURL(/\/login\?redirect=\/dashboard/);
+    await expect(page.locator('#loginForm')).toBeVisible();
+  });
+
+  test('legacy html page routes redirect to clean URLs', async ({ page }) => {
+    await page.goto('/login.html');
+
+    await expect(page).toHaveURL(/\/login$/);
     await expect(page.locator('#loginForm')).toBeVisible();
   });
 });

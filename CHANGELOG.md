@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Clean multipage URL routing for the public portal with direct Express page handlers for `/`, `/login`, `/topup`, `/dashboard`, and `/mock-checkout`.
+- A dedicated game-backend grant stub service so payment settlement can track grant acknowledgments and surface a `needs_manual_review` fallback path before a final success state.
+- Browser smoke coverage for legacy `.html` page redirects to the new clean URLs.
+
+### Changed
+- Updated internal navigation, auth redirects, CTA links, and Airwallex return paths so the portal no longer exposes `.html` in normal user-facing URLs.
+- Expanded top-up settlement metadata to keep clearer payment and grant state details inside transaction records.
+
+### Refactored
+- Split the top-up settlement flow into smaller helpers for payment-state updates, grant-state transitions, audit logging, and terminal failure handling so the lifecycle is easier to read and maintain.
+
+### Fixed
+- Legacy page URLs such as `/login.html`, `/topup.html`, and `/dashboard.html` now redirect cleanly to their canonical routes instead of remaining as separate entry points.
+- Webhook status handling now preserves `cancelled` as its own outcome instead of collapsing it into `expired`.
 
 ## [1.4.0-beta.4] - 2026-03-15
 ### Added

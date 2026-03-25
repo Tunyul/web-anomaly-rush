@@ -16,11 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         if (user) {
-            authLink.href = 'dashboard.html';
+            authLink.href = '/dashboard';
             authLink.setAttribute('data-i18n', 'nav.dashboard');
             authLink.textContent = 'Dashboard';
         } else {
-            authLink.href = 'login.html';
+            authLink.href = '/login';
             authLink.setAttribute('data-i18n', 'nav.login');
             authLink.textContent = 'Masuk';
         }
