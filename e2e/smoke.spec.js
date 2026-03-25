@@ -1,4 +1,22 @@
 const { test, expect } = require('@playwright/test');
+const crypto = require('node:crypto');
+
+async function createTestUser(request) {
+  const nonce = crypto.randomUUID().replace(/-/g, '');
+  const user = {
+    email: `e2e_${nonce}@example.com`,
+    username: `e2e_${nonce}`,
+    password: 'Tayo123',
+  };
+
+  const response = await request.post('/api/v1/auth/register', {
+    data: user,
+  });
+
+  expect(response.ok()).toBeTruthy();
+
+  return user;
+}
 
 test.describe('public smoke flows', () => {
   test('landing page loads hero content', async ({ page }) => {
@@ -36,6 +54,64 @@ test.describe('public smoke flows', () => {
     await expect(page).toHaveURL(/\/login$/);
     await expect(page.locator('#loginForm')).toBeVisible();
   });
+
+  test('api docs page renders swagger ui', async ({ page }) => {
+    await page.goto('/api-docs');
+
+    await expect(page.locator('.swagger-ui').first()).toBeVisible();
+    await expect(page.locator('body')).toContainText('Web Anomaly Rush API');
+  });
+
+  test('login navbar buttons navigate to expected pages', async ({ page }) => {
+    await page.goto('/login');
+
+    await page.getByRole('link', { name: 'Top Up' }).click();
+    await expect(page).toHaveURL(/\/topup$/);
+
+    await page.goto('/login');
+    await page.getByRole('link', { name: 'Beranda' }).click();
+    await expect(page).toHaveURL(/\/#heroSection$/);
+  });
+});
+
+test.describe('auth browser flows', () => {
+  test.describe.configure({ mode: 'serial' });
+
+  test('login accepts email and redirects to dashboard', async ({ page, request }) => {
+    const user = await createTestUser(request);
+
+    await page.goto('/login');
+    await page.locator('#identifier').fill(user.email);
+    await page.locator('#password').fill(user.password);
+    await page.locator('#loginForm button[type="submit"]').click();
+
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page.locator('#logoutButton')).toBeVisible();
+    await expect(page.locator('#welcomeName')).toContainText(user.username);
+  });
+
+  test('logout clears local auth state and returns to login', async ({ page, request }) => {
+    const user = await createTestUser(request);
+
+    await page.goto('/login');
+    await page.locator('#identifier').fill(user.email);
+    await page.locator('#password').fill(user.password);
+    await page.locator('#loginForm button[type="submit"]').click();
+
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await page.locator('#logoutButton').click();
+
+    await expect(page).toHaveURL(/\/login\?redirect=\/dashboard/);
+    await expect(page.locator('#loginForm')).toBeVisible();
+
+    const authState = await page.evaluate(() => ({
+      token: localStorage.getItem('token'),
+      user: localStorage.getItem('user'),
+    }));
+
+    expect(authState.token).toBeNull();
+    expect(authState.user).toBeNull();
+  });
 });
 
 test.describe('mobile landing navigation', () => {
@@ -56,5 +132,30 @@ test.describe('mobile landing navigation', () => {
 
     await expect(mobileButton).toHaveAttribute('aria-expanded', 'true');
     await expect(navLinks).toHaveClass(/active/);
+  });
+
+  test('login mobile language button opens dropdown without stretching layout', async ({ page }) => {
+    await page.goto('/login');
+
+    const mobileButton = page.locator('.mobile-menu-btn');
+    const navLinks = page.locator('.nav-links');
+    const langButton = page.locator('.lang-btn');
+    const langDropdown = page.locator('.lang-dropdown');
+
+    await mobileButton.click();
+
+    await expect(navLinks).toHaveClass(/active/);
+    await expect(langDropdown).not.toBeVisible();
+
+    const buttonBox = await langButton.boundingBox();
+    await langButton.click();
+
+    await expect(langDropdown).toBeVisible();
+
+    const dropdownBox = await langDropdown.boundingBox();
+    expect(buttonBox).not.toBeNull();
+    expect(dropdownBox).not.toBeNull();
+    expect(buttonBox.height).toBeLessThan(80);
+    expect(dropdownBox.width).toBeGreaterThan(200);
   });
 });

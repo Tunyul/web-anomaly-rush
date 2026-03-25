@@ -14,6 +14,11 @@
     "mcp:playwright": "playwright-mcp",
     "migrate:uid-foundation": "node scripts/migrate_uid_foundation.js",
     "sync:timeline": "node scripts/push-timeline-to-sheet.js",
+    "mcp:env-check": "node scripts/mcp-env-check.js",
+    "mcp:db-reset": "node scripts/mcp-db-reset.js",
+    "mcp:git-info": "node scripts/mcp-git-info.js",
+    "mcp:api-list": "node scripts/mcp-api-list.js",
+    "mcp:logs": "node scripts/mcp-logs-tail.js",
     "prepare": "husky"
   },
   "keywords": [],

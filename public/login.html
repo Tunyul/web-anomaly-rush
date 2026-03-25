@@ -31,9 +31,14 @@
             pointer-events: none;
         }
 
-        .auth-page > *:not(.auth-overlay) {
+        .auth-page > *:not(.auth-overlay):not(.landing-nav) {
             position: relative;
             z-index: 1;
+        }
+
+        .auth-page .landing-nav {
+            position: fixed;
+            z-index: 12;
         }
     </style>
 </head>
