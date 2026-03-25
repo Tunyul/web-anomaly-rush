@@ -39,6 +39,63 @@ We encourage the use of [Conventional Commits](https://www.conventionalcommits.o
 
 Example: `feat: add login validation`
 
+Preferred style for this repo:
+
+- Keep each commit focused on one clear outcome.
+- Use the title to explain the main intent, not every file touched.
+- Prefer task-shaped messages such as:
+  - `feat: add grant fallback for manual review`
+  - `fix: avoid rollback after register commit`
+  - `docs: record t01 validation checkpoint`
+  - `test: cover wallet and user lookup endpoints`
+  - `chore: release 1.4.0-beta.6`
+
+## Versioning And Release Notes
+
+This repo uses semantic pre-release versions for active beta work.
+
+- Feature or release batches that change visible behavior should update:
+  - `package.json`
+  - `package-lock.json`
+  - `public/js/landing-data.js`
+  - `src/config/openapi.js`
+  - `CHANGELOG.md`
+- Keep the release title and date aligned across versioned files.
+- Put the user-facing summary in `CHANGELOG.md`; keep the commit title short.
+
+## Documentation Standard
+
+Documentation is part of delivery, not an afterthought.
+
+- Update docs whenever a task changes scope, flow, assumptions, or validation status.
+- Prefer short, decision-oriented docs over long narrative notes.
+- Keep timeline evidence in sync:
+  - task-level checkpoint docs live in `docs/`
+  - macro schedule stays in `docs/global-topup-project-timeline-2026.md`
+  - daily execution logs stay in `docs/global-topup-project-timeline-2026.csv`
+- When manual testing happens, record:
+  - what was tested
+  - what passed
+  - what is still stub, pending, or not production-ready
+
+## Git Hygiene
+
+- Do not commit generated runtime noise such as ad-hoc local logs unless there is a specific debugging reason.
+- Review `git status` before every commit and make sure unrelated files are excluded.
+- Prefer one branch per task batch and one release commit per version bump.
+- If a change touches code, docs, and timeline together, keep them synchronized in the same batch when practical.
+
+## Definition Of Done
+
+Before pushing work to `develop`, aim to satisfy this checklist:
+
+1. Code change is scoped and readable.
+2. Tests were added or updated when behavior changed.
+3. `npm test` passes locally.
+4. Changelog is updated if the change is user-facing or release-worthy.
+5. Timeline/docs are updated if the task affects planning, validation, or delivery tracking.
+6. Commit message is clear enough that someone can understand the batch from `git log --oneline`.
+
 ## Code Style
 
 - Keep code clean and commented where necessary.

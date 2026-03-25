@@ -131,6 +131,21 @@ Useful flags:
 - `--limit 5` to send only the first 5 rows
 - `--csv docs/global-topup-project-timeline-2026.csv` to choose another CSV file
 
+## Workflow Standards
+
+This repo aims to stay easy to read for both product tracking and engineering work.
+
+- Use `develop` as the main integration branch for ongoing work.
+- Keep commits focused and readable with Conventional Commits.
+- Update `CHANGELOG.md` and version references for release-worthy batches.
+- Keep execution notes and task evidence synchronized in:
+  - [docs/global-topup-project-timeline-2026.md](/home/tayo/projects/web-anomaly-rush/docs/global-topup-project-timeline-2026.md)
+  - [docs/global-topup-project-timeline-2026.csv](/home/tayo/projects/web-anomaly-rush/docs/global-topup-project-timeline-2026.csv)
+  - task checkpoint docs under [docs](/home/tayo/projects/web-anomaly-rush/docs)
+- Treat docs as part of the deliverable: when flow, scope, or validation changes, the docs should change too.
+
+For repo workflow details, see [CONTRIBUTING.md](/home/tayo/projects/web-anomaly-rush/CONTRIBUTING.md).
+
 ## 🤝 Contributing
 
 We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
