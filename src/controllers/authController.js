@@ -53,10 +53,10 @@ exports.register = async (req, res, next) => {
       user_agent: req.headers['user-agent'],
     }, { transaction: t });
 
-    await t.commit();
-
-    // Auto-login after register
+    // Generate tokens before commit so config errors can still roll back cleanly.
     const tokens = generateTokens(newUser);
+
+    await t.commit();
 
     logger.info(`New user registered: ${username} (${email})`);
 
@@ -71,7 +71,9 @@ exports.register = async (req, res, next) => {
     });
 
   } catch (error) {
-    await t.rollback();
+    if (!t.finished) {
+      await t.rollback();
+    }
     next(error); // Pass to global error handler
   }
 };

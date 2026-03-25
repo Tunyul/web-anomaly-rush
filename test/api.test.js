@@ -235,6 +235,43 @@ test('game uid flow links, verifies, and rejects another users challenge token',
   assert.equal(finalStatus.body.challenge, null);
 });
 
+test('user lookup and wallet endpoints return expected data and enforce auth', async () => {
+  const registered = await registerUser();
+
+  const checkByUsername = await request(`/api/v1/users/check/${registered.username}`);
+  assert.equal(checkByUsername.response.status, 200);
+  assert.equal(checkByUsername.body.valid, true);
+  assert.equal(checkByUsername.body.username, registered.username);
+  assert.equal(checkByUsername.body.id, registered.user.id);
+
+  const checkById = await request(`/api/v1/users/check/${registered.user.id}`);
+  assert.equal(checkById.response.status, 200);
+  assert.equal(checkById.body.valid, true);
+  assert.equal(checkById.body.username, registered.username);
+
+  const checkMissing = await request('/api/v1/users/check/missing_user_404');
+  assert.equal(checkMissing.response.status, 404);
+  assert.equal(checkMissing.body.error, 'User not found');
+
+  const walletNoToken = await request('/api/v1/users/wallet');
+  assert.equal(walletNoToken.response.status, 401);
+  assert.equal(walletNoToken.body.error, 'Access denied. No token provided.');
+
+  const walletInvalidToken = await request('/api/v1/users/wallet', {
+    headers: authHeaders('invalid-token'),
+  });
+  assert.equal(walletInvalidToken.response.status, 403);
+  assert.equal(walletInvalidToken.body.error, 'Invalid or expired token.');
+
+  const wallet = await request('/api/v1/users/wallet', {
+    headers: authHeaders(registered.token),
+  });
+  assert.equal(wallet.response.status, 200);
+  assert.equal(Number(wallet.body.balance), 0);
+  assert.equal(wallet.body.gems, 0);
+  assert.equal(wallet.body.currency, 'IDR');
+});
+
 test('create-order requires a verified game uid and stores the target uid on new transactions', async () => {
   const registered = await registerUser();
 

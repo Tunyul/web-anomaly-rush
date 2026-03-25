@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0-beta.6] - 2026-03-25
+### Added
+- Extra API coverage for `users/check` and `users/wallet`, including token guard assertions, so the full local endpoint set is now covered by the backend test suite.
+- A T01 checkpoint validation note that records manual public-page testing, manual Postman API testing, and automated verification outcomes in the project docs and timeline CSV.
+
+### Changed
+- Synced the T01 checkpoint document with the latest manual test evidence, including normal success flow, negative cases, and the `needs_manual_review` scenario.
+- Logged a dedicated `25 Mar 2026` validation entry in the timeline CSV so the review artifact and the execution evidence stay aligned.
+
+### Fixed
+- Registration no longer risks a rollback-after-commit crash path when token generation fails, making the auth flow safer during local configuration issues.
+
 ## [1.4.0-beta.5] - 2026-03-25
 ### Added
 - Clean multipage URL routing for the public portal with direct Express page handlers for `/`, `/login`, `/topup`, `/dashboard`, and `/mock-checkout`.
