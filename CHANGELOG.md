@@ -11,10 +11,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A root `SECURITY.md` policy so the repo communicates the current security posture, reporting expectations, and beta limitations.
 - A workspace VS Code MCP baseline with Playwright plus a setup note so browser-oriented AI assistance can be enabled without guessing the config.
 - The Playwright MCP package is now installed locally and the workspace config uses the pinned local executable instead of resolving `latest` on demand.
+- Five MCP helper scripts for daily development:
+  - `mcp-env-check.js` for environment variable validation with security masking.
+  - `mcp-git-info.js` for quick repository status, branches, commits, and tags inspection.
+  - `mcp-api-list.js` for endpoint reference across all route categories.
+  - `mcp-db-reset.js` for development-only fresh database initialization (blocked in production).
+  - `mcp-logs-tail.js` for real-time log streaming during webhook and error troubleshooting.
+- A `.vscode/copilot-instructions.md` guide so Copilot can assist with MCP helper invocation and provide context-aware development assistance.
+- A `MCP_SETUP.md` verification document listing all installed MCPs, test results, and timeline integration points for T02 onwards.
 
 ### Changed
 - Reworked the root `README.md` to present a clearer GitLab-facing project snapshot, working/not-final status, quick-start path, and documentation map.
 - Replaced local absolute filesystem links in active project docs with repository-friendly relative links so references render cleanly in GitLab.
+- Updated `package.json` with five new `npm run mcp:*` scripts to expose helper utilities for environment validation, repository inspection, API reference, database management, and log monitoring.
 
 ### Fixed
 - Runtime log files are now treated as generated local artifacts instead of repository content, reducing Git noise and keeping the repo view cleaner.
