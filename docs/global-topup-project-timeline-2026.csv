@@ -4,7 +4,7 @@ Tanggal,Tugas Utama,Detail Aktivitas,Jenis Pekerjaan,Status
 16 Mar 2026,Manual Log,T01 Scope Freeze: Finalisasi sitemap portal serta dependency map antar modul inti.,Review/Plan,Completed
 25 Mar 2026,Manual Log,"T01 Scope Freeze: Tutup order lifecycle, status order, boundary API web ke game backend, dan blocker list awal.",Review/Plan,Completed
 25 Mar 2026,Manual Log,"T01 Checkpoint: Catat snapshot repo tentang item yang sudah selesai, yang baru foundation atau stub, dan yang masih pending di docs/t01-repo-status-checkpoint-2026-03-25.md.",Review/Plan,Completed
-25 Mar 2026,Manual Log,"T01 Validation: Catat hasil test manual halaman publik, auth, UID linking, create-order, transaction history, negative case, dan manual review flow; sinkronkan hasilnya ke docs/t01-repo-status-checkpoint-2026-03-25.md.",Testing,Completed
+25 Mar 2026,Manual Log,"T01 Validation: Catat hasil test manual halaman publik serta verifikasi API untuk auth, UID linking, create-order, transaction history, negative case, dan manual review flow; sinkronkan hasilnya ke docs/t01-repo-status-checkpoint-2026-03-25.md.",Testing,Completed
 25 Mar 2026,Manual Log,"T01 Dev Flow: aktifkan live reload development untuk public pages, sinkronkan shared navbar landing/login/topup/dashboard, normalkan locale browser ke language-only, dan pastikan bootstrap schema SQLite lokal siap untuk test cepat.",Coding,Completed
 26 Mar 2026,Update Development,T02 Compliance: Tetapkan market awal dan batas rollout Phase 1.,Admin/Setup,Pending
 27 Mar 2026,Manual Log,T02 Compliance: Review kebutuhan KYB/KYC Airwallex dan dokumen operasional minimum.,Admin/Setup,Pending
