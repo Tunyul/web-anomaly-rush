@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - A dedicated `docs/README.md` index and a `logs/README.md` note so GitLab readers can navigate project documentation and runtime log behavior more quickly.
 - A root `SECURITY.md` policy so the repo communicates the current security posture, reporting expectations, and beta limitations.
+- A workspace VS Code MCP baseline with Playwright plus a setup note so browser-oriented AI assistance can be enabled without guessing the config.
 
 ### Changed
 - Reworked the root `README.md` to present a clearer GitLab-facing project snapshot, working/not-final status, quick-start path, and documentation map.

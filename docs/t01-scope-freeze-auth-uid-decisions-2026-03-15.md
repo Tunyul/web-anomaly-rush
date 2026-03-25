@@ -44,7 +44,7 @@ Yang tidak masuk scope:
 Halaman minimum yang harus ada di Phase 1:
 
 - `Beranda`
-- `Update`
+- `Update / Notice Board` dasar, boleh menyatu di `Beranda` selama update resmi tetap mudah ditemukan
 - `Top Up`
 - `Login`
 - `Dashboard`
@@ -87,6 +87,11 @@ Status order yang dipakai untuk target arsitektur:
 - `failed`
 - `cancelled`
 - `needs_manual_review`
+
+Catatan sinkronisasi:
+
+- pada penutupan blueprint `25 Mar 2026`, status final diperluas untuk juga mencakup `expired`
+- penambahan `expired` ini dianggap penyempurnaan lifecycle T01, bukan perubahan arah produk
 
 ## Keputusan Final 15 Mar 2026
 
