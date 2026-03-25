@@ -37,3 +37,24 @@ test.describe('public smoke flows', () => {
     await expect(page.locator('#loginForm')).toBeVisible();
   });
 });
+
+test.describe('mobile landing navigation', () => {
+  test.use({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  });
+
+  test('hamburger button opens landing nav menu on mobile', async ({ page }) => {
+    await page.goto('/');
+
+    const mobileButton = page.locator('.mobile-menu-btn');
+    const navLinks = page.locator('.nav-links');
+
+    await expect(mobileButton).toBeVisible();
+    await mobileButton.click();
+
+    await expect(mobileButton).toHaveAttribute('aria-expanded', 'true');
+    await expect(navLinks).toHaveClass(/active/);
+  });
+});

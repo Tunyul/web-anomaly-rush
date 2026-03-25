@@ -54,7 +54,8 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('scroll', updateNavState);
 
     if (mobileButton && navLinks && navbar) {
-        mobileButton.addEventListener('click', () => {
+        mobileButton.addEventListener('click', (event) => {
+            event.stopPropagation();
             const isOpen = navLinks.classList.toggle('active');
             navbar.classList.toggle('menu-open', isOpen);
             mobileButton.setAttribute('aria-expanded', String(isOpen));
