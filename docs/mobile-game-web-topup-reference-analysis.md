@@ -30,8 +30,8 @@ Kesimpulan utama:
 
 Dokumen pembanding yang lebih khusus untuk The Ants ada di:
 
-- [docs/game-ui-screenshot-reference.md](/home/tayo/projects/web-anomaly-rush/docs/game-ui-screenshot-reference.md)
-- [docs/the-ants-similar-portal-reference-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/the-ants-similar-portal-reference-2026-03-15.md)
+- [docs/game-ui-screenshot-reference.md](./game-ui-screenshot-reference.md)
+- [docs/the-ants-similar-portal-reference-2026-03-15.md](./the-ants-similar-portal-reference-2026-03-15.md)
 
 ## Referensi Yang Paling Relevan
 

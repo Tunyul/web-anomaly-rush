@@ -10,7 +10,7 @@ Dokumen ini menjadi catatan taktis untuk:
 - mencatat pekerjaan terbaru yang sudah masuk commit maupun yang masih aktif di working tree
 - menyusun TODO prioritas yang bisa langsung dikerjakan tanpa mengubah timeline makro proyek
 
-Dokumen ini tidak mengganti [docs/global-topup-project-timeline-2026.md](/home/tayo/projects/web-anomaly-rush/docs/global-topup-project-timeline-2026.md) atau [docs/global-topup-project-timeline-2026.csv](/home/tayo/projects/web-anomaly-rush/docs/global-topup-project-timeline-2026.csv). Timeline utama tetap menjadi sumber rencana makro, sedangkan dokumen ini dipakai sebagai execution note yang lebih taktis.
+Dokumen ini tidak mengganti [docs/global-topup-project-timeline-2026.md](./global-topup-project-timeline-2026.md) atau [docs/global-topup-project-timeline-2026.csv](./global-topup-project-timeline-2026.csv). Timeline utama tetap menjadi sumber rencana makro, sedangkan dokumen ini dipakai sebagai execution note yang lebih taktis.
 
 ## Baseline Repo Saat Ini
 

@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- A dedicated `docs/README.md` index and a `logs/README.md` note so GitLab readers can navigate project documentation and runtime log behavior more quickly.
+- A root `SECURITY.md` policy and a baseline `.gitlab-ci.yml` pipeline so the repo communicates security expectations and has a default backend test gate.
+
+### Changed
+- Reworked the root `README.md` to present a clearer GitLab-facing project snapshot, working/not-final status, quick-start path, and documentation map.
+- Replaced local absolute filesystem links in active project docs with repository-friendly relative links so references render cleanly in GitLab.
+
+### Fixed
+- Runtime log files are now treated as generated local artifacts instead of repository content, reducing Git noise and keeping the repo view cleaner.
 
 ## [1.4.0-beta.6] - 2026-03-25
 ### Added

@@ -18,8 +18,8 @@ Cakupan analisis:
 
 Dokumen ini melengkapi referensi yang sudah ada di:
 
-- [docs/mobile-game-web-topup-reference-analysis.md](/home/tayo/projects/web-anomaly-rush/docs/mobile-game-web-topup-reference-analysis.md)
-- [docs/landing-data-reference.md](/home/tayo/projects/web-anomaly-rush/docs/landing-data-reference.md)
+- [docs/mobile-game-web-topup-reference-analysis.md](./mobile-game-web-topup-reference-analysis.md)
+- [docs/landing-data-reference.md](./landing-data-reference.md)
 
 ## Target Utama: The Ants Official Portal
 

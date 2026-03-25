@@ -4,7 +4,7 @@ Dokumen ini adalah snapshot backup dari data landing aktif pada tanggal 2026-03-
 
 Sumber utama:
 
-- [public/js/landing-data.js](/home/tayo/projects/web-anomaly-rush/public/js/landing-data.js)
+- [public/js/landing-data.js](../public/js/landing-data.js)
 
 Tujuan backup:
 
@@ -103,5 +103,5 @@ brief:
 ## Catatan Backup
 
 - backup ini bersifat dokumentatif
-- sumber kebenaran tetap ada di [public/js/landing-data.js](/home/tayo/projects/web-anomaly-rush/public/js/landing-data.js)
+- sumber kebenaran tetap ada di [public/js/landing-data.js](../public/js/landing-data.js)
 - jika konten landing berubah besar, buat backup markdown baru dengan tanggal baru

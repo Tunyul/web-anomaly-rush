@@ -20,23 +20,23 @@ Posisi saat checkpoint ini dibuat:
 
 Hal-hal yang sudah dianggap selesai untuk scope `T01`:
 
-- scope MVP Phase 1, batas fitur masuk atau keluar, dan posisi produk sudah dikunci di [docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md)
-- model login final `web login + UID challenge verification` sudah dipilih di [docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md)
-- sitemap portal, dependency map antar modul inti, order lifecycle final, boundary API minimum, dan blocker awal sudah ditutup di [docs/t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md)
-- timeline utama dan CSV harian untuk tanggal `14 Mar 2026`, `15 Mar 2026`, `16 Mar 2026`, dan `25 Mar 2026` sudah ditandai `Completed` di [docs/global-topup-project-timeline-2026.md](/home/tayo/projects/web-anomaly-rush/docs/global-topup-project-timeline-2026.md) dan [docs/global-topup-project-timeline-2026.csv](/home/tayo/projects/web-anomaly-rush/docs/global-topup-project-timeline-2026.csv)
+- scope MVP Phase 1, batas fitur masuk atau keluar, dan posisi produk sudah dikunci di [docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md](./t01-scope-freeze-auth-uid-decisions-2026-03-15.md)
+- model login final `web login + UID challenge verification` sudah dipilih di [docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md](./t01-scope-freeze-auth-uid-decisions-2026-03-15.md)
+- sitemap portal, dependency map antar modul inti, order lifecycle final, boundary API minimum, dan blocker awal sudah ditutup di [docs/t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md](./t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md)
+- timeline utama dan CSV harian untuk tanggal `14 Mar 2026`, `15 Mar 2026`, `16 Mar 2026`, dan `25 Mar 2026` sudah ditandai `Completed` di [docs/global-topup-project-timeline-2026.md](./global-topup-project-timeline-2026.md) dan [docs/global-topup-project-timeline-2026.csv](./global-topup-project-timeline-2026.csv)
 
 ## Sudah Ada Di Repo Tetapi Masih Foundation
 
 Item berikut sudah ada di repo dan bisa dipakai sebagai baseline, tetapi belum berarti seluruh task makro berikutnya otomatis selesai:
 
-- auth web dasar sudah ada: register, login, JWT, wallet awal, dan audit log dasar di [src/controllers/authController.js](/home/tayo/projects/web-anomaly-rush/src/controllers/authController.js) dan [src/utils/auth.js](/home/tayo/projects/web-anomaly-rush/src/utils/auth.js)
-- link dan verify `game UID` berbasis challenge stub sudah ada di [src/controllers/userController.js](/home/tayo/projects/web-anomaly-rush/src/controllers/userController.js) dan [src/services/gameUidService.js](/home/tayo/projects/web-anomaly-rush/src/services/gameUidService.js)
-- create-order top-up sudah dikunci ke user yang punya `game UID` verified di [src/controllers/topupController.js](/home/tayo/projects/web-anomaly-rush/src/controllers/topupController.js)
-- settlement sudah mengenal state `pending`, `paid`, `granting`, `success`, `failed`, `cancelled`, `expired`, dan `needs_manual_review` di [src/services/topupSettlementService.js](/home/tayo/projects/web-anomaly-rush/src/services/topupSettlementService.js) dan [src/models/TopupTransaction.js](/home/tayo/projects/web-anomaly-rush/src/models/TopupTransaction.js)
-- webhook verification Airwallex sudah ada di [src/services/airwallexService.js](/home/tayo/projects/web-anomaly-rush/src/services/airwallexService.js)
-- adapter grant game backend saat ini masih stub server-side di [src/services/gameBackendService.js](/home/tayo/projects/web-anomaly-rush/src/services/gameBackendService.js)
-- API docs Swagger sudah tersedia lewat [src/config/openapi.js](/home/tayo/projects/web-anomaly-rush/src/config/openapi.js)
-- smoke test browser dan API test dasar sudah ada di [e2e/smoke.spec.js](/home/tayo/projects/web-anomaly-rush/e2e/smoke.spec.js) dan [test/api.test.js](/home/tayo/projects/web-anomaly-rush/test/api.test.js)
+- auth web dasar sudah ada: register, login, JWT, wallet awal, dan audit log dasar di [src/controllers/authController.js](../src/controllers/authController.js) dan [src/utils/auth.js](../src/utils/auth.js)
+- link dan verify `game UID` berbasis challenge stub sudah ada di [src/controllers/userController.js](../src/controllers/userController.js) dan [src/services/gameUidService.js](../src/services/gameUidService.js)
+- create-order top-up sudah dikunci ke user yang punya `game UID` verified di [src/controllers/topupController.js](../src/controllers/topupController.js)
+- settlement sudah mengenal state `pending`, `paid`, `granting`, `success`, `failed`, `cancelled`, `expired`, dan `needs_manual_review` di [src/services/topupSettlementService.js](../src/services/topupSettlementService.js) dan [src/models/TopupTransaction.js](../src/models/TopupTransaction.js)
+- webhook verification Airwallex sudah ada di [src/services/airwallexService.js](../src/services/airwallexService.js)
+- adapter grant game backend saat ini masih stub server-side di [src/services/gameBackendService.js](../src/services/gameBackendService.js)
+- API docs Swagger sudah tersedia lewat [src/config/openapi.js](../src/config/openapi.js)
+- smoke test browser dan API test dasar sudah ada di [e2e/smoke.spec.js](../e2e/smoke.spec.js) dan [test/api.test.js](../test/api.test.js)
 
 ## Belum Dikerjakan Atau Belum Final
 

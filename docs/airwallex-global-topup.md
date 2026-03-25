@@ -18,7 +18,7 @@ Provider yang dipakai:
 
 Lihat juga:
 
-- [/.env.example](/home/tayo/projects/web-anomaly-rush/.env.example)
+- [/.env.example](../.env.example)
 
 Field utama:
 

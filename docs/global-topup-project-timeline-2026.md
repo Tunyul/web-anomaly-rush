@@ -8,7 +8,7 @@
 - Cuti / libur kerja: `17/03/2026 - 24/03/2026`
 - Tanggal libur tidak dimasukkan ke timeline aktif
 - Hari libur tidak memotong task; task yang sama lanjut di hari aktif berikutnya sampai durasi aktifnya selesai
-- Sumber tanggal aktif harian ada di [docs/global-topup-project-timeline-2026.csv](/home/tayo/projects/web-anomaly-rush/docs/global-topup-project-timeline-2026.csv)
+- Sumber tanggal aktif harian ada di [docs/global-topup-project-timeline-2026.csv](./global-topup-project-timeline-2026.csv)
 - Scope, auth/UID decision, dan blueprint portal terkunci: `25/03/2026`
 - Compliance dan catalog foundation terkunci: `03/04/2026`
 - Auth + UID foundation selesai: `19/04/2026`

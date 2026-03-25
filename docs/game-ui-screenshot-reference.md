@@ -4,7 +4,7 @@ Tanggal analisis: 2026-03-15
 
 Folder sumber:
 
-- [docs/assets/game-screenshots](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots)
+- [docs/assets/game-screenshots](./assets/game-screenshots)
 
 ## Status Dokumen
 
@@ -136,8 +136,8 @@ Implikasi untuk web:
 
 Referensi:
 
-- [Screenshot 2026-03-13 134555.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134555.png)
-- [Screenshot 2026-03-13 134618.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134618.png)
+- [Screenshot 2026-03-13 134555.png](./assets/game-screenshots/Screenshot%202026-03-13%20134555.png)
+- [Screenshot 2026-03-13 134618.png](./assets/game-screenshots/Screenshot%202026-03-13%20134618.png)
 
 Yang penting:
 
@@ -157,8 +157,8 @@ Yang diambil untuk web:
 
 Referensi:
 
-- [Screenshot 2026-03-13 134624.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134624.png)
-- [Screenshot 2026-03-13 134618.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134618.png)
+- [Screenshot 2026-03-13 134624.png](./assets/game-screenshots/Screenshot%202026-03-13%20134624.png)
+- [Screenshot 2026-03-13 134618.png](./assets/game-screenshots/Screenshot%202026-03-13%20134618.png)
 
 Yang penting:
 
@@ -175,7 +175,7 @@ Yang diambil untuk web:
 
 Referensi:
 
-- [Screenshot 2026-03-13 134800.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134800.png)
+- [Screenshot 2026-03-13 134800.png](./assets/game-screenshots/Screenshot%202026-03-13%20134800.png)
 
 Yang penting:
 
@@ -193,8 +193,8 @@ Yang diambil untuk web:
 
 Referensi:
 
-- [Screenshot 2026-03-13 134808.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134808.png)
-- [Screenshot 2026-03-13 134813.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134813.png)
+- [Screenshot 2026-03-13 134808.png](./assets/game-screenshots/Screenshot%202026-03-13%20134808.png)
+- [Screenshot 2026-03-13 134813.png](./assets/game-screenshots/Screenshot%202026-03-13%20134813.png)
 
 Yang penting:
 
@@ -213,10 +213,10 @@ Yang diambil untuk web:
 
 Referensi:
 
-- [Screenshot 2026-03-13 134601.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134601.png)
-- [Screenshot 2026-03-13 134606.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134606.png)
-- [Screenshot 2026-03-13 134612.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134612.png)
-- [Screenshot 2026-03-13 134630.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134630.png)
+- [Screenshot 2026-03-13 134601.png](./assets/game-screenshots/Screenshot%202026-03-13%20134601.png)
+- [Screenshot 2026-03-13 134606.png](./assets/game-screenshots/Screenshot%202026-03-13%20134606.png)
+- [Screenshot 2026-03-13 134612.png](./assets/game-screenshots/Screenshot%202026-03-13%20134612.png)
+- [Screenshot 2026-03-13 134630.png](./assets/game-screenshots/Screenshot%202026-03-13%20134630.png)
 
 Yang penting:
 
@@ -233,10 +233,10 @@ Yang diambil untuk web:
 
 Referensi:
 
-- [Screenshot 2026-03-13 134950.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134950.png)
-- [Screenshot 2026-03-13 135000.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20135000.png)
-- [Screenshot 2026-03-13 135010.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20135010.png)
-- [Screenshot 2026-03-13 134550.png](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots/Screenshot%202026-03-13%20134550.png)
+- [Screenshot 2026-03-13 134950.png](./assets/game-screenshots/Screenshot%202026-03-13%20134950.png)
+- [Screenshot 2026-03-13 135000.png](./assets/game-screenshots/Screenshot%202026-03-13%20135000.png)
+- [Screenshot 2026-03-13 135010.png](./assets/game-screenshots/Screenshot%202026-03-13%20135010.png)
+- [Screenshot 2026-03-13 134550.png](./assets/game-screenshots/Screenshot%202026-03-13%20134550.png)
 
 Yang penting:
 
@@ -272,11 +272,11 @@ Kunci utama untuk implementasi web:
 
 Urutan prioritas desain sekarang:
 
-1. [docs/assets/game-screenshots](/home/tayo/projects/web-anomaly-rush/docs/assets/game-screenshots)
-2. [docs/game-ui-screenshot-reference.md](/home/tayo/projects/web-anomaly-rush/docs/game-ui-screenshot-reference.md)
-3. [docs/the-ants-similar-portal-reference-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/the-ants-similar-portal-reference-2026-03-15.md)
-4. [docs/mobile-game-web-topup-reference-analysis.md](/home/tayo/projects/web-anomaly-rush/docs/mobile-game-web-topup-reference-analysis.md)
-5. [docs/landing-data-reference.md](/home/tayo/projects/web-anomaly-rush/docs/landing-data-reference.md)
+1. [docs/assets/game-screenshots](./assets/game-screenshots)
+2. [docs/game-ui-screenshot-reference.md](./game-ui-screenshot-reference.md)
+3. [docs/the-ants-similar-portal-reference-2026-03-15.md](./the-ants-similar-portal-reference-2026-03-15.md)
+4. [docs/mobile-game-web-topup-reference-analysis.md](./mobile-game-web-topup-reference-analysis.md)
+5. [docs/landing-data-reference.md](./landing-data-reference.md)
 
 ## Kesimpulan
 

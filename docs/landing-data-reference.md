@@ -21,32 +21,32 @@ Peran halaman beranda:
 
 Dokumen analisis referensi eksternal ada di:
 
-- [docs/game-ui-screenshot-reference.md](/home/tayo/projects/web-anomaly-rush/docs/game-ui-screenshot-reference.md)
-- [docs/mobile-game-web-topup-reference-analysis.md](/home/tayo/projects/web-anomaly-rush/docs/mobile-game-web-topup-reference-analysis.md)
-- [docs/the-ants-similar-portal-reference-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/the-ants-similar-portal-reference-2026-03-15.md)
+- [docs/game-ui-screenshot-reference.md](./game-ui-screenshot-reference.md)
+- [docs/mobile-game-web-topup-reference-analysis.md](./mobile-game-web-topup-reference-analysis.md)
+- [docs/the-ants-similar-portal-reference-2026-03-15.md](./the-ants-similar-portal-reference-2026-03-15.md)
 
 Dokumen backup snapshot data landing ada di:
 
-- [docs/landing-data-backup-2026-03-14.md](/home/tayo/projects/web-anomaly-rush/docs/landing-data-backup-2026-03-14.md)
+- [docs/landing-data-backup-2026-03-14.md](./landing-data-backup-2026-03-14.md)
 
 ## Sumber Data Tunggal
 
 Satu sumber data landing ada di:
 
-- [public/js/landing-data.js](/home/tayo/projects/web-anomaly-rush/public/js/landing-data.js)
+- [public/js/landing-data.js](../public/js/landing-data.js)
 
 Aturan:
 
 - Konten teks landing diubah dari file ini.
 - Urutan section landing dikendalikan dari file ini.
 - Asset visual landing harus direferensikan dari file ini.
-- Jangan hardcode konten landing langsung di [public/index.html](/home/tayo/projects/web-anomaly-rush/public/index.html).
+- Jangan hardcode konten landing langsung di [public/index.html](../public/index.html).
 
 ## Renderer
 
 Renderer landing ada di:
 
-- [public/js/landing.js](/home/tayo/projects/web-anomaly-rush/public/js/landing.js)
+- [public/js/landing.js](../public/js/landing.js)
 
 Fungsi renderer:
 
@@ -63,8 +63,8 @@ Renderer tidak boleh menjadi tempat penyimpanan isi konten.
 
 Asset landing aktif saat ini:
 
-- [public/assets/landing1.png](/home/tayo/projects/web-anomaly-rush/public/assets/landing1.png)
-- [public/assets/landing2.png](/home/tayo/projects/web-anomaly-rush/public/assets/landing2.png)
+- [public/assets/landing1.png](../public/assets/landing1.png)
+- [public/assets/landing2.png](../public/assets/landing2.png)
 
 Aturan:
 

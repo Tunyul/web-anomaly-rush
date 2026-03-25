@@ -1,0 +1,34 @@
+# Docs Index
+
+This folder stores planning notes, architecture references, checkpoints, and delivery tracking for Web Anomaly Rush.
+
+## Recommended Reading Order
+
+1. [`global-topup-project-timeline-2026.md`](./global-topup-project-timeline-2026.md)  
+   Macro task blocks, scope windows, and target delivery sequence.
+2. [`global-topup-project-timeline-2026.csv`](./global-topup-project-timeline-2026.csv)  
+   Daily execution log used for sheet sync and detailed task evidence.
+3. [`t01-scope-freeze-auth-uid-decisions-2026-03-15.md`](./t01-scope-freeze-auth-uid-decisions-2026-03-15.md)  
+   T01 scope lock, auth direction, and UID verification decisions.
+4. [`t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md`](./t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md)  
+   Portal blueprint, lifecycle, boundary API, and blocker framing.
+5. [`t01-repo-status-checkpoint-2026-03-25.md`](./t01-repo-status-checkpoint-2026-03-25.md)  
+   Latest validation checkpoint, manual test evidence, and API verification notes.
+
+## Supporting Technical References
+
+- [`game-backend-stub-contract.md`](./game-backend-stub-contract.md)
+- [`web-hardening-stability-plan-2026-03-15.md`](./web-hardening-stability-plan-2026-03-15.md)
+- [`airwallex-global-topup.md`](./airwallex-global-topup.md)
+- [`mobile-game-web-topup-reference-analysis.md`](./mobile-game-web-topup-reference-analysis.md)
+- [`game-ui-screenshot-reference.md`](./game-ui-screenshot-reference.md)
+
+## Content And Landing References
+
+- [`landing-data-reference.md`](./landing-data-reference.md)
+- [`landing-data-backup-2026-03-14.md`](./landing-data-backup-2026-03-14.md)
+- [`the-ants-similar-portal-reference-2026-03-15.md`](./the-ants-similar-portal-reference-2026-03-15.md)
+
+## Asset Notes
+
+- Screenshot source folder: [`assets/game-screenshots`](./assets/game-screenshots)

@@ -7,7 +7,7 @@ Dokumen ini menutup dua task T01 yang tersisa:
 - `16 Mar 2026`: finalisasi sitemap portal serta dependency map antar modul inti
 - `25 Mar 2026`: tutup order lifecycle, status order, boundary API web ke game backend, dan blocker list awal
 
-Dokumen ini melanjutkan [docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md) dan menjadi source of truth untuk blueprint portal sebelum integrasi game backend real dibuka.
+Dokumen ini melanjutkan [docs/t01-scope-freeze-auth-uid-decisions-2026-03-15.md](./t01-scope-freeze-auth-uid-decisions-2026-03-15.md) dan menjadi source of truth untuk blueprint portal sebelum integrasi game backend real dibuka.
 
 Catatan tanggal:
 
@@ -37,30 +37,30 @@ Aturan navigasi yang dikunci:
 
 ### Portal publik
 
-- landing dan CTA publik bergantung pada [public/index.html](/home/tayo/projects/web-anomaly-rush/public/index.html), [public/js/landing.js](/home/tayo/projects/web-anomaly-rush/public/js/landing.js), [public/js/landing-data.js](/home/tayo/projects/web-anomaly-rush/public/js/landing-data.js), dan [public/js/portal-nav.js](/home/tayo/projects/web-anomaly-rush/public/js/portal-nav.js)
+- landing dan CTA publik bergantung pada [public/index.html](../public/index.html), [public/js/landing.js](../public/js/landing.js), [public/js/landing-data.js](../public/js/landing-data.js), dan [public/js/portal-nav.js](../public/js/portal-nav.js)
 - modul ini tidak menjadi source of truth untuk auth, order, atau grant
 
 ### Auth web
 
-- auth browser bergantung pada [public/login.html](/home/tayo/projects/web-anomaly-rush/public/login.html) dan [public/js/auth.js](/home/tayo/projects/web-anomaly-rush/public/js/auth.js)
-- auth backend bergantung pada [src/routes/authRoutes.js](/home/tayo/projects/web-anomaly-rush/src/routes/authRoutes.js), [src/controllers/authController.js](/home/tayo/projects/web-anomaly-rush/src/controllers/authController.js), [src/utils/auth.js](/home/tayo/projects/web-anomaly-rush/src/utils/auth.js), [src/models/User.js](/home/tayo/projects/web-anomaly-rush/src/models/User.js), [src/models/Wallet.js](/home/tayo/projects/web-anomaly-rush/src/models/Wallet.js), dan audit log
+- auth browser bergantung pada [public/login.html](../public/login.html) dan [public/js/auth.js](../public/js/auth.js)
+- auth backend bergantung pada [src/routes/authRoutes.js](../src/routes/authRoutes.js), [src/controllers/authController.js](../src/controllers/authController.js), [src/utils/auth.js](../src/utils/auth.js), [src/models/User.js](../src/models/User.js), [src/models/Wallet.js](../src/models/Wallet.js), dan audit log
 
 ### Link dan verify `game UID`
 
-- flow browser bergantung pada [public/js/game-uid.js](/home/tayo/projects/web-anomaly-rush/public/js/game-uid.js)
-- flow backend bergantung pada [src/routes/userRoutes.js](/home/tayo/projects/web-anomaly-rush/src/routes/userRoutes.js), [src/controllers/userController.js](/home/tayo/projects/web-anomaly-rush/src/controllers/userController.js), [src/services/gameUidService.js](/home/tayo/projects/web-anomaly-rush/src/services/gameUidService.js), dan [src/models/User.js](/home/tayo/projects/web-anomaly-rush/src/models/User.js)
+- flow browser bergantung pada [public/js/game-uid.js](../public/js/game-uid.js)
+- flow backend bergantung pada [src/routes/userRoutes.js](../src/routes/userRoutes.js), [src/controllers/userController.js](../src/controllers/userController.js), [src/services/gameUidService.js](../src/services/gameUidService.js), dan [src/models/User.js](../src/models/User.js)
 - top-up tidak boleh berjalan tanpa hasil verified dari modul ini
 
 ### Katalog produk
 
-- katalog saat ini bergantung pada [src/routes/productRoutes.js](/home/tayo/projects/web-anomaly-rush/src/routes/productRoutes.js), [src/controllers/productController.js](/home/tayo/projects/web-anomaly-rush/src/controllers/productController.js), dan [src/utils/products.js](/home/tayo/projects/web-anomaly-rush/src/utils/products.js)
+- katalog saat ini bergantung pada [src/routes/productRoutes.js](../src/routes/productRoutes.js), [src/controllers/productController.js](../src/controllers/productController.js), dan [src/utils/products.js](../src/utils/products.js)
 - harga, amount, dan metadata checkout web tetap membaca sumber ini sampai catalog service real dibuat
 
 ### Order, checkout, settlement, dan grant
 
-- create-order bergantung pada [src/controllers/topupController.js](/home/tayo/projects/web-anomaly-rush/src/controllers/topupController.js), [src/models/TopupTransaction.js](/home/tayo/projects/web-anomaly-rush/src/models/TopupTransaction.js), [src/services/airwallexService.js](/home/tayo/projects/web-anomaly-rush/src/services/airwallexService.js), dan user yang sudah verified
-- settlement bergantung pada webhook Airwallex, [src/services/topupSettlementService.js](/home/tayo/projects/web-anomaly-rush/src/services/topupSettlementService.js), [src/services/gameBackendService.js](/home/tayo/projects/web-anomaly-rush/src/services/gameBackendService.js), [src/models/GrantLedger.js](/home/tayo/projects/web-anomaly-rush/src/models/GrantLedger.js), dan audit log
-- dashboard/history hanya membaca hasil backend dari [public/js/dashboard.js](/home/tayo/projects/web-anomaly-rush/public/js/dashboard.js)
+- create-order bergantung pada [src/controllers/topupController.js](../src/controllers/topupController.js), [src/models/TopupTransaction.js](../src/models/TopupTransaction.js), [src/services/airwallexService.js](../src/services/airwallexService.js), dan user yang sudah verified
+- settlement bergantung pada webhook Airwallex, [src/services/topupSettlementService.js](../src/services/topupSettlementService.js), [src/services/gameBackendService.js](../src/services/gameBackendService.js), [src/models/GrantLedger.js](../src/models/GrantLedger.js), dan audit log
+- dashboard/history hanya membaca hasil backend dari [public/js/dashboard.js](../public/js/dashboard.js)
 
 ## Order Lifecycle Final
 
@@ -100,11 +100,11 @@ Catatan repo saat ini:
 
 Temuan implementasi yang sudah selaras dengan keputusan T01:
 
-- [src/models/TopupTransaction.js](/home/tayo/projects/web-anomaly-rush/src/models/TopupTransaction.js) sudah menyimpan `game_uid` dan status order final seperti `pending`, `paid`, `granting`, `success`, `failed`, `cancelled`, `expired`, dan `needs_manual_review`.
-- [src/controllers/topupController.js](/home/tayo/projects/web-anomaly-rush/src/controllers/topupController.js) sudah memblok create-order bila user belum punya `game UID` verified dan sudah menyimpan `game_uid` di transaksi saat order dibuat.
-- [src/services/topupSettlementService.js](/home/tayo/projects/web-anomaly-rush/src/services/topupSettlementService.js) sudah menjalankan urutan `paid -> granting -> success/needs_manual_review` dan menangani status terminal `failed`, `expired`, serta `cancelled`.
-- [src/services/gameBackendService.js](/home/tayo/projects/web-anomaly-rush/src/services/gameBackendService.js) sudah menjadi adapter server-side stub untuk submit grant ke target `game UID`, tetapi belum menjadi adapter production ke game backend nyata.
-- [test/api.test.js](/home/tayo/projects/web-anomaly-rush/test/api.test.js) sudah meng-cover flow order tanpa UID verified, sukses settlement, webhook duplicate, cancel flow, dan manual review.
+- [src/models/TopupTransaction.js](../src/models/TopupTransaction.js) sudah menyimpan `game_uid` dan status order final seperti `pending`, `paid`, `granting`, `success`, `failed`, `cancelled`, `expired`, dan `needs_manual_review`.
+- [src/controllers/topupController.js](../src/controllers/topupController.js) sudah memblok create-order bila user belum punya `game UID` verified dan sudah menyimpan `game_uid` di transaksi saat order dibuat.
+- [src/services/topupSettlementService.js](../src/services/topupSettlementService.js) sudah menjalankan urutan `paid -> granting -> success/needs_manual_review` dan menangani status terminal `failed`, `expired`, serta `cancelled`.
+- [src/services/gameBackendService.js](../src/services/gameBackendService.js) sudah menjadi adapter server-side stub untuk submit grant ke target `game UID`, tetapi belum menjadi adapter production ke game backend nyata.
+- [test/api.test.js](../test/api.test.js) sudah meng-cover flow order tanpa UID verified, sukses settlement, webhook duplicate, cancel flow, dan manual review.
 
 Hal yang masih sengaja dianggap transisi:
 

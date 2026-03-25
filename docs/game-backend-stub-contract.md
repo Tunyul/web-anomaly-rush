@@ -4,7 +4,7 @@ Dokumen ini menjadi source of truth sementara untuk foundation `web login + UID 
 
 Scope saat ini belum menghubungkan web ke game backend nyata. Sebagai gantinya, repo memakai stub contract internal yang akan diganti adapter real di task berikutnya.
 
-Dokumen ini diselaraskan dengan keputusan boundary API T01 pada `25 Mar 2026` di [docs/t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md).
+Dokumen ini diselaraskan dengan keputusan boundary API T01 pada `25 Mar 2026` di [docs/t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md](./t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md).
 
 ## Tujuan
 
