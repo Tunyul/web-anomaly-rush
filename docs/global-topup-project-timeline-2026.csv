@@ -1,8 +1,8 @@
 Tanggal,Tugas Utama,Detail Aktivitas,Jenis Pekerjaan,Status
 14 Mar 2026,Update Development,T01 Scope Freeze: Lock scope MVP web top-up dan batas Phase 1 yang benar-benar wajib.,Review/Plan,Completed
 15 Mar 2026,Manual Log,T01 Scope Freeze: Putuskan model login final dan metode verifikasi game UID.,Review/Plan,Completed
-16 Mar 2026,Manual Log,T01 Scope Freeze: Finalisasi sitemap portal serta dependency map antar modul inti.,Review/Plan,Pending
-25 Mar 2026,Manual Log,"T01 Scope Freeze: Tutup order lifecycle, status order, boundary API web ke game backend, dan blocker list awal.",Review/Plan,Pending
+16 Mar 2026,Manual Log,T01 Scope Freeze: Finalisasi sitemap portal serta dependency map antar modul inti.,Review/Plan,Completed
+25 Mar 2026,Manual Log,"T01 Scope Freeze: Tutup order lifecycle, status order, boundary API web ke game backend, dan blocker list awal.",Review/Plan,Completed
 26 Mar 2026,Update Development,T02 Compliance: Tetapkan market awal dan batas rollout Phase 1.,Admin/Setup,Pending
 27 Mar 2026,Manual Log,T02 Compliance: Review kebutuhan KYB/KYC Airwallex dan dokumen operasional minimum.,Admin/Setup,Pending
 28 Mar 2026,Manual Log,"T02 Compliance: Draft Terms, Privacy, dan Refund Policy untuk kebutuhan Phase 1.",Admin/Setup,Pending

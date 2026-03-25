@@ -133,13 +133,13 @@ Source of truth yang dikunci:
 - status pembayaran: Airwallex
 - status grant akhir: website backend setelah menerima hasil dari game backend
 
-## Dampak Ke Repo Saat Ini
+## Dampak Ke Repo Saat Keputusan Dibuat
 
-Temuan dari implementasi saat ini:
+Temuan pada saat keputusan ini dibuat:
 
 - model user saat ini belum menyimpan `game UID` atau status verifikasinya
 - top-up saat ini masih mengkredit wallet akun web yang sedang login
-- transaksi saat ini belum memakai status `paid`, `granting`, `cancelled`, atau `needs_manual_review`
+- transaksi saat itu belum memakai status `paid`, `granting`, `cancelled`, atau `needs_manual_review`
 - boundary API internal web ke game backend untuk verify UID dan grant belum terdokumentasi di kode
 
 ## Perubahan Yang Wajib Menyusul
@@ -173,8 +173,4 @@ Task `14 Mar 2026` dan `15 Mar 2026` dianggap selesai jika:
 
 ## Lanjutan Ke Task Berikutnya
 
-Task berikutnya `16 Mar 2026` tetap dibutuhkan untuk:
-
-- finalisasi sitemap portal
-- dependency map modul inti
-- boundary API web ke game backend yang lebih rinci
+Task lanjutan `16 Mar 2026` dan `25 Mar 2026` sudah ditutup di [docs/t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md](/home/tayo/projects/web-anomaly-rush/docs/t01-portal-blueprint-lifecycle-api-boundary-2026-03-15.md).

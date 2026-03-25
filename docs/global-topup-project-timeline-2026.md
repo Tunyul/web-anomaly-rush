@@ -79,7 +79,7 @@ Catatan:
 
 | Tanggal | Durasi | Tugas Utama | Ringkasan Aktivitas | Jenis Pekerjaan | Status |
 |---|---|---|---|---|---|
-| 14 Mar 2026 - 25 Mar 2026 | 4 hari aktif | T01 Scope freeze, auth/UID decision, dan blueprint portal | Kunci scope MVP, model login (`SSO` vs `web login + UID challenge`), lifecycle order, status order, sitemap, boundary API web ke game backend, dan daftar blocker awal. | Review/Plan | Pending |
+| 14 Mar 2026 - 25 Mar 2026 | 4 hari aktif | T01 Scope freeze, auth/UID decision, dan blueprint portal | Kunci scope MVP, model login (`SSO` vs `web login + UID challenge`), lifecycle order, status order, sitemap, boundary API web ke game backend, dan daftar blocker awal. | Review/Plan | Completed |
 | 26 Mar 2026 - 29 Mar 2026 | 4 hari aktif | T02 Compliance, policy, market scope, dan blocker list | Tetapkan market awal, syarat KYB/KYC Airwallex, draft legal/policy, risk boundary market, dan blocker operasional sebelum live. | Admin/Setup | Pending |
 | 30 Mar 2026 - 3 Apr 2026 | 4 hari aktif | T03 Catalog, pricing, currency, dan order status model | Finalisasi mapping SKU game ke SKU web, pricing matrix, currency rule, bonus dasar, dan model status order backend. | Review/Plan | Pending |
 | 4 Apr 2026 - 11 Apr 2026 | 7 hari aktif | T04 Auth web aman dan session hardening | Kerjakan login/register aman, session policy, rate limit, audit log login, route guard, dan hardening auth dasar. | Coding | Pending |
