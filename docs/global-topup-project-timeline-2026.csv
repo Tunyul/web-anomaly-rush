@@ -7,6 +7,9 @@ Tanggal,Tugas Utama,Detail Aktivitas,Jenis Pekerjaan,Status
 25 Mar 2026,Manual Log,"T01 Validation: Catat hasil test manual halaman publik serta verifikasi API untuk auth, UID linking, create-order, transaction history, negative case, dan manual review flow; sinkronkan hasilnya ke docs/t01-repo-status-checkpoint-2026-03-25.md.",Testing,Completed
 25 Mar 2026,Manual Log,"T01 Dev Flow: aktifkan live reload development untuk public pages, sinkronkan shared navbar landing/login/topup/dashboard, normalkan locale browser ke language-only, dan pastikan bootstrap schema SQLite lokal siap untuk test cepat.",Coding,Completed
 26 Mar 2026,Update Development,T02 Compliance: Tetapkan market awal dan batas rollout Phase 1.,Admin/Setup,Pending
+26 Mar 2026,Manual Log,"Repo Hardening Batch: rapikan auth, session, dan login UX dengan remember-me, visibility toggle password, safer auth errors, refresh cookie HttpOnly, dan logout server-side.",Coding,Completed
+26 Mar 2026,Manual Log,"Repo Hardening Batch: perbaiki active-state navbar landing, haluskan motion lintas halaman, rapikan dev flow localhost/domain lokal, dan reset SQLite lokal untuk registrasi manual yang bersih.",Coding,Completed
+26 Mar 2026,Manual Log,"Repo Maturity Batch: pasang Wave 1 guardrails, Wave 2 CI dan Lighthouse baseline dengan mode opt-in tanpa runner, sinkronkan changelog dan workflow docs, dan buat backup release 1.4.0-beta.8.",Admin/Setup,Completed
 27 Mar 2026,Manual Log,T02 Compliance: Review kebutuhan KYB/KYC Airwallex dan dokumen operasional minimum.,Admin/Setup,Pending
 28 Mar 2026,Manual Log,"T02 Compliance: Draft Terms, Privacy, dan Refund Policy untuk kebutuhan Phase 1.",Admin/Setup,Pending
 29 Mar 2026,Manual Log,T02 Compliance: Finalisasi risk boundary market dan daftar blocker legal atau operasional.,Admin/Setup,Pending

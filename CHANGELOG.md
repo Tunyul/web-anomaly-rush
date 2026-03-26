@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Synced the `26 Mar 2026` project timeline so planned compliance work is no longer confused with the hardening batch that actually happened in the repo.
+
+<details>
+<summary>Detail: Timeline Sync</summary>
+
+- Clarified that `T02 Compliance` remained `Pending` on `26 Mar 2026` even though the active repo work that day was a technical hardening batch.
+- Added explicit `Manual Log` entries to the daily timeline CSV for auth hardening, navigation or dev-flow cleanup, and repo-maturity work completed on `26 Mar 2026`.
+- Added a narrative sync note to the timeline markdown so readers can distinguish between the planned block and the work that actually landed in the repository.
+
+</details>
+
 ## [1.4.0-beta.8] - 2026-03-26
 
 - Hardened browser auth/session flow and cleaned up login UX/security feedback.
