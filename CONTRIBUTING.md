@@ -85,6 +85,37 @@ Documentation is part of delivery, not an afterthought.
 - Prefer one branch per task batch and one release commit per version bump.
 - If a change touches code, docs, and timeline together, keep them synchronized in the same batch when practical.
 
+## Commit, Push, and Changelog Workflow
+
+Use this repo workflow for normal delivery batches:
+
+1. Split the work into clear commit groups.
+2. Commit each group separately with a short Conventional Commit title.
+3. Update `CHANGELOG.md` before the final push when the batch changes visible behavior, workflow, delivery notes, or release evidence.
+4. Keep the top of `CHANGELOG.md` short, then use `<details>` / `<summary>` blocks for deeper task breakdowns when a batch covers multiple areas.
+5. For multi-file or non-trivial batches, add a short commit body with 2-5 bullets describing the concrete work.
+6. Use that commit body as the Git Rakhasa expandable detail payload; this is what drives the `...` toggle in the commit list.
+7. Before pushing, review both:
+   - `git status`
+   - `git log --oneline origin/develop..HEAD`
+8. Push only after the branch is in a coherent state:
+   - related commits grouped
+   - verification finished
+   - docs/changelog synchronized
+   - working tree clean
+
+Preferred batch shape:
+
+- `feat|fix|refactor|perf|test|docs|chore`: one focused outcome per commit
+- final docs update commit if the changelog/rules/checkpoints were refined after the code commits
+- add a compact body when the commit needs Git Rakhasa toggle details or when the title alone is not enough
+
+Preferred changelog shape for active work:
+
+- 1-3 short summary bullets under `Unreleased`
+- one `<details>` block per major area when the batch needs deeper explanation
+- keep internal process updates explicit when they change how future batches should be committed, pushed, or documented
+
 ## Definition Of Done
 
 Before pushing work to `develop`, aim to satisfy this checklist:
@@ -95,6 +126,7 @@ Before pushing work to `develop`, aim to satisfy this checklist:
 4. Changelog is updated if the change is user-facing or release-worthy.
 5. Timeline/docs are updated if the task affects planning, validation, or delivery tracking.
 6. Commit message is clear enough that someone can understand the batch from `git log --oneline`.
+7. Branch is ready to push as-is without extra local-only fixes or undocumented work.
 
 ## Code Style
 

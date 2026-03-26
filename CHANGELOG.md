@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Hardened browser auth/session flow and cleaned up login UX/security feedback.
 - Added local custom-domain helper docs and development defaults for smoother localhost variants.
 - Smoothed multi-page navigation and fixed the landing navbar active-state bug.
+- Standardized the repo workflow for split commits, push hygiene, and changelog detail toggles.
 
 <details>
 <summary>Detail: Auth, Session, and Login</summary>
@@ -46,6 +47,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reduced duplicate route-entry animation on browsers that already support view transitions, keeping the motion lighter and less jumpy on mobile and desktop.
 - Added font `preconnect` hints on the main portal pages so first paint is more stable during route changes.
 - Added browser smoke coverage for the landing feature/update active-state regression and stabilized retry handling for parallel SQLite-backed test user creation.
+
+</details>
+
+<details>
+<summary>Detail: Delivery Workflow</summary>
+
+- Documented explicit commit, push, and changelog rules in `CONTRIBUTING.md` so future batches follow the same split-commit and clean-push workflow.
+- Updated the root workflow summary in `README.md` to require reviewing `git status` plus `git log --oneline origin/develop..HEAD` before pushing.
+- Standardized non-trivial commit messages to include a short body so Git Rakhasa can render expandable `...` details directly in the commit list.
+- Standardized the preferred changelog format for active work: short `Unreleased` bullets at the top and `<details>` toggles for grouped task breakdowns.
 
 </details>
 

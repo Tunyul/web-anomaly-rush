@@ -138,8 +138,11 @@ web-anomaly-rush/
 - Use `develop` as the main integration branch
 - Keep commits focused and readable with Conventional Commits
 - Update release markers and `CHANGELOG.md` for release-worthy batches
+- Prefer short `Unreleased` summary bullets plus `<details>` toggles when a batch spans multiple change areas
+- Use a short commit body for non-trivial batches so Git Rakhasa can show expandable `...` details in the commit list
 - Keep docs, checkpoint notes, and timeline evidence synchronized with the code
 - Run `npm test` as the minimum backend verification before pushing meaningful changes
+- Review `git status` and `git log --oneline origin/develop..HEAD` before every push
 - Avoid committing runtime-generated noise such as local log files
 
 Detailed workflow guidance lives in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
