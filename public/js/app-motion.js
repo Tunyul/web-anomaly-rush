@@ -3,7 +3,11 @@
         lenis: null,
         resizeFrame: null,
         prefetchedDocuments: new Set(),
-        navigationResetTimer: null
+        navigationResetTimer: null,
+        progressBarTimer: null,
+        progressBarAdvanceTimer: null,
+        progressBarHideTimer: null,
+        progressBarElement: null
     };
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -36,6 +40,77 @@
         }
 
         return !connection.saveData && connection.effectiveType !== 'slow-2g';
+    };
+
+    const ensureProgressBar = () => {
+        if (motionState.progressBarElement) {
+            return motionState.progressBarElement;
+        }
+
+        const progressBar = document.createElement('div');
+        progressBar.className = 'route-progress';
+        progressBar.setAttribute('aria-hidden', 'true');
+        progressBar.innerHTML = '<span class="route-progress-bar"></span>';
+        document.body.appendChild(progressBar);
+        motionState.progressBarElement = progressBar;
+
+        return progressBar;
+    };
+
+    const clearProgressBarTimers = () => {
+        [
+            'progressBarTimer',
+            'progressBarAdvanceTimer',
+            'progressBarHideTimer'
+        ].forEach((timerKey) => {
+            if (motionState[timerKey]) {
+                window.clearTimeout(motionState[timerKey]);
+                motionState[timerKey] = null;
+            }
+        });
+    };
+
+    const resetProgressBar = () => {
+        clearProgressBarTimers();
+
+        if (!motionState.progressBarElement) {
+            return;
+        }
+
+        motionState.progressBarElement.classList.remove('is-visible', 'is-finishing');
+        motionState.progressBarElement.style.setProperty('--route-progress-width', '0%');
+    };
+
+    const beginProgressBar = () => {
+        clearProgressBarTimers();
+
+        motionState.progressBarTimer = window.setTimeout(() => {
+            const progressBar = ensureProgressBar();
+            progressBar.classList.add('is-visible');
+            progressBar.classList.remove('is-finishing');
+            progressBar.style.setProperty('--route-progress-width', '18%');
+
+            motionState.progressBarAdvanceTimer = window.setTimeout(() => {
+                progressBar.style.setProperty('--route-progress-width', '62%');
+
+                motionState.progressBarHideTimer = window.setTimeout(() => {
+                    progressBar.style.setProperty('--route-progress-width', '82%');
+                }, 520);
+            }, 70);
+        }, 170);
+    };
+
+    const finishProgressBar = () => {
+        clearProgressBarTimers();
+
+        if (!motionState.progressBarElement || !motionState.progressBarElement.classList.contains('is-visible')) {
+            resetProgressBar();
+            return;
+        }
+
+        motionState.progressBarElement.classList.add('is-finishing');
+        motionState.progressBarElement.style.setProperty('--route-progress-width', '100%');
+        motionState.progressBarHideTimer = window.setTimeout(resetProgressBar, 220);
     };
 
     const destroyLenis = () => {
@@ -161,6 +236,8 @@
             window.clearTimeout(motionState.navigationResetTimer);
             motionState.navigationResetTimer = null;
         }
+
+        finishProgressBar();
     };
 
     const markPendingNavigation = (anchor) => {
@@ -169,6 +246,7 @@
         anchor.classList.add('is-pending-route');
         anchor.setAttribute('aria-busy', 'true');
         motionState.navigationResetTimer = window.setTimeout(clearNavigationState, 1800);
+        beginProgressBar();
     };
 
     const primeCriticalRoutes = () => {
@@ -222,7 +300,7 @@
         });
 
         window.addEventListener('pageshow', clearNavigationState);
-        window.addEventListener('pagehide', clearNavigationState);
+        window.addEventListener('pagehide', resetProgressBar);
     };
 
     reducedMotionQuery.addEventListener('change', initLenis);

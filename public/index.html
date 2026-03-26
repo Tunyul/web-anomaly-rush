@@ -7,6 +7,8 @@
     <link rel="icon" type="image/x-icon" href="assets/logo.svg">
     <meta name="description" content="Anomaly Rush official portal. Explore the world, track live updates, and top up your wallet securely.">
     <meta name="theme-color" content="#ffca28">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
@@ -31,7 +33,7 @@
             </a>
 
             <div class="nav-links" id="landingPrimaryNav">
-                <a href="#heroSection" class="active" data-i18n="nav.home">Home</a>
+                <a href="#heroSection" data-i18n="nav.home">Home</a>
                 <a href="#featureSection" data-i18n="nav.features">Fitur</a>
                 <a href="#updateSection" data-i18n="nav.updates">Update</a>
                 <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
@@ -59,6 +61,18 @@
             </button>
         </div>
     </nav>
+
+    <script>
+        (() => {
+            const activeHash = window.location.hash === '#updateSection'
+                ? '#updateSection'
+                : (window.location.hash === '#featureSection' ? '#featureSection' : '#heroSection');
+
+            document.querySelectorAll('.nav-links > a[href^="#"]').forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === activeHash);
+            });
+        })();
+    </script>
 
     <main class="landing-main">
         <section id="heroSection" class="landing-section landing-hero-shell"></section>

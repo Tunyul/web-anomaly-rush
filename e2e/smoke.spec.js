@@ -89,15 +89,18 @@ test.describe('public smoke flows', () => {
     await page.goto('/login');
     await page.locator('.nav-links > a[href="/#updateSection"]').click();
 
+    const homeLink = page.locator('.nav-links > a[href="#heroSection"]');
     const updateLink = page.locator('.nav-links > a[href="#updateSection"]');
     const featureLink = page.locator('.nav-links > a[href="#featureSection"]');
 
     await expect(page).toHaveURL(/\/#updateSection$/);
+    await expect(homeLink).not.toHaveClass(/active/);
     await expect(updateLink).toHaveClass(/active/);
     await expect(featureLink).not.toHaveClass(/active/);
 
     await featureLink.click();
     await expect(page).toHaveURL(/\/#featureSection$/);
+    await expect(homeLink).not.toHaveClass(/active/);
     await expect(featureLink).toHaveClass(/active/);
     await expect(updateLink).not.toHaveClass(/active/);
   });

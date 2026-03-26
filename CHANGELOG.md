@@ -41,6 +41,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added lightweight cross-page motion enhancements in the shared frontend layer, including native view-transition support, internal-route prefetching, and pending-link feedback.
 - Tightened the shared page-entry motion so route changes feel cleaner across landing, login, dashboard, and top-up.
 - Corrected the landing navbar active state so `Update` no longer highlights `Fitur` after cross-page hash navigation.
+- Corrected the landing navbar intent state so cross-page jumps from login/top-up to `/#featureSection` or `/#updateSection` no longer flash `Home` as the active item first.
+- Added a delayed top progress bar for slower route changes, keeping fast navigations clean while still giving feedback when a page transition takes longer.
+- Reduced duplicate route-entry animation on browsers that already support view transitions, keeping the motion lighter and less jumpy on mobile and desktop.
+- Added font `preconnect` hints on the main portal pages so first paint is more stable during route changes.
 - Added browser smoke coverage for the landing feature/update active-state regression and stabilized retry handling for parallel SQLite-backed test user creation.
 
 </details>

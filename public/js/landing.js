@@ -3,7 +3,9 @@ const landingState = {
     heroTimer: null,
     observer: null,
     navFrame: null,
-    heroLayoutFrame: null
+    heroLayoutFrame: null,
+    navIntentHash: '',
+    navIntentUntil: 0
 };
 
 const HERO_HASH = '#heroSection';
@@ -451,6 +453,43 @@ const setActiveNavLink = (activeHash) => {
     });
 };
 
+const resolveLandingHash = (hash = window.location.hash) => {
+    if (hash === UPDATE_HASH) {
+        return UPDATE_HASH;
+    }
+
+    if (hash === FEATURE_HASH) {
+        return FEATURE_HASH;
+    }
+
+    return HERO_HASH;
+};
+
+const setNavIntent = (hash, durationMs = 1100) => {
+    landingState.navIntentHash = resolveLandingHash(hash);
+    landingState.navIntentUntil = durationMs > 0
+        ? window.performance.now() + durationMs
+        : 0;
+};
+
+const clearNavIntent = () => {
+    landingState.navIntentHash = '';
+    landingState.navIntentUntil = 0;
+};
+
+const getActiveNavIntent = () => {
+    if (!landingState.navIntentHash || landingState.navIntentUntil <= 0) {
+        return '';
+    }
+
+    if (window.performance.now() >= landingState.navIntentUntil) {
+        clearNavIntent();
+        return '';
+    }
+
+    return landingState.navIntentHash;
+};
+
 const getPreferredLandingHash = () => {
     if (window.location.hash === UPDATE_HASH) {
         return UPDATE_HASH;
@@ -476,6 +515,10 @@ const scrollToSection = (hash, pushHistory = true) => {
         ? 0
         : Math.max(window.scrollY + target.getBoundingClientRect().top - navOffset, 0);
     const lenis = window.__appLenis;
+    const nextHash = resolveLandingHash(hash);
+
+    setNavIntent(nextHash);
+    setActiveNavLink(nextHash);
 
     if (lenis && !prefersReducedMotion()) {
         if (hash === '#heroSection') {
@@ -494,10 +537,8 @@ const scrollToSection = (hash, pushHistory = true) => {
     }
 
     if (pushHistory) {
-        window.history.pushState({}, '', hash);
+        window.history.pushState({}, '', nextHash);
     }
-
-    setActiveNavLink(hash);
 };
 
 const syncAuthLink = () => {
@@ -555,6 +596,12 @@ const bindNavigation = () => {
 
             floatingRail.classList.toggle('is-active', shouldShowRail);
             floatingRail.classList.toggle('is-compact', window.scrollY > compactThreshold);
+        }
+
+        const navIntentHash = getActiveNavIntent();
+        if (navIntentHash) {
+            setActiveNavLink(navIntentHash);
+            return;
         }
 
         const hubReached = hubSection
@@ -658,6 +705,13 @@ const renderLanding = () => {
 
 document.addEventListener('DOMContentLoaded', () => {
     renderLanding();
+    const initialHash = resolveLandingHash(window.location.hash);
+    setActiveNavLink(initialHash);
+
+    if (window.location.hash) {
+        setNavIntent(initialHash);
+    }
+
     bindNavigation();
     window.addEventListener('auth:changed', syncAuthLink);
     window.addEventListener('resize', scheduleHeroLayoutStabilization, { passive: true });

@@ -56,6 +56,35 @@ body.is-route-changing {
     cursor: progress;
 }
 
+.route-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.16s ease;
+}
+
+.route-progress-bar {
+    display: block;
+    width: var(--route-progress-width, 0%);
+    height: 100%;
+    background: linear-gradient(90deg, #ffe47e 0%, #4ed1fa 55%, #96f13e 100%);
+    box-shadow: 0 0 16px rgba(78, 209, 250, 0.34);
+    transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+}
+
+.route-progress.is-visible {
+    opacity: 1;
+}
+
+.route-progress.is-finishing .route-progress-bar {
+    opacity: 0.9;
+}
+
 body::before,
 body::after {
     content: '';
@@ -118,11 +147,15 @@ p, span, small, label, input, button {
     ::view-transition-new(root) {
         animation-name: page-fade-in;
     }
+}
 
-    .page-shell,
-    .auth-container,
-    .landing-main {
-        animation: content-settle-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@supports not (view-transition-name: page-content) {
+    @media (prefers-reduced-motion: no-preference) {
+        .page-shell,
+        .auth-container,
+        .landing-main {
+            animation: content-settle-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
     }
 }
 
@@ -157,7 +190,7 @@ p, span, small, label, input, button {
 @keyframes content-settle-in {
     from {
         opacity: 0;
-        transform: translate3d(0, 18px, 0) scale(0.992);
+        transform: translate3d(0, 12px, 0) scale(0.994);
         filter: saturate(0.97);
     }
 
