@@ -1,13 +1,42 @@
 (() => {
     const motionState = {
         lenis: null,
-        resizeFrame: null
+        resizeFrame: null,
+        prefetchedDocuments: new Set(),
+        navigationResetTimer: null
     };
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const supportsDocumentPrefetch = (() => {
+        const link = document.createElement('link');
+        return typeof link.relList?.supports === 'function' && link.relList.supports('prefetch');
+    })();
+
+    const scheduleIdleTask = (callback, timeout = 1400) => {
+        if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(callback, { timeout });
+            return;
+        }
+
+        window.setTimeout(callback, Math.min(timeout, 900));
+    };
 
     const canUseLenis = () =>
         typeof window.Lenis === 'function' && !reducedMotionQuery.matches;
+
+    const canPrefetchDocuments = () => {
+        const connection = navigator.connection;
+
+        if (!supportsDocumentPrefetch) {
+            return false;
+        }
+
+        if (!connection) {
+            return true;
+        }
+
+        return !connection.saveData && connection.effectiveType !== 'slow-2g';
+    };
 
     const destroyLenis = () => {
         if (motionState.lenis) {
@@ -52,6 +81,150 @@
         });
     };
 
+    const supportsSmoothPageMotion = () =>
+        !reducedMotionQuery.matches && typeof document.startViewTransition === 'function';
+
+    const isModifiedNavigationEvent = (event) =>
+        event.defaultPrevented
+        || event.button !== 0
+        || event.metaKey
+        || event.ctrlKey
+        || event.shiftKey
+        || event.altKey;
+
+    const resolveInternalUrl = (anchor) => {
+        if (!(anchor instanceof HTMLAnchorElement)) {
+            return null;
+        }
+
+        const rawHref = anchor.getAttribute('href');
+        if (!rawHref || rawHref === '#' || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+            return null;
+        }
+
+        if (anchor.hasAttribute('download') || (anchor.target && anchor.target !== '_self')) {
+            return null;
+        }
+
+        let url;
+        try {
+            url = new URL(anchor.href, window.location.href);
+        } catch (_error) { // eslint-disable-line no-unused-vars
+            return null;
+        }
+
+        if (url.origin !== window.location.origin || url.pathname.startsWith('/api/')) {
+            return null;
+        }
+
+        return url;
+    };
+
+    const isCrossDocumentNavigation = (url) =>
+        Boolean(url) && (url.pathname !== window.location.pathname || url.search !== window.location.search);
+
+    const getPrefetchKey = (url) => `${url.pathname}${url.search}`;
+
+    const prefetchDocument = (anchor) => {
+        if (!canPrefetchDocuments()) {
+            return;
+        }
+
+        const url = resolveInternalUrl(anchor);
+
+        if (!isCrossDocumentNavigation(url)) {
+            return;
+        }
+
+        const key = getPrefetchKey(url);
+        if (motionState.prefetchedDocuments.has(key)) {
+            return;
+        }
+
+        const preload = document.createElement('link');
+        preload.rel = 'prefetch';
+        preload.as = 'document';
+        preload.href = key;
+        document.head.appendChild(preload);
+
+        motionState.prefetchedDocuments.add(key);
+    };
+
+    const clearNavigationState = () => {
+        document.body.classList.remove('is-route-changing');
+        document.querySelectorAll('.is-pending-route').forEach((element) => {
+            element.classList.remove('is-pending-route');
+            element.removeAttribute('aria-busy');
+        });
+
+        if (motionState.navigationResetTimer) {
+            window.clearTimeout(motionState.navigationResetTimer);
+            motionState.navigationResetTimer = null;
+        }
+    };
+
+    const markPendingNavigation = (anchor) => {
+        clearNavigationState();
+        document.body.classList.add('is-route-changing');
+        anchor.classList.add('is-pending-route');
+        anchor.setAttribute('aria-busy', 'true');
+        motionState.navigationResetTimer = window.setTimeout(clearNavigationState, 1800);
+    };
+
+    const primeCriticalRoutes = () => {
+        const selector = [
+            '.landing-brand[href]',
+            '.nav-links > a[href]',
+            '.hero-panel-link[href]',
+            '.cta-actions a[href]',
+            '.header-back[href]',
+            '[data-hero-cta][href]',
+            '.footer-links a[href]'
+        ].join(', ');
+
+        document.querySelectorAll(selector).forEach((anchor) => {
+            prefetchDocument(anchor);
+        });
+    };
+
+    const bindRoutePrefetch = () => {
+        const warmLink = (event) => {
+            const anchor = event.target.closest('a[href]');
+
+            if (anchor) {
+                prefetchDocument(anchor);
+            }
+        };
+
+        document.addEventListener('pointerenter', warmLink, true);
+        document.addEventListener('focusin', warmLink, true);
+        document.addEventListener('touchstart', warmLink, { passive: true, capture: true });
+        scheduleIdleTask(primeCriticalRoutes);
+    };
+
+    const bindRouteTransitions = () => {
+        document.addEventListener('click', (event) => {
+            const anchor = event.target.closest('a[href]');
+            const url = resolveInternalUrl(anchor);
+
+            if (!anchor || !isCrossDocumentNavigation(url) || isModifiedNavigationEvent(event)) {
+                return;
+            }
+
+            prefetchDocument(anchor);
+            markPendingNavigation(anchor);
+
+            if (!supportsSmoothPageMotion()) {
+                return;
+            }
+
+            document.documentElement.style.setProperty('--page-transition-direction', url.pathname === '/' ? '-10px' : '10px');
+        });
+
+        window.addEventListener('pageshow', clearNavigationState);
+        window.addEventListener('pagehide', clearNavigationState);
+    };
+
     reducedMotionQuery.addEventListener('change', initLenis);
     window.addEventListener('resize', requestLenisResize, { passive: true });
     document.addEventListener('visibilitychange', () => {
@@ -68,4 +241,6 @@
     });
 
     initLenis();
+    bindRoutePrefetch();
+    bindRouteTransitions();
 })();

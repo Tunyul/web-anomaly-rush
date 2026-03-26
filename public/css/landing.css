@@ -64,6 +64,7 @@
 
 .landing-main {
     padding-top: 0;
+    view-transition-name: page-content;
 }
 
 .landing-section {

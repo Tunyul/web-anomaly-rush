@@ -6,6 +6,10 @@ const landingState = {
     heroLayoutFrame: null
 };
 
+const HERO_HASH = '#heroSection';
+const FEATURE_HASH = '#featureSection';
+const UPDATE_HASH = '#updateSection';
+
 const prefersReducedMotion = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -447,6 +451,18 @@ const setActiveNavLink = (activeHash) => {
     });
 };
 
+const getPreferredLandingHash = () => {
+    if (window.location.hash === UPDATE_HASH) {
+        return UPDATE_HASH;
+    }
+
+    if (window.location.hash === FEATURE_HASH) {
+        return FEATURE_HASH;
+    }
+
+    return FEATURE_HASH;
+};
+
 const scrollToSection = (hash, pushHistory = true) => {
     const target = document.querySelector(hash);
     const navbar = document.querySelector('.landing-nav');
@@ -486,7 +502,7 @@ const scrollToSection = (hash, pushHistory = true) => {
 
 const syncAuthLink = () => {
     const authLink = document.querySelector('.nav-auth-link');
-    const user = JSON.parse(localStorage.getItem('user') || 'null');
+    const user = window.authSession.getUser();
 
     if (!authLink) {
         return;
@@ -523,6 +539,7 @@ const bindNavigation = () => {
 
     const updateNavState = () => {
         const heroSection = document.getElementById('heroSection');
+        const hubSection = document.getElementById('hubSection');
         const ctaSection = document.getElementById('ctaSection');
         const floatingRail = document.getElementById('landingFloatRail');
         const compactThreshold = heroSection
@@ -540,17 +557,21 @@ const bindNavigation = () => {
             floatingRail.classList.toggle('is-compact', window.scrollY > compactThreshold);
         }
 
-        const currentSection = navAnchors.find((link) => {
-            const target = document.querySelector(link.getAttribute('href'));
-            if (!target) {
-                return false;
-            }
+        const hubReached = hubSection
+            ? hubSection.getBoundingClientRect().top <= 180
+            : false;
+        const ctaPassed = ctaSection
+            ? ctaSection.getBoundingClientRect().top <= 180
+            : false;
 
-            const top = target.getBoundingClientRect().top;
-            return top <= 180 && top > -target.clientHeight + 180;
-        });
+        if (!hubReached) {
+            setActiveNavLink(HERO_HASH);
+            return;
+        }
 
-        setActiveNavLink(currentSection ? currentSection.getAttribute('href') : '#heroSection');
+        if (ctaPassed || hubReached) {
+            setActiveNavLink(getPreferredLandingHash());
+        }
     };
 
     document.addEventListener('click', (event) => {
@@ -580,6 +601,10 @@ const bindNavigation = () => {
     };
 
     window.addEventListener('scroll', requestNavRefresh, { passive: true });
+    window.addEventListener('popstate', () => {
+        const nextHash = window.location.hash || HERO_HASH;
+        scrollToSection(nextHash, false);
+    });
     updateNavState();
 
     if (mobileButton && navLinks) {
@@ -625,7 +650,7 @@ const renderLanding = () => {
     renderHubSection();
     renderCtaSection();
     renderFooter();
-    syncAuthLink();
+    window.authSession.restoreSession().finally(syncAuthLink);
     observeRevealItems();
     startHeroAutoplay();
     scheduleHeroLayoutStabilization();
@@ -634,6 +659,7 @@ const renderLanding = () => {
 document.addEventListener('DOMContentLoaded', () => {
     renderLanding();
     bindNavigation();
+    window.addEventListener('auth:changed', syncAuthLink);
     window.addEventListener('resize', scheduleHeroLayoutStabilization, { passive: true });
 
     if (document.fonts?.ready) {

@@ -2,20 +2,31 @@ const { test, expect } = require('@playwright/test');
 const crypto = require('node:crypto');
 
 async function createTestUser(request) {
-  const nonce = crypto.randomUUID().replace(/-/g, '');
-  const user = {
-    email: `e2e_${nonce}@example.com`,
-    username: `e2e_${nonce}`,
-    password: 'Tayo123',
-  };
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const nonce = crypto.randomUUID().replace(/-/g, '');
+    const user = {
+      email: `e2e_${nonce}@example.com`,
+      username: `e2e_${nonce}`,
+      password: 'Tayo123',
+    };
 
-  const response = await request.post('/api/v1/auth/register', {
-    data: user,
-  });
+    const response = await request.post('/api/v1/auth/register', {
+      data: user,
+    });
 
-  expect(response.ok()).toBeTruthy();
+    if (response.ok()) {
+      return user;
+    }
 
-  return user;
+    if (attempt === 2) {
+      const failureBody = await response.text();
+      throw new Error(`createTestUser failed with ${response.status()}: ${failureBody}`);
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 160 * (attempt + 1)));
+  }
+
+  throw new Error('createTestUser failed unexpectedly');
 }
 
 test.describe('public smoke flows', () => {
@@ -45,7 +56,7 @@ test.describe('public smoke flows', () => {
   test('dashboard keeps auth gate and redirects to login', async ({ page }) => {
     await page.goto('/dashboard');
 
-    await expect(page).toHaveURL(/\/login\?redirect=\/dashboard/);
+    await expect(page).toHaveURL(/\/login\?redirect=(?:\/dashboard|%2Fdashboard)/);
     await expect(page.locator('#loginForm')).toBeVisible();
   });
 
@@ -72,6 +83,23 @@ test.describe('public smoke flows', () => {
     await page.goto('/login');
     await page.locator('.nav-links > a[href="/#heroSection"]').click();
     await expect(page).toHaveURL(/\/#heroSection$/);
+  });
+
+  test('feature and update nav links keep the correct active state after cross-page navigation', async ({ page }) => {
+    await page.goto('/login');
+    await page.locator('.nav-links > a[href="/#updateSection"]').click();
+
+    const updateLink = page.locator('.nav-links > a[href="#updateSection"]');
+    const featureLink = page.locator('.nav-links > a[href="#featureSection"]');
+
+    await expect(page).toHaveURL(/\/#updateSection$/);
+    await expect(updateLink).toHaveClass(/active/);
+    await expect(featureLink).not.toHaveClass(/active/);
+
+    await featureLink.click();
+    await expect(page).toHaveURL(/\/#featureSection$/);
+    await expect(featureLink).toHaveClass(/active/);
+    await expect(updateLink).not.toHaveClass(/active/);
   });
 
   test('shared portal navbar keeps feature link on dashboard after login', async ({ page, request }) => {
@@ -121,7 +149,7 @@ test.describe('auth browser flows', () => {
     await expect(page).toHaveURL(/\/dashboard$/);
     await page.locator('#logoutButton').click();
 
-    await expect(page).toHaveURL(/\/login\?redirect=\/dashboard/);
+    await expect(page).toHaveURL(/\/login\?redirect=(?:\/dashboard|%2Fdashboard)/);
     await expect(page.locator('#loginForm')).toBeVisible();
 
     const authState = await page.evaluate(() => ({

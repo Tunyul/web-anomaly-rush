@@ -22,6 +22,11 @@
     --radius-pill: 999px;
     --radius-card: 28px;
     --radius-small: 18px;
+    --page-transition-direction: 10px;
+}
+
+@view-transition {
+    navigation: auto;
 }
 
 * {
@@ -45,6 +50,10 @@ body {
         radial-gradient(circle at 18% 92%, rgba(95, 184, 85, 0.4), transparent 26%),
         radial-gradient(circle at 82% 94%, rgba(67, 139, 48, 0.3), transparent 24%),
         linear-gradient(180deg, #86eaff 0%, #7ed8fb 28%, #91df7c 64%, #61b04d 82%, #3c742d 100%);
+}
+
+body.is-route-changing {
+    cursor: progress;
 }
 
 body::before,
@@ -74,6 +83,12 @@ a {
     color: inherit;
 }
 
+a.is-pending-route,
+.btn.is-pending-route {
+    filter: brightness(1.04);
+    transform: translateY(-1px) scale(0.99);
+}
+
 h1, h2, h3, h4, h5, h6 {
     font-family: 'Fredoka', sans-serif;
     font-weight: 700;
@@ -87,6 +102,70 @@ p, span, small, label, input, button {
 .container {
     width: min(1180px, calc(100% - 32px));
     margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 220ms;
+        animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    ::view-transition-old(root) {
+        animation-name: page-fade-out;
+    }
+
+    ::view-transition-new(root) {
+        animation-name: page-fade-in;
+    }
+
+    .page-shell,
+    .auth-container,
+    .landing-main {
+        animation: content-settle-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@keyframes page-fade-out {
+    from {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: saturate(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translate3d(calc(var(--page-transition-direction) * -1), 0, 0) scale(0.985);
+        filter: saturate(0.94);
+    }
+}
+
+@keyframes page-fade-in {
+    from {
+        opacity: 0;
+        transform: translate3d(var(--page-transition-direction), 0, 0) scale(0.992);
+        filter: saturate(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: saturate(1);
+    }
+}
+
+@keyframes content-settle-in {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.992);
+        filter: saturate(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+        filter: saturate(1);
+    }
 }
 
 .hidden {
@@ -322,6 +401,7 @@ input:focus {
     position: relative;
     z-index: 1;
     padding: 28px 0 56px;
+    view-transition-name: page-content;
 }
 
 .page-header {
@@ -476,6 +556,7 @@ input:focus {
     align-items: center;
     justify-content: center;
     padding: 24px 0 40px;
+    view-transition-name: page-content;
 }
 
 .auth-box {
