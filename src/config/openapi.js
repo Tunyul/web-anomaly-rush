@@ -20,6 +20,7 @@ const options = {
     ],
     tags: [
       { name: 'Health', description: 'Service health check' },
+      { name: 'Public', description: 'Public launch-scope and site support metadata' },
       { name: 'Auth', description: 'Authentication endpoints' },
       { name: 'Users', description: 'User profile, wallet, Game UID, and transactions' },
       { name: 'Topup', description: 'Top-up order, webhook, and development simulator' },
@@ -247,6 +248,73 @@ const options = {
             provider: { type: 'string', example: 'airwallex' },
             game_uid: { type: 'string', example: 'AR123456' },
             mock_mode: { type: 'boolean', example: true },
+          },
+        },
+        LaunchScope: {
+          type: 'object',
+          properties: {
+            status: {
+              type: 'string',
+              example: 'owner_review_pending',
+            },
+            ownerDecisionPending: {
+              type: 'boolean',
+              example: true,
+            },
+            primaryMarket: {
+              type: 'string',
+              example: '',
+            },
+            activeMarkets: {
+              type: 'array',
+              items: { type: 'string' },
+            },
+            currencies: {
+              type: 'array',
+              items: { type: 'string' },
+            },
+            paymentMethods: {
+              type: 'array',
+              items: { type: 'string' },
+            },
+            games: {
+              type: 'array',
+              items: { type: 'string' },
+            },
+            guestCheckoutEnabled: {
+              type: 'boolean',
+              example: false,
+            },
+            uidVerificationRequired: {
+              type: 'boolean',
+              example: true,
+            },
+            legalStatus: {
+              type: 'string',
+              example: 'draft_pending_owner_review',
+            },
+            supportEmail: {
+              type: 'string',
+              example: '',
+            },
+            supportChannel: {
+              type: 'string',
+              example: '',
+            },
+            supportHours: {
+              type: 'string',
+              example: '',
+            },
+          },
+        },
+        LaunchScopeResponse: {
+          type: 'object',
+          properties: {
+            status: { type: 'string', example: 'ok' },
+            generatedAt: { type: 'string', format: 'date-time' },
+            launchScope: {
+              $ref: '#/components/schemas/LaunchScope',
+            },
           },
         },
         SimulateSuccessRequest: {

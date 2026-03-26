@@ -415,46 +415,10 @@ const renderCtaSection = () => {
 
 const renderFooter = () => {
   const footer = document.getElementById('landingFooter');
-  const footerData = window.landingData.footer;
 
-  footer.innerHTML = `
-        <div class="container footer-shell">
-            <section class="footer-social">
-                <span class="footer-section-label">${localize(footerData.socialLabel)}</span>
-                <div class="footer-social-links">
-                    ${footerData.socialLinks
-                      .map(
-                        (link) => `
-                        <a href="${link.href}" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
-                            <i class="${link.icon}"></i>
-                            <span>${localize(link.label)}</span>
-                        </a>
-                    `,
-                      )
-                      .join('')}
-                </div>
-            </section>
-            <div class="footer-brand">
-                <img src="assets/logo.svg" alt="Anomaly Rush">
-                <div>
-                    <strong>ANOMALY RUSH</strong>
-                    <p>${localize(footerData.tagline)}</p>
-                </div>
-            </div>
-            <section class="footer-link-cluster">
-                <span class="footer-section-label">${localize(footerData.quickLabel)}</span>
-                <div class="footer-links">
-                    ${footerData.quickLinks
-                      .map(
-                        (link) => `
-                        <a href="${link.href}">${localize(link.label)}</a>
-                    `,
-                      )
-                      .join('')}
-                </div>
-            </section>
-        </div>
-    `;
+  if (typeof window.renderSharedFooter === 'function') {
+    window.renderSharedFooter(footer);
+  }
 };
 
 const observeRevealItems = () => {

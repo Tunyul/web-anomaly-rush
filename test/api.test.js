@@ -330,6 +330,26 @@ test('readiness endpoint reports config, dependency, and migration status', asyn
   assert.equal(readinessResult.body.checks.rateLimitStore.mode, 'memory');
 });
 
+test('launch scope endpoint exposes owner-pending placeholders and static info pages respond', async () => {
+  const scopeResult = await request('/api/v1/public/launch-scope');
+
+  assert.equal(scopeResult.response.status, 200);
+  assert.equal(scopeResult.body.status, 'ok');
+  assert.equal(scopeResult.body.launchScope.ownerDecisionPending, true);
+  assert.equal(scopeResult.body.launchScope.primaryMarket, '');
+  assert.deepEqual(scopeResult.body.launchScope.currencies, ['IDR']);
+  assert.equal(scopeResult.body.launchScope.uidVerificationRequired, true);
+  assert.equal(scopeResult.body.launchScope.guestCheckoutEnabled, false);
+
+  for (const pathname of ['/terms', '/privacy', '/refund', '/help', '/support']) {
+    const response = await fetch(`${baseUrl}${pathname}`);
+    const body = await response.text();
+
+    assert.equal(response.status, 200);
+    assert.match(body, /Pending owner decision|menunggu keputusan owner/i);
+  }
+});
+
 test('game uid flow links, verifies, and rejects another users challenge token', async () => {
   const registeredA = await registerUser();
   const registeredB = await registerUser();

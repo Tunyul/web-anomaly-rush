@@ -24,6 +24,7 @@ const authRoutes = require('./routes/authRoutes');
 const topupRoutes = require('./routes/topupRoutes');
 const userRoutes = require('./routes/userRoutes');
 const productRoutes = require('./routes/productRoutes');
+const publicRoutes = require('./routes/publicRoutes');
 
 const app = express();
 const publicDir = path.join(__dirname, '../public');
@@ -35,6 +36,11 @@ const pageRoutes = new Map([
   ['/topup', 'topup.html'],
   ['/dashboard', 'dashboard.html'],
   ['/mock-checkout', 'mock-checkout.html'],
+  ['/terms', 'terms.html'],
+  ['/privacy', 'privacy.html'],
+  ['/refund', 'refund.html'],
+  ['/help', 'help.html'],
+  ['/support', 'support.html'],
 ]);
 
 const legacyPageRedirects = new Map([
@@ -301,6 +307,7 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/topup', topupRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/products', productRoutes);
+app.use('/api/v1/public', publicRoutes);
 
 setupMonitoringErrorHandler(app);
 

@@ -13,7 +13,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | Branch shown in GitLab        | `develop`                                                                                  |
 | Current release marker        | `1.4.0-beta.8`                                                                             |
-| Local automated API suite     | `17/17` passing                                                                            |
+| Local automated API suite     | `18/18` passing                                                                            |
 | Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
 | Real game backend integration | Not connected yet, still stubbed                                                           |
 | Real live payment readiness   | Not final yet, still sandbox / mock oriented                                               |
@@ -31,6 +31,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 - Umzug-based database migrations with baseline schema and rollback scripts
 - Readiness endpoint plus production fail-fast guard for PostgreSQL deployments
 - Opt-in OpenTelemetry tracing and Redis-backed rate-limit store for scale readiness
+- Public launch-scope config endpoint plus scaffold pages for legal, help, refund, and support
 
 ## What Is Not Final Yet
 
@@ -78,6 +79,7 @@ Open:
 - Ready: `http://127.0.0.1:3000/ready`
 - Swagger UI: `http://127.0.0.1:3000/api-docs`
 - Raw OpenAPI: `http://127.0.0.1:3000/api-docs.json`
+- Launch scope: `http://127.0.0.1:3000/api/v1/public/launch-scope`
 
 To use a local custom domain instead of `localhost`:
 
@@ -124,6 +126,7 @@ To create a pipeline later, run it manually in GitLab with `RUN_GITLAB_CI=1` aft
 - For production, set secure JWT secrets, a real database target, and explicit `CORS_ORIGINS`
 - For backend monitoring, set `SENTRY_DSN` plus optional `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`, `SENTRY_SAMPLE_RATE`, and `SENTRY_TRACES_SAMPLE_RATE`
 - For scale-ready deployments, optional `REDIS_*` variables enable shared rate limiting and optional `OTEL_*` variables enable trace export to an OTLP collector
+- For T02 preparation, optional `LAUNCH_*` and `SUPPORT_*` variables define owner-pending launch scope and support placeholders without hard-coding them into page templates
 - Production startup now fails fast unless the database target is PostgreSQL
 - Development startup now applies pending migrations automatically; existing full local schemas are adopted once as the migration baseline
 

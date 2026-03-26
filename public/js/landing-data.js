@@ -248,6 +248,10 @@ window.landingData = {
       id: 'Jalur cepat',
       en: 'Quick access',
     },
+    policyLabel: {
+      id: 'Bantuan & legal',
+      en: 'Help & legal',
+    },
     socialLinks: [
       {
         href: 'https://instagram.com/',
@@ -275,6 +279,14 @@ window.landingData = {
       { href: '#featureSection', label: { id: 'Sorotan', en: 'Highlights' } },
       { href: '#updateSection', label: { id: 'Update', en: 'Updates' } },
       { href: '/topup', label: { id: 'Top Up', en: 'Top Up' } },
+      { href: '/dashboard', label: { id: 'Dashboard', en: 'Dashboard' } },
+    ],
+    policyLinks: [
+      { href: '/help', label: { id: 'Bantuan', en: 'Help' } },
+      { href: '/support', label: { id: 'Support', en: 'Support' } },
+      { href: '/terms', label: { id: 'Syarat', en: 'Terms' } },
+      { href: '/privacy', label: { id: 'Privasi', en: 'Privacy' } },
+      { href: '/refund', label: { id: 'Refund', en: 'Refund' } },
     ],
   },
 };

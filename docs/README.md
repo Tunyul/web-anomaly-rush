@@ -20,6 +20,7 @@ This folder stores planning notes, architecture references, checkpoints, and del
 - [`game-backend-stub-contract.md`](./game-backend-stub-contract.md)
 - [`web-hardening-stability-plan-2026-03-15.md`](./web-hardening-stability-plan-2026-03-15.md)
 - [`solo-dev-maturity-execution-plan-2026-03-26.md`](./solo-dev-maturity-execution-plan-2026-03-26.md)
+- [`t02-owner-decision-pack-2026-03-26.md`](./t02-owner-decision-pack-2026-03-26.md)
 - [`airwallex-global-topup.md`](./airwallex-global-topup.md)
 - [`mobile-game-web-topup-reference-analysis.md`](./mobile-game-web-topup-reference-analysis.md)
 - [`game-ui-screenshot-reference.md`](./game-ui-screenshot-reference.md)

@@ -7,10 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Added T02 parallel-track scaffolding with public launch-scope config, owner-decision notes, placeholder legal/help/support pages, and a shared footer so the public info surface is ready before business policy is final.
 - Added Wave 6 scale-readiness work with readiness checks, optional OpenTelemetry tracing, Redis-backed rate-limit support, and a production PostgreSQL guard.
 - Added Wave 5 database-discipline work with Umzug migrations, baseline schema adoption, and migration-first development bootstrap.
 - Added Wave 4 observability wiring with request-ID correlation, backend Sentry integration, sensitive-data redaction, and support-safe error tracing.
 - Synced the `26 Mar 2026` project timeline so planned compliance work is no longer confused with the hardening batch that actually happened in the repo.
+
+<details>
+<summary>Detail: T02 Parallel Track</summary>
+
+- Added public placeholder pages for `Terms`, `Privacy`, `Refund`, `Help`, and `Support` so the portal structure is ready before owner-approved wording lands.
+- Added a lightweight public launch-scope endpoint plus owner-pending launch-scope config for market, currency, payment method, game scope, and support placeholders.
+- Added a short owner-decision pack document so business-side answers can be collected in a narrow format instead of blocking development with open-ended discussion.
+- Unified the bottom footer across landing, login, top-up, dashboard, and the new info pages so help/privacy/legal links now use one shared footer structure instead of page-specific variants.
+- Updated the landing footer and docs so the new help/privacy surface and T02 owner-dependent status are easier to see.
+
+</details>
 
 <details>
 <summary>Detail: Scale Readiness</summary>

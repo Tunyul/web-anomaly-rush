@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Support - Anomaly Rush</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.svg" />
+    <meta name="theme-color" content="#8e59ef" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"
+    />
+    <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/portal-nav.css" />
+    <link rel="stylesheet" href="css/info-page.css" />
+    <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
+    <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
+    <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
+  </head>
+  <body class="info-page with-portal-nav">
+    <div class="info-overlay"></div>
+    <nav class="landing-nav" aria-label="Primary">
+      <div class="container landing-nav-inner">
+        <a href="/" class="landing-brand"
+          ><img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
+        >
+        <div class="nav-links" id="portalNavSupport">
+          <a href="/#heroSection" data-i18n="nav.home">Home</a
+          ><a href="/#featureSection" data-i18n="nav.features">Fitur</a
+          ><a href="/#updateSection" data-i18n="nav.updates">Update</a
+          ><a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a
+          ><a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
+          <div class="language-selector">
+            <button class="lang-btn" type="button">
+              <span class="fi fi-id" id="currentLangFlag"></span><span id="currentLangText">ID</span
+              ><i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="lang-dropdown">
+              <div class="lang-option" data-lang="id">
+                <span class="fi fi-id"></span> Bahasa Indonesia
+              </div>
+              <div class="lang-option" data-lang="en"><span class="fi fi-us"></span> English</div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-controls="portalNavSupport"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+    <div class="container page-shell">
+      <header class="page-header info-hero">
+        <div class="page-header-main">
+          <div>
+            <p class="page-kicker">Contact scaffold</p>
+            <h1 class="page-title">SUPPORT CONTACT</h1>
+            <p class="info-hero-copy">
+              Halaman support ini menyiapkan tempat contact resmi, jam layanan, dan jalur eskalasi.
+              Final contact detail masih menunggu owner.
+            </p>
+          </div>
+        </div>
+        <aside class="panel-dark info-hero-status">
+          <span class="section-label">Contact state</span
+          ><strong data-launch-decision-status>Waiting for owner decision</strong>
+          <p>Support contact final belum boleh diumumkan tanpa keputusan owner.</p>
+        </aside>
+      </header>
+      <div class="status-banner status-warning">
+        Support contact final masih menunggu keputusan owner. Gunakan halaman ini sebagai shell
+        struktur, bukan sumber contact resmi final.
+      </div>
+      <div class="info-layout">
+        <main class="info-content">
+          <section class="panel-dark info-card">
+            <h2>Placeholder support detail</h2>
+            <div class="info-inline-grid">
+              <article class="info-inline-card">
+                <span>Email</span>
+                <p><a data-launch-support-email>Pending owner decision</a></p>
+              </article>
+              <article class="info-inline-card">
+                <span>Channel</span
+                ><strong data-launch-support-channel>Pending owner decision</strong>
+              </article>
+              <article class="info-inline-card">
+                <span>Hours</span><strong data-launch-support-hours>Pending owner decision</strong>
+              </article>
+              <article class="info-inline-card">
+                <span>Legal status</span
+                ><strong data-launch-legal-status>Pending owner decision</strong>
+              </article>
+            </div>
+          </section>
+          <section class="panel-dark info-card">
+            <h2>Data yang nanti harus disahkan owner</h2>
+            <ul class="info-bullet-list">
+              <li>email atau channel support yang benar-benar dijaga</li>
+              <li>SLA balasan yang berani diumumkan ke user</li>
+              <li>jalur eskalasi untuk payment issue, grant issue, dan manual review</li>
+              <li>waktu layanan berdasarkan market aktif</li>
+            </ul>
+          </section>
+        </main>
+        <aside class="panel-dark info-sidebar">
+          <section>
+            <span class="section-label">Launch scope</span>
+            <div class="scope-chip-list" data-launch-chip-list></div>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Primary market</span
+                ><strong data-launch-primary-market>Pending owner decision</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Currencies</span
+                ><strong data-launch-currencies>Pending owner decision</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Payments</span
+                ><strong data-launch-payment-methods>Pending owner decision</strong>
+              </div>
+            </div>
+          </section>
+          <section>
+            <span class="section-label">Jalur terkait</span>
+            <div class="info-link-list">
+              <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a
+              ><a href="/help">Help</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <footer class="landing-footer" data-shared-footer></footer>
+    <script src="js/landing-data.js"></script>
+    <script src="vendor/lenis/lenis.min.js"></script>
+    <script src="js/app-motion.js"></script>
+    <script src="js/auth-session.js"></script>
+    <script src="js/portal-nav.js"></script>
+    <script src="js/site-footer.js"></script>
+    <script src="js/language.js"></script>
+    <script src="js/info-page.js"></script>
+  </body>
+</html>

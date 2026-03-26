@@ -803,6 +803,20 @@
 }
 
 .footer-link-cluster {
+  align-items: stretch;
+}
+
+.footer-link-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.footer-link-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   align-items: flex-end;
 }
 
@@ -1006,6 +1020,11 @@
     align-items: center;
   }
 
+  .footer-link-stack,
+  .footer-link-group {
+    align-items: center;
+  }
+
   .footer-links {
     justify-content: center;
   }
@@ -1104,6 +1123,11 @@
   .footer-brand {
     width: 100%;
     justify-content: center;
+  }
+
+  .footer-link-stack,
+  .footer-link-group {
+    width: 100%;
   }
 }
 
