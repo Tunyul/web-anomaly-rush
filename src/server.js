@@ -26,14 +26,18 @@ const ensureDevelopmentSchema = async () => {
   const requiredTableNames = Object.values(sequelize.models)
     .map((model) => normalizeTableName(model.getTableName()))
     .filter(Boolean);
-  const missingTables = requiredTableNames.filter((tableName) => !existingTableNames.has(tableName));
+  const missingTables = requiredTableNames.filter(
+    (tableName) => !existingTableNames.has(tableName),
+  );
 
   if (!missingTables.length) {
     logger.info('Database schema ready for development.');
     return;
   }
 
-  logger.warn(`Missing development tables detected: ${missingTables.join(', ')}. Running safe sync().`);
+  logger.warn(
+    `Missing development tables detected: ${missingTables.join(', ')}. Running safe sync().`,
+  );
   await sequelize.sync();
   logger.info('Development schema sync completed.');
 };
@@ -76,7 +80,6 @@ async function startServer() {
         server.close();
       }
     });
-
   } catch (error) {
     logger.error('Unable to connect to the database:', error);
     process.exit(1);

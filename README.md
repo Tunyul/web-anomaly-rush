@@ -1,7 +1,7 @@
 # Web Anomaly Rush
 
 ![Status](https://img.shields.io/badge/status-active-success.svg)
-![Release](https://img.shields.io/badge/release-1.4.0--beta.7-blue.svg)
+![Release](https://img.shields.io/badge/release-1.4.0--beta.8-blue.svg)
 ![Branch](https://img.shields.io/badge/branch-develop-informational.svg)
 ![License](https://img.shields.io/badge/license-ISC-blue.svg)
 
@@ -9,14 +9,14 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 
 ## Current Snapshot
 
-| Item | Status |
-| --- | --- |
-| Branch shown in GitLab | `develop` |
-| Current release marker | `1.4.0-beta.7` |
-| Local automated API suite | `9/9` passing |
-| Manual validation completed | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
-| Real game backend integration | Not connected yet, still stubbed |
-| Real live payment readiness | Not final yet, still sandbox / mock oriented |
+| Item                          | Status                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| Branch shown in GitLab        | `develop`                                                                                  |
+| Current release marker        | `1.4.0-beta.8`                                                                             |
+| Local automated API suite     | `9/9` passing                                                                              |
+| Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
+| Real game backend integration | Not connected yet, still stubbed                                                           |
+| Real live payment readiness   | Not final yet, still sandbox / mock oriented                                               |
 
 ## What Is Working Now
 
@@ -94,13 +94,16 @@ If you use WSL, note that `/etc/hosts` may be regenerated after a restart unless
 
 ## Useful Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start local development server with backend restart and browser live reload |
-| `npm start` | Start production mode server |
-| `npm test` | Run backend API and flow tests |
-| `npm run test:e2e:dev` | Run Playwright smoke tests against local app |
-| `npm run sync:timeline` | Push timeline CSV to the configured Apps Script webhook |
+| Command                 | Purpose                                                                     |
+| ----------------------- | --------------------------------------------------------------------------- |
+| `npm run dev`           | Start local development server with backend restart and browser live reload |
+| `npm start`             | Start production mode server                                                |
+| `npm run lint`          | Run repo-wide ESLint checks                                                 |
+| `npm run format:check`  | Verify repo-wide Prettier formatting                                        |
+| `npm test`              | Run backend API and flow tests                                              |
+| `npm run test:e2e:dev`  | Run Playwright smoke tests against local app                                |
+| `npm run lighthouse:ci` | Run Lighthouse CI assertions and budgets                                    |
+| `npm run sync:timeline` | Push timeline CSV to the configured Apps Script webhook                     |
 
 ## Environment Notes
 
@@ -142,6 +145,7 @@ web-anomaly-rush/
 - Use a short commit body for non-trivial batches so Git Rakhasa can show expandable `...` details in the commit list
 - Keep docs, checkpoint notes, and timeline evidence synchronized with the code
 - Run `npm test` as the minimum backend verification before pushing meaningful changes
+- Prefer running `npm run lint` and `npm run format:check` before push when a batch touches shared code or docs
 - Review `git status` and `git log --oneline origin/develop..HEAD` before every push
 - Avoid committing runtime-generated noise such as local log files
 

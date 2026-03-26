@@ -4,16 +4,16 @@ const path = require('path');
 const assetsDir = path.join(__dirname, '../public/assets');
 
 if (!fs.existsSync(assetsDir)) {
-    fs.mkdirSync(assetsDir, { recursive: true });
+  fs.mkdirSync(assetsDir, { recursive: true });
 }
 
 const writeAsset = (filename, content) => {
-    fs.writeFileSync(path.join(assetsDir, filename), content.trim());
-    console.log(`Generated public/assets/${filename}`);
+  fs.writeFileSync(path.join(assetsDir, filename), content.trim());
+  console.log(`Generated public/assets/${filename}`);
 };
 
 const generateLogo = () => {
-    const svgContent = `
+  const svgContent = `
 <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
@@ -37,11 +37,11 @@ const generateLogo = () => {
   <path d="M64 148 C77 134 123 134 136 148" stroke="#0E170C" stroke-width="8" stroke-linecap="round"/>
 </svg>`;
 
-    writeAsset('logo.svg', svgContent);
+  writeAsset('logo.svg', svgContent);
 };
 
 const generateBackground = () => {
-    const svgContent = `
+  const svgContent = `
 <svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
@@ -63,11 +63,11 @@ const generateBackground = () => {
   <path d="M548 188 C576 162 608 162 636 188" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity="0.8"/>
 </svg>`;
 
-    writeAsset('bg-pattern.svg', svgContent);
+  writeAsset('bg-pattern.svg', svgContent);
 };
 
 const generatePlaceholder = () => {
-    const svgContent = `
+  const svgContent = `
 <svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
   <rect width="300" height="200" rx="24" fill="#13351A"/>
   <rect x="14" y="14" width="272" height="172" rx="18" fill="#204B2A" stroke="#8EE46E" stroke-width="4" stroke-dasharray="10 8"/>
@@ -76,7 +76,7 @@ const generatePlaceholder = () => {
   <text x="150" y="104" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" fill="#FFE082" font-weight="700">ANOMALY</text>
 </svg>`;
 
-    writeAsset('placeholder.svg', svgContent);
+  writeAsset('placeholder.svg', svgContent);
 };
 
 generateLogo();

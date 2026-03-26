@@ -1,0 +1,380 @@
+# Solo Dev Maturity Execution Plan
+
+Tanggal dokumen: `26 Mar 2026`
+
+## Tujuan
+
+Dokumen ini menjadi papan kerja taktis untuk membuat repo ini:
+
+- lebih matang
+- lebih cepat dikerjakan
+- lebih aman
+- lebih rapi secara UI dan UX
+- lebih siap untuk testing, delivery, dan scale berikutnya
+
+Dokumen ini tidak mengganti timeline utama. Dokumen ini dipakai sebagai execution plan detail untuk rekomendasi teknis setelah baseline T01 dan batch perbaikan `26 Mar 2026`.
+
+## Cara Pakai
+
+Aturan pakai dokumen ini:
+
+- `Done` = sudah benar-benar ada di repo saat dokumen ini dibuat
+- `Next` = prioritas dekat, layak dikerjakan sekarang
+- `Later` = penting, tapi tidak perlu dikerjakan sebelum prioritas dekat selesai
+- jangan lompat ke `Later` kalau item `Next` yang menjadi fondasi belum beres
+- setiap batch kerja harus menutup checklist dan bukti verifikasinya
+
+## Baseline Saat Dokumen Ini Dibuat
+
+### Yang Sudah Ada
+
+- `[Done]` Express app sudah punya `helmet`, `cors`, `compression`, global error handler, dan rate limit dasar.
+- `[Done]` Auth sudah punya login, register, access token, refresh token endpoint, remember-me behavior, dan safer login messaging.
+- `[Done]` Frontend sudah punya perbaikan transisi halaman ringan, pending-route feedback, dan perbaikan active-state navbar.
+- `[Done]` API test dasar dan browser smoke test dasar sudah tersedia.
+- `[Done]` Repo sudah punya `husky` dan `commitlint`.
+- `[Done]` Repo sudah siap memakai `sqlite`, `postgres`, atau `mysql` dari sisi driver dan env.
+
+### Yang Belum Ada
+
+- `[Next]` Jalur migration database yang benar. Repo masih mengandalkan `sequelize.sync()` untuk bootstrap development.
+- `[Next]` CI otomatis. Belum ada `.gitlab-ci.yml`.
+- `[Done]` Jalur lint dan format dasar sudah dipasang: script lint resmi, `pre-commit`, `prettier`, dan `lint-staged`.
+- `[Next]` Refresh token yang lebih aman via cookie `HttpOnly`.
+- `[Next]` Request ID untuk korelasi log per request.
+- `[Next]` Error monitoring nyata seperti `Sentry`.
+- `[Later]` Tracing penuh seperti `OpenTelemetry`.
+- `[Later]` Shared rate-limit store untuk multi-instance.
+- `[Later]` Migrasi production ke `PostgreSQL`.
+
+## Urutan Eksekusi Yang Benar
+
+1. `Dev speed dan quality guardrails`
+2. `CI dan performance baseline`
+3. `Auth hardening`
+4. `Observability`
+5. `Database discipline`
+6. `Scale readiness`
+
+Kalau urutan ini dibalik, hasilnya jelek:
+
+- tool banyak tapi tidak dipakai
+- security setengah jadi
+- schema makin berantakan
+- debugging tetap lambat
+
+## Wave 1 - Dev Speed dan Quality Guardrails
+
+Tujuan wave ini:
+
+- kerja harian lebih cepat
+- diff lebih rapi
+- error dasar ketangkap sebelum commit
+
+### Package / Tool
+
+- `eslint`
+- `prettier`
+- `lint-staged`
+- `husky` `pre-commit`
+
+### Status
+
+- `[Done]` `commitlint` sudah ada
+- `[Done]` `eslint.config.js` sudah ada sebagai fondasi config
+- `[Done]` `eslint` CLI sudah dipasang dan dipakai oleh script repo
+- `[Done]` `prettier` sudah dipasang
+- `[Done]` `lint-staged` sudah dipasang
+- `[Done]` script `npm run lint` sudah ditambahkan
+- `[Done]` script `npm run format:check` sudah ditambahkan
+- `[Done]` `pre-commit` hook untuk lint/format staged files sudah ditambahkan
+
+### TODO
+
+- `[x]` pasang `eslint`
+- `[x]` pasang `prettier`
+- `[x]` pasang `lint-staged`
+- `[x]` rapikan config lint untuk `src`, `public/js`, `test`, dan `e2e`
+- `[x]` buat script lint resmi di `package.json`
+- `[x]` buat script format check resmi di `package.json`
+- `[x]` sambungkan `lint-staged` ke `husky pre-commit`
+- `[x]` verifikasi commit gagal saat ada pelanggaran lint yang nyata
+
+### Definisi Selesai
+
+- `[Done]` `npm run lint` jalan
+- `[Done]` `npm run format:check` jalan
+- `[Done]` file staged dicek otomatis sebelum commit
+- `[Done]` diff harian sudah lebih konsisten lewat lint dan Prettier
+
+## Wave 2 - CI dan Performance Baseline
+
+Tujuan wave ini:
+
+- setiap push otomatis diverifikasi
+- SEO, perf, dan UX punya baseline angka
+- error regresi lebih cepat terlihat
+
+### Package / Tool
+
+- `GitLab CI`
+- `Lighthouse CI`
+
+### Status
+
+- `[Done]` backend test dan Playwright smoke test sudah ada
+- `[Done]` `.gitlab-ci.yml` sudah ditambahkan
+- `[Done]` baseline Lighthouse untuk landing dan halaman penting sudah ditambahkan
+- `[Next]` butuh 1 run pipeline GitLab pertama sebagai bukti eksternal karena browser sandbox lokal membatasi verifikasi penuh
+
+### TODO
+
+- `[x]` buat `.gitlab-ci.yml`
+- `[x]` buat stage minimal untuk `npm test`
+- `[x]` buat stage minimal untuk `npm run test:e2e`
+- `[x]` pasang `Lighthouse CI`
+- `[x]` buat config audit untuk `/`, `/login`, dan `/topup`
+- `[x]` tetapkan budget minimum untuk performance, accessibility, best-practices, dan SEO
+- `[x]` simpan artefak report CI
+- `[x]` dokumentasikan cara baca hasil CI dan budget failure
+- `[ ]` validasi pipeline GitLab pertama sampai semua job benar-benar jalan di runner
+
+### Definisi Selesai
+
+- `[Done]` setiap push ke branch kerja sudah punya jalur tes otomatis di `.gitlab-ci.yml`
+- `[Done]` halaman penting sudah punya budget perf/SEO yang eksplisit
+- `[Next]` regresi perf akan benar-benar tervalidasi sesudah run pipeline GitLab pertama
+
+## Wave 3 - Auth Hardening
+
+Tujuan wave ini:
+
+- kurangi permukaan serangan auth
+- hilangkan ketergantungan refresh token pada browser storage
+- rapikan contract session untuk production
+
+### Package / Tool
+
+- `cookie-parser`
+
+### Status
+
+- `[Done]` access token dan refresh token flow sudah ada
+- `[Done]` remember-me behavior sudah ada
+- `[Done]` `cookie-parser` dan cookie security policy dasar sudah dipakai untuk session refresh
+- `[Done]` refresh token sudah dipindahkan ke cookie `HttpOnly`
+- `[Done]` endpoint refresh sudah membaca cookie dan menerbitkan cookie baru
+- `[Done]` logout server-side sudah membersihkan refresh cookie
+- `[Next]` butuh 1 verifikasi browser penuh di luar sandbox untuk memastikan restore session lintas reload tetap mulus di runner nyata
+
+### TODO
+
+- `[x]` pasang `cookie-parser`
+- `[x]` pindahkan refresh token ke cookie `HttpOnly`
+- `[x]` set `SameSite` yang sesuai untuk mode local dan production
+- `[x]` set `Secure` untuk production cookie
+- `[x]` revisi endpoint refresh agar membaca cookie, bukan hanya body
+- `[x]` sesuaikan frontend session layer agar tidak lagi mengandalkan refresh token di storage
+- `[x]` review logout agar cookie ikut dihapus
+- `[x]` tambah test API untuk cookie-based refresh flow
+- `[ ]` tambah smoke test browser untuk restore session sesudah reload
+
+### Definisi Selesai
+
+- `[Done]` refresh token tidak lagi terekspos ke JavaScript biasa
+- `[Done]` login tetap enak dipakai
+- `[Next]` session restore tetap berjalan sesudah reload browser
+
+## Wave 4 - Observability
+
+Tujuan wave ini:
+
+- bug produksi lebih cepat ketahuan
+- error lebih cepat dilacak
+- support issue lebih mudah direproduksi
+
+### Package / Tool
+
+- `@sentry/node`
+
+### Status
+
+- `[Done]` logging dasar dan file log lokal sudah ada
+- `[Next]` belum ada error monitoring terpusat
+- `[Next]` belum ada request correlation ID
+
+### TODO
+
+- `[ ]` tambah middleware request ID
+- `[ ]` pastikan request ID ikut masuk ke log
+- `[ ]` pastikan response error penting bisa membawa request ID yang aman untuk support
+- `[ ]` pasang `Sentry` untuk backend Express
+- `[ ]` kirim uncaught exception dan unhandled rejection ke monitoring
+- `[ ]` tandai area sensitif seperti auth, top-up, webhook, dan UID verify dengan tag yang konsisten
+- `[ ]` dokumentasikan env dan aturan sampling
+- `[ ]` pastikan data sensitif tidak ikut terkirim
+
+### Definisi Selesai
+
+- setiap error penting bisa ditelusuri lewat request ID
+- exception utama masuk ke dashboard monitoring
+- debugging insiden tidak lagi hanya mengandalkan log file lokal
+
+## Wave 5 - Database Discipline
+
+Tujuan wave ini:
+
+- schema berubah dengan cara yang terkendali
+- pindah ke Postgres nanti tidak chaos
+- rollback dan audit schema lebih jelas
+
+### Package / Tool
+
+- `umzug`
+
+### Status
+
+- `[Done]` multi-dialect env sudah ada
+- `[Next]` migration framework belum ada
+- `[Next]` development bootstrap masih memakai `sequelize.sync()`
+
+### TODO
+
+- `[ ]` pasang `umzug`
+- `[ ]` buat folder migration resmi
+- `[ ]` buat runner migration dan rollback dasar
+- `[ ]` ubah bootstrap schema development agar tidak bergantung pada `sync()` sebagai jalur utama
+- `[ ]` tulis migration awal untuk schema current baseline
+- `[ ]` dokumentasikan aturan: perubahan model harus diikuti migration
+- `[ ]` tambahkan jalur CI untuk memastikan migration bisa dijalankan
+- `[ ]` siapkan checklist pindah dari SQLite lokal ke Postgres
+
+### Definisi Selesai
+
+- schema bisa dibangun lewat migration
+- perubahan model lebih disiplin
+- path ke Postgres jadi lebih aman
+
+## Wave 6 - Scale Readiness
+
+Tujuan wave ini:
+
+- repo siap naik kelas tanpa bongkar total
+- flow production tidak mentok saat traffic atau instance bertambah
+
+### Package / Tool
+
+- `OpenTelemetry`
+- Redis-backed rate-limit store
+- `PostgreSQL`
+
+### Status
+
+- `[Later]` belum perlu dikerjakan sebelum wave 1-5 stabil
+
+### TODO
+
+- `[ ]` evaluasi `OpenTelemetry` setelah Sentry dan request ID stabil
+- `[ ]` evaluasi shared store untuk rate limit bila deployment pindah ke multi-instance
+- `[ ]` pindahkan target production database ke `PostgreSQL`
+- `[ ]` tambah health/readiness check yang lebih ketat saat deployment mulai kompleks
+
+### Definisi Selesai
+
+- observability lebih lengkap
+- limiter tidak bergantung ke memory satu process
+- production database tidak lagi mengandalkan SQLite
+
+## UI, UX, dan Design Cleanup Track
+
+Track ini jalan beriringan, tapi tidak boleh mengalahkan fondasi security dan delivery.
+
+### Yang Sudah Ada
+
+- `[Done]` transisi halaman dasar sudah lebih halus
+- `[Done]` navbar state sudah jauh lebih rapi
+- `[Done]` login feedback sudah lebih aman
+
+### Yang Masih Perlu
+
+- `[Next]` satukan design token dasar: color, spacing, radius, shadow, z-index, type scale
+- `[Next]` satukan gaya komponen dasar: button, input, card, banner, empty state, error state
+- `[Next]` audit ukuran gambar landing dan font loading
+- `[Next]` buat budget visual agar motion tidak jadi berat
+
+### TODO
+
+- `[ ]` buat token CSS global yang lebih eksplisit
+- `[ ]` audit asset hero dan gambar besar
+- `[ ]` audit font eksternal dan fallback
+- `[ ]` samakan pola form state: idle, focus, error, disabled, success
+- `[ ]` samakan pola feedback async: loading, success, retry, failure
+- `[ ]` audit mobile navbar dan sticky header di device sempit
+
+## Security Checklist Tambahan
+
+- `[Done]` bcrypt, JWT, helmet, rate limit, dan input validation baseline sudah ada
+- `[Next]` audit cookie/session policy
+- `[Next]` audit `/api-docs` gating untuk production
+- `[Next]` audit error response agar tidak bocor context sensitif
+- `[Later]` audit idempotency dan duplicate event protection pada webhook live flow
+- `[Later]` audit grant/game backend signature dan replay protection saat integrasi real aktif
+
+## Verification Matrix
+
+Setelah setiap wave selesai, jalankan verifikasi minimum:
+
+- `Backend`: `npm test`
+- `Browser`: `npm run test:e2e:dev`
+- `Manual auth`: login, logout, remember-me, restore session, refresh flow
+- `Manual UI`: navbar, loading feedback, mobile layout, hash navigation
+- `Manual docs`: changelog, workflow docs, dan execution doc tetap sinkron
+
+## Master Checklist
+
+### Harus Dikerjakan Dulu
+
+- `[x]` Wave 1 selesai
+- `[ ]` Wave 2 selesai
+- `[ ]` Wave 3 selesai
+- `[ ]` Wave 4 selesai
+- `[ ]` Wave 5 selesai
+
+### Boleh Menyusul
+
+- `[ ]` Wave 6 selesai
+- `[ ]` UI and design cleanup track selesai penuh
+
+## Rekomendasi Eksekusi Mingguan
+
+### Batch 1
+
+- Wave 1
+- Wave 2
+
+### Batch 2
+
+- Wave 3
+- Wave 4
+
+### Batch 3
+
+- Wave 5
+- UI/UX cleanup track
+
+### Batch 4
+
+- Wave 6 bila kebutuhan deployment sudah nyata
+
+## Kesimpulan
+
+Kalau dikerjakan bertahap, urutan paling benar adalah:
+
+- rapikan guardrails kerja harian
+- otomatisasi test dan perf baseline
+- harden auth/session
+- tambah observability
+- disiplinkan database
+- baru pikirkan scale
+
+Kalau urutan ini dipatuhi, repo akan naik kualitas tanpa berubah jadi berat, ribet, atau kehilangan fokus solo-dev.

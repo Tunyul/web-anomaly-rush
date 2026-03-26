@@ -21,7 +21,7 @@ const categories = {
 
 Object.entries(categories).forEach(([label, file]) => {
   const filePath = path.join(routesDir, file);
-  
+
   if (!fs.existsSync(filePath)) {
     console.log(`⚠️  ${label}: ${file} not found`);
     return;
@@ -29,7 +29,7 @@ Object.entries(categories).forEach(([label, file]) => {
 
   console.log(`\n📌 ${label} Endpoints:`);
   const content = fs.readFileSync(filePath, 'utf-8');
-  
+
   // Simple regex to find router.get/post/put/delete patterns
   const patterns = [
     { method: 'GET', regex: /router\.get\(['"](\/[^'"]*)['"]/g },

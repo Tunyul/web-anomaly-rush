@@ -34,5 +34,5 @@ module.exports = {
   Wallet,
   TopupTransaction,
   GrantLedger,
-  AuditLog
+  AuditLog,
 };

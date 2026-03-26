@@ -4,9 +4,7 @@ const errorHandler = (err, req, res, _next) => {
   logger.error(err);
 
   const statusCode = err.statusCode || 500;
-  const message = statusCode >= 500
-    ? 'Unexpected server error.'
-    : (err.message || 'Request failed.');
+  const message = statusCode >= 500 ? 'Unexpected server error.' : err.message || 'Request failed.';
 
   const payload = {
     success: false,

@@ -10,5 +10,6 @@ database.sqlite
 database.sqlite-*
 playwright-report/
 test-results/
+.lighthouseci/
 logs/*.log
 test-mcp.js

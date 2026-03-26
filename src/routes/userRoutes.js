@@ -2,10 +2,7 @@ const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/userController');
 const { verifyToken } = require('../middleware/auth');
-const {
-  gameUidLinkValidation,
-  gameUidVerifyValidation,
-} = require('../middleware/validation');
+const { gameUidLinkValidation, gameUidVerifyValidation } = require('../middleware/validation');
 
 // Check User Exists (Public Endpoint)
 /**

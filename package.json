@@ -1,6 +1,6 @@
 {
   "name": "web-anomaly-rush",
-  "version": "1.4.0-beta.7",
+  "version": "1.4.0-beta.8",
   "description": "Secure game profile and web top-up platform",
   "main": "src/server.js",
   "scripts": {
@@ -8,6 +8,11 @@
     "dev": "node scripts/dev-with-live.js",
     "dev:server": "nodemon src/server.js",
     "dev:live": "node ./node_modules/livereload/bin/livereload.js public --wait 100",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lighthouse:ci": "lhci autorun --config=.lighthouserc.cjs",
     "test": "node --test test/*.test.js",
     "test:e2e": "playwright test",
     "test:e2e:dev": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 playwright test",
@@ -32,6 +37,7 @@
   "dependencies": {
     "bcrypt": "^5.1.1",
     "compression": "^1.8.1",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
@@ -57,12 +63,23 @@
     "@commitlint/cli": "^20.4.4",
     "@commitlint/config-conventional": "^20.4.4",
     "@eslint/mcp": "^0.3.2",
+    "@lhci/cli": "^0.15.1",
     "@playwright/mcp": "^0.0.68",
     "@playwright/test": "^1.58.2",
     "chrome-devtools-mcp": "^0.20.3",
     "connect-livereload": "^0.6.1",
+    "eslint": "^10.1.0",
     "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "livereload": "^0.10.3",
-    "nodemon": "^3.0.2"
+    "nodemon": "^3.0.2",
+    "prettier": "^3.8.1"
+  },
+  "lint-staged": {
+    "*.{js,cjs,mjs}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,html}": "prettier --write"
   }
 }

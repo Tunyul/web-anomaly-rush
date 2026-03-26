@@ -8,12 +8,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const REQUIRED_ENV = [
-  'NODE_ENV',
-  'PORT',
-  'JWT_SECRET',
-  'JWT_REFRESH_SECRET',
-];
+const REQUIRED_ENV = ['NODE_ENV', 'PORT', 'JWT_SECRET', 'JWT_REFRESH_SECRET'];
 
 const OPTIONAL_ENV = [
   'AIRWALLEX_ENABLED',
@@ -45,7 +40,7 @@ require('dotenv').config({ path: envPath });
 // Check required vars
 console.log('REQUIRED Variables:');
 let requiredPass = true;
-REQUIRED_ENV.forEach(key => {
+REQUIRED_ENV.forEach((key) => {
   const value = process.env[key];
   if (!value) {
     console.log(`  ❌ ${key}: MISSING`);
@@ -57,7 +52,7 @@ REQUIRED_ENV.forEach(key => {
 });
 
 console.log('\nOPTIONAL Variables:');
-OPTIONAL_ENV.forEach(key => {
+OPTIONAL_ENV.forEach((key) => {
   const value = process.env[key];
   if (value) {
     const masked = key.includes('SECRET') || key.includes('KEY') ? '***' : value;

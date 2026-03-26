@@ -1,83 +1,102 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anomaly Rush</title>
-    <link rel="icon" type="image/x-icon" href="assets/logo.svg">
-    <meta name="description" content="Anomaly Rush official portal. Explore the world, track live updates, and top up your wallet securely.">
-    <meta name="theme-color" content="#ffca28">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
-    <link rel="stylesheet" href="vendor/lenis/lenis.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/portal-nav.css">
-    <link rel="stylesheet" href="css/landing.css">
+    <link rel="icon" type="image/x-icon" href="assets/logo.svg" />
+    <meta
+      name="description"
+      content="Anomaly Rush official portal. Explore the world, track live updates, and top up your wallet securely."
+    />
+    <meta name="theme-color" content="#ffca28" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"
+    />
+    <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/portal-nav.css" />
+    <link rel="stylesheet" href="css/landing.css" />
     <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
-</head>
-<body class="landing-page">
+  </head>
+  <body class="landing-page">
     <div class="landing-backdrop"></div>
 
     <nav class="navbar landing-nav" aria-label="Primary">
-        <div class="container landing-nav-inner">
-            <a href="/" class="landing-brand">
-                <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark">
-                <div class="landing-brand-copy">
-                    <strong>ANOMALY RUSH</strong>
-                </div>
-            </a>
+      <div class="container landing-nav-inner">
+        <a href="/" class="landing-brand">
+          <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy">
+            <strong>ANOMALY RUSH</strong>
+          </div>
+        </a>
 
-            <div class="nav-links" id="landingPrimaryNav">
-                <a href="#heroSection" data-i18n="nav.home">Home</a>
-                <a href="#featureSection" data-i18n="nav.features">Fitur</a>
-                <a href="#updateSection" data-i18n="nav.updates">Update</a>
-                <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
-                <a href="/login" class="nav-auth-link" data-i18n="nav.login">Login</a>
+        <div class="nav-links" id="landingPrimaryNav">
+          <a href="#heroSection" data-i18n="nav.home">Home</a>
+          <a href="#featureSection" data-i18n="nav.features">Fitur</a>
+          <a href="#updateSection" data-i18n="nav.updates">Update</a>
+          <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
+          <a href="/login" class="nav-auth-link" data-i18n="nav.login">Login</a>
 
-                <div class="language-selector">
-                    <button class="lang-btn" type="button">
-                        <span class="fi fi-id" id="currentLangFlag"></span>
-                        <span id="currentLangText">ID</span>
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                    <div class="lang-dropdown">
-                        <div class="lang-option" data-lang="id">
-                            <span class="fi fi-id"></span> Bahasa Indonesia
-                        </div>
-                        <div class="lang-option" data-lang="en">
-                            <span class="fi fi-us"></span> English
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <button class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-controls="landingPrimaryNav" aria-expanded="false">
-                <i class="fa-solid fa-bars"></i>
+          <div class="language-selector">
+            <button class="lang-btn" type="button">
+              <span class="fi fi-id" id="currentLangFlag"></span>
+              <span id="currentLangText">ID</span>
+              <i class="fa-solid fa-chevron-down"></i>
             </button>
+            <div class="lang-dropdown">
+              <div class="lang-option" data-lang="id">
+                <span class="fi fi-id"></span> Bahasa Indonesia
+              </div>
+              <div class="lang-option" data-lang="en"><span class="fi fi-us"></span> English</div>
+            </div>
+          </div>
         </div>
+
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-controls="landingPrimaryNav"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </nav>
 
     <script>
-        (() => {
-            const activeHash = window.location.hash === '#updateSection'
-                ? '#updateSection'
-                : (window.location.hash === '#featureSection' ? '#featureSection' : '#heroSection');
+      (() => {
+        const activeHash =
+          window.location.hash === '#updateSection'
+            ? '#updateSection'
+            : window.location.hash === '#featureSection'
+              ? '#featureSection'
+              : '#heroSection';
 
-            document.querySelectorAll('.nav-links > a[href^="#"]').forEach((link) => {
-                link.classList.toggle('active', link.getAttribute('href') === activeHash);
-            });
-        })();
+        document.querySelectorAll('.nav-links > a[href^="#"]').forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('href') === activeHash);
+        });
+      })();
     </script>
 
     <main class="landing-main">
-        <section id="heroSection" class="landing-section landing-hero-shell"></section>
-        <section id="hubSection" class="landing-section"></section>
-        <section id="ctaSection" class="landing-section"></section>
+      <section id="heroSection" class="landing-section landing-hero-shell"></section>
+      <section id="hubSection" class="landing-section"></section>
+      <section id="ctaSection" class="landing-section"></section>
     </main>
 
     <footer id="landingFooter" class="landing-footer"></footer>
@@ -88,5 +107,5 @@
     <script src="js/auth-session.js"></script>
     <script src="js/landing.js"></script>
     <script src="js/language.js"></script>
-</body>
+  </body>
 </html>

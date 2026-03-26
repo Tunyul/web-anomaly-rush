@@ -86,7 +86,9 @@ const ensureUserColumns = async () => {
   }
 
   if (!names.has('game_uid_link_method')) {
-    await run("ALTER TABLE users ADD COLUMN game_uid_link_method TEXT NOT NULL DEFAULT 'challenge'");
+    await run(
+      "ALTER TABLE users ADD COLUMN game_uid_link_method TEXT NOT NULL DEFAULT 'challenge'",
+    );
   }
 };
 
@@ -98,7 +100,7 @@ const ensureTopupTransactionsShape = async () => {
   }
 
   const schemaRow = await get(
-    "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'topup_transactions'"
+    "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'topup_transactions'",
   );
   const schemaSql = schemaRow && schemaRow.sql ? schemaRow.sql : '';
   const hasGameUid = tableInfo.some((column) => column.name === 'game_uid');
@@ -167,10 +169,10 @@ const ensureTopupTransactionsShape = async () => {
     await run('DROP TABLE topup_transactions');
     await run('ALTER TABLE topup_transactions_uid_migration RENAME TO topup_transactions');
     await run(
-      'CREATE UNIQUE INDEX IF NOT EXISTS topup_transactions_order_id_unique ON topup_transactions (order_id)'
+      'CREATE UNIQUE INDEX IF NOT EXISTS topup_transactions_order_id_unique ON topup_transactions (order_id)',
     );
     await run(
-      'CREATE INDEX IF NOT EXISTS topup_transactions_user_id_status_idx ON topup_transactions (user_id, status)'
+      'CREATE INDEX IF NOT EXISTS topup_transactions_user_id_status_idx ON topup_transactions (user_id, status)',
     );
 
     await run('COMMIT');

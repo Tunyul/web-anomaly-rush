@@ -85,7 +85,9 @@ test.describe('public smoke flows', () => {
     await expect(page).toHaveURL(/\/#heroSection$/);
   });
 
-  test('feature and update nav links keep the correct active state after cross-page navigation', async ({ page }) => {
+  test('feature and update nav links keep the correct active state after cross-page navigation', async ({
+    page,
+  }) => {
     await page.goto('/login');
     await page.locator('.nav-links > a[href="/#updateSection"]').click();
 
@@ -105,7 +107,10 @@ test.describe('public smoke flows', () => {
     await expect(updateLink).not.toHaveClass(/active/);
   });
 
-  test('shared portal navbar keeps feature link on dashboard after login', async ({ page, request }) => {
+  test('shared portal navbar keeps feature link on dashboard after login', async ({
+    page,
+    request,
+  }) => {
     const user = await createTestUser(request);
 
     await page.goto('/login');
@@ -185,7 +190,9 @@ test.describe('mobile landing navigation', () => {
     await expect(navLinks).toHaveClass(/active/);
   });
 
-  test('login mobile language button opens dropdown without stretching layout', async ({ page }) => {
+  test('login mobile language button opens dropdown without stretching layout', async ({
+    page,
+  }) => {
     await page.goto('/login');
 
     const mobileButton = page.locator('.mobile-menu-btn');

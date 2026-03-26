@@ -17,13 +17,7 @@ process.env.LOG_LEVEL = 'error';
 
 const app = require('../src/app');
 const config = require('../src/config/env');
-const {
-  sequelize,
-  Wallet,
-  AuditLog,
-  TopupTransaction,
-  GrantLedger,
-} = require('../src/models');
+const { sequelize, Wallet, AuditLog, TopupTransaction, GrantLedger } = require('../src/models');
 
 let server;
 let baseUrl;
@@ -59,11 +53,37 @@ const request = async (pathname, options = {}) => {
   });
 
   const raw = await response.text();
+  let body = null;
+
+  if (raw) {
+    try {
+      body = JSON.parse(raw);
+    } catch {
+      body = null;
+    }
+  }
 
   return {
     response,
-    body: raw ? JSON.parse(raw) : null,
+    body,
   };
+};
+
+const getSetCookies = (response) => {
+  if (typeof response.headers.getSetCookie === 'function') {
+    return response.headers.getSetCookie();
+  }
+
+  const single = response.headers.get('set-cookie');
+  return single ? [single] : [];
+};
+
+const extractCookieHeader = (response, cookieName = config.auth.refreshCookieName) => {
+  const targetCookie = getSetCookies(response).find((cookie) =>
+    cookie.startsWith(`${cookieName}=`),
+  );
+
+  return targetCookie ? targetCookie.split(';')[0] : '';
 };
 
 const registerUser = async () => {
@@ -136,6 +156,11 @@ test('register creates wallet and audit log, login accepts username and email', 
   assert.equal(registerResult.response.status, 201);
   assert.ok(registerResult.body.accessToken);
   assert.equal(registerResult.body.user.username, identity.username);
+  assert.equal(registerResult.body.refreshToken, undefined);
+  assert.equal(registerResult.body.session.remembered, false);
+
+  const registerCookie = extractCookieHeader(registerResult.response);
+  assert.ok(registerCookie);
 
   const wallet = await Wallet.findOne({ where: { user_id: registerResult.body.user.id } });
   const auditLog = await AuditLog.findOne({
@@ -151,12 +176,21 @@ test('register creates wallet and audit log, login accepts username and email', 
     body: {
       identifier: identity.username,
       password: identity.password,
+      rememberMe: true,
     },
   });
 
   assert.equal(loginByUsername.response.status, 200);
   assert.equal(loginByUsername.body.user.username, identity.username);
-  assert.ok(loginByUsername.body.refreshToken);
+  assert.equal(loginByUsername.body.refreshToken, undefined);
+  assert.equal(loginByUsername.body.session.remembered, true);
+
+  const rememberedCookie = getSetCookies(loginByUsername.response).find((cookie) =>
+    cookie.startsWith(`${config.auth.refreshCookieName}=`),
+  );
+  assert.ok(rememberedCookie);
+  assert.match(rememberedCookie, /HttpOnly/i);
+  assert.match(rememberedCookie, /Max-Age=/i);
 
   const loginByEmail = await request('/api/v1/auth/login', {
     method: 'POST',
@@ -168,29 +202,52 @@ test('register creates wallet and audit log, login accepts username and email', 
 
   assert.equal(loginByEmail.response.status, 200);
   assert.equal(loginByEmail.body.user.username, identity.username);
+  assert.equal(loginByEmail.body.session.remembered, false);
+
+  const sessionCookie = getSetCookies(loginByEmail.response).find((cookie) =>
+    cookie.startsWith(`${config.auth.refreshCookieName}=`),
+  );
+  assert.ok(sessionCookie);
+  assert.doesNotMatch(sessionCookie, /Max-Age=/i);
 
   const refreshResult = await request('/api/v1/auth/refresh', {
     method: 'POST',
-    body: {
-      refreshToken: loginByEmail.body.refreshToken,
+    headers: {
+      Cookie: extractCookieHeader(loginByUsername.response),
     },
   });
 
   assert.equal(refreshResult.response.status, 200);
   assert.ok(refreshResult.body.accessToken);
-  assert.ok(refreshResult.body.refreshToken);
   assert.equal(refreshResult.body.user.username, identity.username);
+  assert.equal(refreshResult.body.session.remembered, true);
 
   const invalidRefresh = await request('/api/v1/auth/refresh', {
     method: 'POST',
-    body: {
-      refreshToken: 'invalid-refresh-token',
+    headers: {
+      Cookie: `${config.auth.refreshCookieName}=invalid-refresh-token`,
     },
   });
 
   assert.equal(invalidRefresh.response.status, 401);
   assert.equal(invalidRefresh.body.error, 'Authentication required.');
   assert.equal(invalidRefresh.body.code, 'AUTH_SESSION_INVALID');
+
+  const logoutResult = await request('/api/v1/auth/logout', {
+    method: 'POST',
+    headers: {
+      Cookie: extractCookieHeader(loginByUsername.response),
+    },
+  });
+
+  assert.equal(logoutResult.response.status, 200);
+  assert.equal(logoutResult.body.message, 'Logout successful');
+
+  const clearedCookie = getSetCookies(logoutResult.response).find((cookie) =>
+    cookie.startsWith(`${config.auth.refreshCookieName}=`),
+  );
+  assert.ok(clearedCookie);
+  assert.match(clearedCookie, /Expires=/i);
 
   const loginWrongPassword = await request('/api/v1/auth/login', {
     method: 'POST',

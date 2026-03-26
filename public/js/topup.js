@@ -2,501 +2,563 @@ const API_URL = '/api/v1';
 const getCurrentUser = () => window.authSession.getUser();
 
 const state = {
-    products: [],
-    selectedProductId: null,
-    selectedPayment: 'card',
-    activeOrder: null,
-    wallet: null,
-    uidStatus: null,
+  products: [],
+  selectedProductId: null,
+  selectedPayment: 'card',
+  activeOrder: null,
+  wallet: null,
+  uidStatus: null,
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    initTopupPage();
+  initTopupPage();
 });
 
 document.addEventListener('app:language-changed', () => {
-    updateSelectionSummary();
+  updateSelectionSummary();
 
-    if (state.wallet) {
-        document.getElementById('accountBalance').textContent = formatCurrency(state.wallet.balance, state.wallet.currency || 'IDR');
-        document.getElementById('accountGems').textContent = Number(state.wallet.gems || 0).toLocaleString('id-ID');
-    }
+  if (state.wallet) {
+    document.getElementById('accountBalance').textContent = formatCurrency(
+      state.wallet.balance,
+      state.wallet.currency || 'IDR',
+    );
+    document.getElementById('accountGems').textContent = Number(
+      state.wallet.gems || 0,
+    ).toLocaleString('id-ID');
+  }
 
-    if (state.activeOrder) {
-        renderOrder(state.activeOrder);
-    }
+  if (state.activeOrder) {
+    renderOrder(state.activeOrder);
+  }
 
-    if (state.uidStatus) {
-        renderGameUidState();
-    }
+  if (state.uidStatus) {
+    renderGameUidState();
+  }
 });
 
 function bindEvents() {
-    document.querySelectorAll('.payment-option').forEach((button) => {
-        button.addEventListener('click', () => selectPayment(button.dataset.payment));
-    });
+  document.querySelectorAll('.payment-option').forEach((button) => {
+    button.addEventListener('click', () => selectPayment(button.dataset.payment));
+  });
 
-    document.getElementById('btnPay').addEventListener('click', processTopup);
-    document.getElementById('simulateButton').addEventListener('click', simulateSuccess);
-    document.getElementById('linkUidForm').addEventListener('submit', handleLinkUid);
-    document.getElementById('verifyUidButton').addEventListener('click', handleVerifyUid);
+  document.getElementById('btnPay').addEventListener('click', processTopup);
+  document.getElementById('simulateButton').addEventListener('click', simulateSuccess);
+  document.getElementById('linkUidForm').addEventListener('submit', handleLinkUid);
+  document.getElementById('verifyUidButton').addEventListener('click', handleVerifyUid);
 }
 
 async function initTopupPage() {
-    await window.authSession.restoreSession();
-    bindEvents();
-    renderAccountState();
-    fetchProducts();
+  await window.authSession.restoreSession();
+  bindEvents();
+  renderAccountState();
+  fetchProducts();
 
-    if (getCurrentUser()) {
-        fetchWallet();
-        fetchGameUidStatus();
-    }
+  if (getCurrentUser()) {
+    fetchWallet();
+    fetchGameUidStatus();
+  }
 
-    updatePayButtonState();
+  updatePayButtonState();
 }
 
 function t(key, fallback) {
-    if (typeof i18next !== 'undefined') {
-        const translated = i18next.t(key);
-        if (translated && translated !== key) {
-            return translated;
-        }
+  if (typeof i18next !== 'undefined') {
+    const translated = i18next.t(key);
+    if (translated && translated !== key) {
+      return translated;
     }
+  }
 
-    return fallback;
+  return fallback;
 }
 
 function isLocalDevelopmentHost(hostname) {
-    const normalizedHost = String(hostname || '').trim().toLowerCase();
+  const normalizedHost = String(hostname || '')
+    .trim()
+    .toLowerCase();
 
-    if (!normalizedHost) {
-        return false;
-    }
+  if (!normalizedHost) {
+    return false;
+  }
 
-    return ['localhost', '127.0.0.1', '::1'].includes(normalizedHost)
-        || normalizedHost.endsWith('.localhost')
-        || normalizedHost.endsWith('.test');
+  return (
+    ['localhost', '127.0.0.1', '::1'].includes(normalizedHost) ||
+    normalizedHost.endsWith('.localhost') ||
+    normalizedHost.endsWith('.test')
+  );
 }
 
 function formatCurrency(value, currency = 'IDR') {
-    const locale = currency === 'IDR' ? 'id-ID' : 'en-US';
+  const locale = currency === 'IDR' ? 'id-ID' : 'en-US';
 
-    return new Intl.NumberFormat(locale, {
-        style: 'currency',
-        currency,
-        maximumFractionDigits: currency === 'IDR' ? 0 : 2,
-    }).format(Number(value || 0));
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: currency === 'IDR' ? 0 : 2,
+  }).format(Number(value || 0));
 }
 
 function getPaymentLabel(method) {
-    const labels = {
-        card: t('topup.payment.card', 'Card'),
-        apple_pay: t('topup.payment.apple_pay', 'Apple Pay'),
-        google_pay: t('topup.payment.google_pay', 'Google Pay'),
-        bank_transfer: t('topup.payment.bank_transfer', 'Bank Transfer'),
-    };
+  const labels = {
+    card: t('topup.payment.card', 'Card'),
+    apple_pay: t('topup.payment.apple_pay', 'Apple Pay'),
+    google_pay: t('topup.payment.google_pay', 'Google Pay'),
+    bank_transfer: t('topup.payment.bank_transfer', 'Bank Transfer'),
+  };
 
-    return labels[method] || String(method || '-');
+  return labels[method] || String(method || '-');
 }
 
 function setFeedback(type, message) {
-    const feedback = document.getElementById('pageFeedback');
-    feedback.textContent = message;
-    feedback.className = `status-banner status-${type}`;
+  const feedback = document.getElementById('pageFeedback');
+  feedback.textContent = message;
+  feedback.className = `status-banner status-${type}`;
 }
 
 function clearFeedback() {
-    document.getElementById('pageFeedback').className = 'status-banner hidden';
+  document.getElementById('pageFeedback').className = 'status-banner hidden';
 }
 
 function renderAccountState() {
-    const user = getCurrentUser();
-    const signedIn = document.getElementById('accountSignedIn');
-    const signedOut = document.getElementById('accountSignedOut');
-    const uidPanel = document.getElementById('uidPanel');
+  const user = getCurrentUser();
+  const signedIn = document.getElementById('accountSignedIn');
+  const signedOut = document.getElementById('accountSignedOut');
+  const uidPanel = document.getElementById('uidPanel');
 
-    if (user) {
-        signedIn.classList.remove('hidden');
-        signedOut.classList.add('hidden');
-        uidPanel.classList.remove('hidden');
-        document.getElementById('accountUsername').textContent = user.username || '-';
-        document.getElementById('accountHeroName').textContent = user.username || '-';
-        document.getElementById('accountUserId').textContent = user.id || '-';
-    } else {
-        signedIn.classList.add('hidden');
-        signedOut.classList.remove('hidden');
-        uidPanel.classList.add('hidden');
-    }
+  if (user) {
+    signedIn.classList.remove('hidden');
+    signedOut.classList.add('hidden');
+    uidPanel.classList.remove('hidden');
+    document.getElementById('accountUsername').textContent = user.username || '-';
+    document.getElementById('accountHeroName').textContent = user.username || '-';
+    document.getElementById('accountUserId').textContent = user.id || '-';
+  } else {
+    signedIn.classList.add('hidden');
+    signedOut.classList.remove('hidden');
+    uidPanel.classList.add('hidden');
+  }
 }
 
 async function fetchWallet() {
-    try {
-        const response = await window.authSession.fetchWithAuth(`${API_URL}/users/wallet`);
+  try {
+    const response = await window.authSession.fetchWithAuth(`${API_URL}/users/wallet`);
 
-        if (response.status === 401 || response.status === 403) {
-            logout();
-            return;
-        }
-
-        if (!response.ok) {
-            setFeedback('warning', t('topup.feedback.wallet_failed', 'Gagal memuat ringkasan wallet.'));
-            return;
-        }
-
-        const wallet = await response.json();
-        state.wallet = wallet;
-        document.getElementById('accountBalance').textContent = formatCurrency(wallet.balance, wallet.currency || 'IDR');
-        document.getElementById('accountGems').textContent = Number(wallet.gems || 0).toLocaleString('id-ID');
-    } catch (error) {
-        console.error(error);
-        setFeedback('warning', t('topup.feedback.wallet_failed', 'Gagal memuat ringkasan wallet.'));
+    if (response.status === 401 || response.status === 403) {
+      logout();
+      return;
     }
+
+    if (!response.ok) {
+      setFeedback('warning', t('topup.feedback.wallet_failed', 'Gagal memuat ringkasan wallet.'));
+      return;
+    }
+
+    const wallet = await response.json();
+    state.wallet = wallet;
+    document.getElementById('accountBalance').textContent = formatCurrency(
+      wallet.balance,
+      wallet.currency || 'IDR',
+    );
+    document.getElementById('accountGems').textContent = Number(wallet.gems || 0).toLocaleString(
+      'id-ID',
+    );
+  } catch (error) {
+    console.error(error);
+    setFeedback('warning', t('topup.feedback.wallet_failed', 'Gagal memuat ringkasan wallet.'));
+  }
 }
 
 async function fetchGameUidStatus() {
-    if (!getCurrentUser()) {
-        return;
-    }
+  if (!getCurrentUser()) {
+    return;
+  }
 
-    try {
-        state.uidStatus = await window.gameUidApi.fetchStatus();
-        renderGameUidState();
-        updatePayButtonState();
-    } catch (error) {
-        console.error(error);
-        setFeedback('warning', t('uid.status_failed', 'Gagal memuat status Game UID.'));
-    }
+  try {
+    state.uidStatus = await window.gameUidApi.fetchStatus();
+    renderGameUidState();
+    updatePayButtonState();
+  } catch (error) {
+    console.error(error);
+    setFeedback('warning', t('uid.status_failed', 'Gagal memuat status Game UID.'));
+  }
 }
 
 async function fetchProducts() {
-    const grid = document.getElementById('productsGrid');
+  const grid = document.getElementById('productsGrid');
 
-    try {
-        const response = await fetch(`${API_URL}/products`);
+  try {
+    const response = await fetch(`${API_URL}/products`);
 
-        if (!response.ok) {
-            throw new Error('Failed to fetch products');
-        }
-
-        state.products = await response.json();
-        renderProducts();
-        updateSelectionSummary();
-    } catch (error) {
-        console.error(error);
-        grid.innerHTML = '';
-
-        const emptyState = document.createElement('div');
-        emptyState.className = 'grid-loading';
-        emptyState.textContent = t('topup.products.error', 'Paket top-up gagal dimuat.');
-        grid.appendChild(emptyState);
-
-        setFeedback('error', t('topup.products.error', 'Paket top-up gagal dimuat.'));
+    if (!response.ok) {
+      throw new Error('Failed to fetch products');
     }
+
+    state.products = await response.json();
+    renderProducts();
+    updateSelectionSummary();
+  } catch (error) {
+    console.error(error);
+    grid.innerHTML = '';
+
+    const emptyState = document.createElement('div');
+    emptyState.className = 'grid-loading';
+    emptyState.textContent = t('topup.products.error', 'Paket top-up gagal dimuat.');
+    grid.appendChild(emptyState);
+
+    setFeedback('error', t('topup.products.error', 'Paket top-up gagal dimuat.'));
+  }
 }
 
 function renderProducts() {
-    const grid = document.getElementById('productsGrid');
-    grid.innerHTML = '';
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = '';
 
-    state.products.forEach((product) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'item-card';
-        button.dataset.productId = product.id;
-        button.addEventListener('click', () => selectProduct(product.id));
+  state.products.forEach((product) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'item-card';
+    button.dataset.productId = product.id;
+    button.addEventListener('click', () => selectProduct(product.id));
 
-        if (product.bonus) {
-            const ribbon = document.createElement('span');
-            ribbon.className = 'ribbon';
-            ribbon.textContent = product.bonus;
-            button.appendChild(ribbon);
-        }
+    if (product.bonus) {
+      const ribbon = document.createElement('span');
+      ribbon.className = 'ribbon';
+      ribbon.textContent = product.bonus;
+      button.appendChild(ribbon);
+    }
 
-        const iconWrap = document.createElement('div');
-        iconWrap.className = 'item-icon';
+    const iconWrap = document.createElement('div');
+    iconWrap.className = 'item-icon';
 
-        const icon = document.createElement('i');
-        icon.className = product.icon_class || 'fa-solid fa-gem';
-        iconWrap.appendChild(icon);
+    const icon = document.createElement('i');
+    icon.className = product.icon_class || 'fa-solid fa-gem';
+    iconWrap.appendChild(icon);
 
-        const amount = document.createElement('div');
-        amount.className = 'item-amount';
-        amount.textContent = product.name;
+    const amount = document.createElement('div');
+    amount.className = 'item-amount';
+    amount.textContent = product.name;
 
-        const price = document.createElement('div');
-        price.className = 'item-price';
-        price.textContent = formatCurrency(product.price);
+    const price = document.createElement('div');
+    price.className = 'item-price';
+    price.textContent = formatCurrency(product.price);
 
-        button.appendChild(iconWrap);
-        button.appendChild(amount);
-        button.appendChild(price);
-        grid.appendChild(button);
-    });
+    button.appendChild(iconWrap);
+    button.appendChild(amount);
+    button.appendChild(price);
+    grid.appendChild(button);
+  });
 }
 
 function selectProduct(productId) {
-    state.selectedProductId = productId;
+  state.selectedProductId = productId;
 
-    document.querySelectorAll('.item-card').forEach((item) => {
-        item.classList.toggle('selected', item.dataset.productId === productId);
-    });
+  document.querySelectorAll('.item-card').forEach((item) => {
+    item.classList.toggle('selected', item.dataset.productId === productId);
+  });
 
-    updateSelectionSummary();
-    updatePayButtonState();
-    clearFeedback();
+  updateSelectionSummary();
+  updatePayButtonState();
+  clearFeedback();
 }
 
 function selectPayment(method) {
-    state.selectedPayment = method;
+  state.selectedPayment = method;
 
-    document.querySelectorAll('.payment-option').forEach((button) => {
-        button.classList.toggle('selected', button.dataset.payment === method);
-    });
+  document.querySelectorAll('.payment-option').forEach((button) => {
+    button.classList.toggle('selected', button.dataset.payment === method);
+  });
 
-    updateSelectionSummary();
+  updateSelectionSummary();
 }
 
 function getSelectedProduct() {
-    return state.products.find((product) => product.id === state.selectedProductId) || null;
+  return state.products.find((product) => product.id === state.selectedProductId) || null;
 }
 
 function updateSelectionSummary() {
-    const product = getSelectedProduct();
+  const product = getSelectedProduct();
 
-    document.getElementById('selectedPackage').textContent = product ? product.name : '-';
-    document.getElementById('selectedPayment').textContent = getPaymentLabel(state.selectedPayment);
-    document.getElementById('selectedTotal').textContent = product
-        ? formatCurrency(product.price, product.currency || 'IDR')
-        : formatCurrency(0);
+  document.getElementById('selectedPackage').textContent = product ? product.name : '-';
+  document.getElementById('selectedPayment').textContent = getPaymentLabel(state.selectedPayment);
+  document.getElementById('selectedTotal').textContent = product
+    ? formatCurrency(product.price, product.currency || 'IDR')
+    : formatCurrency(0);
 }
 
 function updatePayButtonState(isLoading = false) {
-    const button = document.getElementById('btnPay');
-    const canSubmit = Boolean(getCurrentUser() && getSelectedProduct() && state.uidStatus?.verified);
-    button.disabled = !canSubmit || isLoading;
+  const button = document.getElementById('btnPay');
+  const canSubmit = Boolean(getCurrentUser() && getSelectedProduct() && state.uidStatus?.verified);
+  button.disabled = !canSubmit || isLoading;
 }
 
 function getUidStatusText(status) {
-    if (!status?.linked) {
-        return t('uid.not_linked', 'Belum tertaut');
-    }
+  if (!status?.linked) {
+    return t('uid.not_linked', 'Belum tertaut');
+  }
 
-    if (status.verified) {
-        return t('uid.verified', 'Terverifikasi');
-    }
+  if (status.verified) {
+    return t('uid.verified', 'Terverifikasi');
+  }
 
-    return t('uid.pending', 'Menunggu verifikasi');
+  return t('uid.pending', 'Menunggu verifikasi');
 }
 
 function renderGameUidState() {
-    const user = getCurrentUser();
-    const status = state.uidStatus;
-    const uidValue = document.getElementById('uidValue');
-    const uidStatusValue = document.getElementById('uidStatusValue');
-    const uidPlayerSummary = document.getElementById('uidPlayerSummary');
-    const uidBanner = document.getElementById('uidBanner');
-    const uidChallengeCard = document.getElementById('uidChallengeCard');
-    const uidChallengeCode = document.getElementById('uidChallengeCode');
-    const uidChallengeInstructions = document.getElementById('uidChallengeInstructions');
-    const gameUidInput = document.getElementById('gameUidInput');
+  const user = getCurrentUser();
+  const status = state.uidStatus;
+  const uidValue = document.getElementById('uidValue');
+  const uidStatusValue = document.getElementById('uidStatusValue');
+  const uidPlayerSummary = document.getElementById('uidPlayerSummary');
+  const uidBanner = document.getElementById('uidBanner');
+  const uidChallengeCard = document.getElementById('uidChallengeCard');
+  const uidChallengeCode = document.getElementById('uidChallengeCode');
+  const uidChallengeInstructions = document.getElementById('uidChallengeInstructions');
+  const gameUidInput = document.getElementById('gameUidInput');
 
-    uidValue.textContent = status?.game_uid || t('uid.not_linked', 'Belum tertaut');
-    uidStatusValue.textContent = getUidStatusText(status);
-    gameUidInput.value = status?.game_uid || '';
+  uidValue.textContent = status?.game_uid || t('uid.not_linked', 'Belum tertaut');
+  uidStatusValue.textContent = getUidStatusText(status);
+  gameUidInput.value = status?.game_uid || '';
 
-    if (status?.player_summary) {
-        const summary = status.player_summary;
-        uidPlayerSummary.textContent = `${summary.player_name} • Lv ${summary.level} • ${summary.region}`;
-        uidPlayerSummary.classList.remove('hidden');
-        document.getElementById('accountHeroName').textContent = summary.player_name || user?.username || '-';
-    } else {
-        uidPlayerSummary.classList.add('hidden');
-        document.getElementById('accountHeroName').textContent = user?.username || '-';
-    }
+  if (status?.player_summary) {
+    const summary = status.player_summary;
+    uidPlayerSummary.textContent = `${summary.player_name} • Lv ${summary.level} • ${summary.region}`;
+    uidPlayerSummary.classList.remove('hidden');
+    document.getElementById('accountHeroName').textContent =
+      summary.player_name || user?.username || '-';
+  } else {
+    uidPlayerSummary.classList.add('hidden');
+    document.getElementById('accountHeroName').textContent = user?.username || '-';
+  }
 
-    if (!status?.linked) {
-        uidBanner.textContent = t('uid.link_required', 'Link Game UID dulu sebelum top-up dibuka.');
-        uidBanner.className = 'status-banner status-warning';
-        uidChallengeCard.classList.add('hidden');
-    } else if (!status.verified) {
-        uidBanner.textContent = t('uid.verification_required', 'Selesaikan challenge lalu konfirmasi verifikasi agar top-up aktif.');
-        uidBanner.className = 'status-banner status-warning';
-        uidChallengeCard.classList.remove('hidden');
-        uidChallengeCode.textContent = status.challenge?.challenge_code || '-';
-        uidChallengeInstructions.textContent = status.challenge?.instructions || t('uid.challenge_help', 'Gunakan kode challenge ini lalu konfirmasi verifikasi.');
-    } else {
-        uidBanner.textContent = t('uid.verified_note', 'Top-up akan diarahkan ke Game UID terverifikasi ini.');
-        uidBanner.className = 'status-banner status-success';
-        uidChallengeCard.classList.add('hidden');
-    }
+  if (!status?.linked) {
+    uidBanner.textContent = t('uid.link_required', 'Link Game UID dulu sebelum top-up dibuka.');
+    uidBanner.className = 'status-banner status-warning';
+    uidChallengeCard.classList.add('hidden');
+  } else if (!status.verified) {
+    uidBanner.textContent = t(
+      'uid.verification_required',
+      'Selesaikan challenge lalu konfirmasi verifikasi agar top-up aktif.',
+    );
+    uidBanner.className = 'status-banner status-warning';
+    uidChallengeCard.classList.remove('hidden');
+    uidChallengeCode.textContent = status.challenge?.challenge_code || '-';
+    uidChallengeInstructions.textContent =
+      status.challenge?.instructions ||
+      t('uid.challenge_help', 'Gunakan kode challenge ini lalu konfirmasi verifikasi.');
+  } else {
+    uidBanner.textContent = t(
+      'uid.verified_note',
+      'Top-up akan diarahkan ke Game UID terverifikasi ini.',
+    );
+    uidBanner.className = 'status-banner status-success';
+    uidChallengeCard.classList.add('hidden');
+  }
 
-    uidBanner.classList.remove('hidden');
+  uidBanner.classList.remove('hidden');
 }
 
 async function handleLinkUid(event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    if (!getCurrentUser()) {
-        setFeedback('warning', t('topup.feedback.login_required', 'Login diperlukan untuk membuat pesanan.'));
-        return;
+  if (!getCurrentUser()) {
+    setFeedback(
+      'warning',
+      t('topup.feedback.login_required', 'Login diperlukan untuk membuat pesanan.'),
+    );
+    return;
+  }
+
+  const gameUidInput = document.getElementById('gameUidInput');
+  const nextGameUid = gameUidInput.value.trim();
+
+  if (!nextGameUid) {
+    setFeedback('warning', t('uid.input_required', 'Game UID wajib diisi.'));
+    return;
+  }
+
+  try {
+    state.uidStatus = await window.gameUidApi.link(nextGameUid);
+    renderGameUidState();
+    updatePayButtonState();
+    setFeedback(
+      'success',
+      t(
+        'uid.link_success',
+        'Game UID berhasil ditautkan. Selesaikan challenge lalu konfirmasi verifikasi.',
+      ),
+    );
+  } catch (error) {
+    console.error(error);
+
+    if (error.status === 401 || error.status === 403) {
+      logout();
+      return;
     }
 
-    const gameUidInput = document.getElementById('gameUidInput');
-    const nextGameUid = gameUidInput.value.trim();
-
-    if (!nextGameUid) {
-        setFeedback('warning', t('uid.input_required', 'Game UID wajib diisi.'));
-        return;
-    }
-
-    try {
-        state.uidStatus = await window.gameUidApi.link(nextGameUid);
-        renderGameUidState();
-        updatePayButtonState();
-        setFeedback('success', t('uid.link_success', 'Game UID berhasil ditautkan. Selesaikan challenge lalu konfirmasi verifikasi.'));
-    } catch (error) {
-        console.error(error);
-
-        if (error.status === 401 || error.status === 403) {
-            logout();
-            return;
-        }
-
-        setFeedback('error', error.message || t('uid.link_failed', 'Gagal menautkan Game UID.'));
-    }
+    setFeedback('error', error.message || t('uid.link_failed', 'Gagal menautkan Game UID.'));
+  }
 }
 
 async function handleVerifyUid() {
-    const challengeToken = state.uidStatus?.challenge?.challenge_token;
+  const challengeToken = state.uidStatus?.challenge?.challenge_token;
 
-    if (!challengeToken) {
-        setFeedback('warning', t('uid.challenge_missing', 'Mulai link Game UID dulu sebelum verifikasi.'));
-        return;
+  if (!challengeToken) {
+    setFeedback(
+      'warning',
+      t('uid.challenge_missing', 'Mulai link Game UID dulu sebelum verifikasi.'),
+    );
+    return;
+  }
+
+  try {
+    state.uidStatus = await window.gameUidApi.verify(challengeToken);
+    renderGameUidState();
+    updatePayButtonState();
+    setFeedback('success', t('uid.verify_success', 'Game UID berhasil diverifikasi.'));
+  } catch (error) {
+    console.error(error);
+
+    if (error.status === 401 || error.status === 403) {
+      setFeedback('error', error.message || t('uid.verify_failed', 'Verifikasi Game UID gagal.'));
+      return;
     }
 
-    try {
-        state.uidStatus = await window.gameUidApi.verify(challengeToken);
-        renderGameUidState();
-        updatePayButtonState();
-        setFeedback('success', t('uid.verify_success', 'Game UID berhasil diverifikasi.'));
-    } catch (error) {
-        console.error(error);
-
-        if (error.status === 401 || error.status === 403) {
-            setFeedback('error', error.message || t('uid.verify_failed', 'Verifikasi Game UID gagal.'));
-            return;
-        }
-
-        setFeedback('error', error.message || t('uid.verify_failed', 'Verifikasi Game UID gagal.'));
-    }
+    setFeedback('error', error.message || t('uid.verify_failed', 'Verifikasi Game UID gagal.'));
+  }
 }
 
 function renderOrder(order, statusOverride) {
-    state.activeOrder = statusOverride ? { ...order, status: statusOverride } : order;
+  state.activeOrder = statusOverride ? { ...order, status: statusOverride } : order;
 
-    document.getElementById('orderCard').classList.remove('hidden');
-    document.getElementById('orderIdValue').textContent = state.activeOrder.order_id;
-    document.getElementById('orderStatusValue').textContent = String(state.activeOrder.status).toUpperCase();
-    document.getElementById('orderAmountValue').textContent = formatCurrency(
-        state.activeOrder.amount,
-        state.activeOrder.currency || 'IDR'
-    );
+  document.getElementById('orderCard').classList.remove('hidden');
+  document.getElementById('orderIdValue').textContent = state.activeOrder.order_id;
+  document.getElementById('orderStatusValue').textContent = String(
+    state.activeOrder.status,
+  ).toUpperCase();
+  document.getElementById('orderAmountValue').textContent = formatCurrency(
+    state.activeOrder.amount,
+    state.activeOrder.currency || 'IDR',
+  );
 
-    const paymentLink = document.getElementById('paymentLink');
-    const hasPaymentUrl = Boolean(state.activeOrder.payment_url);
-    paymentLink.href = hasPaymentUrl ? state.activeOrder.payment_url : '#';
-    paymentLink.classList.toggle('hidden', !hasPaymentUrl);
+  const paymentLink = document.getElementById('paymentLink');
+  const hasPaymentUrl = Boolean(state.activeOrder.payment_url);
+  paymentLink.href = hasPaymentUrl ? state.activeOrder.payment_url : '#';
+  paymentLink.classList.toggle('hidden', !hasPaymentUrl);
 
-    const simulateButton = document.getElementById('simulateButton');
-    const canSimulate = isLocalDevelopmentHost(window.location.hostname);
-    simulateButton.classList.toggle('hidden', !canSimulate || !state.activeOrder.mock_mode);
+  const simulateButton = document.getElementById('simulateButton');
+  const canSimulate = isLocalDevelopmentHost(window.location.hostname);
+  simulateButton.classList.toggle('hidden', !canSimulate || !state.activeOrder.mock_mode);
 }
 
 async function processTopup() {
-    clearFeedback();
+  clearFeedback();
 
-    if (!getCurrentUser()) {
-        setFeedback('warning', t('topup.feedback.login_required', 'Login diperlukan untuk membuat pesanan.'));
-        return;
+  if (!getCurrentUser()) {
+    setFeedback(
+      'warning',
+      t('topup.feedback.login_required', 'Login diperlukan untuk membuat pesanan.'),
+    );
+    return;
+  }
+
+  const product = getSelectedProduct();
+
+  if (!state.uidStatus?.verified) {
+    setFeedback(
+      'warning',
+      t('uid.topup_locked', 'Link dan verifikasi Game UID dulu sebelum top-up.'),
+    );
+    return;
+  }
+
+  if (!product) {
+    setFeedback(
+      'warning',
+      t('topup.feedback.select_package', 'Pilih paket top-up terlebih dahulu.'),
+    );
+    return;
+  }
+
+  updatePayButtonState(true);
+
+  try {
+    const response = await window.authSession.fetchWithAuth(`${API_URL}/topup/create-order`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        product_id: product.id,
+        payment_method: state.selectedPayment,
+      }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      setFeedback('error', data.error || t('topup.feedback.order_failed', 'Pesanan gagal dibuat.'));
+      return;
     }
 
-    const product = getSelectedProduct();
-
-    if (!state.uidStatus?.verified) {
-        setFeedback('warning', t('uid.topup_locked', 'Link dan verifikasi Game UID dulu sebelum top-up.'));
-        return;
-    }
-
-    if (!product) {
-        setFeedback('warning', t('topup.feedback.select_package', 'Pilih paket top-up terlebih dahulu.'));
-        return;
-    }
-
-    updatePayButtonState(true);
-
-    try {
-        const response = await window.authSession.fetchWithAuth(`${API_URL}/topup/create-order`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                product_id: product.id,
-                payment_method: state.selectedPayment,
-            }),
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            setFeedback('error', data.error || t('topup.feedback.order_failed', 'Pesanan gagal dibuat.'));
-            return;
-        }
-
-        renderOrder(data);
-        setFeedback('success', t('topup.feedback.order_created', 'Pesanan berhasil dibuat dan menunggu pembayaran.'));
-    } catch (error) {
-        console.error(error);
-        setFeedback('error', t('topup.feedback.order_failed', 'Pesanan gagal dibuat.'));
-    } finally {
-        updatePayButtonState(false);
-    }
+    renderOrder(data);
+    setFeedback(
+      'success',
+      t('topup.feedback.order_created', 'Pesanan berhasil dibuat dan menunggu pembayaran.'),
+    );
+  } catch (error) {
+    console.error(error);
+    setFeedback('error', t('topup.feedback.order_failed', 'Pesanan gagal dibuat.'));
+  } finally {
+    updatePayButtonState(false);
+  }
 }
 
 async function simulateSuccess() {
-    if (!state.activeOrder) {
-        return;
+  if (!state.activeOrder) {
+    return;
+  }
+
+  try {
+    const response = await window.authSession.fetchWithAuth(
+      `${API_URL}/topup/dev/simulate-success`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          order_id: state.activeOrder.order_id,
+        }),
+      },
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      setFeedback(
+        'warning',
+        data.error ||
+          t('topup.feedback.simulate_unavailable', 'Simulator pembayaran tidak tersedia.'),
+      );
+      return;
     }
 
-    try {
-        const response = await window.authSession.fetchWithAuth(`${API_URL}/topup/dev/simulate-success`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                order_id: state.activeOrder.order_id,
-            }),
-        });
-
-        const data = await response.json();
-
-        if (!response.ok) {
-            setFeedback('warning', data.error || t('topup.feedback.simulate_unavailable', 'Simulator pembayaran tidak tersedia.'));
-            return;
-        }
-
-        renderOrder(state.activeOrder, data.status || 'success');
-        setFeedback('success', t('topup.feedback.simulate_success', 'Pembayaran berhasil disimulasikan. Wallet diperbarui.'));
-        document.getElementById('simulateButton').classList.add('hidden');
-        fetchWallet();
-    } catch (error) {
-        console.error(error);
-        setFeedback('error', t('topup.feedback.simulate_unavailable', 'Simulator pembayaran tidak tersedia.'));
-    }
+    renderOrder(state.activeOrder, data.status || 'success');
+    setFeedback(
+      'success',
+      t('topup.feedback.simulate_success', 'Pembayaran berhasil disimulasikan. Wallet diperbarui.'),
+    );
+    document.getElementById('simulateButton').classList.add('hidden');
+    fetchWallet();
+  } catch (error) {
+    console.error(error);
+    setFeedback(
+      'error',
+      t('topup.feedback.simulate_unavailable', 'Simulator pembayaran tidak tersedia.'),
+    );
+  }
 }
 
 function logout() {
-    window.authSession.logout('/login?redirect=/topup');
+  window.authSession.logout('/login?redirect=/topup');
 }

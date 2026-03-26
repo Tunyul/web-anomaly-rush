@@ -5,11 +5,7 @@ let cachedToken = null;
 let cachedTokenExpiresAt = 0;
 
 const isConfigured = () =>
-  Boolean(
-    config.airwallex.enabled &&
-      config.airwallex.clientId &&
-      config.airwallex.apiKey
-  );
+  Boolean(config.airwallex.enabled && config.airwallex.clientId && config.airwallex.apiKey);
 
 const isMockMode = () => config.airwallex.mockMode || !isConfigured();
 
@@ -31,7 +27,7 @@ const parseJsonSafely = async (response) => {
 
   try {
     return raw ? JSON.parse(raw) : {};
-  } catch (_error) { // eslint-disable-line no-unused-vars
+  } catch {
     return { raw };
   }
 };
@@ -47,17 +43,14 @@ const getAccessToken = async () => {
     throw error;
   }
 
-  const response = await fetch(
-    `${config.airwallex.baseUrl}/api/v1/authentication/login`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-client-id': config.airwallex.clientId,
-        'x-api-key': config.airwallex.apiKey,
-      },
-    }
-  );
+  const response = await fetch(`${config.airwallex.baseUrl}/api/v1/authentication/login`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-client-id': config.airwallex.clientId,
+      'x-api-key': config.airwallex.apiKey,
+    },
+  });
 
   const data = await parseJsonSafely(response);
 
@@ -155,14 +148,11 @@ const createPaymentSession = async ({
     paymentMethod,
   });
 
-  const response = await fetch(
-    `${config.airwallex.baseUrl}/api/v1/pa/payment_intents/create`,
-    {
-      method: 'POST',
-      headers: buildHeaders(accessToken),
-      body: JSON.stringify(requestBody),
-    }
-  );
+  const response = await fetch(`${config.airwallex.baseUrl}/api/v1/pa/payment_intents/create`, {
+    method: 'POST',
+    headers: buildHeaders(accessToken),
+    body: JSON.stringify(requestBody),
+  });
 
   const data = await parseJsonSafely(response);
 
@@ -246,30 +236,27 @@ const verifyWebhookSignature = ({ rawBody, headers = {}, payload }) => {
 
   const signatures = normalizeSignatureHeader(signatureHeader);
 
-  const body =
-    rawBody ||
-    (payload ? JSON.stringify(payload) : '');
+  const body = rawBody || (payload ? JSON.stringify(payload) : '');
 
   const validCandidates = signatureCandidates(body, timestamp).map((candidate) =>
-    crypto.createHmac('sha256', secret).update(candidate).digest('hex')
+    crypto.createHmac('sha256', secret).update(candidate).digest('hex'),
   );
 
   return signatures.some((incoming) =>
-    validCandidates.some((expected) =>
-      incoming.length === expected.length &&
-      crypto.timingSafeEqual(Buffer.from(incoming), Buffer.from(expected))
-    )
+    validCandidates.some(
+      (expected) =>
+        incoming.length === expected.length &&
+        crypto.timingSafeEqual(Buffer.from(incoming), Buffer.from(expected)),
+    ),
   );
 };
 
 const mapStatusFromEvent = (value) => {
-  const normalized = String(value || '').trim().toUpperCase();
+  const normalized = String(value || '')
+    .trim()
+    .toUpperCase();
 
-  if (
-    normalized === 'SUCCEEDED' ||
-    normalized === 'SUCCESS' ||
-    normalized === 'PAID'
-  ) {
+  if (normalized === 'SUCCEEDED' || normalized === 'SUCCESS' || normalized === 'PAID') {
     return 'SUCCESS';
   }
 
@@ -305,18 +292,10 @@ const extractWebhookData = (payload = {}) => {
     (String(eventName).includes('succeed') ? 'SUCCESS' : null) ||
     (String(eventName).includes('fail') ? 'FAILED' : null);
 
-  const providerAmount =
-    eventObject.amount ||
-    eventObject.payment_amount ||
-    payload.amount ||
-    null;
+  const providerAmount = eventObject.amount || eventObject.payment_amount || payload.amount || null;
 
   const externalRef =
-    eventObject.id ||
-    eventObject.payment_intent_id ||
-    payload.id ||
-    payload.transaction_id ||
-    null;
+    eventObject.id || eventObject.payment_intent_id || payload.id || payload.transaction_id || null;
 
   return {
     eventName,

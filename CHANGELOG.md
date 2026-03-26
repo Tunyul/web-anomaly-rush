@@ -6,10 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [1.4.0-beta.8] - 2026-03-26
+
 - Hardened browser auth/session flow and cleaned up login UX/security feedback.
 - Added local custom-domain helper docs and development defaults for smoother localhost variants.
 - Smoothed multi-page navigation and fixed the landing navbar active-state bug.
 - Standardized the repo workflow for split commits, push hygiene, and changelog detail toggles.
+- Added Wave 1 repo guardrails with ESLint, Prettier, lint-staged, and Husky pre-commit checks.
+- Added Wave 2 CI baseline with GitLab pipeline jobs and Lighthouse CI audit config.
+- Hardened Wave 3 auth sessions with HttpOnly refresh cookies and server-side logout.
 
 <details>
 <summary>Detail: Auth, Session, and Login</summary>
@@ -21,6 +27,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Standardized auth and token-guard API failures around stable error codes so the frontend no longer depends on raw backend strings.
 - Replaced the exposed `Invalid credentials` banner with a safer localized login error state and stopped returning stack traces in JSON error responses.
 - Removed the repeated local re-login problem caused by expiring access tokens that were not being refreshed on the browser side.
+- Moved refresh-token storage out of browser storage into an `HttpOnly` cookie with `SameSite`, `Secure`, and scoped auth-path options.
+- Reworked `/api/v1/auth/refresh` to rotate the server-managed refresh cookie while returning only the access token and session state in JSON.
+- Added `/api/v1/auth/logout` so refresh cookies can be cleared server-side instead of relying on client-side storage cleanup only.
+- Updated frontend session persistence to keep only `accessToken` plus user profile in storage and rely on the cookie for refresh.
+- Added API coverage for cookie-based refresh and logout behavior plus env examples for the new auth cookie settings.
 
 </details>
 
@@ -57,66 +68,93 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Updated the root workflow summary in `README.md` to require reviewing `git status` plus `git log --oneline origin/develop..HEAD` before pushing.
 - Standardized non-trivial commit messages to include a short body so Git Rakhasa can render expandable `...` details directly in the commit list.
 - Standardized the preferred changelog format for active work: short `Unreleased` bullets at the top and `<details>` toggles for grouped task breakdowns.
+- Added repo-wide lint and formatting guardrails with executable npm scripts plus a Husky `pre-commit` hook backed by `lint-staged`.
+
+</details>
+
+<details>
+<summary>Detail: CI and Performance Baseline</summary>
+
+- Added `.gitlab-ci.yml` with split jobs for lint/format, backend tests, browser smoke tests, and Lighthouse audits.
+- Added `@lhci/cli`, `.lighthouserc.cjs`, and a reusable startup helper so Lighthouse CI can audit `/`, `/login`, and `/topup`.
+- Added baseline performance, accessibility, best-practices, and SEO thresholds plus a shared resource budget file.
+- Updated `README.md` with the new local verification commands for lint, format, and Lighthouse checks.
 
 </details>
 
 ## [1.4.0-beta.7] - 2026-03-25
+
 ### Added
+
 - A dedicated `docs/README.md` index, `logs/README.md`, and root `SECURITY.md` so GitLab readers can navigate documentation, runtime logs, and the current security posture more cleanly.
 - A VS Code MCP baseline with Playwright plus local helper scripts for environment checks, API reference, git inspection, database reset, log tailing, Chrome DevTools, and ESLint-assisted review.
 - A local development runner that starts backend restart and browser live reload together, with verified client injection for the public pages.
 - Extra browser smoke coverage for the shared portal navbar so landing, login, top-up, and dashboard keep the same critical links after auth state changes.
 
 ### Changed
+
 - Reworked the root `README.md` to present a clearer GitLab-facing snapshot, a cleaner quick-start path, and the current documentation map.
 - Synced the public portal navbar across landing, login, top-up, and dashboard so the menu structure no longer diverges by page.
 - Tightened desktop-midwidth navbar spacing and normalized the Indonesian primary nav copy so the shared topbar reads more consistently.
 - Updated the development workflow so `npm run dev` now represents the intended local experience instead of only running `nodemon`.
 
 ### Fixed
+
 - Eliminated the broken portal-nav script path that could leave portal pages blank when the shared navbar script failed at runtime.
 - Normalized browser language detection to `languageOnly`, preventing requests such as `en-US` from falling through to missing locale files.
 - Added safe SQLite development schema bootstrap so auth and related flows no longer fail just because a local database starts empty.
 - Reduced local Git and restart noise by treating runtime logs and generated test artifacts as ignored development output.
 
 ## [1.4.0-beta.6] - 2026-03-25
+
 ### Added
+
 - Extra API coverage for `users/check` and `users/wallet`, including token guard assertions, so the full local endpoint set is now covered by the backend test suite.
 - A T01 checkpoint validation note that records manual public-page testing, manual Postman API testing, and automated verification outcomes in the project docs and timeline CSV.
 
 ### Changed
+
 - Synced the T01 checkpoint document with the latest manual test evidence, including normal success flow, negative cases, and the `needs_manual_review` scenario.
 - Logged a dedicated `25 Mar 2026` validation entry in the timeline CSV so the review artifact and the execution evidence stay aligned.
 
 ### Fixed
+
 - Registration no longer risks a rollback-after-commit crash path when token generation fails, making the auth flow safer during local configuration issues.
 
 ## [1.4.0-beta.5] - 2026-03-25
+
 ### Added
+
 - Clean multipage URL routing for the public portal with direct Express page handlers for `/`, `/login`, `/topup`, `/dashboard`, and `/mock-checkout`.
 - A dedicated game-backend grant stub service so payment settlement can track grant acknowledgments and surface a `needs_manual_review` fallback path before a final success state.
 - Browser smoke coverage for legacy `.html` page redirects and the landing hamburger menu in mobile mode.
 
 ### Changed
+
 - Updated internal navigation, auth redirects, CTA links, and Airwallex return paths so the portal no longer exposes `.html` in normal user-facing URLs.
 - Expanded top-up settlement metadata to keep clearer payment and grant state details inside transaction records.
 - Closed T01 scope/blueprint documentation and synchronized the OpenAPI transaction schema and API versioning with the latest grant/payment metadata.
 
 ### Refactored
+
 - Split the top-up settlement flow into smaller helpers for payment-state updates, grant-state transitions, audit logging, and terminal failure handling so the lifecycle is easier to read and maintain.
 
 ### Fixed
+
 - Legacy page URLs such as `/login.html`, `/topup.html`, and `/dashboard.html` now redirect cleanly to their canonical routes instead of remaining as separate entry points.
 - Webhook status handling now preserves `cancelled` as its own outcome instead of collapsing it into `expired`.
 - Mobile landing navbar no longer closes immediately when the hamburger icon is tapped in responsive/devtools mobile mode.
 
 ## [1.4.0-beta.4] - 2026-03-15
+
 ### Added
+
 - Browser smoke-test foundation with Playwright, local Chromium setup, reusable `test:e2e` scripts, and baseline coverage for landing, login, top-up, and dashboard auth-gate flows.
 - Database-driver readiness for production deployment through PostgreSQL and MySQL support alongside the existing SQLite local-development flow.
 - Master planning note for web hardening, stability, smoothness, and near-term implementation priorities.
 
 ### Changed
+
 - Strengthened runtime configuration so production now validates JWT secrets, supports explicit CORS allowlists, and can read database connectivity from `DATABASE_URL` or `DB_*` environment variables.
 - Extended Sequelize database bootstrap to handle `sqlite`, `postgres`, and `mysql` dialects without breaking the current local workflow.
 - Updated landing and portal branding polish by removing the old `Official Portal` sublabel, refreshing the temporary local logo, and syncing the visible beta build label to `1.4.0-beta.4`.
@@ -124,69 +162,87 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Expanded project documentation for production setup, database recommendations, and current hardening progress.
 
 ### Security
+
 - Enabled a production CSP baseline, environment-driven CORS restrictions, route-specific auth rate limiting, and production fail-fast checks for weak JWT secrets.
 - Added response compression and preserved verification coverage through both API tests and Playwright smoke checks.
 
 ## [1.4.0-beta.3] - 2026-03-15
+
 ### Added
+
 - Game-first landing references and internal product docs, including screenshot-based visual analysis, portal benchmark notes, and solo-dev top-up planning updates for the next implementation steps.
 - Google Sheets timeline sync support with Apps Script webhook configuration, CSV push tooling, and timeline reference cleanup for the web-development schedule.
 - Shared motion layer for public pages using a local Lenis vendor bundle and `app-motion.js`, so landing, login, top-up, and dashboard can use the same smooth-scroll foundation without adding another CDN dependency.
 
 ### Changed
+
 - Rebuilt the landing experience to be more player-facing and closer to the in-game visual language: cleaner hero composition, stronger section hierarchy, compact sticky navigation, official social-channel placement, and improved responsive behavior across desktop and mobile.
 - Refined landing copy, data structure, and renderer rules so section labels, hero support panels, update summaries, CTA blocks, and footer content all come from the same maintainable source of truth.
 - Continued aligning top-up and dashboard surfaces with the UID-verified flow and the game-inspired panel system so the portal reads as one connected player experience.
 
 ### Fixed
+
 - Smoothed section transitions, anchor scrolling, and reduced-motion behavior for the landing page after adding sticky/floating navigation and motion polish.
 - Resolved hero-control overlap issues with the next section and toned down the double-outline / double-shadow feeling on navigation, CTA, and landing surface elements.
 
 ## [1.4.0-beta.2] - 2026-03-15
+
 ### Added
+
 - Game UID foundation for Phase 1: user-level `game_uid` fields, verified UID flow, protected UID endpoints, stub challenge contract, and SQLite migration script for existing local data.
 - Minimal player-facing UID UI on dashboard and top-up pages so users can link, verify, and understand why top-up stays locked until verification succeeds.
 - Live Swagger / OpenAPI docs at `/api-docs` and raw spec at `/api-docs.json` for auth, UID, wallet, transaction, product, and top-up endpoints.
 - Internal delivery docs for the T01 scope freeze/auth decision and the game-backend stub contract to guide later integration work.
 
 ### Changed
+
 - Locked top-up order creation to `game_uid_verified=true` and stored `game_uid` directly on new transactions so the target account is explicit from order creation onward.
 - Expanded transaction serialization and status handling groundwork to support the later payment-to-grant pipeline without breaking legacy transaction reads.
 - Refreshed landing navigation and footer treatment with a tighter topbar, stronger bottom bar layout, and official social-channel shortcuts on the left side.
 - Updated project scripts and dependency graph to include the UID migration entry point plus Swagger/OpenAPI tooling.
 
 ### Fixed
+
 - Preserved compatibility for legacy transactions that do not yet have `game_uid` so dashboard/history rendering does not crash during the transition.
 - Kept auth, pending order, webhook settlement, duplicate webhook handling, and development simulator behavior covered by updated API tests after the UID gate was introduced.
 
 ## [1.4.0-beta.1] - 2026-03-14
+
 ### Added
+
 - Shared portal topbar stylesheet and navigation behavior for landing, login, top-up, and dashboard pages, including mobile menu state handling and auth-link sync.
 - Beta-ready landing hero docking controls that stay attached to the hero stage instead of breaking into the next section during scroll.
 
 ### Changed
+
 - Unified the topbar structure across main portal pages so branding, primary navigation, language switcher, and responsive behavior stay consistent.
 - Reworked the landing hero layout for more stable slide transitions, cleaner control positioning, and better tablet/mobile spacing for CTA buttons, platform badges, and live-brief content.
 - Split shared navigation styling out of the landing stylesheet to reduce cross-page layout conflicts and make future UI iteration safer.
 
 ## [1.3.0] - 2026-03-14
+
 ### Added
+
 - Airwallex-ready global web top-up flow with provider session creation, checkout URL handling, and mock checkout fallback for development.
 - Real user transaction history endpoint and automated API tests for auth, pending orders, webhook settlement, idempotency, and development simulation.
 - Product and reference documentation for the mobile-game companion portal direction, landing data source, and Airwallex deployment setup.
 
 ### Changed
+
 - Locked top-up flow to the signed-in account and aligned frontend pages with real wallet, transaction, and order data from the backend.
 - Reworked the landing page into a data-driven portal structure with hero slide rotation, update board, cleaner CTA flow, and normalized store badge handling.
 - Switched top-up payment options to global browser-friendly methods: card, Apple Pay, Google Pay, and bank transfer.
 - Synced environment examples and deployment docs to the current Airwallex configuration model.
 
 ### Security
+
 - Enforced webhook signature verification with raw request body capture and moved settlement execution to a server-side service used by both webhook and development simulator.
 - Prevented duplicate grants by keeping settlement idempotent and disabling development simulation when live Airwallex mode is active.
 
 ## [1.2.0] - 2026-03-13
+
 ### Refactored
+
 - **Clean Code Architecture**: Modularized codebase with dedicated `config/`, `middleware/`, and `controllers/`.
 - **Logging System**: Replaced `console.log` with structured **Winston** logger (`logs/combined.log`, `logs/error.log`).
 - **Configuration**: Centralized environment variables in `src/config/env.js`.
@@ -194,22 +250,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Auth Middleware**: Moved JWT verification logic to reusable `middleware/auth.js`.
 
 ### Added
+
 - **Tooling**: Integrated **Husky** and **Commitlint** to enforce Conventional Commits.
 - **Security**: Enhanced input validation and error masking in production.
 
 ## [1.1.0] - 2026-03-13
+
 ### Added
+
 - **Repository Structure**: Implemented professional branching strategy (main, develop).
 - **Documentation**: Added comprehensive `README.md` and `CONTRIBUTING.md`.
 - **Standards**: Adopted Conventional Commits and Gitflow workflow.
 
 ## [1.0.1] - 2026-03-13 11:35 WIB
+
 ### Changed
+
 - UI updates on Landing and Dashboard pages.
 - Localization improvements (English and Indonesian).
 - Logic updates for landing page interactions.
 
 ## [1.0.0] - 2026-03-13
+
 ### Added
+
 - Initial project setup with Express, Sequelize, and SQLite.
 - Basic API structure.

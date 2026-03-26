@@ -1,0 +1,7 @@
+.npm-cache
+docs/assets
+logs
+node_modules
+playwright-report
+public/vendor
+test-results

@@ -1,16 +1,20 @@
 # Panduan Deployment & Keamanan
 
 ## 1. Arsitektur Server
-Aplikasi ini menggunakan **Node.js** sebagai backend utama. Untuk production, sangat disarankan menggunakan **Nginx** sebagai *Reverse Proxy* di depannya.
+
+Aplikasi ini menggunakan **Node.js** sebagai backend utama. Untuk production, sangat disarankan menggunakan **Nginx** sebagai _Reverse Proxy_ di depannya.
 
 **Mengapa Nginx (bukan Apache)?**
+
 - Nginx lebih ringan dan cepat dalam menangani koneksi konkuren (banyak user sekaligus).
 - Sangat cocok dipasangkan dengan Node.js untuk menangani file statis dan SSL.
 
 ## 2. Cara Mengaktifkan Nginx
+
 Di server production (VPS Ubuntu/Debian), lakukan langkah berikut:
 
 1.  **Install Nginx:**
+
     ```bash
     sudo apt update
     sudo apt install nginx
@@ -18,9 +22,10 @@ Di server production (VPS Ubuntu/Debian), lakukan langkah berikut:
 
 2.  **Pasang Konfigurasi:**
     Salin file `nginx.conf` dari project ini ke konfigurasi Nginx sistem.
-    *Catatan: File `nginx.conf` di project ini adalah contoh full config. Biasanya Anda hanya perlu menyalin blok `server { ... }` ke `/etc/nginx/sites-available/default`.*
+    _Catatan: File `nginx.conf` di project ini adalah contoh full config. Biasanya Anda hanya perlu menyalin blok `server { ... }` ke `/etc/nginx/sites-available/default`._
 
     Contoh isi `/etc/nginx/sites-available/web-anomaly-rush`:
+
     ```nginx
     server {
         listen 80;
@@ -45,6 +50,7 @@ Di server production (VPS Ubuntu/Debian), lakukan langkah berikut:
 ## 3. Checklist Keamanan (Sudah Diterapkan di Kode)
 
 ### A. Backend (Node.js)
+
 - [x] **Validasi Webhook**: `verifySignature` diaktifkan di `topupController.js`. Hacker tidak bisa memalsukan status pembayaran.
 - [x] **Rate Limiting**: `express-rate-limit` membatasi user spamming request.
 - [x] **Helmet**: Header keamanan HTTP otomatis aktif.
@@ -52,15 +58,19 @@ Di server production (VPS Ubuntu/Debian), lakukan langkah berikut:
 - [x] **User Check**: Endpoint `/api/users/check/:id` aman, hanya mengembalikan info publik (username).
 
 ### B. Frontend
+
 - [x] **No Fake Success**: Logika simulasi webhook di sisi klien sudah dihapus. Frontend hanya menunggu konfirmasi dari server atau redirect.
 - [x] **Input Sanitization**: Mencegah XSS sederhana via `innerText` (pastikan tidak pakai `innerHTML` untuk input user tak terpercaya).
 
-### C. Server (Nginx) - *Perlu di-setup saat deploy*
+### C. Server (Nginx) - _Perlu di-setup saat deploy_
+
 - [ ] **HTTPS/SSL**: Wajib gunakan Certbot (Let's Encrypt) agar data terenkripsi.
 - [ ] **Firewall**: Tutup port 3000 dari akses publik, hanya buka port 80/443 (Nginx).
 
 ## 4. Environment Variables (.env)
+
 Pastikan di production:
+
 - `NODE_ENV=production`
 - `APP_BASE_URL` mengarah ke domain resmi web.
 - `AIRWALLEX_ENABLED=true`

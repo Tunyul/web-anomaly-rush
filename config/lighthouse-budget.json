@@ -1,0 +1,49 @@
+[
+  {
+    "path": "/*",
+    "resourceSizes": [
+      {
+        "resourceType": "total",
+        "budget": 2500
+      },
+      {
+        "resourceType": "script",
+        "budget": 400
+      },
+      {
+        "resourceType": "stylesheet",
+        "budget": 200
+      },
+      {
+        "resourceType": "image",
+        "budget": 1400
+      },
+      {
+        "resourceType": "font",
+        "budget": 300
+      },
+      {
+        "resourceType": "third-party",
+        "budget": 250
+      }
+    ],
+    "resourceCounts": [
+      {
+        "resourceType": "script",
+        "budget": 20
+      },
+      {
+        "resourceType": "stylesheet",
+        "budget": 10
+      },
+      {
+        "resourceType": "font",
+        "budget": 6
+      },
+      {
+        "resourceType": "third-party",
+        "budget": 15
+      }
+    ]
+  }
+]

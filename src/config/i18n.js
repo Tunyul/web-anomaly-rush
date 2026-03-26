@@ -8,14 +8,14 @@ i18next
   .use(i18nextMiddleware.LanguageDetector)
   .init({
     backend: {
-      loadPath: path.join(__dirname, '../../public/locales/{{lng}}/translation.json')
+      loadPath: path.join(__dirname, '../../public/locales/{{lng}}/translation.json'),
     },
     fallbackLng: 'en',
     preload: ['en', 'id'],
     detection: {
       order: ['querystring', 'cookie', 'header'],
-      caches: ['cookie']
-    }
+      caches: ['cookie'],
+    },
   });
 
 module.exports = i18next;

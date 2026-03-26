@@ -1,8 +1,5 @@
 const crypto = require('node:crypto');
-const {
-  normalizeGameUid,
-  getPlayerSummary,
-} = require('./gameUidService');
+const { normalizeGameUid, getPlayerSummary } = require('./gameUidService');
 
 const buildGrantId = ({ orderId, gameUid, grantType, grantAmount }) =>
   `grant_${crypto

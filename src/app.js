@@ -2,6 +2,7 @@ const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
 const compression = require('compression');
+const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
@@ -148,13 +149,16 @@ const sendPage = async (req, res, fileName) => {
 app.use(helmet(buildHelmetOptions()));
 app.use(cors(buildCorsOptions()));
 app.use(compression());
-app.use(express.json({
-  verify: (req, res, buffer) => {
-    if (req.originalUrl === '/api/v1/topup/webhook') {
-      req.rawBody = buffer.toString('utf8');
-    }
-  },
-}));
+app.use(cookieParser());
+app.use(
+  express.json({
+    verify: (req, res, buffer) => {
+      if (req.originalUrl === '/api/v1/topup/webhook') {
+        req.rawBody = buffer.toString('utf8');
+      }
+    },
+  }),
+);
 
 // I18n Middleware
 app.use(i18nextMiddleware.handle(i18next));

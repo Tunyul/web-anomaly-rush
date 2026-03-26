@@ -1,11 +1,4 @@
-const {
-  User,
-  Wallet,
-  TopupTransaction,
-  GrantLedger,
-  AuditLog,
-  sequelize,
-} = require('../models');
+const { User, Wallet, TopupTransaction, GrantLedger, AuditLog, sequelize } = require('../models');
 const { Op } = require('sequelize');
 const { serializeTransaction } = require('../services/topupSettlementService');
 const { validationResult } = require('express-validator');
@@ -23,9 +16,9 @@ exports.checkUser = async (req, res, next) => {
     // Check by ID or Username
     const whereClause = {};
     if (!isNaN(identifier)) {
-        whereClause[Op.or] = [{ id: identifier }, { username: identifier }];
+      whereClause[Op.or] = [{ id: identifier }, { username: identifier }];
     } else {
-        whereClause.username = identifier;
+      whereClause.username = identifier;
     }
 
     const user = await User.findOne({
@@ -50,7 +43,7 @@ exports.checkUser = async (req, res, next) => {
 exports.getWallet = async (req, res, next) => {
   try {
     const wallet = await Wallet.findOne({ where: { user_id: req.user.id } });
-    
+
     if (!wallet) {
       return res.status(404).json({ error: 'Wallet not found' });
     }
@@ -115,7 +108,7 @@ exports.linkGameUid = async (req, res, next) => {
           ip_address: req.ip,
           user_agent: req.headers['user-agent'],
         },
-        { transaction }
+        { transaction },
       );
 
       await transaction.commit();
@@ -137,9 +130,10 @@ exports.linkGameUid = async (req, res, next) => {
     await AuditLog.create(
       {
         user_id: user.id,
-        action: previousGameUid && previousGameUid !== normalizedGameUid
-          ? 'GAME_UID_RELINK_INIT'
-          : 'GAME_UID_LINK_INIT',
+        action:
+          previousGameUid && previousGameUid !== normalizedGameUid
+            ? 'GAME_UID_RELINK_INIT'
+            : 'GAME_UID_LINK_INIT',
         entity_type: 'User',
         entity_id: user.id.toString(),
         changes: JSON.stringify({
@@ -150,7 +144,7 @@ exports.linkGameUid = async (req, res, next) => {
         ip_address: req.ip,
         user_agent: req.headers['user-agent'],
       },
-      { transaction }
+      { transaction },
     );
 
     await transaction.commit();
@@ -209,7 +203,7 @@ exports.verifyGameUid = async (req, res, next) => {
         ip_address: req.ip,
         user_agent: req.headers['user-agent'],
       },
-      { transaction }
+      { transaction },
     );
 
     await transaction.commit();

@@ -1,10 +1,4 @@
-const {
-  TopupTransaction,
-  GrantLedger,
-  Wallet,
-  AuditLog,
-  sequelize,
-} = require('../models');
+const { TopupTransaction, GrantLedger, Wallet, AuditLog, sequelize } = require('../models');
 const products = require('../utils/products');
 const { submitGrant } = require('./gameBackendService');
 
@@ -26,7 +20,7 @@ const safeParseJson = (value) => {
 
   try {
     return JSON.parse(value);
-  } catch (_error) { // eslint-disable-line no-unused-vars
+  } catch {
     return {};
   }
 };
@@ -39,7 +33,9 @@ const setTransactionMetadata = (transaction, metadata) => {
 };
 
 const normalizeProviderStatus = (status) => {
-  const normalized = String(status || '').trim().toUpperCase();
+  const normalized = String(status || '')
+    .trim()
+    .toUpperCase();
 
   if (SUCCESS_STATUSES.has(normalized)) {
     return 'success';
@@ -120,7 +116,7 @@ const writeAuditLog = ({
       ip_address: ipAddress,
       user_agent: userAgent,
     },
-    { transaction: transactionContext }
+    { transaction: transactionContext },
   );
 
 const getGrantDetails = (transaction, providerAmount) => {
@@ -356,7 +352,7 @@ const applyWalletGrant = async ({
       reference: `TOPUP_AIRWALLEX_${referenceId}`,
       description: `Top-up ${grantType} via Airwallex`,
     },
-    { transaction: transactionContext }
+    { transaction: transactionContext },
   );
 };
 
@@ -578,28 +574,29 @@ const settleTopup = async ({
     }
 
     const providerReference = externalRef || transaction.external_ref || null;
-    const result = normalizedStatus === 'success'
-      ? await handleSuccessfulSettlement({
-        transaction,
-        transactionContext,
-        providerStatus,
-        providerAmount,
-        providerReference,
-        referenceId,
-        ipAddress,
-        userAgent,
-      })
-      : await handleNonSuccessSettlement({
-        transaction,
-        transactionContext,
-        normalizedStatus,
-        providerStatus,
-        providerAmount,
-        providerReference,
-        referenceId,
-        ipAddress,
-        userAgent,
-      });
+    const result =
+      normalizedStatus === 'success'
+        ? await handleSuccessfulSettlement({
+            transaction,
+            transactionContext,
+            providerStatus,
+            providerAmount,
+            providerReference,
+            referenceId,
+            ipAddress,
+            userAgent,
+          })
+        : await handleNonSuccessSettlement({
+            transaction,
+            transactionContext,
+            normalizedStatus,
+            providerStatus,
+            providerAmount,
+            providerReference,
+            referenceId,
+            ipAddress,
+            userAgent,
+          });
 
     await transactionContext.commit();
     return result;

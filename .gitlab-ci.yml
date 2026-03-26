@@ -1,0 +1,63 @@
+stages:
+  - quality
+  - test
+  - perf
+
+default:
+  interruptible: true
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+
+.node_job:
+  image: node:22-bookworm
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+.browser_job:
+  image: mcr.microsoft.com/playwright:v1.58.2-noble
+  before_script:
+    - npm ci --cache .npm --prefer-offline
+
+lint_and_format:
+  stage: quality
+  extends: .node_job
+  script:
+    - npm run lint
+    - npm run format:check
+
+backend_tests:
+  stage: test
+  extends: .node_job
+  script:
+    - npm test
+
+browser_smoke:
+  stage: test
+  extends: .browser_job
+  variables:
+    CI: 'true'
+  script:
+    - npm run test:e2e
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - playwright-report/
+      - test-results/
+
+lighthouse_audit:
+  stage: perf
+  extends: .browser_job
+  variables:
+    CI: 'true'
+  script:
+    - npm run lighthouse:ci
+  artifacts:
+    when: always
+    expire_in: 7 days
+    paths:
+      - .lighthouseci/

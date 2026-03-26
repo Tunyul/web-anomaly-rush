@@ -6,7 +6,8 @@ dotenv.config({ path: path.join(__dirname, '../../.env') });
 
 const env = process.env.NODE_ENV || 'development';
 const defaultPort = Number(process.env.PORT || 3000);
-const defaultSqliteStorage = process.env.DB_STORAGE || path.join(__dirname, '../../database.sqlite');
+const defaultSqliteStorage =
+  process.env.DB_STORAGE || path.join(__dirname, '../../database.sqlite');
 
 const parseBoolean = (value, fallback = false) => {
   if (value == null || value === '') {
@@ -22,8 +23,43 @@ const parseList = (value) =>
     .map((item) => item.trim())
     .filter(Boolean);
 
+const parseDurationToMs = (value, fallback = 0) => {
+  const normalized = String(value || '')
+    .trim()
+    .toLowerCase();
+
+  if (!normalized) {
+    return fallback;
+  }
+
+  if (/^\d+$/.test(normalized)) {
+    return Number(normalized);
+  }
+
+  const match = normalized.match(/^(\d+)(ms|s|m|h|d|w)$/);
+
+  if (!match) {
+    return fallback;
+  }
+
+  const amount = Number(match[1]);
+  const unit = match[2];
+  const multipliers = {
+    ms: 1,
+    s: 1000,
+    m: 60 * 1000,
+    h: 60 * 60 * 1000,
+    d: 24 * 60 * 60 * 1000,
+    w: 7 * 24 * 60 * 60 * 1000,
+  };
+
+  return amount * multipliers[unit];
+};
+
 const normalizeDialect = (value) => {
-  const normalized = String(value || '').trim().toLowerCase();
+  const normalized = String(value || '')
+    .trim()
+    .toLowerCase();
 
   if (!normalized) {
     return '';
@@ -46,7 +82,7 @@ const inferDbDialect = () => {
   if (process.env.DATABASE_URL) {
     try {
       return normalizeDialect(new URL(process.env.DATABASE_URL).protocol.replace(':', ''));
-    } catch (_error) { // eslint-disable-line no-unused-vars
+    } catch {
       return 'postgres';
     }
   }
@@ -73,6 +109,19 @@ const config = {
   jwtRefreshSecret: process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET || '',
   jwtExpiration: process.env.JWT_ACCESS_EXPIRY || process.env.JWT_EXPIRATION || '1h',
   jwtRefreshExpiration: process.env.JWT_REFRESH_EXPIRY || '7d',
+  auth: {
+    refreshCookieName: process.env.AUTH_REFRESH_COOKIE_NAME || 'war_refresh',
+    refreshCookiePath: process.env.AUTH_REFRESH_COOKIE_PATH || '/api/v1/auth',
+    refreshCookieSameSite: process.env.AUTH_REFRESH_COOKIE_SAMESITE || 'lax',
+    refreshCookieSecure:
+      process.env.AUTH_REFRESH_COOKIE_SECURE != null
+        ? parseBoolean(process.env.AUTH_REFRESH_COOKIE_SECURE, false)
+        : env === 'production',
+    refreshCookieMaxAgeMs: parseDurationToMs(
+      process.env.JWT_REFRESH_EXPIRY || '7d',
+      7 * 24 * 60 * 60 * 1000,
+    ),
+  },
   cors: {
     origins: parseList(process.env.CORS_ORIGINS),
   },
@@ -93,17 +142,16 @@ const config = {
     enabled: process.env.AIRWALLEX_ENABLED !== 'false',
     clientId: process.env.AIRWALLEX_CLIENT_ID || '',
     apiKey: process.env.AIRWALLEX_API_KEY || '',
-    webhookSecret:
-      process.env.AIRWALLEX_WEBHOOK_SECRET ||
-      process.env.AIRWALLET_SECRET_KEY ||
-      '',
+    webhookSecret: process.env.AIRWALLEX_WEBHOOK_SECRET || process.env.AIRWALLET_SECRET_KEY || '',
     apiVersion: process.env.AIRWALLEX_API_VERSION || '',
     baseUrl:
       process.env.AIRWALLEX_BASE_URL ||
       (process.env.AIRWALLEX_MODE === 'prod'
         ? 'https://api.airwallex.com'
         : 'https://api-demo.airwallex.com'),
-    returnUrl: process.env.AIRWALLEX_RETURN_URL || `${process.env.APP_BASE_URL || `http://localhost:${process.env.PORT || 3000}`}/topup`,
+    returnUrl:
+      process.env.AIRWALLEX_RETURN_URL ||
+      `${process.env.APP_BASE_URL || `http://localhost:${process.env.PORT || 3000}`}/topup`,
     mockMode:
       process.env.AIRWALLEX_MOCK_MODE != null
         ? process.env.AIRWALLEX_MOCK_MODE !== 'false'

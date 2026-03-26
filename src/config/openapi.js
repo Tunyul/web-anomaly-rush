@@ -8,7 +8,7 @@ const options = {
     openapi: '3.0.3',
     info: {
       title: 'Web Anomaly Rush API',
-      version: '1.4.0-beta.7',
+      version: '1.4.0-beta.8',
       description:
         'API docs for auth, Game UID verification, top-up flow, and supporting endpoints.',
     },
@@ -75,7 +75,12 @@ const options = {
           type: 'object',
           properties: {
             accessToken: { type: 'string' },
-            refreshToken: { type: 'string' },
+          },
+        },
+        AuthSessionState: {
+          type: 'object',
+          properties: {
+            remembered: { type: 'boolean', example: true },
           },
         },
         RegisterRequest: {
@@ -85,6 +90,7 @@ const options = {
             email: { type: 'string', format: 'email' },
             username: { type: 'string', minLength: 3 },
             password: { type: 'string', minLength: 6 },
+            rememberMe: { type: 'boolean', example: false },
           },
         },
         LoginRequest: {
@@ -93,6 +99,7 @@ const options = {
           properties: {
             identifier: { type: 'string', example: 'ranger_01' },
             password: { type: 'string', example: 'password123' },
+            rememberMe: { type: 'boolean', example: true },
           },
         },
         AuthSuccessResponse: {
@@ -103,7 +110,15 @@ const options = {
               $ref: '#/components/schemas/AuthUser',
             },
             accessToken: { type: 'string' },
-            refreshToken: { type: 'string' },
+            session: {
+              $ref: '#/components/schemas/AuthSessionState',
+            },
+          },
+        },
+        MessageResponse: {
+          type: 'object',
+          properties: {
+            message: { type: 'string' },
           },
         },
         GameUidPlayerSummary: {
@@ -264,10 +279,7 @@ const options = {
       },
     },
   },
-  apis: [
-    path.join(__dirname, '../app.js'),
-    path.join(__dirname, '../routes/*.js'),
-  ],
+  apis: [path.join(__dirname, '../app.js'), path.join(__dirname, '../routes/*.js')],
 };
 
 const openApiSpec = swaggerJsdoc(options);
@@ -277,10 +289,14 @@ const registerOpenApi = (app) => {
     res.json(openApiSpec);
   });
 
-  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openApiSpec, {
-    explorer: true,
-    customSiteTitle: 'Web Anomaly Rush API Docs',
-  }));
+  app.use(
+    '/api-docs',
+    swaggerUi.serve,
+    swaggerUi.setup(openApiSpec, {
+      explorer: true,
+      customSiteTitle: 'Web Anomaly Rush API Docs',
+    }),
+  );
 };
 
 module.exports = {

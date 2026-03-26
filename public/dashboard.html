@@ -1,194 +1,233 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dashboard - Anomaly Rush</title>
-    <link rel="icon" type="image/x-icon" href="assets/logo.svg">
-    <meta name="theme-color" content="#76D629">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
-    <link rel="stylesheet" href="vendor/lenis/lenis.css">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/portal-nav.css">
+    <link rel="icon" type="image/x-icon" href="assets/logo.svg" />
+    <meta name="theme-color" content="#76D629" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"
+    />
+    <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/portal-nav.css" />
     <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
-</head>
-<body class="dashboard-page with-portal-nav">
+  </head>
+  <body class="dashboard-page with-portal-nav">
     <div class="dashboard-overlay"></div>
 
     <nav class="landing-nav" aria-label="Primary">
-        <div class="container landing-nav-inner">
-            <a href="/" class="landing-brand">
-                <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark">
-                <div class="landing-brand-copy">
-                    <strong>ANOMALY RUSH</strong>
-                </div>
-            </a>
+      <div class="container landing-nav-inner">
+        <a href="/" class="landing-brand">
+          <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy">
+            <strong>ANOMALY RUSH</strong>
+          </div>
+        </a>
 
-            <div class="nav-links" id="portalNavDashboard">
-                <a href="/#heroSection" data-i18n="nav.home">Home</a>
-                <a href="/#featureSection" data-i18n="nav.features">Fitur</a>
-                <a href="/#updateSection" data-i18n="nav.updates">Update</a>
-                <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
-                <a href="/dashboard" class="nav-auth-link active" data-i18n="nav.dashboard">Dashboard</a>
+        <div class="nav-links" id="portalNavDashboard">
+          <a href="/#heroSection" data-i18n="nav.home">Home</a>
+          <a href="/#featureSection" data-i18n="nav.features">Fitur</a>
+          <a href="/#updateSection" data-i18n="nav.updates">Update</a>
+          <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
+          <a href="/dashboard" class="nav-auth-link active" data-i18n="nav.dashboard">Dashboard</a>
 
-                <div class="language-selector">
-                    <button class="lang-btn" type="button">
-                        <span class="fi fi-id" id="currentLangFlag"></span>
-                        <span id="currentLangText">ID</span>
-                        <i class="fa-solid fa-chevron-down"></i>
-                    </button>
-                    <div class="lang-dropdown">
-                        <div class="lang-option" data-lang="id">
-                            <span class="fi fi-id"></span> Bahasa Indonesia
-                        </div>
-                        <div class="lang-option" data-lang="en">
-                            <span class="fi fi-us"></span> English
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <button class="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-controls="portalNavDashboard" aria-expanded="false">
-                <i class="fa-solid fa-bars"></i>
+          <div class="language-selector">
+            <button class="lang-btn" type="button">
+              <span class="fi fi-id" id="currentLangFlag"></span>
+              <span id="currentLangText">ID</span>
+              <i class="fa-solid fa-chevron-down"></i>
             </button>
+            <div class="lang-dropdown">
+              <div class="lang-option" data-lang="id">
+                <span class="fi fi-id"></span> Bahasa Indonesia
+              </div>
+              <div class="lang-option" data-lang="en"><span class="fi fi-us"></span> English</div>
+            </div>
+          </div>
         </div>
+
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-controls="portalNavDashboard"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
     </nav>
 
     <div class="container page-shell">
-        <header class="page-header dashboard-topbar">
-            <div class="page-header-main">
-                <div>
-                    <p class="page-kicker" data-i18n="dashboard.kicker">Dashboard pemain</p>
-                    <h1 class="page-title">ANOMALY RUSH</h1>
-                </div>
-            </div>
-        </header>
-
-        <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
-
-        <section class="panel-dark dashboard-hero">
-            <div class="dashboard-hero-main">
-                <div id="dashboardAvatar" class="dashboard-avatar">AR</div>
-                <div>
-                    <p class="section-label" data-i18n="dashboard.welcome_label">Selamat datang kembali</p>
-                    <h2 id="welcomeName" class="dashboard-hero-name">Petualang</h2>
-                    <p class="dashboard-hero-copy" data-i18n="dashboard.subtitle">Pantau saldo, permata, dan riwayat transaksi akun Anda.</p>
-                </div>
-            </div>
-            <div class="dashboard-hero-actions">
-                <a href="/topup" class="btn btn-primary" data-i18n="nav.topup">Top Up</a>
-                <button id="logoutButton" class="btn btn-accent" type="button" data-i18n="dashboard.actions.logout">Logout</button>
-            </div>
-        </section>
-
-        <section class="dashboard-hero-stats">
-            <article class="metric-card">
-                <span data-i18n="dashboard.account.user_id">User ID</span>
-                <strong id="heroUserId">-</strong>
-            </article>
-            <article class="metric-card">
-                <span data-i18n="uid.label">Game UID</span>
-                <strong id="heroUidValue">-</strong>
-            </article>
-            <article class="metric-card">
-                <span data-i18n="uid.status_label">Status</span>
-                <strong id="heroUidStatus">-</strong>
-            </article>
-        </section>
-
-        <div class="dashboard-grid">
-            <aside class="panel-dark account-summary-card">
-                <div class="section-heading">
-                    <div class="step-badge">1</div>
-                    <div>
-                        <p class="section-label" data-i18n="dashboard.account.label">Profil</p>
-                        <h2 data-i18n="dashboard.account.title">Akun saya</h2>
-                    </div>
-                </div>
-
-                <div class="account-row">
-                    <span data-i18n="dashboard.account.username">Username</span>
-                    <strong id="profileName">-</strong>
-                </div>
-                <div class="account-row">
-                    <span data-i18n="dashboard.account.user_id">User ID</span>
-                    <strong id="profileId">-</strong>
-                </div>
-                <div class="account-row">
-                    <span data-i18n="dashboard.account.role">Peran</span>
-                    <strong id="profileRole">-</strong>
-                </div>
-
-                <section id="uidPanel" class="uid-card">
-                    <div class="account-row">
-                        <span data-i18n="uid.label">Game UID</span>
-                        <strong id="uidValue">-</strong>
-                    </div>
-                    <div class="account-row">
-                        <span data-i18n="uid.status_label">Status</span>
-                        <strong id="uidStatusValue">-</strong>
-                    </div>
-                    <p id="uidPlayerSummary" class="uid-summary hidden"></p>
-                    <div id="uidBanner" class="status-banner hidden" role="status"></div>
-
-                    <form id="linkUidForm" class="uid-form">
-                        <label for="gameUidInput" data-i18n="uid.input_label">Game UID</label>
-                        <input
-                            type="text"
-                            id="gameUidInput"
-                            autocomplete="off"
-                            placeholder="AR123456"
-                            data-i18n-placeholder="uid.placeholder"
-                        >
-                        <button id="linkUidButton" class="btn btn-secondary" type="submit" data-i18n="uid.link_button">
-                            Tautkan UID
-                        </button>
-                    </form>
-
-                    <div id="uidChallengeCard" class="uid-challenge hidden">
-                        <span class="section-label" data-i18n="uid.challenge_label">Challenge</span>
-                        <strong id="uidChallengeCode" class="uid-code">-</strong>
-                        <p id="uidChallengeInstructions" class="uid-summary"></p>
-                        <button id="verifyUidButton" class="btn btn-primary" type="button" data-i18n="uid.verify_button">
-                            Konfirmasi verifikasi
-                        </button>
-                    </div>
-                </section>
-
-                <div class="account-grid">
-                    <div class="metric-card">
-                        <span data-i18n="dashboard.stats.balance">Saldo</span>
-                        <strong id="balanceDisplay">Rp 0</strong>
-                    </div>
-                    <div class="metric-card">
-                        <span data-i18n="dashboard.stats.gems">Permata</span>
-                        <strong id="gemsDisplay">0</strong>
-                    </div>
-                </div>
-            </aside>
-
-            <section class="panel-dark history-card">
-                <div class="section-heading section-heading-inline">
-                    <div>
-                        <p class="section-label" data-i18n="dashboard.history.label">Aktivitas</p>
-                        <h2 data-i18n="dashboard.history.title">Riwayat transaksi</h2>
-                    </div>
-                    <button id="refreshTransactionsButton" class="btn btn-secondary" type="button" data-i18n="dashboard.history.refresh">
-                        Muat ulang
-                    </button>
-                </div>
-
-                <ul class="transaction-list" id="transactionList">
-                    <li class="transaction-empty" data-i18n="dashboard.history.loading">Memuat transaksi...</li>
-                </ul>
-            </section>
+      <header class="page-header dashboard-topbar">
+        <div class="page-header-main">
+          <div>
+            <p class="page-kicker" data-i18n="dashboard.kicker">Dashboard pemain</p>
+            <h1 class="page-title">ANOMALY RUSH</h1>
+          </div>
         </div>
+      </header>
+
+      <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
+
+      <section class="panel-dark dashboard-hero">
+        <div class="dashboard-hero-main">
+          <div id="dashboardAvatar" class="dashboard-avatar">AR</div>
+          <div>
+            <p class="section-label" data-i18n="dashboard.welcome_label">Selamat datang kembali</p>
+            <h2 id="welcomeName" class="dashboard-hero-name">Petualang</h2>
+            <p class="dashboard-hero-copy" data-i18n="dashboard.subtitle">
+              Pantau saldo, permata, dan riwayat transaksi akun Anda.
+            </p>
+          </div>
+        </div>
+        <div class="dashboard-hero-actions">
+          <a href="/topup" class="btn btn-primary" data-i18n="nav.topup">Top Up</a>
+          <button
+            id="logoutButton"
+            class="btn btn-accent"
+            type="button"
+            data-i18n="dashboard.actions.logout"
+          >
+            Logout
+          </button>
+        </div>
+      </section>
+
+      <section class="dashboard-hero-stats">
+        <article class="metric-card">
+          <span data-i18n="dashboard.account.user_id">User ID</span>
+          <strong id="heroUserId">-</strong>
+        </article>
+        <article class="metric-card">
+          <span data-i18n="uid.label">Game UID</span>
+          <strong id="heroUidValue">-</strong>
+        </article>
+        <article class="metric-card">
+          <span data-i18n="uid.status_label">Status</span>
+          <strong id="heroUidStatus">-</strong>
+        </article>
+      </section>
+
+      <div class="dashboard-grid">
+        <aside class="panel-dark account-summary-card">
+          <div class="section-heading">
+            <div class="step-badge">1</div>
+            <div>
+              <p class="section-label" data-i18n="dashboard.account.label">Profil</p>
+              <h2 data-i18n="dashboard.account.title">Akun saya</h2>
+            </div>
+          </div>
+
+          <div class="account-row">
+            <span data-i18n="dashboard.account.username">Username</span>
+            <strong id="profileName">-</strong>
+          </div>
+          <div class="account-row">
+            <span data-i18n="dashboard.account.user_id">User ID</span>
+            <strong id="profileId">-</strong>
+          </div>
+          <div class="account-row">
+            <span data-i18n="dashboard.account.role">Peran</span>
+            <strong id="profileRole">-</strong>
+          </div>
+
+          <section id="uidPanel" class="uid-card">
+            <div class="account-row">
+              <span data-i18n="uid.label">Game UID</span>
+              <strong id="uidValue">-</strong>
+            </div>
+            <div class="account-row">
+              <span data-i18n="uid.status_label">Status</span>
+              <strong id="uidStatusValue">-</strong>
+            </div>
+            <p id="uidPlayerSummary" class="uid-summary hidden"></p>
+            <div id="uidBanner" class="status-banner hidden" role="status"></div>
+
+            <form id="linkUidForm" class="uid-form">
+              <label for="gameUidInput" data-i18n="uid.input_label">Game UID</label>
+              <input
+                type="text"
+                id="gameUidInput"
+                autocomplete="off"
+                placeholder="AR123456"
+                data-i18n-placeholder="uid.placeholder"
+              />
+              <button
+                id="linkUidButton"
+                class="btn btn-secondary"
+                type="submit"
+                data-i18n="uid.link_button"
+              >
+                Tautkan UID
+              </button>
+            </form>
+
+            <div id="uidChallengeCard" class="uid-challenge hidden">
+              <span class="section-label" data-i18n="uid.challenge_label">Challenge</span>
+              <strong id="uidChallengeCode" class="uid-code">-</strong>
+              <p id="uidChallengeInstructions" class="uid-summary"></p>
+              <button
+                id="verifyUidButton"
+                class="btn btn-primary"
+                type="button"
+                data-i18n="uid.verify_button"
+              >
+                Konfirmasi verifikasi
+              </button>
+            </div>
+          </section>
+
+          <div class="account-grid">
+            <div class="metric-card">
+              <span data-i18n="dashboard.stats.balance">Saldo</span>
+              <strong id="balanceDisplay">Rp 0</strong>
+            </div>
+            <div class="metric-card">
+              <span data-i18n="dashboard.stats.gems">Permata</span>
+              <strong id="gemsDisplay">0</strong>
+            </div>
+          </div>
+        </aside>
+
+        <section class="panel-dark history-card">
+          <div class="section-heading section-heading-inline">
+            <div>
+              <p class="section-label" data-i18n="dashboard.history.label">Aktivitas</p>
+              <h2 data-i18n="dashboard.history.title">Riwayat transaksi</h2>
+            </div>
+            <button
+              id="refreshTransactionsButton"
+              class="btn btn-secondary"
+              type="button"
+              data-i18n="dashboard.history.refresh"
+            >
+              Muat ulang
+            </button>
+          </div>
+
+          <ul class="transaction-list" id="transactionList">
+            <li class="transaction-empty" data-i18n="dashboard.history.loading">
+              Memuat transaksi...
+            </li>
+          </ul>
+        </section>
+      </div>
     </div>
 
     <script src="vendor/lenis/lenis.min.js"></script>
@@ -198,5 +237,5 @@
     <script src="js/language.js"></script>
     <script src="js/game-uid.js"></script>
     <script src="js/dashboard.js"></script>
-</body>
+  </body>
 </html>

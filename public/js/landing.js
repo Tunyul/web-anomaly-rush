@@ -1,73 +1,84 @@
 const landingState = {
-    heroIndex: 0,
-    heroTimer: null,
-    observer: null,
-    navFrame: null,
-    heroLayoutFrame: null,
-    navIntentHash: '',
-    navIntentUntil: 0
+  heroIndex: 0,
+  heroTimer: null,
+  observer: null,
+  navFrame: null,
+  heroLayoutFrame: null,
+  navIntentHash: '',
+  navIntentUntil: 0,
 };
 
 const HERO_HASH = '#heroSection';
 const FEATURE_HASH = '#featureSection';
 const UPDATE_HASH = '#updateSection';
 
-const prefersReducedMotion = () =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const getLanguage = () => {
-    const language = (window.i18next && i18next.language) || document.documentElement.lang || 'id';
-    return language.split('-')[0] === 'en' ? 'en' : 'id';
+  const language = (window.i18next && i18next.language) || document.documentElement.lang || 'id';
+  return language.split('-')[0] === 'en' ? 'en' : 'id';
 };
 
 const localize = (value) => {
-    if (value == null) {
-        return '';
-    }
+  if (value == null) {
+    return '';
+  }
 
-    if (typeof value === 'string') {
-        return value;
-    }
+  if (typeof value === 'string') {
+    return value;
+  }
 
-    const language = getLanguage();
-    return value[language] || value.id || value.en || '';
+  const language = getLanguage();
+  return value[language] || value.id || value.en || '';
 };
 
 const renderPlatformButtons = () =>
-    window.landingData.platforms.map((platform) => `
+  window.landingData.platforms
+    .map(
+      (platform) => `
         <a href="${platform.href}" class="platform-chip platform-chip--${platform.key}" target="_blank" rel="noopener noreferrer" aria-label="${localize(platform.label)}">
             <img src="${platform.badge}" alt="${localize(platform.label)}" class="platform-badge platform-badge--${platform.key}">
         </a>
-    `).join('');
+    `,
+    )
+    .join('');
 
 const renderHeroBriefItems = (brief) =>
-    brief.map((item) => `
+  brief
+    .map(
+      (item) => `
         <div class="hero-brief-item">
             <span>${localize(item.label)}</span>
             <strong>${localize(item.value)}</strong>
         </div>
-    `).join('');
+    `,
+    )
+    .join('');
 
 const renderHeroSocialLinks = () =>
-    (window.landingData.socials || []).map((link) => `
+  (window.landingData.socials || [])
+    .map(
+      (link) => `
         <a href="${link.href}" class="hero-social-link" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
             <i class="${link.icon}"></i>
             <span>${localize(link.label)}</span>
         </a>
-    `).join('');
+    `,
+    )
+    .join('');
 
 const renderFloatingSocialRail = () => {
-    let rail = document.getElementById('landingFloatRail');
+  let rail = document.getElementById('landingFloatRail');
 
-    if (!rail) {
-        rail = document.createElement('aside');
-        rail.id = 'landingFloatRail';
-        rail.className = 'landing-float-rail';
-        document.body.appendChild(rail);
-    }
+  if (!rail) {
+    rail = document.createElement('aside');
+    rail.id = 'landingFloatRail';
+    rail.className = 'landing-float-rail';
+    document.body.appendChild(rail);
+  }
 
-    rail.setAttribute('aria-label', getLanguage() === 'en' ? 'Official channels' : 'Channel resmi');
-    rail.innerHTML = `
+  rail.setAttribute('aria-label', getLanguage() === 'en' ? 'Official channels' : 'Channel resmi');
+  rail.innerHTML = `
         <div class="landing-float-rail-inner">
             ${renderHeroSocialLinks()}
         </div>
@@ -75,31 +86,31 @@ const renderFloatingSocialRail = () => {
 };
 
 const stabilizeHeroLayout = () => {
-    const section = document.getElementById('heroSection');
-    const slides = window.landingData.heroSlides || [];
-    const copy = section?.querySelector('.hero-copy');
-    const panel = section?.querySelector('.hero-panel');
+  const section = document.getElementById('heroSection');
+  const slides = window.landingData.heroSlides || [];
+  const copy = section?.querySelector('.hero-copy');
+  const panel = section?.querySelector('.hero-panel');
 
-    if (!section || !slides.length || !copy || !panel) {
-        return;
-    }
+  if (!section || !slides.length || !copy || !panel) {
+    return;
+  }
 
-    const copyWidth = Math.round(copy.getBoundingClientRect().width);
-    const panelWidth = Math.round(panel.getBoundingClientRect().width);
+  const copyWidth = Math.round(copy.getBoundingClientRect().width);
+  const panelWidth = Math.round(panel.getBoundingClientRect().width);
 
-    if (!copyWidth || !panelWidth) {
-        return;
-    }
+  if (!copyWidth || !panelWidth) {
+    return;
+  }
 
-    const measureRoot = document.createElement('div');
-    measureRoot.setAttribute('aria-hidden', 'true');
-    measureRoot.style.position = 'absolute';
-    measureRoot.style.left = '-9999px';
-    measureRoot.style.top = '0';
-    measureRoot.style.visibility = 'hidden';
-    measureRoot.style.pointerEvents = 'none';
-    measureRoot.style.zIndex = '-1';
-    measureRoot.innerHTML = `
+  const measureRoot = document.createElement('div');
+  measureRoot.setAttribute('aria-hidden', 'true');
+  measureRoot.style.position = 'absolute';
+  measureRoot.style.left = '-9999px';
+  measureRoot.style.top = '0';
+  measureRoot.style.visibility = 'hidden';
+  measureRoot.style.pointerEvents = 'none';
+  measureRoot.style.zIndex = '-1';
+  measureRoot.innerHTML = `
         <div class="hero-copy">
             <span class="section-kicker hero-kicker"></span>
             <h1 class="hero-title"></h1>
@@ -114,111 +125,126 @@ const stabilizeHeroLayout = () => {
         </aside>
     `;
 
-    section.appendChild(measureRoot);
+  section.appendChild(measureRoot);
 
-    const measureCopy = measureRoot.querySelector('.hero-copy');
-    const measureKicker = measureRoot.querySelector('.hero-kicker');
-    const measureTitle = measureRoot.querySelector('.hero-title');
-    const measureBody = measureRoot.querySelector('.hero-body');
-    const measurePanel = measureRoot.querySelector('.hero-panel');
-    const measurePanelLabel = measureRoot.querySelector('.hero-panel-label');
-    const measurePanelMeta = measureRoot.querySelector('.hero-panel-meta');
-    const measurePanelTop = measureRoot.querySelector('.hero-panel-top');
-    const measureBriefList = measureRoot.querySelector('.hero-brief-list');
+  const measureCopy = measureRoot.querySelector('.hero-copy');
+  const measureKicker = measureRoot.querySelector('.hero-kicker');
+  const measureTitle = measureRoot.querySelector('.hero-title');
+  const measureBody = measureRoot.querySelector('.hero-body');
+  const measurePanel = measureRoot.querySelector('.hero-panel');
+  const measurePanelLabel = measureRoot.querySelector('.hero-panel-label');
+  const measurePanelMeta = measureRoot.querySelector('.hero-panel-meta');
+  const measurePanelTop = measureRoot.querySelector('.hero-panel-top');
+  const measureBriefList = measureRoot.querySelector('.hero-brief-list');
 
-    measureCopy.style.width = `${copyWidth}px`;
-    measurePanel.style.width = `${panelWidth}px`;
+  measureCopy.style.width = `${copyWidth}px`;
+  measurePanel.style.width = `${panelWidth}px`;
 
-    let maxTitleHeight = 0;
-    let maxBodyHeight = 0;
-    let maxPanelTopHeight = 0;
-    let maxBriefItemHeight = 0;
+  let maxTitleHeight = 0;
+  let maxBodyHeight = 0;
+  let maxPanelTopHeight = 0;
+  let maxBriefItemHeight = 0;
 
-    slides.forEach((slide) => {
-        measureKicker.textContent = localize(slide.badge);
-        measureTitle.textContent = localize(slide.title);
-        measureBody.textContent = localize(slide.body);
-        measurePanelLabel.textContent = localize(slide.panelLabel);
-        measurePanelMeta.textContent = localize(slide.panelMeta);
-        measureBriefList.innerHTML = renderHeroBriefItems(slide.brief);
+  slides.forEach((slide) => {
+    measureKicker.textContent = localize(slide.badge);
+    measureTitle.textContent = localize(slide.title);
+    measureBody.textContent = localize(slide.body);
+    measurePanelLabel.textContent = localize(slide.panelLabel);
+    measurePanelMeta.textContent = localize(slide.panelMeta);
+    measureBriefList.innerHTML = renderHeroBriefItems(slide.brief);
 
-        maxTitleHeight = Math.max(maxTitleHeight, Math.ceil(measureTitle.getBoundingClientRect().height));
-        maxBodyHeight = Math.max(maxBodyHeight, Math.ceil(measureBody.getBoundingClientRect().height));
-        maxPanelTopHeight = Math.max(maxPanelTopHeight, Math.ceil(measurePanelTop.getBoundingClientRect().height));
+    maxTitleHeight = Math.max(
+      maxTitleHeight,
+      Math.ceil(measureTitle.getBoundingClientRect().height),
+    );
+    maxBodyHeight = Math.max(maxBodyHeight, Math.ceil(measureBody.getBoundingClientRect().height));
+    maxPanelTopHeight = Math.max(
+      maxPanelTopHeight,
+      Math.ceil(measurePanelTop.getBoundingClientRect().height),
+    );
 
-        measureBriefList.querySelectorAll('.hero-brief-item').forEach((item) => {
-            maxBriefItemHeight = Math.max(maxBriefItemHeight, Math.ceil(item.getBoundingClientRect().height));
-        });
+    measureBriefList.querySelectorAll('.hero-brief-item').forEach((item) => {
+      maxBriefItemHeight = Math.max(
+        maxBriefItemHeight,
+        Math.ceil(item.getBoundingClientRect().height),
+      );
     });
+  });
 
-    measureRoot.remove();
+  measureRoot.remove();
 
-    section.style.setProperty('--hero-title-min-height', `${maxTitleHeight}px`);
-    section.style.setProperty('--hero-body-min-height', `${maxBodyHeight}px`);
-    section.style.setProperty('--hero-panel-top-min-height', `${maxPanelTopHeight}px`);
-    section.style.setProperty('--hero-brief-item-min-height', `${maxBriefItemHeight}px`);
+  section.style.setProperty('--hero-title-min-height', `${maxTitleHeight}px`);
+  section.style.setProperty('--hero-body-min-height', `${maxBodyHeight}px`);
+  section.style.setProperty('--hero-panel-top-min-height', `${maxPanelTopHeight}px`);
+  section.style.setProperty('--hero-brief-item-min-height', `${maxBriefItemHeight}px`);
 };
 
 const scheduleHeroLayoutStabilization = () => {
-    if (landingState.heroLayoutFrame) {
-        return;
-    }
+  if (landingState.heroLayoutFrame) {
+    return;
+  }
 
-    landingState.heroLayoutFrame = window.requestAnimationFrame(() => {
-        landingState.heroLayoutFrame = null;
-        stabilizeHeroLayout();
-    });
+  landingState.heroLayoutFrame = window.requestAnimationFrame(() => {
+    landingState.heroLayoutFrame = null;
+    stabilizeHeroLayout();
+  });
 };
 
 const updateHeroSection = () => {
-    const section = document.getElementById('heroSection');
-    const slides = window.landingData.heroSlides;
-    const slide = slides[landingState.heroIndex];
+  const section = document.getElementById('heroSection');
+  const slides = window.landingData.heroSlides;
+  const slide = slides[landingState.heroIndex];
 
-    if (!section || !slide) {
-        return;
-    }
+  if (!section || !slide) {
+    return;
+  }
 
-    section.querySelector('.hero-kicker').textContent = localize(slide.badge);
-    section.querySelector('.hero-title').textContent = localize(slide.title);
-    section.querySelector('.hero-body').textContent = localize(slide.body);
-    section.querySelector('.hero-panel-label').textContent = localize(slide.panelLabel);
-    section.querySelector('.hero-panel-meta').textContent = localize(slide.panelMeta);
-    section.querySelector('.hero-brief-list').innerHTML = renderHeroBriefItems(slide.brief);
-    section.querySelector('[data-hero-cta="topup"]').textContent = getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang';
-    section.querySelector('[data-hero-cta="updates"]').textContent = getLanguage() === 'en' ? 'View Updates' : 'Lihat Update';
+  section.querySelector('.hero-kicker').textContent = localize(slide.badge);
+  section.querySelector('.hero-title').textContent = localize(slide.title);
+  section.querySelector('.hero-body').textContent = localize(slide.body);
+  section.querySelector('.hero-panel-label').textContent = localize(slide.panelLabel);
+  section.querySelector('.hero-panel-meta').textContent = localize(slide.panelMeta);
+  section.querySelector('.hero-brief-list').innerHTML = renderHeroBriefItems(slide.brief);
+  section.querySelector('[data-hero-cta="topup"]').textContent =
+    getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang';
+  section.querySelector('[data-hero-cta="updates"]').textContent =
+    getLanguage() === 'en' ? 'View Updates' : 'Lihat Update';
 
-    section.querySelectorAll('.hero-media').forEach((media, index) => {
-        media.classList.toggle('is-active', index === landingState.heroIndex);
-    });
+  section.querySelectorAll('.hero-media').forEach((media, index) => {
+    media.classList.toggle('is-active', index === landingState.heroIndex);
+  });
 
-    section.querySelectorAll('[data-hero-index]').forEach((button, index) => {
-        button.classList.toggle('is-active', index === landingState.heroIndex);
-        button.setAttribute('aria-label', localize(slides[index].badge));
-    });
+  section.querySelectorAll('[data-hero-index]').forEach((button, index) => {
+    button.classList.toggle('is-active', index === landingState.heroIndex);
+    button.setAttribute('aria-label', localize(slides[index].badge));
+  });
 };
 
 const setHeroIndex = (nextIndex, restartAutoplay = false) => {
-    const slides = window.landingData.heroSlides;
-    landingState.heroIndex = (nextIndex + slides.length) % slides.length;
-    updateHeroSection();
+  const slides = window.landingData.heroSlides;
+  landingState.heroIndex = (nextIndex + slides.length) % slides.length;
+  updateHeroSection();
 
-    if (restartAutoplay) {
-        startHeroAutoplay();
-    }
+  if (restartAutoplay) {
+    startHeroAutoplay();
+  }
 };
 
 const renderHeroSection = () => {
-    const section = document.getElementById('heroSection');
-    const slides = window.landingData.heroSlides;
-    const slide = slides[landingState.heroIndex];
+  const section = document.getElementById('heroSection');
+  const slides = window.landingData.heroSlides;
+  const slide = slides[landingState.heroIndex];
 
-    section.innerHTML = `
+  section.innerHTML = `
         <div class="hero-stage">
             <div class="hero-media-stack" aria-hidden="true">
-                ${slides.map((item, index) => `
+                ${slides
+                  .map(
+                    (item, index) => `
                     <div class="hero-media${index === landingState.heroIndex ? ' is-active' : ''}" style="background-image: url('${item.image}')"></div>
-                `).join('')}
+                `,
+                  )
+                  .join('')}
             </div>
             <div class="hero-overlay"></div>
             <div class="container hero-layout">
@@ -258,9 +284,13 @@ const renderHeroSection = () => {
                     <i class="fa-solid fa-chevron-left"></i>
                 </button>
                 <div class="hero-dots">
-                    ${slides.map((item, index) => `
+                    ${slides
+                      .map(
+                        (item, index) => `
                         <button type="button" class="hero-dot${index === landingState.heroIndex ? ' is-active' : ''}" data-hero-index="${index}" aria-label="${localize(item.badge)}"></button>
-                    `).join('')}
+                    `,
+                      )
+                      .join('')}
                 </div>
                 <button type="button" class="hero-arrow" data-hero-direction="1" aria-label="Next slide">
                     <i class="fa-solid fa-chevron-right"></i>
@@ -269,26 +299,26 @@ const renderHeroSection = () => {
         </div>
     `;
 
-    section.querySelectorAll('[data-hero-index]').forEach((button) => {
-        button.addEventListener('click', () => {
-            setHeroIndex(Number(button.dataset.heroIndex), true);
-        });
+  section.querySelectorAll('[data-hero-index]').forEach((button) => {
+    button.addEventListener('click', () => {
+      setHeroIndex(Number(button.dataset.heroIndex), true);
     });
+  });
 
-    section.querySelectorAll('[data-hero-direction]').forEach((button) => {
-        button.addEventListener('click', () => {
-            setHeroIndex(landingState.heroIndex + Number(button.dataset.heroDirection), true);
-        });
+  section.querySelectorAll('[data-hero-direction]').forEach((button) => {
+    button.addEventListener('click', () => {
+      setHeroIndex(landingState.heroIndex + Number(button.dataset.heroDirection), true);
     });
+  });
 
-    section.onmouseenter = stopHeroAutoplay;
-    section.onmouseleave = startHeroAutoplay;
+  section.onmouseenter = stopHeroAutoplay;
+  section.onmouseleave = startHeroAutoplay;
 };
 
 const renderHubSection = () => {
-    const section = document.getElementById('hubSection');
+  const section = document.getElementById('hubSection');
 
-    section.innerHTML = `
+  section.innerHTML = `
         <div class="container hub-shell">
             <div class="hub-grid">
                 <section id="featureSection" class="hub-panel media-panel reveal">
@@ -297,7 +327,9 @@ const renderHubSection = () => {
                         <h2>${localize(window.landingData.hub.features.title)}</h2>
                     </div>
                     <div class="feature-showcase-list">
-                        ${window.landingData.features.map((item) => `
+                        ${window.landingData.features
+                          .map(
+                            (item) => `
                             <article class="feature-showcase-item">
                                 <div class="feature-showcase-media" style="background-image: url('${item.image}')"></div>
                                 <div class="feature-showcase-copy">
@@ -306,7 +338,9 @@ const renderHubSection = () => {
                                     <p>${localize(item.body)}</p>
                                 </div>
                             </article>
-                        `).join('')}
+                        `,
+                          )
+                          .join('')}
                     </div>
                 </section>
 
@@ -316,7 +350,9 @@ const renderHubSection = () => {
                         <h2>${localize(window.landingData.hub.updates.title)}</h2>
                     </div>
                     <div class="update-list">
-                        ${window.landingData.updates.map((item, index) => `
+                        ${window.landingData.updates
+                          .map(
+                            (item, index) => `
                             <article class="update-item${index === 0 ? ' is-featured' : ' is-compact'}">
                                 <div class="update-meta">
                                     <span class="update-tag">${localize(item.tag)}</span>
@@ -324,13 +360,17 @@ const renderHubSection = () => {
                                 </div>
                                 <h3>${localize(item.title)}</h3>
                             </article>
-                        `).join('')}
+                        `,
+                          )
+                          .join('')}
                     </div>
                 </section>
             </div>
 
             <section class="system-strip reveal">
-                ${window.landingData.systems.map((item) => `
+                ${window.landingData.systems
+                  .map(
+                    (item) => `
                     <article class="system-card">
                         <div class="system-icon">
                             <i class="${item.icon}"></i>
@@ -338,17 +378,19 @@ const renderHubSection = () => {
                         <h3>${localize(item.title)}</h3>
                         <p>${localize(item.body)}</p>
                     </article>
-                `).join('')}
+                `,
+                  )
+                  .join('')}
             </section>
         </div>
     `;
 };
 
 const renderCtaSection = () => {
-    const section = document.getElementById('ctaSection');
-    const cta = window.landingData.cta;
+  const section = document.getElementById('ctaSection');
+  const cta = window.landingData.cta;
 
-    section.innerHTML = `
+  section.innerHTML = `
         <div class="container">
             <section class="cta-banner reveal">
                 <div class="cta-copy">
@@ -372,20 +414,24 @@ const renderCtaSection = () => {
 };
 
 const renderFooter = () => {
-    const footer = document.getElementById('landingFooter');
-    const footerData = window.landingData.footer;
+  const footer = document.getElementById('landingFooter');
+  const footerData = window.landingData.footer;
 
-    footer.innerHTML = `
+  footer.innerHTML = `
         <div class="container footer-shell">
             <section class="footer-social">
                 <span class="footer-section-label">${localize(footerData.socialLabel)}</span>
                 <div class="footer-social-links">
-                    ${footerData.socialLinks.map((link) => `
+                    ${footerData.socialLinks
+                      .map(
+                        (link) => `
                         <a href="${link.href}" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
                             <i class="${link.icon}"></i>
                             <span>${localize(link.label)}</span>
                         </a>
-                    `).join('')}
+                    `,
+                      )
+                      .join('')}
                 </div>
             </section>
             <div class="footer-brand">
@@ -398,9 +444,13 @@ const renderFooter = () => {
             <section class="footer-link-cluster">
                 <span class="footer-section-label">${localize(footerData.quickLabel)}</span>
                 <div class="footer-links">
-                    ${footerData.quickLinks.map((link) => `
+                    ${footerData.quickLinks
+                      .map(
+                        (link) => `
                         <a href="${link.href}">${localize(link.label)}</a>
-                    `).join('')}
+                    `,
+                      )
+                      .join('')}
                 </div>
             </section>
         </div>
@@ -408,336 +458,333 @@ const renderFooter = () => {
 };
 
 const observeRevealItems = () => {
-    if (landingState.observer) {
-        landingState.observer.disconnect();
-    }
+  if (landingState.observer) {
+    landingState.observer.disconnect();
+  }
 
-    landingState.observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                landingState.observer.unobserve(entry.target);
-            }
-        });
-    }, {
-        threshold: 0.16,
-        rootMargin: '0px 0px -50px 0px'
-    });
+  landingState.observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          landingState.observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.16,
+      rootMargin: '0px 0px -50px 0px',
+    },
+  );
 
-    document.querySelectorAll('.reveal').forEach((item) => {
-        landingState.observer.observe(item);
-    });
+  document.querySelectorAll('.reveal').forEach((item) => {
+    landingState.observer.observe(item);
+  });
 };
 
 const stopHeroAutoplay = () => {
-    if (landingState.heroTimer) {
-        clearInterval(landingState.heroTimer);
-        landingState.heroTimer = null;
-    }
+  if (landingState.heroTimer) {
+    clearInterval(landingState.heroTimer);
+    landingState.heroTimer = null;
+  }
 };
 
 const startHeroAutoplay = () => {
-    if (prefersReducedMotion()) {
-        return;
-    }
+  if (prefersReducedMotion()) {
+    return;
+  }
 
-    stopHeroAutoplay();
-    landingState.heroTimer = setInterval(() => {
-        setHeroIndex(landingState.heroIndex + 1);
-    }, 6200);
+  stopHeroAutoplay();
+  landingState.heroTimer = setInterval(() => {
+    setHeroIndex(landingState.heroIndex + 1);
+  }, 6200);
 };
 
 const setActiveNavLink = (activeHash) => {
-    document.querySelectorAll('.nav-links > a[href^="#"]').forEach((link) => {
-        link.classList.toggle('active', link.getAttribute('href') === activeHash);
-    });
+  document.querySelectorAll('.nav-links > a[href^="#"]').forEach((link) => {
+    link.classList.toggle('active', link.getAttribute('href') === activeHash);
+  });
 };
 
 const resolveLandingHash = (hash = window.location.hash) => {
-    if (hash === UPDATE_HASH) {
-        return UPDATE_HASH;
-    }
+  if (hash === UPDATE_HASH) {
+    return UPDATE_HASH;
+  }
 
-    if (hash === FEATURE_HASH) {
-        return FEATURE_HASH;
-    }
+  if (hash === FEATURE_HASH) {
+    return FEATURE_HASH;
+  }
 
-    return HERO_HASH;
+  return HERO_HASH;
 };
 
 const setNavIntent = (hash, durationMs = 1100) => {
-    landingState.navIntentHash = resolveLandingHash(hash);
-    landingState.navIntentUntil = durationMs > 0
-        ? window.performance.now() + durationMs
-        : 0;
+  landingState.navIntentHash = resolveLandingHash(hash);
+  landingState.navIntentUntil = durationMs > 0 ? window.performance.now() + durationMs : 0;
 };
 
 const clearNavIntent = () => {
-    landingState.navIntentHash = '';
-    landingState.navIntentUntil = 0;
+  landingState.navIntentHash = '';
+  landingState.navIntentUntil = 0;
 };
 
 const getActiveNavIntent = () => {
-    if (!landingState.navIntentHash || landingState.navIntentUntil <= 0) {
-        return '';
-    }
+  if (!landingState.navIntentHash || landingState.navIntentUntil <= 0) {
+    return '';
+  }
 
-    if (window.performance.now() >= landingState.navIntentUntil) {
-        clearNavIntent();
-        return '';
-    }
+  if (window.performance.now() >= landingState.navIntentUntil) {
+    clearNavIntent();
+    return '';
+  }
 
-    return landingState.navIntentHash;
+  return landingState.navIntentHash;
 };
 
 const getPreferredLandingHash = () => {
-    if (window.location.hash === UPDATE_HASH) {
-        return UPDATE_HASH;
-    }
+  if (window.location.hash === UPDATE_HASH) {
+    return UPDATE_HASH;
+  }
 
-    if (window.location.hash === FEATURE_HASH) {
-        return FEATURE_HASH;
-    }
-
+  if (window.location.hash === FEATURE_HASH) {
     return FEATURE_HASH;
+  }
+
+  return FEATURE_HASH;
 };
 
 const scrollToSection = (hash, pushHistory = true) => {
-    const target = document.querySelector(hash);
-    const navbar = document.querySelector('.landing-nav');
+  const target = document.querySelector(hash);
+  const navbar = document.querySelector('.landing-nav');
 
-    if (!target || !navbar) {
-        return;
-    }
+  if (!target || !navbar) {
+    return;
+  }
 
-    const navOffset = navbar.offsetHeight + 12;
-    const targetTop = hash === '#heroSection'
-        ? 0
-        : Math.max(window.scrollY + target.getBoundingClientRect().top - navOffset, 0);
-    const lenis = window.__appLenis;
-    const nextHash = resolveLandingHash(hash);
+  const navOffset = navbar.offsetHeight + 12;
+  const targetTop =
+    hash === '#heroSection'
+      ? 0
+      : Math.max(window.scrollY + target.getBoundingClientRect().top - navOffset, 0);
+  const lenis = window.__appLenis;
+  const nextHash = resolveLandingHash(hash);
 
-    setNavIntent(nextHash);
-    setActiveNavLink(nextHash);
+  setNavIntent(nextHash);
+  setActiveNavLink(nextHash);
 
-    if (lenis && !prefersReducedMotion()) {
-        if (hash === '#heroSection') {
-            lenis.scrollTo(0, { duration: 0.9 });
-        } else {
-            lenis.scrollTo(target, {
-                offset: -navOffset,
-                duration: 0.9
-            });
-        }
+  if (lenis && !prefersReducedMotion()) {
+    if (hash === '#heroSection') {
+      lenis.scrollTo(0, { duration: 0.9 });
     } else {
-        window.scrollTo({
-            top: targetTop,
-            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
-        });
+      lenis.scrollTo(target, {
+        offset: -navOffset,
+        duration: 0.9,
+      });
     }
+  } else {
+    window.scrollTo({
+      top: targetTop,
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    });
+  }
 
-    if (pushHistory) {
-        window.history.pushState({}, '', nextHash);
-    }
+  if (pushHistory) {
+    window.history.pushState({}, '', nextHash);
+  }
 };
 
 const syncAuthLink = () => {
-    const authLink = document.querySelector('.nav-auth-link');
-    const user = window.authSession.getUser();
+  const authLink = document.querySelector('.nav-auth-link');
+  const user = window.authSession.getUser();
 
-    if (!authLink) {
-        return;
-    }
+  if (!authLink) {
+    return;
+  }
 
-    if (user) {
-        authLink.href = '/dashboard';
-        authLink.setAttribute('data-i18n', 'nav.dashboard');
-    } else {
-        authLink.href = '/login';
-        authLink.setAttribute('data-i18n', 'nav.login');
-    }
+  if (user) {
+    authLink.href = '/dashboard';
+    authLink.setAttribute('data-i18n', 'nav.dashboard');
+  } else {
+    authLink.href = '/login';
+    authLink.setAttribute('data-i18n', 'nav.login');
+  }
 
-    if (window.updateTranslations) {
-        window.updateTranslations();
-    }
+  if (window.updateTranslations) {
+    window.updateTranslations();
+  }
 };
 
 const bindNavigation = () => {
-    const navbar = document.querySelector('.landing-nav');
-    const mobileButton = document.querySelector('.mobile-menu-btn');
-    const navLinks = document.querySelector('.nav-links');
-    const navAnchors = [...document.querySelectorAll('.nav-links > a[href^="#"]')];
-    const closeMobileMenu = () => {
-        if (!navLinks || !mobileButton || !navbar) {
-            return;
-        }
+  const navbar = document.querySelector('.landing-nav');
+  const mobileButton = document.querySelector('.mobile-menu-btn');
+  const navLinks = document.querySelector('.nav-links');
+  const closeMobileMenu = () => {
+    if (!navLinks || !mobileButton || !navbar) {
+      return;
+    }
 
-        navLinks.classList.remove('active');
-        navbar.classList.remove('menu-open');
-        mobileButton.setAttribute('aria-expanded', 'false');
-        mobileButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
-    };
+    navLinks.classList.remove('active');
+    navbar.classList.remove('menu-open');
+    mobileButton.setAttribute('aria-expanded', 'false');
+    mobileButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  };
 
-    const updateNavState = () => {
-        const heroSection = document.getElementById('heroSection');
-        const hubSection = document.getElementById('hubSection');
-        const ctaSection = document.getElementById('ctaSection');
-        const floatingRail = document.getElementById('landingFloatRail');
-        const compactThreshold = heroSection
-            ? Math.max(Math.min(heroSection.offsetHeight * 0.26, 220), 110)
-            : 140;
+  const updateNavState = () => {
+    const heroSection = document.getElementById('heroSection');
+    const hubSection = document.getElementById('hubSection');
+    const ctaSection = document.getElementById('ctaSection');
+    const floatingRail = document.getElementById('landingFloatRail');
+    const compactThreshold = heroSection
+      ? Math.max(Math.min(heroSection.offsetHeight * 0.26, 220), 110)
+      : 140;
 
-        navbar.classList.toggle('scrolled', window.scrollY > 24);
-        navbar.classList.toggle('compact', window.scrollY > compactThreshold);
+    navbar.classList.toggle('scrolled', window.scrollY > 24);
+    navbar.classList.toggle('compact', window.scrollY > compactThreshold);
 
-        if (floatingRail && ctaSection) {
-            const hideForCta = ctaSection.getBoundingClientRect().top <= window.innerHeight * 0.78;
-            const shouldShowRail = window.innerWidth > 980 && !hideForCta;
+    if (floatingRail && ctaSection) {
+      const hideForCta = ctaSection.getBoundingClientRect().top <= window.innerHeight * 0.78;
+      const shouldShowRail = window.innerWidth > 980 && !hideForCta;
 
-            floatingRail.classList.toggle('is-active', shouldShowRail);
-            floatingRail.classList.toggle('is-compact', window.scrollY > compactThreshold);
-        }
+      floatingRail.classList.toggle('is-active', shouldShowRail);
+      floatingRail.classList.toggle('is-compact', window.scrollY > compactThreshold);
+    }
 
-        const navIntentHash = getActiveNavIntent();
-        if (navIntentHash) {
-            setActiveNavLink(navIntentHash);
-            return;
-        }
+    const navIntentHash = getActiveNavIntent();
+    if (navIntentHash) {
+      setActiveNavLink(navIntentHash);
+      return;
+    }
 
-        const hubReached = hubSection
-            ? hubSection.getBoundingClientRect().top <= 180
-            : false;
-        const ctaPassed = ctaSection
-            ? ctaSection.getBoundingClientRect().top <= 180
-            : false;
+    const hubReached = hubSection ? hubSection.getBoundingClientRect().top <= 180 : false;
+    const ctaPassed = ctaSection ? ctaSection.getBoundingClientRect().top <= 180 : false;
 
-        if (!hubReached) {
-            setActiveNavLink(HERO_HASH);
-            return;
-        }
+    if (!hubReached) {
+      setActiveNavLink(HERO_HASH);
+      return;
+    }
 
-        if (ctaPassed || hubReached) {
-            setActiveNavLink(getPreferredLandingHash());
-        }
-    };
+    if (ctaPassed || hubReached) {
+      setActiveNavLink(getPreferredLandingHash());
+    }
+  };
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+
+    if (!link || link.getAttribute('href') === '#') {
+      return;
+    }
+
+    event.preventDefault();
+    scrollToSection(link.getAttribute('href'));
+
+    if (navLinks && navLinks.contains(link)) {
+      closeMobileMenu();
+    }
+  });
+
+  const requestNavRefresh = () => {
+    if (landingState.navFrame) {
+      return;
+    }
+
+    landingState.navFrame = window.requestAnimationFrame(() => {
+      landingState.navFrame = null;
+      updateNavState();
+    });
+  };
+
+  window.addEventListener('scroll', requestNavRefresh, { passive: true });
+  window.addEventListener('popstate', () => {
+    const nextHash = window.location.hash || HERO_HASH;
+    scrollToSection(nextHash, false);
+  });
+  updateNavState();
+
+  if (mobileButton && navLinks) {
+    mobileButton.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = navLinks.classList.toggle('active');
+      navbar.classList.toggle('menu-open', isOpen);
+      mobileButton.setAttribute('aria-expanded', String(isOpen));
+      mobileButton.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
 
     document.addEventListener('click', (event) => {
-        const link = event.target.closest('a[href^="#"]');
-
-        if (!link || link.getAttribute('href') === '#') {
-            return;
-        }
-
-        event.preventDefault();
-        scrollToSection(link.getAttribute('href'));
-
-        if (navLinks && navLinks.contains(link)) {
-            closeMobileMenu();
-        }
+      if (!navbar.contains(event.target)) {
+        closeMobileMenu();
+      }
     });
 
-    const requestNavRefresh = () => {
-        if (landingState.navFrame) {
-            return;
-        }
-
-        landingState.navFrame = window.requestAnimationFrame(() => {
-            landingState.navFrame = null;
-            updateNavState();
-        });
-    };
-
-    window.addEventListener('scroll', requestNavRefresh, { passive: true });
-    window.addEventListener('popstate', () => {
-        const nextHash = window.location.hash || HERO_HASH;
-        scrollToSection(nextHash, false);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMobileMenu();
+      }
     });
-    updateNavState();
 
-    if (mobileButton && navLinks) {
-        mobileButton.addEventListener('click', (event) => {
-            event.stopPropagation();
-            const isOpen = navLinks.classList.toggle('active');
-            navbar.classList.toggle('menu-open', isOpen);
-            mobileButton.setAttribute('aria-expanded', String(isOpen));
-            mobileButton.innerHTML = isOpen
-                ? '<i class="fa-solid fa-xmark"></i>'
-                : '<i class="fa-solid fa-bars"></i>';
-        });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 980) {
+        closeMobileMenu();
+      }
 
-        navLinks.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', closeMobileMenu);
-        });
-
-        document.addEventListener('click', (event) => {
-            if (!navbar.contains(event.target)) {
-                closeMobileMenu();
-            }
-        });
-
-        document.addEventListener('keydown', (event) => {
-            if (event.key === 'Escape') {
-                closeMobileMenu();
-            }
-        });
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 980) {
-                closeMobileMenu();
-            }
-
-            requestNavRefresh();
-        });
-    }
+      requestNavRefresh();
+    });
+  }
 };
 
 const renderLanding = () => {
-    renderFloatingSocialRail();
-    renderHeroSection();
-    renderHubSection();
-    renderCtaSection();
-    renderFooter();
-    window.authSession.restoreSession().finally(syncAuthLink);
-    observeRevealItems();
-    startHeroAutoplay();
-    scheduleHeroLayoutStabilization();
+  renderFloatingSocialRail();
+  renderHeroSection();
+  renderHubSection();
+  renderCtaSection();
+  renderFooter();
+  window.authSession.restoreSession().finally(syncAuthLink);
+  observeRevealItems();
+  startHeroAutoplay();
+  scheduleHeroLayoutStabilization();
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    renderLanding();
-    const initialHash = resolveLandingHash(window.location.hash);
-    setActiveNavLink(initialHash);
+  renderLanding();
+  const initialHash = resolveLandingHash(window.location.hash);
+  setActiveNavLink(initialHash);
 
-    if (window.location.hash) {
-        setNavIntent(initialHash);
-    }
+  if (window.location.hash) {
+    setNavIntent(initialHash);
+  }
 
-    bindNavigation();
-    window.addEventListener('auth:changed', syncAuthLink);
-    window.addEventListener('resize', scheduleHeroLayoutStabilization, { passive: true });
+  bindNavigation();
+  window.addEventListener('auth:changed', syncAuthLink);
+  window.addEventListener('resize', scheduleHeroLayoutStabilization, { passive: true });
 
-    if (document.fonts?.ready) {
-        document.fonts.ready.then(() => {
-            scheduleHeroLayoutStabilization();
-        });
-    }
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      scheduleHeroLayoutStabilization();
+    });
+  }
 
-    if (window.location.hash) {
-        window.requestAnimationFrame(() => {
-            scrollToSection(window.location.hash, false);
-        });
-    }
+  if (window.location.hash) {
+    window.requestAnimationFrame(() => {
+      scrollToSection(window.location.hash, false);
+    });
+  }
 });
 
 document.addEventListener('app:language-changed', () => {
-    renderLanding();
+  renderLanding();
 });
 
 document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-        stopHeroAutoplay();
-        return;
-    }
+  if (document.hidden) {
+    stopHeroAutoplay();
+    return;
+  }
 
-    startHeroAutoplay();
+  startHeroAutoplay();
 });

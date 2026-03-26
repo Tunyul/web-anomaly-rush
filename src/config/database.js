@@ -40,16 +40,11 @@ const buildSequelize = () => {
     return new Sequelize(config.db.url, commonConfig);
   }
 
-  return new Sequelize(
-    config.db.database,
-    config.db.username,
-    config.db.password,
-    {
-      ...commonConfig,
-      host: config.db.host || '127.0.0.1',
-      port: config.db.port,
-    }
-  );
+  return new Sequelize(config.db.database, config.db.username, config.db.password, {
+    ...commonConfig,
+    host: config.db.host || '127.0.0.1',
+    port: config.db.port,
+  });
 };
 
 const sequelize = buildSequelize();

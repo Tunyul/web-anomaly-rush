@@ -18,7 +18,7 @@ services:
     container_name: web-anomaly-rush-apache
     restart: always
     ports:
-      - "80:80"
+      - '80:80'
     volumes:
       - ./config/apache-docker.conf:/usr/local/apache2/conf/httpd.conf
       - ./public:/usr/local/apache2/htdocs/public

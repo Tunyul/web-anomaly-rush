@@ -6,13 +6,13 @@ Date: March 25, 2026
 
 ### Installed Scripts
 
-| Script | Command | Purpose | Status |
-|--------|---------|---------|--------|
+| Script    | Command                 | Purpose                   | Status     |
+| --------- | ----------------------- | ------------------------- | ---------- |
 | Env Check | `npm run mcp:env-check` | Validate environment vars | ✅ Working |
-| Git Info | `npm run mcp:git-info` | Repository status | ✅ Working |
-| API List | `npm run mcp:api-list` | Quick endpoint reference | ✅ Working |
-| DB Reset | `npm run mcp:db-reset` | Fresh database state | ✅ Working |
-| Log Tail | `npm run mcp:logs` | Real-time log streaming | ✅ Ready |
+| Git Info  | `npm run mcp:git-info`  | Repository status         | ✅ Working |
+| API List  | `npm run mcp:api-list`  | Quick endpoint reference  | ✅ Working |
+| DB Reset  | `npm run mcp:db-reset`  | Fresh database state      | ✅ Working |
+| Log Tail  | `npm run mcp:logs`      | Real-time log streaming   | ✅ Ready   |
 
 ### Test Results
 

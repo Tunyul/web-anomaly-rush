@@ -16,21 +16,20 @@ async function seed() {
         email: 'gamer1@example.com',
         password_hash: passwordHash,
         role: 'user',
-        is_active: true
-      }
+        is_active: true,
+      },
     });
 
     if (created) {
       await Wallet.create({
         user_id: user.id,
         balance: 500000, // Bonus awal 500rb
-        currency: 'IDR'
+        currency: 'IDR',
       });
       console.log('User "gamer1" created with password "password123"');
     } else {
       console.log('User "gamer1" already exists');
     }
-
   } catch (err) {
     console.error('Seed error:', err);
   } finally {

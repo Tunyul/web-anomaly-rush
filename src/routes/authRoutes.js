@@ -70,6 +70,49 @@ router.post('/register', registerValidation, authController.register);
  *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.post('/login', loginValidation, authController.login);
+
+/**
+ * @openapi
+ * /api/v1/auth/refresh:
+ *   post:
+ *     tags: [Auth]
+ *     summary: Refresh access token using the server-managed refresh cookie
+ *     responses:
+ *       200:
+ *         description: Session refresh succeeded
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/AuthSuccessResponse'
+ *       400:
+ *         description: Refresh token is missing
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ *       401:
+ *         description: Session is invalid
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
+ */
 router.post('/refresh', authController.refresh);
+
+/**
+ * @openapi
+ * /api/v1/auth/logout:
+ *   post:
+ *     tags: [Auth]
+ *     summary: Clear the server-managed refresh cookie
+ *     responses:
+ *       200:
+ *         description: Logout succeeded
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/MessageResponse'
+ */
+router.post('/logout', authController.logout);
 
 module.exports = router;

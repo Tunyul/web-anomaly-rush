@@ -2,7 +2,10 @@ const crypto = require('node:crypto');
 
 const STUB_SALT = 'anomaly-rush-game-uid-stub';
 
-const normalizeGameUid = (value) => String(value || '').trim().toUpperCase();
+const normalizeGameUid = (value) =>
+  String(value || '')
+    .trim()
+    .toUpperCase();
 
 const buildDigest = (userId, gameUid) =>
   crypto
@@ -71,7 +74,7 @@ const serializeGameUidStatus = (user, options = {}) => {
     linked,
     verified,
     verified_at: user.game_uid_verified_at || null,
-    link_method: linked ? (user.game_uid_link_method || 'challenge') : null,
+    link_method: linked ? user.game_uid_link_method || 'challenge' : null,
     topup_locked: !verified,
     player_summary: linked ? getPlayerSummary({ gameUid: normalizedGameUid }) : null,
     challenge:

@@ -2,9 +2,7 @@ const { TopupTransaction, AuditLog, User, sequelize } = require('../models');
 const products = require('../utils/products');
 const logger = require('../config/logger');
 const config = require('../config/env');
-const {
-  settleTopup,
-} = require('../services/topupSettlementService');
+const { settleTopup } = require('../services/topupSettlementService');
 const {
   createPaymentSession,
   verifyWebhookSignature,
@@ -19,9 +17,9 @@ exports.createOrder = async (req, res, next) => {
   const userId = req.user.id; // From JWT
 
   // Validate Product
-  const product = products.find(p => p.id === product_id);
+  const product = products.find((p) => p.id === product_id);
   if (!product) {
-      return res.status(400).json({ error: 'Invalid Product ID' });
+    return res.status(400).json({ error: 'Invalid Product ID' });
   }
 
   const t = await sequelize.transaction();
@@ -60,36 +58,42 @@ exports.createOrder = async (req, res, next) => {
     }
 
     // Create Pending Transaction
-    await TopupTransaction.create({
-      user_id: userId,
-      order_id: orderId,
-      amount: product.price,
-      currency: product.currency,
-      status: 'pending',
-      payment_method: selectedPaymentMethod,
-      external_ref: paymentSession.providerReference || null,
-      game_uid: user.game_uid,
-      metadata: JSON.stringify({
-        provider: 'airwallex',
-        product_id: product.id,
-        product_name: product.name,
-        gems_amount: product.amount,
+    await TopupTransaction.create(
+      {
+        user_id: userId,
+        order_id: orderId,
+        amount: product.price,
+        currency: product.currency,
+        status: 'pending',
+        payment_method: selectedPaymentMethod,
+        external_ref: paymentSession.providerReference || null,
         game_uid: user.game_uid,
-        payment_url: paymentSession.paymentUrl,
-        provider_reference: paymentSession.providerReference,
-        provider_mock: Boolean(paymentSession.metadata?.mock),
-      }),
-    }, { transaction: t });
+        metadata: JSON.stringify({
+          provider: 'airwallex',
+          product_id: product.id,
+          product_name: product.name,
+          gems_amount: product.amount,
+          game_uid: user.game_uid,
+          payment_url: paymentSession.paymentUrl,
+          provider_reference: paymentSession.providerReference,
+          provider_mock: Boolean(paymentSession.metadata?.mock),
+        }),
+      },
+      { transaction: t },
+    );
 
     // Log Audit
-    await AuditLog.create({
-      user_id: userId,
-      action: 'TOPUP_INIT',
-      entity_type: 'TopupTransaction',
-      entity_id: orderId,
-      changes: JSON.stringify({ product_id, amount: product.price }),
-      ip_address: req.ip
-    }, { transaction: t });
+    await AuditLog.create(
+      {
+        user_id: userId,
+        action: 'TOPUP_INIT',
+        entity_type: 'TopupTransaction',
+        entity_id: orderId,
+        changes: JSON.stringify({ product_id, amount: product.price }),
+        ip_address: req.ip,
+      },
+      { transaction: t },
+    );
 
     await t.commit();
 
@@ -105,7 +109,6 @@ exports.createOrder = async (req, res, next) => {
       game_uid: user.game_uid,
       mock_mode: Boolean(paymentSession.metadata?.mock),
     });
-
   } catch (error) {
     await t.rollback();
     next(error);
@@ -116,21 +119,18 @@ exports.createOrder = async (req, res, next) => {
 exports.handleWebhook = async (req, res, next) => {
   const payload = req.body;
 
-  if (!verifyWebhookSignature({
-    rawBody: req.rawBody,
-    headers: req.headers,
-    payload,
-  })) {
+  if (
+    !verifyWebhookSignature({
+      rawBody: req.rawBody,
+      headers: req.headers,
+      payload,
+    })
+  ) {
     logger.warn('Invalid webhook signature attempt');
     return res.status(403).json({ error: 'Invalid signature' });
   }
 
-  const {
-    referenceId,
-    providerStatus,
-    providerAmount,
-    externalRef,
-  } = extractWebhookData(payload);
+  const { referenceId, providerStatus, providerAmount, externalRef } = extractWebhookData(payload);
 
   if (!referenceId || !providerStatus) {
     return res.status(400).json({ error: 'Unsupported webhook payload' });

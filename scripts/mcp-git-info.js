@@ -30,7 +30,9 @@ try {
 
   // Tags
   console.log('\n🏷️  Recent Tags:');
-  const tags = execSync('git tag --sort=-version:refname --list | head -5', { encoding: 'utf-8' }).trim();
+  const tags = execSync('git tag --sort=-version:refname --list | head -5', {
+    encoding: 'utf-8',
+  }).trim();
   if (tags) {
     console.log(tags);
   } else {
@@ -41,7 +43,6 @@ try {
   console.log('\n🌐 Remote:');
   const remote = execSync('git remote -v', { encoding: 'utf-8' });
   console.log(remote);
-
 } catch (error) {
   console.error('❌ Git command failed:', error.message);
   process.exit(1);

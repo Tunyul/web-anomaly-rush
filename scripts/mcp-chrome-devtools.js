@@ -36,7 +36,7 @@ if (process.argv.length > 2) {
 
   const mcp = spawn('npx', ['chrome-devtools-mcp', ...args], {
     stdio: 'inherit',
-    cwd: process.cwd()
+    cwd: process.cwd(),
   });
 
   mcp.on('close', (code) => {
