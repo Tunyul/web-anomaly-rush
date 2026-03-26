@@ -1,5 +1,8 @@
+require('./instrument');
+
 const config = require('./config/env');
 const logger = require('./config/logger');
+const { flushMonitoring } = require('./config/monitoring');
 const app = require('./app');
 const { sequelize } = require('./models');
 
@@ -55,30 +58,34 @@ async function startServer() {
     });
 
     // Graceful Shutdown
-    const exitHandler = () => {
+    const exitHandler = async (exitCode = 1) => {
+      await flushMonitoring();
+
       if (server) {
         server.close(() => {
           logger.info('Server closed');
-          process.exit(1);
+          process.exit(exitCode);
         });
       } else {
-        process.exit(1);
+        process.exit(exitCode);
       }
     };
 
-    const unexpectedErrorHandler = (error) => {
+    const unexpectedErrorHandler = async (error) => {
       logger.error('Unexpected error:', error);
-      exitHandler();
+      await exitHandler(1);
     };
 
-    process.on('uncaughtException', unexpectedErrorHandler);
-    process.on('unhandledRejection', unexpectedErrorHandler);
+    process.on('uncaughtException', (error) => {
+      void unexpectedErrorHandler(error);
+    });
+    process.on('unhandledRejection', (error) => {
+      void unexpectedErrorHandler(error);
+    });
 
     process.on('SIGTERM', () => {
       logger.info('SIGTERM received');
-      if (server) {
-        server.close();
-      }
+      void exitHandler(0);
     });
   } catch (error) {
     logger.error('Unable to connect to the database:', error);

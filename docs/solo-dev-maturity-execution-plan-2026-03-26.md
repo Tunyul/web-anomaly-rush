@@ -202,25 +202,28 @@ Tujuan wave ini:
 ### Status
 
 - `[Done]` logging dasar dan file log lokal sudah ada
-- `[Next]` belum ada error monitoring terpusat
-- `[Next]` belum ada request correlation ID
+- `[Done]` middleware `request ID` sudah ada dan menempel ke header response, log, dan payload error JSON
+- `[Done]` request correlation dasar sudah aktif untuk jalur request API dan 404 JSON
+- `[Done]` `Sentry` backend sudah terpasang dengan redaksi data sensitif, route-area tagging, dan sampling config dasar
+- `[Next]` butuh 1 verifikasi event nyata ke dashboard memakai `SENTRY_DSN` aktif di luar test lokal
 
 ### TODO
 
-- `[ ]` tambah middleware request ID
-- `[ ]` pastikan request ID ikut masuk ke log
-- `[ ]` pastikan response error penting bisa membawa request ID yang aman untuk support
-- `[ ]` pasang `Sentry` untuk backend Express
-- `[ ]` kirim uncaught exception dan unhandled rejection ke monitoring
-- `[ ]` tandai area sensitif seperti auth, top-up, webhook, dan UID verify dengan tag yang konsisten
-- `[ ]` dokumentasikan env dan aturan sampling
-- `[ ]` pastikan data sensitif tidak ikut terkirim
+- `[x]` tambah middleware request ID
+- `[x]` pastikan request ID ikut masuk ke log
+- `[x]` pastikan response error penting bisa membawa request ID yang aman untuk support
+- `[x]` pasang `Sentry` untuk backend Express
+- `[x]` kirim uncaught exception dan unhandled rejection ke monitoring
+- `[x]` tandai area sensitif seperti auth, top-up, webhook, dan UID verify dengan tag yang konsisten
+- `[x]` dokumentasikan env dan aturan sampling
+- `[x]` pastikan data sensitif tidak ikut terkirim
+- `[ ]` verifikasi kiriman event nyata ke project `Sentry` dengan `DSN` aktif
 
 ### Definisi Selesai
 
-- setiap error penting bisa ditelusuri lewat request ID
-- exception utama masuk ke dashboard monitoring
-- debugging insiden tidak lagi hanya mengandalkan log file lokal
+- `[Done]` setiap error penting bisa ditelusuri lewat request ID
+- `[Next]` exception utama masuk ke dashboard monitoring sesudah verifikasi `DSN` nyata
+- `[Done]` debugging insiden tidak lagi hanya mengandalkan log file lokal
 
 ## Wave 5 - Database Discipline
 

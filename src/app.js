@@ -12,7 +12,9 @@ const i18nextMiddleware = require('i18next-http-middleware');
 
 const config = require('./config/env');
 const logger = require('./config/logger');
+const { setupMonitoringErrorHandler } = require('./config/monitoring');
 const errorHandler = require('./middleware/errorHandler');
+const { attachRequestContext } = require('./middleware/requestContext');
 const { registerOpenApi } = require('./config/openapi');
 
 // Routes
@@ -149,6 +151,7 @@ const sendPage = async (req, res, fileName) => {
 app.use(helmet(buildHelmetOptions()));
 app.use(cors(buildCorsOptions()));
 app.use(compression());
+app.use(attachRequestContext);
 app.use(cookieParser());
 app.use(
   express.json({
@@ -203,7 +206,17 @@ app.use(express.static(publicDir));
 
 // Logging
 if (config.env !== 'test') {
-  app.use(morgan('combined', { stream: { write: (message) => logger.info(message.trim()) } }));
+  morgan.token('request-id', (req) => req.requestId || '-');
+  app.use(
+    morgan(
+      ':request-id :remote-addr - :remote-user [:date[clf]] ":method :url HTTP/:http-version" :status :res[content-length] ":referrer" ":user-agent"',
+      {
+        stream: {
+          write: (message) => logger.info(message.trim()),
+        },
+      },
+    ),
+  );
 }
 
 // Rate Limiting
@@ -255,6 +268,8 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/topup', topupRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/products', productRoutes);
+
+setupMonitoringErrorHandler(app);
 
 // 404 Handler
 app.use((req, res) => {

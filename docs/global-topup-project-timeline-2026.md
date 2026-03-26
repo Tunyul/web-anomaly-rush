@@ -125,6 +125,7 @@ Batch yang benar-benar terjadi di repo pada `26 Mar 2026`:
 - Perapihan motion dan navbar lintas halaman: perbaikan active-state landing, transisi antar halaman yang lebih bersih, feedback route ringan, dan bug hash navigation dari halaman lain.
 - Perapihan dev flow lokal: helper domain lokal, default CORS `localhost` + `127.0.0.1`, live reload mengikuti hostname, dan reset database SQLite lokal.
 - Maturity batch repo: `ESLint`, `Prettier`, `lint-staged`, `Husky pre-commit`, baseline `GitLab CI` + `Lighthouse CI`, mode CI `opt-in` untuk instance tanpa runner, sinkronisasi changelog/workflow docs, dan backup release `1.4.0-beta.8`.
+- Observability batch repo: `request ID` correlation, header atau payload error yang aman untuk support, backend `Sentry`, redaksi data sensitif, dan dokumentasi env observability.
 
 Kesimpulan operasional:
 

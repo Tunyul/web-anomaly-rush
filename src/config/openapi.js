@@ -44,6 +44,11 @@ const options = {
               type: 'string',
               nullable: true,
             },
+            requestId: {
+              type: 'string',
+              description: 'Safe request identifier for support and log correlation.',
+              nullable: true,
+            },
           },
         },
         ValidationErrorResponse: {
@@ -59,6 +64,11 @@ const options = {
                   location: { type: 'string' },
                 },
               },
+            },
+            requestId: {
+              type: 'string',
+              description: 'Safe request identifier for support and log correlation.',
+              nullable: true,
             },
           },
         },

@@ -274,6 +274,43 @@ test('register creates wallet and audit log, login accepts username and email', 
   assert.equal(loginUnknownUser.body.code, 'AUTH_INVALID_LOGIN');
 });
 
+test('request id is echoed in headers and attached to error payloads', async () => {
+  const customRequestId = 'support_case_26mar2026';
+
+  const healthResult = await request('/health', {
+    headers: {
+      'X-Request-Id': customRequestId,
+    },
+  });
+
+  assert.equal(healthResult.response.status, 200);
+  assert.equal(healthResult.response.headers.get('x-request-id'), customRequestId);
+  assert.equal(healthResult.body.requestId, undefined);
+
+  const invalidLogin = await request('/api/v1/auth/login', {
+    method: 'POST',
+    headers: {
+      'X-Request-Id': customRequestId,
+    },
+    body: {
+      identifier: 'missing-user',
+      password: 'wrong-password',
+    },
+  });
+
+  assert.equal(invalidLogin.response.status, 401);
+  assert.equal(invalidLogin.response.headers.get('x-request-id'), customRequestId);
+  assert.equal(invalidLogin.body.requestId, customRequestId);
+  assert.equal(invalidLogin.body.code, 'AUTH_INVALID_LOGIN');
+
+  const missingRoute = await request('/api/v1/does-not-exist');
+  const generatedRequestId = missingRoute.response.headers.get('x-request-id');
+
+  assert.equal(missingRoute.response.status, 404);
+  assert.ok(generatedRequestId);
+  assert.equal(missingRoute.body.requestId, generatedRequestId);
+});
+
 test('game uid flow links, verifies, and rejects another users challenge token', async () => {
   const registeredA = await registerUser();
   const registeredB = await registerUser();

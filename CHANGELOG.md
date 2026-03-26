@@ -7,7 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Added Wave 4 observability wiring with request-ID correlation, backend Sentry integration, sensitive-data redaction, and support-safe error tracing.
 - Synced the `26 Mar 2026` project timeline so planned compliance work is no longer confused with the hardening batch that actually happened in the repo.
+
+<details>
+<summary>Detail: Observability</summary>
+
+- Added request-context middleware backed by `AsyncLocalStorage` so request-scoped logs can pick up a stable `requestId` without rewriting every controller.
+- Added `X-Request-Id` propagation for incoming or generated request IDs and injected safe `requestId` values into JSON error payloads for support/debug use.
+- Updated request logging and global error handling so request failures now carry method, path, status, and request correlation data.
+- Added backend `Sentry` initialization, Express error capture, flush-on-shutdown behavior, and opt-in env configuration for DSN, environment, release, and sample rates.
+- Added route-area tagging and `beforeSend` scrubbing so auth, top-up, webhook, and UID flows can be grouped in monitoring without leaking cookies, tokens, passwords, or user email/IP data.
+- Added API and unit coverage for request-ID echoing, redaction helpers, and monitoring error-selection logic, then documented the new behavior in the Wave 4 execution plan, OpenAPI error schema, README, and security notes.
+
+</details>
 
 <details>
 <summary>Detail: Timeline Sync</summary>

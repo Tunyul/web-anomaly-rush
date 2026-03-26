@@ -13,7 +13,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | Branch shown in GitLab        | `develop`                                                                                  |
 | Current release marker        | `1.4.0-beta.8`                                                                             |
-| Local automated API suite     | `9/9` passing                                                                              |
+| Local automated API suite     | `13/13` passing                                                                            |
 | Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
 | Real game backend integration | Not connected yet, still stubbed                                                           |
 | Real live payment readiness   | Not final yet, still sandbox / mock oriented                                               |
@@ -27,6 +27,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 - Settlement flow with `success`, `cancelled`, and `needs_manual_review`
 - OpenAPI / Swagger docs for the local API
 - Browser smoke tests and backend API coverage
+- Request-ID correlation and backend Sentry observability foundation
 
 ## What Is Not Final Yet
 
@@ -113,6 +114,7 @@ To create a pipeline later, run it manually in GitLab with `RUN_GITLAB_CI=1` aft
 - Base variables are documented in [`.env.example`](./.env.example)
 - For live payment setup, configure Airwallex credentials and webhook secret
 - For production, set secure JWT secrets, a real database target, and explicit `CORS_ORIGINS`
+- For backend monitoring, set `SENTRY_DSN` plus optional `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`, `SENTRY_SAMPLE_RATE`, and `SENTRY_TRACES_SAMPLE_RATE`
 
 ## Documentation Map
 

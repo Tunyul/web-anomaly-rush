@@ -36,6 +36,8 @@ The repo currently includes:
 - rate limiting on auth-sensitive routes
 - Helmet-based HTTP hardening
 - webhook signature verification for payment callbacks
+- request-ID correlation on API errors and request logs
+- opt-in backend Sentry monitoring with sensitive-data scrubbing hooks
 - automated API coverage for auth, UID flow, settlement, and guard behavior
 
 ## Known Beta Limitations

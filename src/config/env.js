@@ -1,5 +1,6 @@
 const dotenv = require('dotenv');
 const path = require('path');
+const packageJson = require('../../package.json');
 
 // Load environment variables from .env file
 dotenv.config({ path: path.join(__dirname, '../../.env') });
@@ -22,6 +23,20 @@ const parseList = (value) =>
     .split(',')
     .map((item) => item.trim())
     .filter(Boolean);
+
+const parseProbability = (value, fallback = 0) => {
+  if (value == null || value === '') {
+    return fallback;
+  }
+
+  const parsed = Number.parseFloat(String(value).trim());
+
+  if (!Number.isFinite(parsed)) {
+    return fallback;
+  }
+
+  return Math.min(1, Math.max(0, parsed));
+};
 
 const parseDurationToMs = (value, fallback = 0) => {
   const normalized = String(value || '')
@@ -159,6 +174,19 @@ const config = {
   },
   logs: {
     level: process.env.LOG_LEVEL || 'info',
+  },
+  sentry: {
+    dsn: process.env.SENTRY_DSN || '',
+    enabled:
+      process.env.SENTRY_ENABLED != null
+        ? parseBoolean(process.env.SENTRY_ENABLED, false)
+        : Boolean(process.env.SENTRY_DSN),
+    environment: process.env.SENTRY_ENVIRONMENT || env,
+    release: process.env.SENTRY_RELEASE || `web-anomaly-rush@${packageJson.version}`,
+    sampleRate: parseProbability(process.env.SENTRY_SAMPLE_RATE, 1),
+    tracesSampleRate: parseProbability(process.env.SENTRY_TRACES_SAMPLE_RATE, 0),
+    shutdownTimeoutMs: parseDurationToMs(process.env.SENTRY_SHUTDOWN_TIMEOUT || '2s', 2000),
+    debug: parseBoolean(process.env.SENTRY_DEBUG, false),
   },
 };
 
