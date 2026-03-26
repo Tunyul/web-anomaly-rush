@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added Wave 1 repo guardrails with ESLint, Prettier, lint-staged, and Husky pre-commit checks.
 - Added Wave 2 CI baseline with GitLab pipeline jobs and Lighthouse CI audit config.
 - Hardened Wave 3 auth sessions with HttpOnly refresh cookies and server-side logout.
+- Switched GitLab CI to opt-in mode so pushes do not stay `pending/stuck` on instances without a runner.
 
 <details>
 <summary>Detail: Auth, Session, and Login</summary>
@@ -79,6 +80,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `@lhci/cli`, `.lighthouserc.cjs`, and a reusable startup helper so Lighthouse CI can audit `/`, `/login`, and `/topup`.
 - Added baseline performance, accessibility, best-practices, and SEO thresholds plus a shared resource budget file.
 - Updated `README.md` with the new local verification commands for lint, format, and Lighthouse checks.
+- Added workflow gating so GitLab pipelines only start when `RUN_GITLAB_CI=1`, keeping no-runner setups clean.
 
 </details>
 

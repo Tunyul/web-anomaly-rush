@@ -125,7 +125,8 @@ Tujuan wave ini:
 - `[Done]` backend test dan Playwright smoke test sudah ada
 - `[Done]` `.gitlab-ci.yml` sudah ditambahkan
 - `[Done]` baseline Lighthouse untuk landing dan halaman penting sudah ditambahkan
-- `[Next]` butuh 1 run pipeline GitLab pertama sebagai bukti eksternal karena browser sandbox lokal membatasi verifikasi penuh
+- `[Done]` auto-pipeline GitLab sekarang dimatikan by default agar repo tanpa runner tidak menghasilkan status `pending/stuck`
+- `[Next]` butuh 1 run pipeline GitLab manual dengan `RUN_GITLAB_CI=1` sesudah runner benar-benar ada
 
 ### TODO
 
@@ -137,13 +138,14 @@ Tujuan wave ini:
 - `[x]` tetapkan budget minimum untuk performance, accessibility, best-practices, dan SEO
 - `[x]` simpan artefak report CI
 - `[x]` dokumentasikan cara baca hasil CI dan budget failure
+- `[x]` ubah pipeline ke mode opt-in agar push normal tidak `pending/stuck` tanpa runner
 - `[ ]` validasi pipeline GitLab pertama sampai semua job benar-benar jalan di runner
 
 ### Definisi Selesai
 
 - `[Done]` setiap push ke branch kerja sudah punya jalur tes otomatis di `.gitlab-ci.yml`
 - `[Done]` halaman penting sudah punya budget perf/SEO yang eksplisit
-- `[Next]` regresi perf akan benar-benar tervalidasi sesudah run pipeline GitLab pertama
+- `[Next]` regresi perf akan benar-benar tervalidasi sesudah run pipeline GitLab manual pertama
 
 ## Wave 3 - Auth Hardening
 

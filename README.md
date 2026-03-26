@@ -105,6 +105,9 @@ If you use WSL, note that `/etc/hosts` may be regenerated after a restart unless
 | `npm run lighthouse:ci` | Run Lighthouse CI assertions and budgets                                    |
 | `npm run sync:timeline` | Push timeline CSV to the configured Apps Script webhook                     |
 
+GitLab CI is currently configured in opt-in mode. Without a registered runner, normal pushes should stay local-only.
+To create a pipeline later, run it manually in GitLab with `RUN_GITLAB_CI=1` after a runner exists.
+
 ## Environment Notes
 
 - Base variables are documented in [`.env.example`](./.env.example)
