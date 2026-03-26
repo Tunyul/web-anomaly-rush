@@ -6,6 +6,44 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+- Hardened browser auth/session flow and cleaned up login UX/security feedback.
+- Added local custom-domain helper docs and development defaults for smoother localhost variants.
+- Smoothed multi-page navigation and fixed the landing navbar active-state bug.
+
+<details>
+<summary>Detail: Auth, Session, and Login</summary>
+
+- Added a shared browser `auth-session` layer with refresh-token persistence, legacy session migration, auto-refresh support, and remember-me storage behavior.
+- Added a dedicated `/api/v1/auth/refresh` route plus backend coverage for valid and invalid refresh-token flows.
+- Reworked login, dashboard, top-up, portal nav, and Game UID requests so browser auth state now comes from one session source instead of page-specific `localStorage` token handling.
+- Added password visibility controls and a remember-me checkbox on the login page.
+- Standardized auth and token-guard API failures around stable error codes so the frontend no longer depends on raw backend strings.
+- Replaced the exposed `Invalid credentials` banner with a safer localized login error state and stopped returning stack traces in JSON error responses.
+- Removed the repeated local re-login problem caused by expiring access tokens that were not being refreshed on the browser side.
+
+</details>
+
+<details>
+<summary>Detail: Local Development and Custom Domain Support</summary>
+
+- Added a reusable local-domain helper script and Nginx template for mapping a custom hostname to the app without exposing port `3000`.
+- Expanded local development docs and env examples to explain custom local-domain setup, reverse-proxy usage, and dual-origin local CORS defaults for both `localhost` and `127.0.0.1`.
+- Updated development HTML injection so the livereload client now follows the request hostname.
+- Widened mock/local host detection to include `.localhost` and `.test`.
+- Reset the local SQLite development database to a clean empty state on `2026-03-26` so new manual registration can start from zero test accounts.
+- Eliminated local login failures when the app was opened from `http://127.0.0.1:3000` while CORS was only allowlisting `http://localhost:3000`.
+
+</details>
+
+<details>
+<summary>Detail: Navigation and Motion</summary>
+
+- Added lightweight cross-page motion enhancements in the shared frontend layer, including native view-transition support, internal-route prefetching, and pending-link feedback.
+- Tightened the shared page-entry motion so route changes feel cleaner across landing, login, dashboard, and top-up.
+- Corrected the landing navbar active state so `Update` no longer highlights `Fitur` after cross-page hash navigation.
+- Added browser smoke coverage for the landing feature/update active-state regression and stabilized retry handling for parallel SQLite-backed test user creation.
+
+</details>
 
 ## [1.4.0-beta.7] - 2026-03-25
 ### Added
