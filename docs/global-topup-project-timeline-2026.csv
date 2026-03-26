@@ -11,6 +11,7 @@ Tanggal,Tugas Utama,Detail Aktivitas,Jenis Pekerjaan,Status
 26 Mar 2026,Manual Log,"Repo Hardening Batch: perbaiki active-state navbar landing, haluskan motion lintas halaman, rapikan dev flow localhost/domain lokal, dan reset SQLite lokal untuk registrasi manual yang bersih.",Coding,Completed
 26 Mar 2026,Manual Log,"Repo Maturity Batch: pasang Wave 1 guardrails, Wave 2 CI dan Lighthouse baseline dengan mode opt-in tanpa runner, sinkronkan changelog dan workflow docs, dan buat backup release 1.4.0-beta.8.",Admin/Setup,Completed
 26 Mar 2026,Manual Log,"Repo Observability Batch: tutup Wave 4 dengan request ID correlation, backend Sentry integration, route-area tagging, redaksi data sensitif, env observability, dan coverage test dasar.",Admin/Setup,Completed
+26 Mar 2026,Manual Log,"Repo Database Discipline Batch: tutup Wave 5 dengan umzug, baseline migration schema, bootstrap dev lewat migration, runner migrate atau rollback, jalur CI migrate, dan checklist pindah SQLite lokal ke Postgres.",Admin/Setup,Completed
 27 Mar 2026,Manual Log,T02 Compliance: Review kebutuhan KYB/KYC Airwallex dan dokumen operasional minimum.,Admin/Setup,Pending
 28 Mar 2026,Manual Log,"T02 Compliance: Draft Terms, Privacy, dan Refund Policy untuk kebutuhan Phase 1.",Admin/Setup,Pending
 29 Mar 2026,Manual Log,T02 Compliance: Finalisasi risk boundary market dan daftar blocker legal atau operasional.,Admin/Setup,Pending

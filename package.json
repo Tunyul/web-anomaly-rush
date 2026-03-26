@@ -18,6 +18,11 @@
     "test:e2e:dev": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 playwright test",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:install": "playwright install chromium",
+    "migrate:up": "node scripts/db-migrate.js up",
+    "migrate:down": "node scripts/db-migrate.js down",
+    "migrate:status": "node scripts/db-migrate.js status",
+    "migrate:adopt-baseline": "node scripts/db-migrate.js adopt-baseline",
+    "migrate:create": "node scripts/create-migration.js",
     "mcp:playwright": "playwright-mcp",
     "migrate:uid-foundation": "node scripts/migrate_uid_foundation.js",
     "sync:timeline": "node scripts/push-timeline-to-sheet.js",
@@ -58,6 +63,7 @@
     "sqlite3": "^5.1.7",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
+    "umzug": "^3.8.2",
     "winston": "^3.11.0"
   },
   "devDependencies": {

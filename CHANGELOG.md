@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Added Wave 5 database-discipline work with Umzug migrations, baseline schema adoption, and migration-first development bootstrap.
 - Added Wave 4 observability wiring with request-ID correlation, backend Sentry integration, sensitive-data redaction, and support-safe error tracing.
 - Synced the `26 Mar 2026` project timeline so planned compliance work is no longer confused with the hardening batch that actually happened in the repo.
 
@@ -19,6 +20,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added backend `Sentry` initialization, Express error capture, flush-on-shutdown behavior, and opt-in env configuration for DSN, environment, release, and sample rates.
 - Added route-area tagging and `beforeSend` scrubbing so auth, top-up, webhook, and UID flows can be grouped in monitoring without leaking cookies, tokens, passwords, or user email/IP data.
 - Added API and unit coverage for request-ID echoing, redaction helpers, and monitoring error-selection logic, then documented the new behavior in the Wave 4 execution plan, OpenAPI error schema, README, and security notes.
+
+</details>
+
+<details>
+<summary>Detail: Database Discipline</summary>
+
+- Added `umzug` with Sequelize-backed storage, a baseline schema migration, and migration scripts for `up`, `down`, `status`, baseline adoption, and timestamped migration creation.
+- Switched development schema bootstrap, test bootstrap, and seed scripts away from `sequelize.sync()` so the main path now goes through explicit migrations.
+- Added one-time baseline adoption for existing full local schemas without `SequelizeMeta`, keeping local machines from breaking when the migration system is introduced late.
+- Updated CI, README, execution-plan docs, and timeline notes so migration discipline is now part of the expected repo workflow.
 
 </details>
 

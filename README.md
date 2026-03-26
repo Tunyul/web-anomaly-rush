@@ -13,7 +13,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | Branch shown in GitLab        | `develop`                                                                                  |
 | Current release marker        | `1.4.0-beta.8`                                                                             |
-| Local automated API suite     | `13/13` passing                                                                            |
+| Local automated API suite     | `14/14` passing                                                                            |
 | Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
 | Real game backend integration | Not connected yet, still stubbed                                                           |
 | Real live payment readiness   | Not final yet, still sandbox / mock oriented                                               |
@@ -28,6 +28,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 - OpenAPI / Swagger docs for the local API
 - Browser smoke tests and backend API coverage
 - Request-ID correlation and backend Sentry observability foundation
+- Umzug-based database migrations with baseline schema and rollback scripts
 
 ## What Is Not Final Yet
 
@@ -95,16 +96,20 @@ If you use WSL, note that `/etc/hosts` may be regenerated after a restart unless
 
 ## Useful Commands
 
-| Command                 | Purpose                                                                     |
-| ----------------------- | --------------------------------------------------------------------------- |
-| `npm run dev`           | Start local development server with backend restart and browser live reload |
-| `npm start`             | Start production mode server                                                |
-| `npm run lint`          | Run repo-wide ESLint checks                                                 |
-| `npm run format:check`  | Verify repo-wide Prettier formatting                                        |
-| `npm test`              | Run backend API and flow tests                                              |
-| `npm run test:e2e:dev`  | Run Playwright smoke tests against local app                                |
-| `npm run lighthouse:ci` | Run Lighthouse CI assertions and budgets                                    |
-| `npm run sync:timeline` | Push timeline CSV to the configured Apps Script webhook                     |
+| Command                            | Purpose                                                                     |
+| ---------------------------------- | --------------------------------------------------------------------------- |
+| `npm run dev`                      | Start local development server with backend restart and browser live reload |
+| `npm start`                        | Start production mode server                                                |
+| `npm run lint`                     | Run repo-wide ESLint checks                                                 |
+| `npm run format:check`             | Verify repo-wide Prettier formatting                                        |
+| `npm run migrate:up`               | Apply pending database migrations                                           |
+| `npm run migrate:down`             | Revert the last database migration                                          |
+| `npm run migrate:status`           | Show executed and pending migrations                                        |
+| `npm run migrate:create -- <name>` | Create a timestamped migration file                                         |
+| `npm test`                         | Run backend API and flow tests                                              |
+| `npm run test:e2e:dev`             | Run Playwright smoke tests against local app                                |
+| `npm run lighthouse:ci`            | Run Lighthouse CI assertions and budgets                                    |
+| `npm run sync:timeline`            | Push timeline CSV to the configured Apps Script webhook                     |
 
 GitLab CI is currently configured in opt-in mode. Without a registered runner, normal pushes should stay local-only.
 To create a pipeline later, run it manually in GitLab with `RUN_GITLAB_CI=1` after a runner exists.
@@ -115,6 +120,7 @@ To create a pipeline later, run it manually in GitLab with `RUN_GITLAB_CI=1` aft
 - For live payment setup, configure Airwallex credentials and webhook secret
 - For production, set secure JWT secrets, a real database target, and explicit `CORS_ORIGINS`
 - For backend monitoring, set `SENTRY_DSN` plus optional `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`, `SENTRY_SAMPLE_RATE`, and `SENTRY_TRACES_SAMPLE_RATE`
+- Development startup now applies pending migrations automatically; existing full local schemas are adopted once as the migration baseline
 
 ## Documentation Map
 

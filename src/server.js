@@ -3,46 +3,23 @@ require('./instrument');
 const config = require('./config/env');
 const logger = require('./config/logger');
 const { flushMonitoring } = require('./config/monitoring');
+const { runMigrations } = require('./db/migrator');
 const app = require('./app');
 const { sequelize } = require('./models');
-
-const normalizeTableName = (table) => {
-  if (typeof table === 'string') {
-    return table;
-  }
-
-  if (table && typeof table === 'object') {
-    return table.tableName || table.name || '';
-  }
-
-  return '';
-};
 
 const ensureDevelopmentSchema = async () => {
   if (config.env !== 'development') {
     return;
   }
 
-  const queryInterface = sequelize.getQueryInterface();
-  const existingTables = await queryInterface.showAllTables();
-  const existingTableNames = new Set(existingTables.map(normalizeTableName).filter(Boolean));
-  const requiredTableNames = Object.values(sequelize.models)
-    .map((model) => normalizeTableName(model.getTableName()))
-    .filter(Boolean);
-  const missingTables = requiredTableNames.filter(
-    (tableName) => !existingTableNames.has(tableName),
-  );
+  const executed = await runMigrations({ allowLegacyBaselineAdoption: true });
 
-  if (!missingTables.length) {
+  if (!executed.length) {
     logger.info('Database schema ready for development.');
     return;
   }
 
-  logger.warn(
-    `Missing development tables detected: ${missingTables.join(', ')}. Running safe sync().`,
-  );
-  await sequelize.sync();
-  logger.info('Development schema sync completed.');
+  logger.info(`Development migrations applied: ${executed.map((item) => item.name).join(', ')}`);
 };
 
 async function startServer() {

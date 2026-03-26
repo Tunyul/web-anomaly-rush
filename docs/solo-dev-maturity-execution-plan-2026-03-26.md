@@ -37,12 +37,12 @@ Aturan pakai dokumen ini:
 
 ### Yang Belum Ada
 
-- `[Next]` Jalur migration database yang benar. Repo masih mengandalkan `sequelize.sync()` untuk bootstrap development.
-- `[Next]` CI otomatis. Belum ada `.gitlab-ci.yml`.
+- `[Done]` Jalur migration database yang benar sekarang sudah ada lewat `umzug`.
+- `[Done]` CI baseline sudah ada di `.gitlab-ci.yml`.
 - `[Done]` Jalur lint dan format dasar sudah dipasang: script lint resmi, `pre-commit`, `prettier`, dan `lint-staged`.
-- `[Next]` Refresh token yang lebih aman via cookie `HttpOnly`.
-- `[Next]` Request ID untuk korelasi log per request.
-- `[Next]` Error monitoring nyata seperti `Sentry`.
+- `[Done]` Refresh token yang lebih aman via cookie `HttpOnly`.
+- `[Done]` Request ID untuk korelasi log per request.
+- `[Done]` Error monitoring nyata seperti `Sentry`.
 - `[Later]` Tracing penuh seperti `OpenTelemetry`.
 - `[Later]` Shared rate-limit store untuk multi-instance.
 - `[Later]` Migrasi production ke `PostgreSQL`.
@@ -240,25 +240,36 @@ Tujuan wave ini:
 ### Status
 
 - `[Done]` multi-dialect env sudah ada
-- `[Next]` migration framework belum ada
-- `[Next]` development bootstrap masih memakai `sequelize.sync()`
+- `[Done]` migration framework resmi sekarang sudah ada dengan `umzug`
+- `[Done]` development bootstrap utama sekarang memakai migration runner, bukan `sequelize.sync()`
+- `[Done]` existing full local schemas bisa diadopsi sekali sebagai baseline migration
+- `[Done]` CI path sekarang memverifikasi jalur `migrate:up` dan `migrate:status` sebelum backend test
 
 ### TODO
 
-- `[ ]` pasang `umzug`
-- `[ ]` buat folder migration resmi
-- `[ ]` buat runner migration dan rollback dasar
-- `[ ]` ubah bootstrap schema development agar tidak bergantung pada `sync()` sebagai jalur utama
-- `[ ]` tulis migration awal untuk schema current baseline
-- `[ ]` dokumentasikan aturan: perubahan model harus diikuti migration
-- `[ ]` tambahkan jalur CI untuk memastikan migration bisa dijalankan
-- `[ ]` siapkan checklist pindah dari SQLite lokal ke Postgres
+- `[x]` pasang `umzug`
+- `[x]` buat folder migration resmi
+- `[x]` buat runner migration dan rollback dasar
+- `[x]` ubah bootstrap schema development agar tidak bergantung pada `sync()` sebagai jalur utama
+- `[x]` tulis migration awal untuk schema current baseline
+- `[x]` dokumentasikan aturan: perubahan model harus diikuti migration
+- `[x]` tambahkan jalur CI untuk memastikan migration bisa dijalankan
+- `[x]` siapkan checklist pindah dari SQLite lokal ke Postgres
 
 ### Definisi Selesai
 
-- schema bisa dibangun lewat migration
-- perubahan model lebih disiplin
-- path ke Postgres jadi lebih aman
+- `[Done]` schema bisa dibangun lewat migration
+- `[Done]` perubahan model lebih disiplin
+- `[Done]` path ke Postgres jadi lebih aman
+
+### Checklist Pindah SQLite Lokal ke Postgres
+
+- pakai migration yang sama untuk bootstrap schema target baru
+- pastikan `DATABASE_URL` atau `DB_*` sudah mengarah ke instance Postgres
+- jalankan `npm run migrate:up` pada database Postgres kosong
+- verifikasi enum, foreign key, dan index baseline selesai tanpa error
+- baru setelah itu seed atau import data yang memang masih dibutuhkan
+- jangan migrasikan file `database.sqlite` lama secara mentah; perlakukan data test lokal sebagai disposable
 
 ## Wave 6 - Scale Readiness
 

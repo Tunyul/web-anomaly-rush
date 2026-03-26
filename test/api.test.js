@@ -17,6 +17,7 @@ process.env.LOG_LEVEL = 'error';
 
 const app = require('../src/app');
 const config = require('../src/config/env');
+const { runMigrations } = require('../src/db/migrator');
 const { sequelize, Wallet, AuditLog, TopupTransaction, GrantLedger } = require('../src/models');
 
 let server;
@@ -130,7 +131,7 @@ const linkAndVerifyUid = async (registered, gameUid) => {
 };
 
 before(async () => {
-  await sequelize.sync({ force: true });
+  await runMigrations();
 
   await new Promise((resolve) => {
     server = app.listen(0, resolve);

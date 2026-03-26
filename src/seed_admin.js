@@ -1,12 +1,12 @@
 const { sequelize, User, Wallet } = require('./models');
 const bcrypt = require('bcrypt');
+const { runMigrations } = require('./db/migrator');
 require('dotenv').config();
 
 async function seed() {
   try {
     await sequelize.authenticate();
-    // SKIP sync({alter:true}) karena menyebabkan konflik di SQLite saat tabel sudah ada data
-    // await sequelize.sync({ alter: true });
+    await runMigrations({ allowLegacyBaselineAdoption: true });
 
     const salt = await bcrypt.genSalt(12);
     // Password khusus untuk admin: ano8899

@@ -39,6 +39,8 @@ backend_tests:
   stage: test
   extends: .node_job
   script:
+    - npm run migrate:up
+    - npm run migrate:status
     - npm test
 
 browser_smoke:
