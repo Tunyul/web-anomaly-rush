@@ -23,7 +23,6 @@ const productRoutes = require('./routes/productRoutes');
 const app = express();
 const publicDir = path.join(__dirname, '../public');
 const liveReloadEnabled = config.env === 'development' && process.env.LIVE_RELOAD === '1';
-const liveReloadSnippet = '\n<script src="http://127.0.0.1:35729/livereload.js?snipver=1"></script>\n';
 
 const pageRoutes = new Map([
   ['/', 'index.html'],
@@ -100,7 +99,22 @@ const buildCorsOptions = () => {
   };
 };
 
-const injectLiveReloadSnippet = (html) => {
+const formatHostForUrl = (hostname) => {
+  const normalizedHost = String(hostname || '127.0.0.1').trim();
+
+  if (!normalizedHost) {
+    return '127.0.0.1';
+  }
+
+  return normalizedHost.includes(':') && !normalizedHost.startsWith('[')
+    ? `[${normalizedHost}]`
+    : normalizedHost;
+};
+
+const buildLiveReloadSnippet = (hostname) =>
+  `\n<script src="http://${formatHostForUrl(hostname)}:35729/livereload.js?snipver=1"></script>\n`;
+
+const injectLiveReloadSnippet = (html, hostname) => {
   if (!liveReloadEnabled) {
     return html;
   }
@@ -109,6 +123,8 @@ const injectLiveReloadSnippet = (html) => {
     return html;
   }
 
+  const liveReloadSnippet = buildLiveReloadSnippet(hostname);
+
   if (html.includes('</body>')) {
     return html.replace('</body>', `${liveReloadSnippet}</body>`);
   }
@@ -116,7 +132,7 @@ const injectLiveReloadSnippet = (html) => {
   return `${html}${liveReloadSnippet}`;
 };
 
-const sendPage = async (res, fileName) => {
+const sendPage = async (req, res, fileName) => {
   const filePath = path.join(publicDir, fileName);
 
   if (!liveReloadEnabled) {
@@ -125,7 +141,7 @@ const sendPage = async (res, fileName) => {
   }
 
   const html = await fs.readFile(filePath, 'utf8');
-  res.type('html').send(injectLiveReloadSnippet(html));
+  res.type('html').send(injectLiveReloadSnippet(html, req.hostname));
 };
 
 // Security Middleware
@@ -171,7 +187,7 @@ legacyPageRedirects.forEach((targetPath, legacyPath) => {
 pageRoutes.forEach((fileName, routePath) => {
   app.get(routePath, async (req, res, next) => {
     try {
-      await sendPage(res, fileName);
+      await sendPage(req, res, fileName);
     } catch (error) {
       next(error);
     }
@@ -197,11 +213,14 @@ app.use('/api', limiter); // Apply only to API routes
 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: config.env === 'production' ? 10 : 50,
+  max: config.env === 'production' ? 10 : 150,
   skipSuccessfulRequests: true,
   standardHeaders: true,
   legacyHeaders: false,
-  message: { error: 'Too many authentication attempts. Please try again later.' },
+  message: {
+    error: 'Authentication temporarily unavailable.',
+    code: 'AUTH_RATE_LIMITED',
+  },
 });
 app.use('/api/v1/auth/login', authLimiter);
 app.use('/api/v1/auth/register', authLimiter);

@@ -74,6 +74,24 @@ Open:
 - Swagger UI: `http://127.0.0.1:3000/api-docs`
 - Raw OpenAPI: `http://127.0.0.1:3000/api-docs.json`
 
+To use a local custom domain instead of `localhost`:
+
+1. Add an entry such as `127.0.0.1 web-anomaly.test` to your hosts file.
+2. Update `.env` so `APP_BASE_URL` and `CORS_ORIGINS` use `http://web-anomaly.test:3000`.
+3. Restart `npm run dev`, then open `http://web-anomaly.test:3000`.
+
+If you want the local domain without `:3000`, put a reverse proxy such as Nginx or Caddy in front of the app.
+
+For this repo, a reusable local setup helper is available:
+
+```bash
+sudo ./scripts/setup-local-domain.sh anomaly-rush.com
+```
+
+That helper updates `/etc/hosts`, installs an Nginx site that proxies port `80` to the app on port `3000`, tests the config, and restarts Nginx. After that, open `http://anomaly-rush.com`.
+
+If you use WSL, note that `/etc/hosts` may be regenerated after a restart unless disabled in `/etc/wsl.conf`. If the mapping disappears later, rerun the helper.
+
 ## Useful Commands
 
 | Command | Purpose |
