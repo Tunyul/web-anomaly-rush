@@ -236,11 +236,14 @@ const flushMonitoring = async (timeout = config.sentry.shutdownTimeoutMs) => {
   return Sentry.flush(timeout);
 };
 
+const isMonitoringEnabled = () => config.sentry.enabled;
+
 module.exports = {
   REDACTED_LABEL,
   flushMonitoring,
   inferMonitoringArea,
   initMonitoring,
+  isMonitoringEnabled,
   sanitizeMonitoringEvent,
   setupMonitoringErrorHandler,
   shouldHandleMonitoringError,

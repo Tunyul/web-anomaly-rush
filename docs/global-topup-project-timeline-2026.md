@@ -127,6 +127,7 @@ Batch yang benar-benar terjadi di repo pada `26 Mar 2026`:
 - Maturity batch repo: `ESLint`, `Prettier`, `lint-staged`, `Husky pre-commit`, baseline `GitLab CI` + `Lighthouse CI`, mode CI `opt-in` untuk instance tanpa runner, sinkronisasi changelog/workflow docs, dan backup release `1.4.0-beta.8`.
 - Observability batch repo: `request ID` correlation, header atau payload error yang aman untuk support, backend `Sentry`, redaksi data sensitif, dan dokumentasi env observability.
 - Database discipline batch repo: `umzug`, baseline migration schema, bootstrap dev berbasis migration, runner migrate atau rollback, jalur CI untuk verifikasi migration, dan checklist pindah `SQLite` lokal ke `Postgres`.
+- Scale-readiness batch repo: endpoint `/ready`, baseline `OpenTelemetry` opt-in, Redis-backed rate-limit store opt-in, dan guard production agar target database final memakai `PostgreSQL`.
 
 Kesimpulan operasional:
 

@@ -286,6 +286,36 @@ const options = {
             timestamp: { type: 'string', format: 'date-time' },
           },
         },
+        ReadinessCheck: {
+          type: 'object',
+          required: ['status'],
+          properties: {
+            status: {
+              type: 'string',
+              enum: ['ok', 'error', 'skipped'],
+            },
+          },
+          additionalProperties: true,
+        },
+        ReadinessChecks: {
+          type: 'object',
+          additionalProperties: {
+            $ref: '#/components/schemas/ReadinessCheck',
+          },
+        },
+        ReadinessResponse: {
+          type: 'object',
+          properties: {
+            status: {
+              type: 'string',
+              enum: ['ready', 'not_ready'],
+            },
+            timestamp: { type: 'string', format: 'date-time' },
+            checks: {
+              $ref: '#/components/schemas/ReadinessChecks',
+            },
+          },
+        },
       },
     },
   },

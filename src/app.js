@@ -13,9 +13,11 @@ const i18nextMiddleware = require('i18next-http-middleware');
 const config = require('./config/env');
 const logger = require('./config/logger');
 const { setupMonitoringErrorHandler } = require('./config/monitoring');
+const { buildRateLimitStore } = require('./config/rateLimitStore');
 const errorHandler = require('./middleware/errorHandler');
 const { attachRequestContext } = require('./middleware/requestContext');
 const { registerOpenApi } = require('./config/openapi');
+const { getReadinessReport } = require('./services/readinessService');
 
 // Routes
 const authRoutes = require('./routes/authRoutes');
@@ -225,6 +227,7 @@ const limiter = rateLimit({
   max: 100, // Limit each IP to 100 requests per windowMs
   standardHeaders: true,
   legacyHeaders: false,
+  store: buildRateLimitStore('api'),
 });
 app.use('/api', limiter); // Apply only to API routes
 
@@ -238,6 +241,7 @@ const authLimiter = rateLimit({
     error: 'Authentication temporarily unavailable.',
     code: 'AUTH_RATE_LIMITED',
   },
+  store: buildRateLimitStore('auth'),
 });
 app.use('/api/v1/auth/login', authLimiter);
 app.use('/api/v1/auth/register', authLimiter);
@@ -259,6 +263,35 @@ app.use('/api/v1/auth/register', authLimiter);
  */
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'ok', timestamp: new Date() });
+});
+
+/**
+ * @openapi
+ * /ready:
+ *   get:
+ *     tags: [Health]
+ *     summary: Check service readiness
+ *     responses:
+ *       200:
+ *         description: Service is ready
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ReadinessResponse'
+ *       503:
+ *         description: Service is not ready
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ReadinessResponse'
+ */
+app.get('/ready', async (req, res, next) => {
+  try {
+    const readiness = await getReadinessReport();
+    res.status(readiness.status === 'ready' ? 200 : 503).json(readiness);
+  } catch (error) {
+    next(error);
+  }
 });
 
 registerOpenApi(app);

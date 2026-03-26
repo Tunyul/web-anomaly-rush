@@ -34,10 +34,13 @@ The repo currently includes:
 - JWT-based auth
 - route protection and input validation
 - rate limiting on auth-sensitive routes
+- optional Redis-backed rate limiting for multi-instance deployment
 - Helmet-based HTTP hardening
 - webhook signature verification for payment callbacks
 - request-ID correlation on API errors and request logs
 - opt-in backend Sentry monitoring with sensitive-data scrubbing hooks
+- opt-in OpenTelemetry tracing baseline for later distributed diagnostics
+- production fail-fast checks for strong JWT secrets and PostgreSQL-only deployment targets
 - automated API coverage for auth, UID flow, settlement, and guard behavior
 
 ## Known Beta Limitations
@@ -53,6 +56,7 @@ These items are known and are being tracked as follow-up work:
 
 - Never commit `.env` or provider credentials.
 - Use strong `JWT_SECRET` and `JWT_REFRESH_SECRET` values outside local development.
+- Production deployment is expected to use PostgreSQL; SQLite remains for local development only.
 - Treat runtime logs as local artifacts; they are not part of the intended repository history.
 
 ## Verification Baseline

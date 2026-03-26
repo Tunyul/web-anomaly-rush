@@ -24,6 +24,23 @@ const parseList = (value) =>
     .map((item) => item.trim())
     .filter(Boolean);
 
+const parseKeyValuePairs = (value) =>
+  String(value || '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .reduce((pairs, item) => {
+      const [rawKey, ...rest] = item.split('=');
+      const key = String(rawKey || '').trim();
+
+      if (!key) {
+        return pairs;
+      }
+
+      pairs[key] = rest.join('=').trim();
+      return pairs;
+    }, {});
+
 const parseProbability = (value, fallback = 0) => {
   if (value == null || value === '') {
     return fallback;
@@ -188,6 +205,21 @@ const config = {
     shutdownTimeoutMs: parseDurationToMs(process.env.SENTRY_SHUTDOWN_TIMEOUT || '2s', 2000),
     debug: parseBoolean(process.env.SENTRY_DEBUG, false),
   },
+  redis: {
+    enabled:
+      process.env.REDIS_ENABLED != null
+        ? parseBoolean(process.env.REDIS_ENABLED, false)
+        : Boolean(process.env.REDIS_URL),
+    url: process.env.REDIS_URL || '',
+    keyPrefix: process.env.REDIS_KEY_PREFIX || 'war:rl:',
+  },
+  otel: {
+    enabled: parseBoolean(process.env.OTEL_ENABLED, false),
+    serviceName: process.env.OTEL_SERVICE_NAME || 'web-anomaly-rush',
+    exporterUrl: process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT || '',
+    exporterHeaders: parseKeyValuePairs(process.env.OTEL_EXPORTER_OTLP_HEADERS),
+    tracesSampleRatio: parseProbability(process.env.OTEL_TRACES_SAMPLE_RATIO, 1),
+  },
 };
 
 if (config.env === 'production') {
@@ -201,6 +233,10 @@ if (config.env === 'production') {
 
   if (!['sqlite', 'postgres', 'mysql'].includes(config.db.dialect)) {
     throw new Error(`Unsupported DB_DIALECT "${config.db.dialect}" in production.`);
+  }
+
+  if (config.db.dialect !== 'postgres') {
+    throw new Error('Production deployments must use PostgreSQL.');
   }
 }
 

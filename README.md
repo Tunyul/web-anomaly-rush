@@ -13,7 +13,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | Branch shown in GitLab        | `develop`                                                                                  |
 | Current release marker        | `1.4.0-beta.8`                                                                             |
-| Local automated API suite     | `14/14` passing                                                                            |
+| Local automated API suite     | `17/17` passing                                                                            |
 | Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
 | Real game backend integration | Not connected yet, still stubbed                                                           |
 | Real live payment readiness   | Not final yet, still sandbox / mock oriented                                               |
@@ -29,6 +29,8 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 - Browser smoke tests and backend API coverage
 - Request-ID correlation and backend Sentry observability foundation
 - Umzug-based database migrations with baseline schema and rollback scripts
+- Readiness endpoint plus production fail-fast guard for PostgreSQL deployments
+- Opt-in OpenTelemetry tracing and Redis-backed rate-limit store for scale readiness
 
 ## What Is Not Final Yet
 
@@ -41,10 +43,10 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 ## Tech Stack
 
 - Backend: Node.js, Express.js
-- Database: SQLite locally, PostgreSQL / MySQL ready via Sequelize
+- Database: SQLite locally, PostgreSQL production target, MySQL kept only for non-production compatibility
 - Payments: Airwallex-ready sandbox flow
 - Security: Helmet, bcrypt, jsonwebtoken, express-validator, rate limiting
-- Logging: Winston, Morgan
+- Logging and monitoring: Winston, Morgan, Sentry, OpenTelemetry-ready
 - Tests: Node test runner and Playwright
 - Internationalization: i18next
 
@@ -73,6 +75,7 @@ npm run dev
 Open:
 
 - App: `http://localhost:3000`
+- Ready: `http://127.0.0.1:3000/ready`
 - Swagger UI: `http://127.0.0.1:3000/api-docs`
 - Raw OpenAPI: `http://127.0.0.1:3000/api-docs.json`
 
@@ -120,6 +123,8 @@ To create a pipeline later, run it manually in GitLab with `RUN_GITLAB_CI=1` aft
 - For live payment setup, configure Airwallex credentials and webhook secret
 - For production, set secure JWT secrets, a real database target, and explicit `CORS_ORIGINS`
 - For backend monitoring, set `SENTRY_DSN` plus optional `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`, `SENTRY_SAMPLE_RATE`, and `SENTRY_TRACES_SAMPLE_RATE`
+- For scale-ready deployments, optional `REDIS_*` variables enable shared rate limiting and optional `OTEL_*` variables enable trace export to an OTLP collector
+- Production startup now fails fast unless the database target is PostgreSQL
 - Development startup now applies pending migrations automatically; existing full local schemas are adopted once as the migration baseline
 
 ## Documentation Map

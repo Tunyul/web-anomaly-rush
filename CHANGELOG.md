@@ -7,9 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Added Wave 6 scale-readiness work with readiness checks, optional OpenTelemetry tracing, Redis-backed rate-limit support, and a production PostgreSQL guard.
 - Added Wave 5 database-discipline work with Umzug migrations, baseline schema adoption, and migration-first development bootstrap.
 - Added Wave 4 observability wiring with request-ID correlation, backend Sentry integration, sensitive-data redaction, and support-safe error tracing.
 - Synced the `26 Mar 2026` project timeline so planned compliance work is no longer confused with the hardening batch that actually happened in the repo.
+
+<details>
+<summary>Detail: Scale Readiness</summary>
+
+- Added an opt-in Redis-backed store for `express-rate-limit`, allowing the existing auth and API limiters to move off in-memory counters when deployment grows beyond one process.
+- Added an opt-in OpenTelemetry baseline with OTLP HTTP exporter support, auto-instrumentation, trace sampling config, and service metadata wiring.
+- Added a `/ready` endpoint that reports config safety, database connectivity, migration state, monitoring, tracing, and limiter mode so deployments can distinguish simple liveness from real readiness.
+- Added a production fail-fast guard that now rejects non-PostgreSQL database targets, aligning runtime behavior with the intended production deployment path.
+- Added API and config coverage for readiness checks and the new production-database guard, then synced README, security notes, execution-plan docs, and the project timeline with the Wave 6 batch.
+
+</details>
 
 <details>
 <summary>Detail: Observability</summary>

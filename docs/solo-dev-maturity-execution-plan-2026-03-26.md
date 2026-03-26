@@ -43,9 +43,9 @@ Aturan pakai dokumen ini:
 - `[Done]` Refresh token yang lebih aman via cookie `HttpOnly`.
 - `[Done]` Request ID untuk korelasi log per request.
 - `[Done]` Error monitoring nyata seperti `Sentry`.
-- `[Later]` Tracing penuh seperti `OpenTelemetry`.
-- `[Later]` Shared rate-limit store untuk multi-instance.
-- `[Later]` Migrasi production ke `PostgreSQL`.
+- `[Done]` Baseline tracing opt-in seperti `OpenTelemetry`.
+- `[Done]` Shared rate-limit store opt-in untuk deployment multi-instance.
+- `[Done]` Guard production sekarang mengunci target database ke `PostgreSQL`.
 
 ## Urutan Eksekusi Yang Benar
 
@@ -286,20 +286,27 @@ Tujuan wave ini:
 
 ### Status
 
-- `[Later]` belum perlu dikerjakan sebelum wave 1-5 stabil
+- `[Done]` baseline `OpenTelemetry` opt-in sekarang sudah ada
+- `[Done]` Redis-backed rate-limit store opt-in sekarang sudah ada
+- `[Done]` target production database sekarang dipaksa ke `PostgreSQL`
+- `[Done]` endpoint `/ready` sekarang memeriksa config, database, migration, monitoring, tracing, dan limiter mode
+- `[Next]` masih butuh verifikasi collector OTLP nyata dan instance Redis nyata bila deployment multi-instance benar-benar dipakai
 
 ### TODO
 
-- `[ ]` evaluasi `OpenTelemetry` setelah Sentry dan request ID stabil
-- `[ ]` evaluasi shared store untuk rate limit bila deployment pindah ke multi-instance
-- `[ ]` pindahkan target production database ke `PostgreSQL`
-- `[ ]` tambah health/readiness check yang lebih ketat saat deployment mulai kompleks
+- `[x]` evaluasi `OpenTelemetry` setelah Sentry dan request ID stabil
+- `[x]` evaluasi shared store untuk rate limit bila deployment pindah ke multi-instance
+- `[x]` pindahkan target production database ke `PostgreSQL`
+- `[x]` tambah health/readiness check yang lebih ketat saat deployment mulai kompleks
+- `[ ]` verifikasi ekspor trace ke collector OTLP nyata
+- `[ ]` verifikasi limiter Redis pada deployment multi-instance nyata
 
 ### Definisi Selesai
 
-- observability lebih lengkap
-- limiter tidak bergantung ke memory satu process
-- production database tidak lagi mengandalkan SQLite
+- `[Done]` observability dasar sekarang lebih lengkap
+- `[Done]` limiter tidak lagi terkunci hanya ke memory satu process
+- `[Done]` production database tidak lagi boleh mengandalkan SQLite
+- `[Next]` verifikasi integrasi external collector dan Redis tinggal dilakukan saat infra nyata siap
 
 ## UI, UX, dan Design Cleanup Track
 
@@ -351,14 +358,14 @@ Setelah setiap wave selesai, jalankan verifikasi minimum:
 ### Harus Dikerjakan Dulu
 
 - `[x]` Wave 1 selesai
-- `[ ]` Wave 2 selesai
-- `[ ]` Wave 3 selesai
-- `[ ]` Wave 4 selesai
-- `[ ]` Wave 5 selesai
+- `[x]` Wave 2 selesai
+- `[x]` Wave 3 selesai
+- `[x]` Wave 4 selesai
+- `[x]` Wave 5 selesai
 
 ### Boleh Menyusul
 
-- `[ ]` Wave 6 selesai
+- `[x]` Wave 6 selesai
 - `[ ]` UI and design cleanup track selesai penuh
 
 ## Rekomendasi Eksekusi Mingguan
@@ -377,10 +384,6 @@ Setelah setiap wave selesai, jalankan verifikasi minimum:
 
 - Wave 5
 - UI/UX cleanup track
-
-### Batch 4
-
-- Wave 6 bila kebutuhan deployment sudah nyata
 
 ## Kesimpulan
 

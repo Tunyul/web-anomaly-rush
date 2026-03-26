@@ -312,6 +312,24 @@ test('request id is echoed in headers and attached to error payloads', async () 
   assert.equal(missingRoute.body.requestId, generatedRequestId);
 });
 
+test('readiness endpoint reports config, dependency, and migration status', async () => {
+  const readinessResult = await request('/ready');
+  const requestId = readinessResult.response.headers.get('x-request-id');
+
+  assert.equal(readinessResult.response.status, 200);
+  assert.ok(requestId);
+  assert.equal(readinessResult.body.status, 'ready');
+  assert.ok(readinessResult.body.timestamp);
+  assert.equal(readinessResult.body.checks.config.status, 'ok');
+  assert.equal(readinessResult.body.checks.database.status, 'ok');
+  assert.equal(readinessResult.body.checks.migrations.status, 'ok');
+  assert.deepEqual(readinessResult.body.checks.migrations.pending, []);
+  assert.equal(readinessResult.body.checks.monitoring.status, 'skipped');
+  assert.equal(readinessResult.body.checks.tracing.status, 'skipped');
+  assert.equal(readinessResult.body.checks.rateLimitStore.status, 'ok');
+  assert.equal(readinessResult.body.checks.rateLimitStore.mode, 'memory');
+});
+
 test('game uid flow links, verifies, and rejects another users challenge token', async () => {
   const registeredA = await registerUser();
   const registeredB = await registerUser();
