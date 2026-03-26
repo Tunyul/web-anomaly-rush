@@ -42,15 +42,21 @@
   "login": {
     "title": "Anomaly Rush",
     "subtitle": "Top-Up & Profile Portal",
-    "label_id": "Player ID / Email",
-    "placeholder_id": "Ex: player123",
+    "label_id": "Username / Email",
+    "placeholder_id": "Ex: ranger01 or name@email.com",
     "label_pass": "Password",
+    "remember_me": "Remember me",
+    "show_password": "Show password",
+    "hide_password": "Hide password",
     "btn": "Login",
+    "btn_loading": "Signing in...",
     "footer": "Don't have an account?",
     "register": "Start New Adventure",
     "register_note": "Frontend registration is not active yet. Use the register API endpoint.",
-    "error_failed": "Login failed",
-    "error_server": "Server error"
+    "error_failed": "Login could not be completed.",
+    "error_invalid_login": "The login details do not match. Check your email, username, and password.",
+    "error_rate_limited": "Too many login attempts. Try again shortly.",
+    "error_server": "A server error occurred."
   },
   "topup": {
     "kicker": "Self top-up",

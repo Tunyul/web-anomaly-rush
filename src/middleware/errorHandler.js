@@ -4,13 +4,20 @@ const errorHandler = (err, req, res, _next) => {
   logger.error(err);
 
   const statusCode = err.statusCode || 500;
-  const message = err.message || 'Internal Server Error';
+  const message = statusCode >= 500
+    ? 'Unexpected server error.'
+    : (err.message || 'Request failed.');
 
-  res.status(statusCode).json({
+  const payload = {
     success: false,
     error: message,
-    stack: process.env.NODE_ENV === 'development' ? err.stack : undefined,
-  });
+  };
+
+  if (err.code) {
+    payload.code = err.code;
+  }
+
+  res.status(statusCode).json(payload);
 };
 
 module.exports = errorHandler;

@@ -156,6 +156,7 @@ test('register creates wallet and audit log, login accepts username and email', 
 
   assert.equal(loginByUsername.response.status, 200);
   assert.equal(loginByUsername.body.user.username, identity.username);
+  assert.ok(loginByUsername.body.refreshToken);
 
   const loginByEmail = await request('/api/v1/auth/login', {
     method: 'POST',
@@ -167,6 +168,53 @@ test('register creates wallet and audit log, login accepts username and email', 
 
   assert.equal(loginByEmail.response.status, 200);
   assert.equal(loginByEmail.body.user.username, identity.username);
+
+  const refreshResult = await request('/api/v1/auth/refresh', {
+    method: 'POST',
+    body: {
+      refreshToken: loginByEmail.body.refreshToken,
+    },
+  });
+
+  assert.equal(refreshResult.response.status, 200);
+  assert.ok(refreshResult.body.accessToken);
+  assert.ok(refreshResult.body.refreshToken);
+  assert.equal(refreshResult.body.user.username, identity.username);
+
+  const invalidRefresh = await request('/api/v1/auth/refresh', {
+    method: 'POST',
+    body: {
+      refreshToken: 'invalid-refresh-token',
+    },
+  });
+
+  assert.equal(invalidRefresh.response.status, 401);
+  assert.equal(invalidRefresh.body.error, 'Authentication required.');
+  assert.equal(invalidRefresh.body.code, 'AUTH_SESSION_INVALID');
+
+  const loginWrongPassword = await request('/api/v1/auth/login', {
+    method: 'POST',
+    body: {
+      identifier: identity.username,
+      password: 'wrong-password',
+    },
+  });
+
+  assert.equal(loginWrongPassword.response.status, 401);
+  assert.equal(loginWrongPassword.body.error, 'Authentication failed.');
+  assert.equal(loginWrongPassword.body.code, 'AUTH_INVALID_LOGIN');
+
+  const loginUnknownUser = await request('/api/v1/auth/login', {
+    method: 'POST',
+    body: {
+      identifier: 'missing-user@example.com',
+      password: identity.password,
+    },
+  });
+
+  assert.equal(loginUnknownUser.response.status, 401);
+  assert.equal(loginUnknownUser.body.error, 'Authentication failed.');
+  assert.equal(loginUnknownUser.body.code, 'AUTH_INVALID_LOGIN');
 });
 
 test('game uid flow links, verifies, and rejects another users challenge token', async () => {
@@ -255,13 +303,15 @@ test('user lookup and wallet endpoints return expected data and enforce auth', a
 
   const walletNoToken = await request('/api/v1/users/wallet');
   assert.equal(walletNoToken.response.status, 401);
-  assert.equal(walletNoToken.body.error, 'Access denied. No token provided.');
+  assert.equal(walletNoToken.body.error, 'Authentication required.');
+  assert.equal(walletNoToken.body.code, 'AUTH_TOKEN_MISSING');
 
   const walletInvalidToken = await request('/api/v1/users/wallet', {
     headers: authHeaders('invalid-token'),
   });
   assert.equal(walletInvalidToken.response.status, 403);
-  assert.equal(walletInvalidToken.body.error, 'Invalid or expired token.');
+  assert.equal(walletInvalidToken.body.error, 'Authentication required.');
+  assert.equal(walletInvalidToken.body.code, 'AUTH_TOKEN_INVALID');
 
   const wallet = await request('/api/v1/users/wallet', {
     headers: authHeaders(registered.token),

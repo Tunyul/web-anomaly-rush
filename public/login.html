@@ -40,6 +40,83 @@
             position: fixed;
             z-index: 12;
         }
+
+        .password-field {
+            position: relative;
+        }
+
+        .password-field input {
+            padding-right: 52px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .password-toggle:hover,
+        .password-toggle:focus-visible {
+            background: rgba(255, 255, 255, 0.16);
+            outline: 2px solid rgba(255, 202, 40, 0.45);
+            outline-offset: 2px;
+        }
+
+        .remember-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .remember-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .remember-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .auth-feedback {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .auth-feedback-icon {
+            font-size: 1rem;
+            line-height: 1.4;
+            margin-top: 1px;
+        }
+
+        .auth-feedback-text {
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        .auth-submit[disabled] {
+            opacity: 0.72;
+            cursor: wait;
+        }
     </style>
 </head>
 <body class="auth-page with-portal-nav">
@@ -92,21 +169,36 @@
             </div>
 
             <!-- Login Form -->
-            <form id="loginForm">
-                <div id="errorMsg" style="color: red; margin-bottom: 1rem; display: none; text-align: center; font-weight: bold; background: #ffe6e6; padding: 0.5rem; border-radius: 8px; border: 2px solid red;"></div>
+            <form id="loginForm" novalidate>
+                <div id="errorMsg" class="status-banner status-error auth-feedback hidden" role="alert" aria-live="polite">
+                    <i class="fa-solid fa-circle-exclamation auth-feedback-icon" aria-hidden="true"></i>
+                    <span id="errorMsgText" class="auth-feedback-text"></span>
+                </div>
                 <div id="registerNote" class="status-banner hidden" style="margin-bottom: 1rem;"></div>
                 
                 <div class="form-group">
-                    <label for="identifier" data-i18n="login.label_id">Player ID / Email</label>
-                    <input type="text" id="identifier" placeholder="Contoh: player123" required autocomplete="username" data-i18n-placeholder="login.placeholder_id">
+                    <label for="identifier" data-i18n="login.label_id">Username / Email</label>
+                    <input type="text" id="identifier" placeholder="Contoh: ranger01 atau nama@email.com" required autocomplete="username" data-i18n-placeholder="login.placeholder_id">
                 </div>
                 
                 <div class="form-group">
                     <label for="password" data-i18n="login.label_pass">Password</label>
-                    <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                    <div class="password-field">
+                        <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                        <button id="passwordToggle" class="password-toggle" type="button" aria-label="Lihat password" title="Lihat password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
                 </div>
 
-                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;" data-i18n="login.btn">MASUK</button>
+                <div class="remember-row">
+                    <label class="remember-option" for="rememberMe">
+                        <input type="checkbox" id="rememberMe">
+                        <span data-i18n="login.remember_me">Ingat saya</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit" style="width: 100%; margin-top: 1rem;" data-i18n="login.btn">MASUK</button>
             </form>
 
             <div style="margin-top: 1.5rem; text-align: center;">
@@ -122,6 +214,7 @@
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
     <script src="vendor/lenis/lenis.min.js"></script>
     <script src="js/app-motion.js"></script>
+    <script src="js/auth-session.js"></script>
     <script src="js/auth.js"></script>
     <script src="js/portal-nav.js"></script>
     <script src="js/language.js"></script>

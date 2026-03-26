@@ -42,15 +42,21 @@
   "login": {
     "title": "Anomaly Rush",
     "subtitle": "Portal Top-Up & Profil",
-    "label_id": "Player ID / Email",
-    "placeholder_id": "Contoh: player123",
+    "label_id": "Username / Email",
+    "placeholder_id": "Contoh: ranger01 atau nama@email.com",
     "label_pass": "Password",
+    "remember_me": "Ingat saya",
+    "show_password": "Lihat password",
+    "hide_password": "Sembunyikan password",
     "btn": "Masuk",
+    "btn_loading": "Memproses...",
     "footer": "Belum punya akun?",
     "register": "Daftar Petualangan Baru",
     "register_note": "Pendaftaran frontend belum aktif. Gunakan endpoint register API.",
-    "error_failed": "Login gagal",
-    "error_server": "Server Error"
+    "error_failed": "Login tidak bisa diproses.",
+    "error_invalid_login": "Data login tidak cocok. Periksa lagi email, username, dan password.",
+    "error_rate_limited": "Terlalu banyak percobaan masuk. Coba lagi sebentar.",
+    "error_server": "Terjadi gangguan server."
   },
   "topup": {
     "kicker": "Top-up pribadi",

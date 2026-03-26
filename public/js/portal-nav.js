@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const authLink = hydrateSharedNav();
 
     const syncAuthLink = () => {
-        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        const user = window.authSession.getUser();
 
         if (!authLink) {
             return;
@@ -98,9 +98,10 @@ document.addEventListener('DOMContentLoaded', () => {
         navbar.classList.toggle('scrolled', window.scrollY > 24);
     };
 
-    syncAuthLink();
+    window.authSession.restoreSession().finally(syncAuthLink);
     updateNavState();
     window.addEventListener('scroll', updateNavState);
+    window.addEventListener('auth:changed', syncAuthLink);
 
     if (mobileButton && navLinks && navbar) {
         mobileButton.addEventListener('click', (event) => {

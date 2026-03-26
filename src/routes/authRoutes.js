@@ -63,12 +63,13 @@ router.post('/register', registerValidation, authController.register);
  *             schema:
  *               $ref: '#/components/schemas/ValidationErrorResponse'
  *       401:
- *         description: Invalid credentials
+ *         description: Authentication failed
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.post('/login', loginValidation, authController.login);
+router.post('/refresh', authController.refresh);
 
 module.exports = router;

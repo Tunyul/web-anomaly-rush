@@ -1,20 +1,10 @@
 const API_URL = '/api/v1';
-const token = localStorage.getItem('token');
-const user = JSON.parse(localStorage.getItem('user') || 'null');
 let latestTransactions = [];
 let latestUidStatus = null;
-
-if (!token || !user) {
-    window.location.href = '/login?redirect=/dashboard';
-}
+const getCurrentUser = () => window.authSession.getUser();
 
 document.addEventListener('DOMContentLoaded', () => {
-    bindActionEvents();
-    hydrateProfile();
-    fetchWallet();
-    fetchGameUidStatus();
-    fetchTransactions();
-    bindUidEvents();
+    initDashboard();
 });
 
 document.addEventListener('app:language-changed', () => {
@@ -25,6 +15,21 @@ document.addEventListener('app:language-changed', () => {
 
 window.loadTransactions = fetchTransactions;
 window.logout = logout;
+
+async function initDashboard() {
+    const session = await window.authSession.requireSession('/dashboard');
+
+    if (!session) {
+        return;
+    }
+
+    bindActionEvents();
+    bindUidEvents();
+    hydrateProfile();
+    fetchWallet();
+    fetchGameUidStatus();
+    fetchTransactions();
+}
 
 function t(key, fallback) {
     if (typeof i18next !== 'undefined') {
@@ -58,6 +63,7 @@ function bindUidEvents() {
 }
 
 function hydrateProfile() {
+    const user = getCurrentUser() || {};
     const username = user.username || 'Petualang';
     document.getElementById('welcomeName').textContent = username;
     document.getElementById('profileName').textContent = username;
@@ -69,7 +75,7 @@ function hydrateProfile() {
 
 async function fetchGameUidStatus() {
     try {
-        latestUidStatus = await window.gameUidApi.fetchStatus(token);
+        latestUidStatus = await window.gameUidApi.fetchStatus();
         renderGameUidState();
     } catch (error) {
         console.error(error);
@@ -79,11 +85,7 @@ async function fetchGameUidStatus() {
 
 async function fetchWallet() {
     try {
-        const response = await fetch(`${API_URL}/users/wallet`, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-            },
-        });
+        const response = await window.authSession.fetchWithAuth(`${API_URL}/users/wallet`);
 
         if (response.status === 401 || response.status === 403) {
             logout();
@@ -114,11 +116,7 @@ async function fetchTransactions() {
     list.appendChild(loading);
 
     try {
-        const response = await fetch(`${API_URL}/users/transactions`, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-            },
-        });
+        const response = await window.authSession.fetchWithAuth(`${API_URL}/users/transactions`);
 
         if (response.status === 401 || response.status === 403) {
             logout();
@@ -281,7 +279,7 @@ async function handleLinkUid(event) {
     }
 
     try {
-        latestUidStatus = await window.gameUidApi.link(token, nextGameUid);
+        latestUidStatus = await window.gameUidApi.link(nextGameUid);
         renderGameUidState();
         setFeedback('success', t('uid.link_success', 'Game UID berhasil ditautkan. Selesaikan challenge lalu konfirmasi verifikasi.'));
     } catch (error) {
@@ -305,7 +303,7 @@ async function handleVerifyUid() {
     }
 
     try {
-        latestUidStatus = await window.gameUidApi.verify(token, challengeToken);
+        latestUidStatus = await window.gameUidApi.verify(challengeToken);
         renderGameUidState();
         setFeedback('success', t('uid.verify_success', 'Game UID berhasil diverifikasi.'));
     } catch (error) {
@@ -368,7 +366,5 @@ function formatStatus(status) {
 }
 
 function logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    window.location.href = '/login?redirect=/dashboard';
+    window.authSession.logout('/login?redirect=/dashboard');
 }

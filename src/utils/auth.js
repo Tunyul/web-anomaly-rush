@@ -19,6 +19,10 @@ const generateTokens = (user) => {
   return { accessToken, refreshToken };
 };
 
+const verifyRefreshToken = (refreshToken) =>
+  jwt.verify(refreshToken, config.jwtRefreshSecret || config.jwtSecret);
+
 module.exports = {
   generateTokens,
+  verifyRefreshToken,
 };

@@ -1,8 +1,30 @@
 const { User, Wallet, AuditLog, sequelize } = require('../models');
 const bcrypt = require('bcrypt');
-const { generateTokens } = require('../utils/auth');
+const { generateTokens, verifyRefreshToken } = require('../utils/auth');
 const { validationResult } = require('express-validator');
 const logger = require('../config/logger');
+
+const AUTH_INVALID_LOGIN_RESPONSE = Object.freeze({
+  error: 'Authentication failed.',
+  code: 'AUTH_INVALID_LOGIN',
+});
+
+const AUTH_SESSION_INVALID_RESPONSE = Object.freeze({
+  error: 'Authentication required.',
+  code: 'AUTH_SESSION_INVALID',
+});
+
+const AUTH_REFRESH_REQUIRED_RESPONSE = Object.freeze({
+  error: 'Refresh token is required.',
+  code: 'AUTH_REFRESH_REQUIRED',
+});
+
+const serializeUser = (user) => ({
+  id: user.id,
+  username: user.username,
+  role: user.role,
+  email: user.email,
+});
 
 exports.register = async (req, res, next) => {
   // Validasi Input
@@ -62,11 +84,7 @@ exports.register = async (req, res, next) => {
 
     res.status(201).json({
       message: 'Registration successful',
-      user: {
-        id: newUser.id,
-        username: newUser.username,
-        email: newUser.email,
-      },
+      user: serializeUser(newUser),
       ...tokens,
     });
 
@@ -88,14 +106,14 @@ exports.login = async (req, res, next) => {
     });
 
     if (!user) {
-      return res.status(401).json({ error: 'Invalid credentials' });
+      return res.status(401).json(AUTH_INVALID_LOGIN_RESPONSE);
     }
 
     // Check Password
     // Assuming user model has checkPassword method, if not, use bcrypt.compare directly
     const isValid = await bcrypt.compare(password, user.password_hash);
     if (!isValid) {
-      return res.status(401).json({ error: 'Invalid credentials' });
+      return res.status(401).json(AUTH_INVALID_LOGIN_RESPONSE);
     }
 
     const tokens = generateTokens(user);
@@ -112,15 +130,38 @@ exports.login = async (req, res, next) => {
 
     res.json({
       message: 'Login successful',
-      user: {
-        id: user.id,
-        username: user.username,
-        role: user.role,
-      },
+      user: serializeUser(user),
       ...tokens,
     });
 
   } catch (error) {
     next(error);
+  }
+};
+
+exports.refresh = async (req, res, next) => {
+  const refreshToken = String(req.body?.refreshToken || '').trim();
+
+  if (!refreshToken) {
+    return res.status(400).json(AUTH_REFRESH_REQUIRED_RESPONSE);
+  }
+
+  try {
+    const decoded = verifyRefreshToken(refreshToken);
+    const user = await User.findByPk(decoded.id);
+
+    if (!user) {
+      return res.status(401).json(AUTH_SESSION_INVALID_RESPONSE);
+    }
+
+    const tokens = generateTokens(user);
+
+    res.json({
+      message: 'Session refreshed',
+      user: serializeUser(user),
+      ...tokens,
+    });
+  } catch (_error) { // eslint-disable-line no-unused-vars
+    res.status(401).json(AUTH_SESSION_INVALID_RESPONSE);
   }
 };

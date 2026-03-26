@@ -13,11 +13,10 @@ function extractApiError(payload, fallback) {
 }
 
 async function gameUidRequest(path, options = {}) {
-    const response = await fetch(`${GAME_UID_API_URL}${path}`, {
+    const response = await window.authSession.fetchWithAuth(`${GAME_UID_API_URL}${path}`, {
         method: options.method || 'GET',
         headers: {
             ...(options.body ? { 'Content-Type': 'application/json' } : {}),
-            ...(options.token ? { 'Authorization': `Bearer ${options.token}` } : {}),
         },
         body: options.body ? JSON.stringify(options.body) : undefined,
     });
@@ -36,20 +35,18 @@ async function gameUidRequest(path, options = {}) {
 }
 
 window.gameUidApi = {
-    fetchStatus(token) {
-        return gameUidRequest('', { token });
+    fetchStatus() {
+        return gameUidRequest('');
     },
-    link(token, gameUid) {
+    link(gameUid) {
         return gameUidRequest('/link', {
             method: 'POST',
-            token,
             body: { game_uid: gameUid },
         });
     },
-    verify(token, challengeToken) {
+    verify(challengeToken) {
         return gameUidRequest('/verify', {
             method: 'POST',
-            token,
             body: { challenge_token: challengeToken },
         });
     },

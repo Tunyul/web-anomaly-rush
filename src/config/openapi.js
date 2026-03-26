@@ -40,6 +40,10 @@ const options = {
             error: {
               type: 'string',
             },
+            code: {
+              type: 'string',
+              nullable: true,
+            },
           },
         },
         ValidationErrorResponse: {

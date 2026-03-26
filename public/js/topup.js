@@ -1,6 +1,5 @@
 const API_URL = '/api/v1';
-const token = localStorage.getItem('token');
-const user = JSON.parse(localStorage.getItem('user') || 'null');
+const getCurrentUser = () => window.authSession.getUser();
 
 const state = {
     products: [],
@@ -12,16 +11,7 @@ const state = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    bindEvents();
-    renderAccountState();
-    fetchProducts();
-
-    if (token && user) {
-        fetchWallet();
-        fetchGameUidStatus();
-    }
-
-    updatePayButtonState();
+    initTopupPage();
 });
 
 document.addEventListener('app:language-changed', () => {
@@ -52,6 +42,20 @@ function bindEvents() {
     document.getElementById('verifyUidButton').addEventListener('click', handleVerifyUid);
 }
 
+async function initTopupPage() {
+    await window.authSession.restoreSession();
+    bindEvents();
+    renderAccountState();
+    fetchProducts();
+
+    if (getCurrentUser()) {
+        fetchWallet();
+        fetchGameUidStatus();
+    }
+
+    updatePayButtonState();
+}
+
 function t(key, fallback) {
     if (typeof i18next !== 'undefined') {
         const translated = i18next.t(key);
@@ -61,6 +65,18 @@ function t(key, fallback) {
     }
 
     return fallback;
+}
+
+function isLocalDevelopmentHost(hostname) {
+    const normalizedHost = String(hostname || '').trim().toLowerCase();
+
+    if (!normalizedHost) {
+        return false;
+    }
+
+    return ['localhost', '127.0.0.1', '::1'].includes(normalizedHost)
+        || normalizedHost.endsWith('.localhost')
+        || normalizedHost.endsWith('.test');
 }
 
 function formatCurrency(value, currency = 'IDR') {
@@ -95,11 +111,12 @@ function clearFeedback() {
 }
 
 function renderAccountState() {
+    const user = getCurrentUser();
     const signedIn = document.getElementById('accountSignedIn');
     const signedOut = document.getElementById('accountSignedOut');
     const uidPanel = document.getElementById('uidPanel');
 
-    if (token && user) {
+    if (user) {
         signedIn.classList.remove('hidden');
         signedOut.classList.add('hidden');
         uidPanel.classList.remove('hidden');
@@ -115,11 +132,7 @@ function renderAccountState() {
 
 async function fetchWallet() {
     try {
-        const response = await fetch(`${API_URL}/users/wallet`, {
-            headers: {
-                'Authorization': `Bearer ${token}`,
-            },
-        });
+        const response = await window.authSession.fetchWithAuth(`${API_URL}/users/wallet`);
 
         if (response.status === 401 || response.status === 403) {
             logout();
@@ -142,12 +155,12 @@ async function fetchWallet() {
 }
 
 async function fetchGameUidStatus() {
-    if (!token || !user) {
+    if (!getCurrentUser()) {
         return;
     }
 
     try {
-        state.uidStatus = await window.gameUidApi.fetchStatus(token);
+        state.uidStatus = await window.gameUidApi.fetchStatus();
         renderGameUidState();
         updatePayButtonState();
     } catch (error) {
@@ -260,7 +273,7 @@ function updateSelectionSummary() {
 
 function updatePayButtonState(isLoading = false) {
     const button = document.getElementById('btnPay');
-    const canSubmit = Boolean(token && user && getSelectedProduct() && state.uidStatus?.verified);
+    const canSubmit = Boolean(getCurrentUser() && getSelectedProduct() && state.uidStatus?.verified);
     button.disabled = !canSubmit || isLoading;
 }
 
@@ -277,6 +290,7 @@ function getUidStatusText(status) {
 }
 
 function renderGameUidState() {
+    const user = getCurrentUser();
     const status = state.uidStatus;
     const uidValue = document.getElementById('uidValue');
     const uidStatusValue = document.getElementById('uidStatusValue');
@@ -323,7 +337,7 @@ function renderGameUidState() {
 async function handleLinkUid(event) {
     event.preventDefault();
 
-    if (!token || !user) {
+    if (!getCurrentUser()) {
         setFeedback('warning', t('topup.feedback.login_required', 'Login diperlukan untuk membuat pesanan.'));
         return;
     }
@@ -337,7 +351,7 @@ async function handleLinkUid(event) {
     }
 
     try {
-        state.uidStatus = await window.gameUidApi.link(token, nextGameUid);
+        state.uidStatus = await window.gameUidApi.link(nextGameUid);
         renderGameUidState();
         updatePayButtonState();
         setFeedback('success', t('uid.link_success', 'Game UID berhasil ditautkan. Selesaikan challenge lalu konfirmasi verifikasi.'));
@@ -362,7 +376,7 @@ async function handleVerifyUid() {
     }
 
     try {
-        state.uidStatus = await window.gameUidApi.verify(token, challengeToken);
+        state.uidStatus = await window.gameUidApi.verify(challengeToken);
         renderGameUidState();
         updatePayButtonState();
         setFeedback('success', t('uid.verify_success', 'Game UID berhasil diverifikasi.'));
@@ -395,14 +409,14 @@ function renderOrder(order, statusOverride) {
     paymentLink.classList.toggle('hidden', !hasPaymentUrl);
 
     const simulateButton = document.getElementById('simulateButton');
-    const canSimulate = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    const canSimulate = isLocalDevelopmentHost(window.location.hostname);
     simulateButton.classList.toggle('hidden', !canSimulate || !state.activeOrder.mock_mode);
 }
 
 async function processTopup() {
     clearFeedback();
 
-    if (!token || !user) {
+    if (!getCurrentUser()) {
         setFeedback('warning', t('topup.feedback.login_required', 'Login diperlukan untuk membuat pesanan.'));
         return;
     }
@@ -422,11 +436,10 @@ async function processTopup() {
     updatePayButtonState(true);
 
     try {
-        const response = await fetch(`${API_URL}/topup/create-order`, {
+        const response = await window.authSession.fetchWithAuth(`${API_URL}/topup/create-order`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
             },
             body: JSON.stringify({
                 product_id: product.id,
@@ -457,11 +470,10 @@ async function simulateSuccess() {
     }
 
     try {
-        const response = await fetch(`${API_URL}/topup/dev/simulate-success`, {
+        const response = await window.authSession.fetchWithAuth(`${API_URL}/topup/dev/simulate-success`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': `Bearer ${token}`,
             },
             body: JSON.stringify({
                 order_id: state.activeOrder.order_id,
@@ -486,7 +498,5 @@ async function simulateSuccess() {
 }
 
 function logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    window.location.href = '/login?redirect=/topup';
+    window.authSession.logout('/login?redirect=/topup');
 }
