@@ -4,19 +4,105 @@ const landingState = {
   observer: null,
   navFrame: null,
   heroLayoutFrame: null,
-  navIntentHash: '',
+  navIntentPath: '',
   navIntentUntil: 0,
   railHiddenForCta: false,
+  pendingRouteSyncCount: 0,
 };
 
-const HERO_HASH = '#heroSection';
-const SIGNAL_HASH = '#signalSection';
-const ANOMALY_HASH = '#anomalySection';
-const SPOTLIGHT_HASH = '#spotlightSection';
-const FEATURE_HASH = '#featureSection';
-const UPDATE_HASH = '#updateSection';
+const HOME_PATH = '/';
+const SIGNAL_PATH = '/jalur';
+const ANOMALY_PATH = '/anomali';
+const SPOTLIGHT_PATH = '/sorotan';
+const UPDATE_PATH = '/update';
+const LANDING_ROUTE_MAP = new Map([
+  [HOME_PATH, { selector: '#heroSection', navHref: HOME_PATH }],
+  [SIGNAL_PATH, { selector: '#signalSection', navHref: SIGNAL_PATH }],
+  [ANOMALY_PATH, { selector: '#anomalySection', navHref: ANOMALY_PATH }],
+  [SPOTLIGHT_PATH, { selector: '#spotlightSection', navHref: SPOTLIGHT_PATH }],
+  [UPDATE_PATH, { selector: '#updateSection', navHref: SPOTLIGHT_PATH }],
+]);
+const LEGACY_HASH_ROUTE_MAP = new Map([
+  ['#heroSection', HOME_PATH],
+  ['#signalSection', SIGNAL_PATH],
+  ['#anomalySection', ANOMALY_PATH],
+  ['#spotlightSection', SPOTLIGHT_PATH],
+  ['#featureSection', SPOTLIGHT_PATH],
+  ['#updateSection', UPDATE_PATH],
+]);
+
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const normalizeLandingPath = (pathname = window.location.pathname) => {
+  const normalized = String(pathname || HOME_PATH).replace(/\/+$/, '') || HOME_PATH;
+  return LANDING_ROUTE_MAP.has(normalized) ? normalized : HOME_PATH;
+};
+
+const resolveLegacyHashPath = (hash = window.location.hash) =>
+  LEGACY_HASH_ROUTE_MAP.get(hash) || '';
+
+const resolveLandingPath = (pathname = window.location.pathname, hash = window.location.hash) => {
+  const normalizedPath = normalizeLandingPath(pathname);
+
+  if (normalizedPath !== HOME_PATH) {
+    return normalizedPath;
+  }
+
+  return resolveLegacyHashPath(hash) || HOME_PATH;
+};
+
+const resolveLandingRequestPath = (request = '') => {
+  if (!request || request === '#') {
+    return HOME_PATH;
+  }
+
+  if (request.startsWith('#')) {
+    return resolveLegacyHashPath(request) || HOME_PATH;
+  }
+
+  if (request.startsWith('/')) {
+    return normalizeLandingPath(request);
+  }
+
+  try {
+    return normalizeLandingPath(new URL(request, window.location.origin).pathname);
+  } catch {
+    return HOME_PATH;
+  }
+};
+
+const isLandingRouteRequest = (request = '') => {
+  if (!request || request === '#') {
+    return false;
+  }
+
+  if (request.startsWith('#')) {
+    return LEGACY_HASH_ROUTE_MAP.has(request);
+  }
+
+  if (request.startsWith('/')) {
+    const normalized = String(request || HOME_PATH).replace(/\/+$/, '') || HOME_PATH;
+    return LANDING_ROUTE_MAP.has(normalized);
+  }
+
+  try {
+    const url = new URL(request, window.location.origin);
+    const normalized = String(url.pathname || HOME_PATH).replace(/\/+$/, '') || HOME_PATH;
+    return url.origin === window.location.origin && LANDING_ROUTE_MAP.has(normalized);
+  } catch {
+    return false;
+  }
+};
+
+const getLandingRouteMeta = (request = window.location.pathname) =>
+  LANDING_ROUTE_MAP.get(resolveLandingRequestPath(request)) || LANDING_ROUTE_MAP.get(HOME_PATH);
+
+const getRequestedLandingPath = () =>
+  resolveLandingPath(window.location.pathname, window.location.hash);
 
 const getScrollY = () => {
   const lenis = window.__appLenis;
@@ -263,6 +349,7 @@ const scheduleHeroLayoutStabilization = () => {
   landingState.heroLayoutFrame = window.requestAnimationFrame(() => {
     landingState.heroLayoutFrame = null;
     stabilizeHeroLayout();
+    flushPendingRouteSync();
   });
 };
 
@@ -350,7 +437,7 @@ const renderHeroSection = () => {
                     </div>
                     <div class="hero-actions">
                         <a href="/topup" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang'}</a>
-                        <a href="#updateSection" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Updates' : 'Lihat Update'}</a>
+                        <a href="/update" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Updates' : 'Lihat Update'}</a>
                     </div>
                     <div class="hero-platform-stack">
                         <span class="hero-platform-label">${getLanguage() === 'en' ? 'Available on' : 'Tersedia di'}</span>
@@ -653,11 +740,11 @@ const startHeroAutoplay = () => {
   }, 6200);
 };
 
-const setActiveNavLink = (activeHash) => {
+const setActiveNavLink = (activeHref) => {
   document.querySelectorAll('.nav-links > a[href]').forEach((link) => {
     const href = link.getAttribute('href');
-    const isHomeLink = href === '/' || href === HERO_HASH || href === `/${HERO_HASH}`;
-    const isActive = activeHash === HERO_HASH ? isHomeLink : href === activeHash;
+    const isHomeLink = href === HOME_PATH;
+    const isActive = activeHref === HOME_PATH ? isHomeLink : href === activeHref;
     link.classList.toggle('active', isActive);
     if (isActive) {
       link.setAttribute('aria-current', 'page');
@@ -668,42 +755,46 @@ const setActiveNavLink = (activeHash) => {
   });
 };
 
-const resolveLandingHash = (hash = window.location.hash) => {
-  if (hash === SIGNAL_HASH) {
-    return SIGNAL_HASH;
-  }
-
-  if (hash === ANOMALY_HASH) {
-    return ANOMALY_HASH;
-  }
-
-  if (hash === SPOTLIGHT_HASH) {
-    return SPOTLIGHT_HASH;
-  }
-
-  if (hash === UPDATE_HASH) {
-    return SPOTLIGHT_HASH;
-  }
-
-  if (hash === FEATURE_HASH) {
-    return SPOTLIGHT_HASH;
-  }
-
-  return HERO_HASH;
-};
-
-const setNavIntent = (hash, durationMs = 1100) => {
-  landingState.navIntentHash = resolveLandingHash(hash);
+const setNavIntent = (path, durationMs = 1100) => {
+  landingState.navIntentPath = getLandingRouteMeta(path).navHref;
   landingState.navIntentUntil = durationMs > 0 ? window.performance.now() + durationMs : 0;
 };
 
 const clearNavIntent = () => {
-  landingState.navIntentHash = '';
+  landingState.navIntentPath = '';
   landingState.navIntentUntil = 0;
 };
 
+const hasPendingRouteSync = () =>
+  landingState.pendingRouteSyncCount > 0 && getRequestedLandingPath() !== HOME_PATH;
+
+const requestRouteSync = (attempts = 1) => {
+  if (getRequestedLandingPath() === HOME_PATH) {
+    landingState.pendingRouteSyncCount = 0;
+    return;
+  }
+
+  landingState.pendingRouteSyncCount = Math.max(landingState.pendingRouteSyncCount, attempts);
+};
+
+const flushPendingRouteSync = () => {
+  if (!hasPendingRouteSync()) {
+    return;
+  }
+
+  const requestedPath = getRequestedLandingPath();
+
+  if (requestedPath === HOME_PATH) {
+    landingState.pendingRouteSyncCount = 0;
+    return;
+  }
+
+  landingState.pendingRouteSyncCount -= 1;
+  scrollToSection(requestedPath, { pushHistory: false, immediate: true });
+};
+
 const getActiveNavIntent = () => {
-  if (!landingState.navIntentHash || landingState.navIntentUntil <= 0) {
+  if (!landingState.navIntentPath || landingState.navIntentUntil <= 0) {
     return '';
   }
 
@@ -712,46 +803,60 @@ const getActiveNavIntent = () => {
     return '';
   }
 
-  return landingState.navIntentHash;
+  return landingState.navIntentPath;
 };
 
-const scrollToSection = (hash, pushHistory = true) => {
-  const target = document.querySelector(hash);
+const scrollToSection = (request, options = {}) => {
+  const targetPath = resolveLandingRequestPath(request);
+  const routeMeta = getLandingRouteMeta(targetPath);
+  const target = document.querySelector(routeMeta.selector);
   const navbar = document.querySelector('.landing-nav');
+  const { pushHistory = true, immediate = false } = options;
 
   if (!target || !navbar) {
     return;
   }
 
+  if (targetPath !== HOME_PATH) {
+    navbar.classList.add('scrolled', 'compact');
+  }
+
   const navOffset = navbar.offsetHeight + 12;
+  const currentScrollY = window.scrollY || window.pageYOffset || 0;
   const targetTop =
-    hash === '#heroSection'
+    targetPath === HOME_PATH
       ? 0
-      : Math.max(window.scrollY + target.getBoundingClientRect().top - navOffset, 0);
+      : Math.max(currentScrollY + target.getBoundingClientRect().top - navOffset, 0);
   const lenis = window.__appLenis;
-  const nextHash = resolveLandingHash(hash);
 
-  setNavIntent(nextHash);
-  setActiveNavLink(nextHash);
+  setNavIntent(targetPath);
+  setActiveNavLink(routeMeta.navHref);
 
-  if (lenis && !prefersReducedMotion()) {
-    if (hash === '#heroSection') {
-      lenis.scrollTo(0, { duration: 0.9 });
+  if (immediate) {
+    const immediateTop = targetPath === HOME_PATH ? 0 : targetTop;
+    window.scrollTo({
+      top: immediateTop,
+      behavior: 'auto',
+    });
+  } else if (lenis && !prefersReducedMotion()) {
+    if (targetPath === HOME_PATH) {
+      lenis.scrollTo(0, { immediate, duration: immediate ? 0 : 0.9 });
     } else {
       lenis.scrollTo(target, {
         offset: -navOffset,
-        duration: 0.9,
+        immediate,
+        duration: immediate ? 0 : 0.9,
       });
     }
   } else {
     window.scrollTo({
       top: targetTop,
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth',
     });
   }
 
   if (pushHistory) {
-    window.history.pushState({}, '', hash === HERO_HASH ? '/' : hash);
+    window.history.pushState({}, '', targetPath);
   }
 };
 
@@ -851,9 +956,9 @@ const bindNavigation = () => {
       );
     }
 
-    const navIntentHash = getActiveNavIntent();
-    if (navIntentHash) {
-      setActiveNavLink(navIntentHash);
+    const navIntentPath = getActiveNavIntent();
+    if (navIntentPath) {
+      setActiveNavLink(navIntentPath);
       return;
     }
 
@@ -862,44 +967,50 @@ const bindNavigation = () => {
       ? heroSection.getBoundingClientRect().bottom
       : Number.POSITIVE_INFINITY;
     const orderedSections = [
-      { hash: SIGNAL_HASH, element: signalSection },
-      { hash: ANOMALY_HASH, element: anomalySection },
-      { hash: SPOTLIGHT_HASH, element: spotlightSection },
+      { path: SIGNAL_PATH, element: signalSection },
+      { path: ANOMALY_PATH, element: anomalySection },
+      { path: SPOTLIGHT_PATH, element: spotlightSection },
     ];
 
     if (heroBottom > navAnchor) {
-      setActiveNavLink(HERO_HASH);
+      setActiveNavLink(HOME_PATH);
       return;
     }
 
-    const activeHash = orderedSections.reduce((currentHash, entry) => {
+    const activePath = orderedSections.reduce((currentPath, entry) => {
       if (!entry.element) {
-        return currentHash;
+        return currentPath;
       }
 
-      return entry.element.getBoundingClientRect().top <= navAnchor ? entry.hash : currentHash;
-    }, HERO_HASH);
+      return entry.element.getBoundingClientRect().top <= navAnchor ? entry.path : currentPath;
+    }, HOME_PATH);
 
-    setActiveNavLink(activeHash);
+    setActiveNavLink(activePath);
   };
 
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('.nav-links > a[href], .hero-actions a[href^="#"]');
+    const link = event.target.closest('a[href]');
 
     if (!link) {
       return;
     }
 
     const href = link.getAttribute('href');
-    const isHomeLink = href === '/' || href === HERO_HASH || href === `/${HERO_HASH}`;
-    const isSectionLink = href?.startsWith('#');
 
-    if (!isHomeLink && (!isSectionLink || href === '#')) {
+    if (
+      !isLandingRouteRequest(href) ||
+      link.target === '_blank' ||
+      link.hasAttribute('download') ||
+      link.getAttribute('rel') === 'external'
+    ) {
       return;
     }
 
     event.preventDefault();
-    scrollToSection(isHomeLink ? HERO_HASH : href);
+    scrollToSection(href, {
+      pushHistory: true,
+      immediate: false,
+    });
 
     if (navLinks && navLinks.contains(link)) {
       closeMobileMenu();
@@ -921,8 +1032,10 @@ const bindNavigation = () => {
   window.addEventListener('app:motion-scroll', requestNavRefresh, { passive: true });
   window.addEventListener('resize', requestNavRefresh, { passive: true });
   window.addEventListener('popstate', () => {
-    const nextHash = window.location.hash || HERO_HASH;
-    scrollToSection(nextHash, false);
+    scrollToSection(resolveLandingPath(window.location.pathname, window.location.hash), {
+      pushHistory: false,
+      immediate: true,
+    });
   });
   updateNavState();
 
@@ -972,32 +1085,59 @@ const renderLanding = () => {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderLanding();
-  const initialHash = resolveLandingHash(window.location.hash);
-  setActiveNavLink(initialHash);
+  const requestedPath = getRequestedLandingPath();
 
-  if (window.location.hash) {
-    setNavIntent(initialHash);
+  if (window.location.hash || normalizeLandingPath(window.location.pathname) !== requestedPath) {
+    window.history.replaceState({}, '', requestedPath);
   }
 
+  setActiveNavLink(getLandingRouteMeta(requestedPath).navHref);
   bindNavigation();
   window.addEventListener('auth:changed', syncAuthLink);
   window.addEventListener('resize', scheduleHeroLayoutStabilization, { passive: true });
 
-  if (document.fonts?.ready) {
-    document.fonts.ready.then(() => {
-      scheduleHeroLayoutStabilization();
+  if (requestedPath !== HOME_PATH) {
+    requestRouteSync(6);
+    setNavIntent(requestedPath);
+    window.requestAnimationFrame(() => {
+      scrollToSection(requestedPath, { pushHistory: false, immediate: true });
+      flushPendingRouteSync();
+    });
+    [90, 180, 300, 420, 540].forEach((delay) => {
+      window.setTimeout(() => {
+        flushPendingRouteSync();
+      }, delay);
     });
   }
 
-  if (window.location.hash) {
-    window.requestAnimationFrame(() => {
-      scrollToSection(window.location.hash, false);
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      scheduleHeroLayoutStabilization();
+      flushPendingRouteSync();
     });
   }
+
+  window.requestAnimationFrame(() => {
+    flushPendingRouteSync();
+  });
+
+  window.addEventListener(
+    'load',
+    () => {
+      flushPendingRouteSync();
+    },
+    { once: true },
+  );
 });
 
 document.addEventListener('app:language-changed', () => {
   renderLanding();
+  if (getRequestedLandingPath() !== HOME_PATH) {
+    requestRouteSync(1);
+    window.requestAnimationFrame(() => {
+      flushPendingRouteSync();
+    });
+  }
 });
 
 document.addEventListener('visibilitychange', () => {

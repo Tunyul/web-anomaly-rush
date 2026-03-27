@@ -20,13 +20,23 @@
       return '/';
     }
 
-    if (!href.startsWith('#')) {
-      return href;
+    if (href === '#signalSection') {
+      return '/jalur';
     }
 
-    return window.location.pathname === '/' || window.location.pathname === '/index.html'
-      ? href
-      : `/${href}`;
+    if (href === '#anomalySection') {
+      return '/anomali';
+    }
+
+    if (href === '#featureSection' || href === '#spotlightSection') {
+      return '/sorotan';
+    }
+
+    if (href === '#updateSection') {
+      return '/update';
+    }
+
+    return href;
   };
 
   const renderSharedFooter = (target) => {

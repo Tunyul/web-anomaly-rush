@@ -22,12 +22,23 @@ const SHARED_NAV_SOURCE_PAGES = [
   '/privacy',
   '/refund',
 ];
+const CROSS_PAGE_NAV_CASES = [
+  ['/topup', '/jalur', 'signalSection', '/jalur'],
+  ['/topup', '/anomali', 'anomalySection', '/anomali'],
+  ['/help', '/sorotan', 'spotlightSection', '/sorotan'],
+];
+const DIRECT_LANDING_ROUTE_CASES = [
+  ['/jalur', 'signalSection', '/jalur', '/jalur'],
+  ['/anomali', 'anomalySection', '/anomali', '/anomali'],
+  ['/sorotan', 'spotlightSection', '/sorotan', '/sorotan'],
+  ['/update', 'updateSection', '/update', '/sorotan'],
+];
 const INFO_PAGES = ['/help', '/support', '/terms', '/privacy', '/refund'];
 const FOOTER_PAGES = ['/', '/topup', '/help'];
 const LANDING_SECTION_LINKS = [
-  ['#signalSection', 'signalSection'],
-  ['#anomalySection', 'anomalySection'],
-  ['#spotlightSection', 'spotlightSection'],
+  ['/jalur', 'signalSection'],
+  ['/anomali', 'anomalySection'],
+  ['/sorotan', 'spotlightSection'],
 ];
 
 const PRESET = (process.argv[2] || 'full').trim().toLowerCase();
@@ -41,6 +52,12 @@ const gotoPortalPage = async (page, path, readySelector = 'body') => {
   await page.waitForSelector(readySelector, { timeout: 10000 });
   await wait(250);
 };
+
+const isSettledUnderNavbar = (targetTop, navBottom) =>
+  targetTop !== null &&
+  navBottom !== null &&
+  targetTop >= navBottom - 24 &&
+  targetTop <= navBottom + 72;
 
 const fetchPortalHtml = async (path) => {
   const response = await fetch(createUrl(path));
@@ -115,7 +132,7 @@ const auditNavHome = async (browser) => {
   }
 
   const landingPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await gotoPortalPage(landingPage, '/#updateSection', '.nav-links > a[href="/"]');
+  await gotoPortalPage(landingPage, '/update', '.nav-links > a[href="/"]');
   await landingPage.locator('.nav-links a[href="/"]').click();
   await wait(700);
   const finalUrl = landingPage.url();
@@ -140,24 +157,15 @@ const auditSharedNavSource = async () => {
   for (const path of SHARED_NAV_SOURCE_PAGES) {
     const html = await fetchPortalHtml(path);
 
-    assertAudit(
-      html.includes('/#signalSection'),
-      `Static nav source is missing /#signalSection on ${path}`,
-    );
-    assertAudit(
-      html.includes('/#anomalySection'),
-      `Static nav source is missing /#anomalySection on ${path}`,
-    );
-    assertAudit(
-      html.includes('/#spotlightSection'),
-      `Static nav source is missing /#spotlightSection on ${path}`,
-    );
+    assertAudit(html.includes('/jalur'), `Static nav source is missing /jalur on ${path}`);
+    assertAudit(html.includes('/anomali'), `Static nav source is missing /anomali on ${path}`);
+    assertAudit(html.includes('/sorotan'), `Static nav source is missing /sorotan on ${path}`);
 
     results.push({
       path,
-      hasSignal: html.includes('/#signalSection'),
-      hasAnomaly: html.includes('/#anomalySection'),
-      hasSpotlight: html.includes('/#spotlightSection'),
+      hasSignal: html.includes('/jalur'),
+      hasAnomaly: html.includes('/anomali'),
+      hasSpotlight: html.includes('/sorotan'),
     });
   }
 
@@ -168,9 +176,108 @@ const auditSharedNavSource = async () => {
   };
 };
 
+const auditCrossPageNavSections = async (browser) => {
+  const results = [];
+
+  for (const [fromPath, href, targetId, expectedPath] of CROSS_PAGE_NAV_CASES) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await gotoPortalPage(page, fromPath, `.nav-links > a[href="${href}"]`);
+    await page.locator(`.nav-links > a[href="${href}"]`).click();
+    await page.waitForURL((url) => url.pathname === expectedPath, { timeout: 10000 });
+    await page.waitForSelector(`#${targetId}`, { timeout: 10000 });
+    await wait(350);
+
+    const result = await page.evaluate((id) => {
+      const target = document.getElementById(id);
+      const navbar = document.querySelector('.landing-nav');
+      const active = document.querySelector('.nav-links > a.active');
+
+      return {
+        pathname: window.location.pathname,
+        hash: window.location.hash,
+        activeHref: active?.getAttribute('href') || null,
+        targetTop: target?.getBoundingClientRect().top ?? null,
+        navBottom: navbar?.getBoundingClientRect().bottom ?? null,
+      };
+    }, targetId);
+
+    await page.close();
+
+    assertAudit(
+      result.pathname === expectedPath,
+      `Cross-page nav ended at "${result.pathname}" instead of "${expectedPath}"`,
+    );
+    assertAudit(result.hash === '', `Cross-page nav kept hash "${result.hash}" on "${href}"`);
+    assertAudit(
+      result.activeHref === href,
+      `Cross-page nav active href mismatch on "${href}": "${result.activeHref}"`,
+    );
+    assertAudit(
+      isSettledUnderNavbar(result.targetTop, result.navBottom),
+      `Cross-page nav to "${href}" did not settle under the navbar (targetTop=${result.targetTop}, navBottom=${result.navBottom})`,
+    );
+
+    results.push({ fromPath, href, targetId, ...result });
+  }
+
+  return {
+    name: 'nav-cross-page',
+    baseUrl: DEFAULT_BASE_URL,
+    results,
+  };
+};
+
+const auditDirectLandingRoutes = async (browser) => {
+  const results = [];
+
+  for (const [href, targetId, expectedPath, expectedActiveHref] of DIRECT_LANDING_ROUTE_CASES) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await gotoPortalPage(page, href, `#${targetId}`);
+    await wait(350);
+
+    const result = await page.evaluate((id) => {
+      const target = document.getElementById(id);
+      const navbar = document.querySelector('.landing-nav');
+      const active = document.querySelector('.nav-links > a.active');
+
+      return {
+        pathname: window.location.pathname,
+        hash: window.location.hash,
+        activeHref: active?.getAttribute('href') || null,
+        targetTop: target?.getBoundingClientRect().top ?? null,
+        navBottom: navbar?.getBoundingClientRect().bottom ?? null,
+      };
+    }, targetId);
+
+    await page.close();
+
+    assertAudit(
+      result.pathname === expectedPath,
+      `Direct landing route ended at "${result.pathname}" instead of "${expectedPath}"`,
+    );
+    assertAudit(result.hash === '', `Direct landing route "${href}" kept hash "${result.hash}"`);
+    assertAudit(
+      result.activeHref === expectedActiveHref,
+      `Direct landing route active href mismatch on "${href}": "${result.activeHref}"`,
+    );
+    assertAudit(
+      isSettledUnderNavbar(result.targetTop, result.navBottom),
+      `Direct landing route "${href}" did not settle under the navbar (targetTop=${result.targetTop}, navBottom=${result.navBottom})`,
+    );
+
+    results.push({ href, targetId, ...result });
+  }
+
+  return {
+    name: 'nav-direct-route',
+    baseUrl: DEFAULT_BASE_URL,
+    results,
+  };
+};
+
 const auditLandingNavSections = async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await gotoPortalPage(page, '/', '.nav-links > a[href="#signalSection"]');
+  await gotoPortalPage(page, '/', '.nav-links > a[href="/jalur"]');
 
   const hrefs = await page
     .locator('.nav-links > a[href]')
@@ -193,6 +300,7 @@ const auditLandingNavSections = async (browser) => {
         const active = document.querySelector('.nav-links > a.active');
 
         return {
+          pathname: window.location.pathname,
           hash: window.location.hash,
           activeHref: active?.getAttribute('href') || null,
           targetTop: target?.getBoundingClientRect().top ?? null,
@@ -203,32 +311,33 @@ const auditLandingNavSections = async (browser) => {
     );
 
     assertAudit(
-      result.hash === href,
-      `Landing nav click ended at "${result.hash}" instead of "${href}"`,
+      result.pathname === href,
+      `Landing nav click ended at "${result.pathname}" instead of "${href}"`,
     );
+    assertAudit(result.hash === '', `Landing nav click kept hash "${result.hash}" on "${href}"`);
     assertAudit(
       result.activeHref === href,
       `Landing active nav link mismatch after click on "${href}": "${result.activeHref}"`,
     );
     assertAudit(
-      result.targetTop !== null &&
-        result.navBottom !== null &&
-        Math.abs(result.targetTop - result.navBottom) <= 80,
-      `Landing section "${id}" did not settle under the navbar`,
+      isSettledUnderNavbar(result.targetTop, result.navBottom),
+      `Landing section "${id}" did not settle under the navbar (targetTop=${result.targetTop}, navBottom=${result.navBottom})`,
     );
 
     clickResults.push({ href, ...result });
   }
 
-  await gotoPortalPage(page, '/#updateSection', '.nav-links > a[href="#spotlightSection"]');
-  await wait(300);
+  await gotoPortalPage(page, '/', '[data-hero-cta="updates"]');
+  await page.locator('[data-hero-cta="updates"]').click();
+  await wait(700);
 
   const deepLinkResult = await page.evaluate(() => {
     const active = document.querySelector('.nav-links > a.active');
-    const target = document.getElementById('updateSection');
+    const target = document.getElementById('spotlightSection');
     const navbar = document.querySelector('.landing-nav');
 
     return {
+      pathname: window.location.pathname,
       hash: window.location.hash,
       activeHref: active?.getAttribute('href') || null,
       targetTop: target?.getBoundingClientRect().top ?? null,
@@ -239,18 +348,17 @@ const auditLandingNavSections = async (browser) => {
   await page.close();
 
   assertAudit(
-    deepLinkResult.hash === '#updateSection',
-    `Landing deep link ended at "${deepLinkResult.hash}" instead of "#updateSection"`,
+    deepLinkResult.pathname === '/update',
+    `Landing update CTA ended at "${deepLinkResult.pathname}" instead of "/update"`,
+  );
+  assertAudit(deepLinkResult.hash === '', `Landing update CTA kept hash "${deepLinkResult.hash}"`);
+  assertAudit(
+    deepLinkResult.activeHref === '/sorotan',
+    `Landing update CTA active href mismatch: "${deepLinkResult.activeHref}"`,
   );
   assertAudit(
-    deepLinkResult.activeHref === '#spotlightSection',
-    `Landing deep link active href mismatch: "${deepLinkResult.activeHref}"`,
-  );
-  assertAudit(
-    deepLinkResult.targetTop !== null &&
-      deepLinkResult.navBottom !== null &&
-      Math.abs(deepLinkResult.targetTop - deepLinkResult.navBottom) <= 80,
-    'Landing update deep link did not settle under the navbar',
+    isSettledUnderNavbar(deepLinkResult.targetTop, deepLinkResult.navBottom),
+    `Landing update CTA did not settle under the navbar (targetTop=${deepLinkResult.targetTop}, navBottom=${deepLinkResult.navBottom})`,
   );
 
   return {
@@ -373,6 +481,14 @@ const runPreset = async (browser) => {
     return [await auditLandingNavSections(browser)];
   }
 
+  if (PRESET === 'nav-cross-page') {
+    return [await auditCrossPageNavSections(browser)];
+  }
+
+  if (PRESET === 'nav-direct-route') {
+    return [await auditDirectLandingRoutes(browser)];
+  }
+
   if (PRESET === 'nav-source') {
     return [await auditSharedNavSource()];
   }
@@ -389,6 +505,7 @@ const runPreset = async (browser) => {
     return [
       await auditNavHome(browser),
       await auditSharedNavSource(),
+      await auditCrossPageNavSections(browser),
       await auditLandingNavSections(browser),
       await auditHeroTitles(browser),
       await auditInfoPageTitles(browser),
@@ -397,7 +514,7 @@ const runPreset = async (browser) => {
   }
 
   throw new Error(
-    `Unknown preset "${PRESET}". Use one of: full, nav-home, nav-source, nav-sections, hero-title, info-title, footer.`,
+    `Unknown preset "${PRESET}". Use one of: full, nav-home, nav-source, nav-cross-page, nav-direct-route, nav-sections, hero-title, info-title, footer.`,
   );
 };
 

@@ -611,7 +611,7 @@ window.landingData = {
     ],
     quickLinks: [
       { href: '/', label: { id: 'Home', en: 'Home' } },
-      { href: '#spotlightSection', label: { id: 'Sorotan', en: 'Highlights' } },
+      { href: '/sorotan', label: { id: 'Sorotan', en: 'Highlights' } },
       { href: '/topup', label: { id: 'Top Up', en: 'Top Up' } },
       { href: '/dashboard', label: { id: 'Dashboard', en: 'Dashboard' } },
     ],

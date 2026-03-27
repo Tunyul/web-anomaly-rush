@@ -32,6 +32,10 @@ const liveReloadEnabled = config.env === 'development' && process.env.LIVE_RELOA
 
 const pageRoutes = new Map([
   ['/', 'index.html'],
+  ['/jalur', 'index.html'],
+  ['/anomali', 'index.html'],
+  ['/sorotan', 'index.html'],
+  ['/update', 'index.html'],
   ['/login', 'login.html'],
   ['/topup', 'topup.html'],
   ['/dashboard', 'dashboard.html'],

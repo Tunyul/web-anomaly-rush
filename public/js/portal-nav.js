@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let navFrame = null;
   const sharedNavConfig = [
     { href: '/', key: 'nav.home', label: 'Home' },
-    { href: '/#signalSection', key: 'nav.lanes', label: 'Jalur' },
-    { href: '/#anomalySection', key: 'nav.anomaly', label: 'Anomali' },
-    { href: '/#spotlightSection', key: 'nav.highlights', label: 'Sorotan' },
+    { href: '/jalur', key: 'nav.lanes', label: 'Jalur' },
+    { href: '/anomali', key: 'nav.anomaly', label: 'Anomali' },
+    { href: '/sorotan', key: 'nav.highlights', label: 'Sorotan' },
     { href: '/topup', key: 'nav.topup', label: 'Top Up', className: 'highlight' },
     { href: '/login', key: 'nav.login', label: 'Masuk', className: 'nav-auth-link' },
   ];

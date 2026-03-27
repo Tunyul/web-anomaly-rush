@@ -10,8 +10,9 @@
     linear-gradient(180deg, #82e7ff 0%, #7dd5fb 24%, #92e07d 58%, #5fb454 78%, #396d2c 100%);
 }
 
-.landing-page section[id] {
-  scroll-margin-top: 116px;
+.landing-page section[id],
+.landing-page #spotlightSection {
+  scroll-margin-top: 136px;
 }
 
 .landing-backdrop {
@@ -1709,6 +1710,11 @@
 }
 
 @media (max-width: 768px) {
+  .landing-page section[id],
+  .landing-page #spotlightSection {
+    scroll-margin-top: 124px;
+  }
+
   .hero-stage {
     min-height: 100vh;
     min-height: 100svh;
@@ -1831,6 +1837,11 @@
 }
 
 @media (max-width: 560px) {
+  .landing-page section[id],
+  .landing-page #spotlightSection {
+    scroll-margin-top: 116px;
+  }
+
   .hero-layout {
     padding-top: 102px;
     gap: 16px;
