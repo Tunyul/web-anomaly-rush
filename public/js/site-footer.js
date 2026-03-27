@@ -15,6 +15,20 @@
     return value?.[language] || value?.en || value?.id || '';
   };
 
+  const resolveFooterHref = (href) => {
+    if (!href) {
+      return '/';
+    }
+
+    if (!href.startsWith('#')) {
+      return href;
+    }
+
+    return window.location.pathname === '/' || window.location.pathname === '/index.html'
+      ? href
+      : `/${href}`;
+  };
+
   const renderSharedFooter = (target) => {
     const footer = target || document.querySelector('[data-shared-footer]');
     const footerData = window.landingData?.footer;
@@ -24,57 +38,88 @@
     }
 
     footer.innerHTML = `
-      <div class="container footer-shell">
-        <section class="footer-social">
-          <span class="footer-section-label">${localize(footerData.socialLabel)}</span>
-          <div class="footer-social-links">
-            ${footerData.socialLinks
+      <div class="container site-footer-shell">
+        <div class="site-footer-main">
+          <a href="/" class="site-footer-brand" aria-label="Anomaly Rush home">
+            <span class="site-footer-brand-mark">
+              <img src="assets/logo.svg" alt="Anomaly Rush" />
+            </span>
+            <span class="site-footer-brand-copy">
+              <strong>ANOMALY RUSH</strong>
+              <span>${localize(footerData.tagline)}</span>
+            </span>
+          </a>
+          <p class="site-footer-summary">${localize(footerData.summary || footerData.tagline)}</p>
+          <div class="site-footer-capabilities" aria-label="Portal capabilities">
+            ${footerData.capabilities
               .map(
-                (link) => `
-                  <a href="${link.href}" class="footer-social-link" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
-                    <i class="${link.icon}"></i>
-                    <span>${localize(link.label)}</span>
-                  </a>
+                (item) => `
+                  <span class="site-footer-capability">${localize(item)}</span>
                 `,
               )
               .join('')}
           </div>
-        </section>
-        <div class="footer-brand">
-          <img src="assets/logo.svg" alt="Anomaly Rush" />
-          <div>
-            <strong>ANOMALY RUSH</strong>
-            <p>${localize(footerData.tagline)}</p>
-          </div>
         </div>
-        <section class="footer-link-cluster">
-          <div class="footer-link-stack">
-            <div class="footer-link-group">
-              <span class="footer-section-label">${localize(footerData.quickLabel)}</span>
-              <div class="footer-links">
-                ${footerData.quickLinks
-                  .map(
-                    (link) => `
-                      <a href="${link.href}">${localize(link.label)}</a>
-                    `,
-                  )
-                  .join('')}
-              </div>
+        <div class="site-footer-nav">
+          <section class="site-footer-group" aria-label="${localize(footerData.quickLabel)}">
+            <span class="site-footer-label">${localize(footerData.quickLabel)}</span>
+            <div class="site-footer-links">
+              ${footerData.quickLinks
+                .map(
+                  (link) => `
+                    <a href="${resolveFooterHref(link.href)}">${localize(link.label)}</a>
+                  `,
+                )
+                .join('')}
             </div>
-            <div class="footer-link-group">
-              <span class="footer-section-label">${localize(footerData.policyLabel)}</span>
-              <div class="footer-links">
-                ${footerData.policyLinks
-                  .map(
-                    (link) => `
-                      <a href="${link.href}">${localize(link.label)}</a>
-                    `,
-                  )
-                  .join('')}
-              </div>
+          </section>
+          <section class="site-footer-group" aria-label="${localize(footerData.policyLabel)}">
+            <span class="site-footer-label">${localize(footerData.policyLabel)}</span>
+            <div class="site-footer-links">
+              ${footerData.policyLinks
+                .map(
+                  (link) => `
+                    <a href="${resolveFooterHref(link.href)}">${localize(link.label)}</a>
+                  `,
+                )
+                .join('')}
             </div>
-          </div>
-        </section>
+          </section>
+        </div>
+        <div class="site-footer-strip">
+          <section class="site-footer-inline-group" aria-label="${localize(footerData.socialLabel)}">
+            <span class="site-footer-inline-label">${localize(footerData.socialLabel)}</span>
+            <div class="site-footer-social-links">
+              ${footerData.socialLinks
+                .map(
+                  (link) => `
+                    <a href="${link.href}" class="site-footer-social-link" data-social-platform="${link.key || ''}" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}" title="${localize(link.label)}">
+                      <i class="${link.icon}" aria-hidden="true"></i>
+                    </a>
+                  `,
+                )
+                .join('')}
+            </div>
+          </section>
+          <section class="site-footer-inline-group" aria-label="${localize(footerData.paymentLabel)}">
+            <span class="site-footer-inline-label">${localize(footerData.paymentLabel)}</span>
+            <div class="site-footer-payment-list">
+              ${footerData.paymentMethods
+                .map(
+                  (method) => `
+                    <span class="site-footer-payment-item" aria-label="${localize(method.label)}">
+                      <i class="${method.icon}" aria-hidden="true"></i>
+                      <span>${localize(method.label)}</span>
+                    </span>
+                  `,
+                )
+                .join('')}
+            </div>
+          </section>
+        </div>
+        <div class="site-footer-meta">
+          <p class="site-footer-copyright">${localize(footerData.copyright)}</p>
+        </div>
       </div>
     `;
   };

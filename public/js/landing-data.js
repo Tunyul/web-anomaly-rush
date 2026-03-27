@@ -17,21 +17,25 @@ window.landingData = {
   },
   socials: [
     {
+      key: 'instagram',
       href: 'https://instagram.com/',
       icon: 'fa-brands fa-instagram',
       label: { id: 'Instagram', en: 'Instagram' },
     },
     {
+      key: 'discord',
       href: 'https://discord.com/',
       icon: 'fa-brands fa-discord',
       label: { id: 'Discord', en: 'Discord' },
     },
     {
+      key: 'youtube',
       href: 'https://youtube.com/',
       icon: 'fa-brands fa-youtube',
       label: { id: 'YouTube', en: 'YouTube' },
     },
     {
+      key: 'tiktok',
       href: 'https://tiktok.com/',
       icon: 'fa-brands fa-tiktok',
       label: { id: 'TikTok', en: 'TikTok' },
@@ -237,12 +241,16 @@ window.landingData = {
   },
   footer: {
     tagline: {
-      id: 'Portal resmi untuk update, top-up, dan akses akun Anomaly Rush.',
-      en: 'The official portal for Anomaly Rush updates, top-up, and account access.',
+      id: 'Portal resmi pemain',
+      en: 'Official player portal',
+    },
+    summary: {
+      id: 'Update game, top-up item, aktifkan subscription, dan buka pengalaman bebas iklan dari satu portal resmi.',
+      en: 'Update the game, top up items, activate subscriptions, and unlock an ad-free experience from one official portal.',
     },
     socialLabel: {
-      id: 'Channel resmi',
-      en: 'Official channels',
+      id: 'Channel',
+      en: 'Channels',
     },
     quickLabel: {
       id: 'Jalur cepat',
@@ -252,30 +260,42 @@ window.landingData = {
       id: 'Bantuan & legal',
       en: 'Help & legal',
     },
+    paymentLabel: {
+      id: 'Pembayaran',
+      en: 'Payments',
+    },
+    copyright: {
+      id: 'Copyright © 2026 Wonder World Host Ltd. All Rights Reserved.',
+      en: 'Copyright © 2026 Wonder World Host Ltd. All Rights Reserved.',
+    },
     socialLinks: [
       {
+        key: 'instagram',
         href: 'https://instagram.com/',
         icon: 'fa-brands fa-instagram',
         label: { id: 'Instagram', en: 'Instagram' },
       },
       {
+        key: 'discord',
         href: 'https://discord.com/',
         icon: 'fa-brands fa-discord',
         label: { id: 'Discord', en: 'Discord' },
       },
       {
+        key: 'youtube',
         href: 'https://youtube.com/',
         icon: 'fa-brands fa-youtube',
         label: { id: 'YouTube', en: 'YouTube' },
       },
       {
+        key: 'tiktok',
         href: 'https://tiktok.com/',
         icon: 'fa-brands fa-tiktok',
         label: { id: 'TikTok', en: 'TikTok' },
       },
     ],
     quickLinks: [
-      { href: '#heroSection', label: { id: 'Home', en: 'Home' } },
+      { href: '/', label: { id: 'Home', en: 'Home' } },
       { href: '#featureSection', label: { id: 'Sorotan', en: 'Highlights' } },
       { href: '#updateSection', label: { id: 'Update', en: 'Updates' } },
       { href: '/topup', label: { id: 'Top Up', en: 'Top Up' } },
@@ -287,6 +307,34 @@ window.landingData = {
       { href: '/terms', label: { id: 'Syarat', en: 'Terms' } },
       { href: '/privacy', label: { id: 'Privasi', en: 'Privacy' } },
       { href: '/refund', label: { id: 'Refund', en: 'Refund' } },
+    ],
+    capabilities: [
+      { id: 'Update game', en: 'Game updates' },
+      { id: 'Top-up item', en: 'Item top-up' },
+      { id: 'Subscription', en: 'Subscription' },
+      { id: 'No ads', en: 'No ads' },
+    ],
+    paymentMethods: [
+      {
+        icon: 'fa-brands fa-cc-visa',
+        label: { id: 'Visa', en: 'Visa' },
+      },
+      {
+        icon: 'fa-brands fa-cc-mastercard',
+        label: { id: 'Mastercard', en: 'Mastercard' },
+      },
+      {
+        icon: 'fa-brands fa-cc-apple-pay',
+        label: { id: 'Apple Pay', en: 'Apple Pay' },
+      },
+      {
+        icon: 'fa-brands fa-google-pay',
+        label: { id: 'Google Pay', en: 'Google Pay' },
+      },
+      {
+        icon: 'fa-solid fa-building-columns',
+        label: { id: 'Bank Transfer', en: 'Bank Transfer' },
+      },
     ],
   },
 };
