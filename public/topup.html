@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anomaly Store</title>
+    <title>Diamond Store - Anomaly Rush</title>
     <link rel="icon" type="image/x-icon" href="assets/logo.svg" />
     <meta name="theme-color" content="#42A5F5" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -83,15 +83,42 @@
           >
           <div>
             <p class="page-kicker" data-i18n="topup.kicker">Top-up pribadi</p>
-            <h1 class="page-title">Anomaly Store</h1>
+            <h1 class="page-title">Diamond Store</h1>
           </div>
         </div>
         <div class="page-header-actions store-header-actions">
-          <span class="header-chip">Game UI</span>
+          <span class="header-chip">Diamond Packs</span>
+          <span class="header-chip">Pass Roadmap</span>
           <span class="header-chip">UID Verified</span>
-          <span class="header-chip">Airwallex</span>
+          <span class="header-chip">Official Store</span>
         </div>
       </header>
+
+      <section class="store-overview">
+        <article class="panel-dark store-overview-card">
+          <span class="section-label" data-i18n="topup.overview.active.label">Lane aktif</span>
+          <strong data-i18n="topup.overview.active.title">Diamond packs live</strong>
+          <p data-i18n="topup.overview.active.body">
+            Checkout resmi sekarang fokus ke diamond packs yang masuk ke Game UID terverifikasi.
+          </p>
+        </article>
+        <article class="panel-dark store-overview-card">
+          <span class="section-label" data-i18n="topup.overview.reward.label">Reward loop</span>
+          <strong data-i18n="topup.overview.reward.title"
+            >Coins dari run, diamond dari store</strong
+          >
+          <p data-i18n="topup.overview.reward.body">
+            Coins tetap datang dari gameplay. Store resmi fokus ke unlock premium utama.
+          </p>
+        </article>
+        <article class="panel-dark store-overview-card">
+          <span class="section-label" data-i18n="topup.overview.roadmap.label">Roadmap lane</span>
+          <strong data-i18n="topup.overview.roadmap.title">Pass, VIP, no-ads, bundle</strong>
+          <p data-i18n="topup.overview.roadmap.body">
+            Jalur produk berikutnya sudah dikunci arahnya, tapi belum dibuka ke checkout live.
+          </p>
+        </article>
+      </section>
 
       <div id="pageFeedback" class="status-banner hidden" role="status"></div>
 
@@ -212,11 +239,67 @@
                 <h2 data-i18n="topup.products.title">Pilih item top-up</h2>
               </div>
             </div>
+            <div class="store-lane-banner">
+              <div class="store-lane-copy">
+                <span class="section-label" data-i18n="topup.lane.live_label">Lane aktif</span>
+                <strong data-i18n="topup.lane.live_title">Diamond store resmi</strong>
+                <p data-i18n="topup.lane.live_body">
+                  Coins tetap milik run. Diamond tetap jadi unlock premium utama yang aktif di store
+                  ini.
+                </p>
+              </div>
+              <div class="store-lane-tags">
+                <span data-i18n="topup.lane.tags.uid">UID gate</span>
+                <span data-i18n="topup.lane.tags.diamond">Diamond packs</span>
+                <span data-i18n="topup.lane.tags.global">Global payment</span>
+              </div>
+            </div>
             <div class="topup-container" id="productsGrid">
               <div class="grid-loading">
                 <i class="fa-solid fa-spinner fa-spin"></i>
               </div>
             </div>
+            <section class="store-roadmap" aria-label="Store roadmap">
+              <div class="store-roadmap-header">
+                <div>
+                  <span class="section-label" data-i18n="topup.roadmap.label">Roadmap</span>
+                  <h3 data-i18n="topup.roadmap.title">Lane berikutnya yang sudah dikunci</h3>
+                </div>
+                <p data-i18n="topup.roadmap.note">
+                  Produk ini sudah menjadi arah resmi, tetapi belum masuk ke checkout live.
+                </p>
+              </div>
+              <div class="store-roadmap-grid">
+                <article class="roadmap-card">
+                  <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
+                  <strong data-i18n="topup.roadmap.monthly.title">Monthly Pass</strong>
+                  <p data-i18n="topup.roadmap.monthly.body">
+                    Bonus harian dan reward rutin untuk pemain aktif.
+                  </p>
+                </article>
+                <article class="roadmap-card">
+                  <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
+                  <strong data-i18n="topup.roadmap.vip.title">VIP Pass</strong>
+                  <p data-i18n="topup.roadmap.vip.body">
+                    Bonus tambahan dan diskon store untuk pemain inti.
+                  </p>
+                </article>
+                <article class="roadmap-card">
+                  <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
+                  <strong data-i18n="topup.roadmap.no_ads.title">No Ads</strong>
+                  <p data-i18n="topup.roadmap.no_ads.body">
+                    Tersedia sebagai unlock permanen dan benefit subscription.
+                  </p>
+                </article>
+                <article class="roadmap-card">
+                  <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
+                  <strong data-i18n="topup.roadmap.bundle.title">Bundle</strong>
+                  <p data-i18n="topup.roadmap.bundle.body">
+                    Diamond, pass, atau no-ads akan masuk ke bundle resmi berikutnya.
+                  </p>
+                </article>
+              </div>
+            </section>
           </div>
 
           <div class="panel-dark store-section">

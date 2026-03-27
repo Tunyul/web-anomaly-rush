@@ -18,6 +18,32 @@
   align-items: center;
 }
 
+.store-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.store-overview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 100%;
+}
+
+.store-overview-card strong {
+  color: #fff5cb;
+  font-family: var(--font-display);
+  font-size: 1.16rem;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+}
+
+.store-overview-card p {
+  color: rgba(215, 240, 255, 0.8);
+}
+
 .store-header-actions {
   flex-wrap: wrap;
 }
@@ -35,7 +61,6 @@
   font-size: 0.82rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: 0 6px 0 rgba(11, 21, 32, 0.7);
 }
 
 .topup-layout {
@@ -54,6 +79,56 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+.store-lane-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  padding: 18px;
+  border-radius: 24px;
+  border: 3px solid rgba(240, 180, 27, 0.24);
+  background:
+    linear-gradient(180deg, rgba(21, 34, 53, 0.96), rgba(12, 22, 34, 0.92)),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 60%);
+}
+
+.store-lane-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.store-lane-copy strong {
+  color: #fff5cb;
+  font-family: var(--font-display);
+  font-size: 1.14rem;
+  line-height: 1.14;
+}
+
+.store-lane-copy p {
+  color: rgba(215, 240, 255, 0.8);
+}
+
+.store-lane-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.store-lane-tags span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(78, 209, 250, 0.2);
+  background: linear-gradient(180deg, rgba(13, 26, 40, 0.9), rgba(9, 18, 29, 0.88));
+  color: #d5f4ff;
+  font-size: 0.82rem;
+  font-weight: 800;
 }
 
 .account-summary,
@@ -135,8 +210,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  min-height: 220px;
+  gap: 10px;
+  min-height: 260px;
   padding: 22px 18px 18px;
   border: 4px solid rgba(11, 21, 32, 0.92);
   border-radius: 24px;
@@ -157,13 +232,16 @@
 
 .item-card.selected {
   border-color: rgba(240, 180, 27, 0.96);
-  background: linear-gradient(180deg, rgba(152, 241, 62, 0.92), rgba(102, 193, 30, 0.9));
-  color: #102100;
+  background:
+    linear-gradient(180deg, rgba(31, 52, 80, 0.98), rgba(14, 28, 43, 0.96)),
+    linear-gradient(135deg, rgba(255, 223, 128, 0.06), transparent 62%);
+  color: #fff;
 }
 
 .item-card.selected .item-amount,
-.item-card.selected .item-price {
-  color: #102100;
+.item-card.selected .item-lane,
+.item-card.selected .item-note {
+  color: inherit;
 }
 
 .item-icon {
@@ -179,6 +257,21 @@
   color: #ffffff;
 }
 
+.item-lane {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(78, 209, 250, 0.22);
+  background: linear-gradient(180deg, rgba(13, 26, 40, 0.9), rgba(9, 18, 29, 0.88));
+  color: #d5f4ff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .item-amount {
   text-align: center;
   font-family: var(--font-display);
@@ -189,6 +282,13 @@
   font-kerning: normal;
   font-variant-ligatures: none;
   color: #fff8d8;
+}
+
+.item-note {
+  color: rgba(215, 240, 255, 0.74);
+  font-size: 0.92rem;
+  line-height: 1.45;
+  text-align: center;
 }
 
 .item-price {
@@ -203,6 +303,24 @@
   font-weight: 800;
 }
 
+.item-card[data-product-tier='starter'] .item-icon {
+  background: linear-gradient(180deg, #4ed1fa 0%, #1f95de 100%);
+}
+
+.item-card[data-product-tier='core'] .item-icon {
+  background: linear-gradient(180deg, #8cf542 0%, #62c31d 100%);
+  color: #102100;
+}
+
+.item-card[data-product-tier='power'] .item-icon {
+  background: linear-gradient(180deg, #ffd95b 0%, #f0b41b 100%);
+  color: #201400;
+}
+
+.item-card[data-product-tier='vault'] .item-icon {
+  background: linear-gradient(180deg, #b07cff 0%, #8147e6 100%);
+}
+
 .ribbon {
   position: absolute;
   top: 16px;
@@ -214,6 +332,74 @@
   font-family: 'Fredoka', sans-serif;
   font-size: 0.72rem;
   transform: rotate(42deg);
+}
+
+.store-roadmap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(126, 220, 255, 0.16);
+}
+
+.store-roadmap-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+  gap: 16px;
+}
+
+.store-roadmap-header h3 {
+  color: #fff4ca;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.store-roadmap-header p {
+  color: rgba(215, 240, 255, 0.74);
+}
+
+.store-roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.roadmap-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 3px solid rgba(78, 209, 250, 0.2);
+  background: linear-gradient(180deg, rgba(18, 31, 48, 0.94), rgba(11, 21, 33, 0.9));
+}
+
+.roadmap-chip {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 2px solid rgba(240, 180, 27, 0.22);
+  background: rgba(255, 214, 92, 0.1);
+  color: #ffe89b;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.roadmap-card strong {
+  color: #fff8d8;
+  font-size: 1rem;
+  line-height: 1.22;
+}
+
+.roadmap-card p {
+  color: rgba(215, 240, 255, 0.74);
+  font-size: 0.92rem;
+  line-height: 1.5;
 }
 
 .payment-methods {
@@ -302,8 +488,25 @@
 }
 
 @media (max-width: 960px) {
+  .store-overview {
+    grid-template-columns: 1fr;
+  }
+
   .store-header {
     align-items: stretch;
+  }
+
+  .store-lane-banner,
+  .store-roadmap-header {
+    grid-template-columns: 1fr;
+  }
+
+  .store-lane-tags {
+    justify-content: flex-start;
+  }
+
+  .store-roadmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -320,6 +523,7 @@
   }
 
   .topup-container,
+  .store-roadmap-grid,
   .payment-methods,
   .order-grid {
     grid-template-columns: 1fr;

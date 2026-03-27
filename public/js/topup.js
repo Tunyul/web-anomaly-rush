@@ -109,6 +109,51 @@ function getPaymentLabel(method) {
   return labels[method] || String(method || '-');
 }
 
+function getProductDescriptor(product) {
+  const descriptors = {
+    gem_100: {
+      lane: t('topup.catalog.gem_100.lane', 'Starter lane'),
+      body: t(
+        'topup.catalog.gem_100.body',
+        'Refill cepat untuk unlock kecil dan langkah awal skill.',
+      ),
+      tier: 'starter',
+    },
+    gem_550: {
+      lane: t('topup.catalog.gem_550.lane', 'Core lane'),
+      body: t(
+        'topup.catalog.gem_550.body',
+        'Paket tengah yang paling aman untuk push upgrade aktif.',
+      ),
+      tier: 'core',
+    },
+    gem_1200: {
+      lane: t('topup.catalog.gem_1200.lane', 'Power lane'),
+      body: t(
+        'topup.catalog.gem_1200.body',
+        'Dorongan besar untuk skill, skin, dan unlock yang lebih berat.',
+      ),
+      tier: 'power',
+    },
+    gem_6500: {
+      lane: t('topup.catalog.gem_6500.lane', 'Vault lane'),
+      body: t(
+        'topup.catalog.gem_6500.body',
+        'Value tertinggi untuk pemain yang langsung membuka banyak jalur unlock.',
+      ),
+      tier: 'vault',
+    },
+  };
+
+  return (
+    descriptors[product.id] || {
+      lane: t('topup.catalog.default.lane', 'Diamond lane'),
+      body: t('topup.catalog.default.body', 'Unlock premium utama untuk runner profile Anda.'),
+      tier: 'default',
+    }
+  );
+}
+
 function setFeedback(type, message) {
   const feedback = document.getElementById('pageFeedback');
   feedback.textContent = message;
@@ -214,10 +259,12 @@ function renderProducts() {
   grid.innerHTML = '';
 
   state.products.forEach((product) => {
+    const descriptor = getProductDescriptor(product);
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'item-card';
     button.dataset.productId = product.id;
+    button.dataset.productTier = descriptor.tier;
     button.addEventListener('click', () => selectProduct(product.id));
 
     if (product.bonus) {
@@ -238,12 +285,22 @@ function renderProducts() {
     amount.className = 'item-amount';
     amount.textContent = product.name;
 
+    const lane = document.createElement('span');
+    lane.className = 'item-lane';
+    lane.textContent = descriptor.lane;
+
+    const note = document.createElement('p');
+    note.className = 'item-note';
+    note.textContent = descriptor.body;
+
     const price = document.createElement('div');
     price.className = 'item-price';
     price.textContent = formatCurrency(product.price);
 
     button.appendChild(iconWrap);
+    button.appendChild(lane);
     button.appendChild(amount);
+    button.appendChild(note);
     button.appendChild(price);
     grid.appendChild(button);
   });

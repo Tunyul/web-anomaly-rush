@@ -74,6 +74,77 @@
       "title": "Choose a top-up item",
       "error": "Top-up packages failed to load."
     },
+    "overview": {
+      "active": {
+        "label": "Live lane",
+        "title": "Diamond packs live",
+        "body": "The official checkout is currently focused on diamond packs that land on a verified Game UID."
+      },
+      "reward": {
+        "label": "Reward loop",
+        "title": "Coins from the run, diamonds from the store",
+        "body": "Coins still come from gameplay. The official store focuses on core premium unlocks."
+      },
+      "roadmap": {
+        "label": "Roadmap lane",
+        "title": "Pass, VIP, no-ads, bundles",
+        "body": "The next product lane is already locked in direction, but it is not live in checkout yet."
+      }
+    },
+    "lane": {
+      "live_label": "Live lane",
+      "live_title": "Official diamond store",
+      "live_body": "Coins stay in the run. Diamonds remain the main premium unlock active in this store.",
+      "tags": {
+        "uid": "UID gate",
+        "diamond": "Diamond packs",
+        "global": "Global payment"
+      }
+    },
+    "roadmap": {
+      "label": "Roadmap",
+      "title": "The next lane that is already locked",
+      "note": "These products are official direction now, but they are not live in checkout yet.",
+      "next": "Next",
+      "monthly": {
+        "title": "Monthly Pass",
+        "body": "Daily bonuses and routine rewards for active players."
+      },
+      "vip": {
+        "title": "VIP Pass",
+        "body": "Extra bonuses and store discounts for core players."
+      },
+      "no_ads": {
+        "title": "No Ads",
+        "body": "Available as both a permanent unlock and a subscription benefit."
+      },
+      "bundle": {
+        "title": "Bundle",
+        "body": "Diamonds, passes, or no-ads will move into the next official bundle lane."
+      }
+    },
+    "catalog": {
+      "gem_100": {
+        "lane": "Starter lane",
+        "body": "A quick refill for small unlocks and early skill steps."
+      },
+      "gem_550": {
+        "lane": "Core lane",
+        "body": "The safest middle pack for pushing active upgrades."
+      },
+      "gem_1200": {
+        "lane": "Power lane",
+        "body": "A stronger push for skills, skins, and heavier unlocks."
+      },
+      "gem_6500": {
+        "lane": "Vault lane",
+        "body": "The highest-value drop for players opening many unlock paths at once."
+      },
+      "default": {
+        "lane": "Diamond lane",
+        "body": "The core premium unlock for your runner profile."
+      }
+    },
     "payment": {
       "label": "Payment",
       "title": "Choose a global payment method",
@@ -137,7 +208,12 @@
   "dashboard": {
     "kicker": "Player dashboard",
     "welcome_label": "Welcome back",
-    "subtitle": "Track your balance, gems, and transaction history.",
+    "subtitle": "Track your Game UID, diamonds, and unlock history from your main runner profile.",
+    "lanes": {
+      "run": "Coins from the run",
+      "store": "Diamond store live",
+      "uid": "UID gate active"
+    },
     "actions": {
       "topup": "Top Up",
       "logout": "Logout"

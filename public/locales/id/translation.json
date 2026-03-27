@@ -74,6 +74,77 @@
       "title": "Pilih item top-up",
       "error": "Paket top-up gagal dimuat."
     },
+    "overview": {
+      "active": {
+        "label": "Lane aktif",
+        "title": "Diamond packs live",
+        "body": "Checkout resmi sekarang fokus ke diamond packs yang masuk ke Game UID terverifikasi."
+      },
+      "reward": {
+        "label": "Reward loop",
+        "title": "Coins dari run, diamond dari store",
+        "body": "Coins tetap datang dari gameplay. Store resmi fokus ke unlock premium utama."
+      },
+      "roadmap": {
+        "label": "Roadmap lane",
+        "title": "Pass, VIP, no-ads, bundle",
+        "body": "Jalur produk berikutnya sudah dikunci arahnya, tapi belum dibuka ke checkout live."
+      }
+    },
+    "lane": {
+      "live_label": "Lane aktif",
+      "live_title": "Diamond store resmi",
+      "live_body": "Coins tetap milik run. Diamond tetap jadi unlock premium utama yang aktif di store ini.",
+      "tags": {
+        "uid": "UID gate",
+        "diamond": "Diamond packs",
+        "global": "Global payment"
+      }
+    },
+    "roadmap": {
+      "label": "Roadmap",
+      "title": "Lane berikutnya yang sudah dikunci",
+      "note": "Produk ini sudah menjadi arah resmi, tetapi belum masuk ke checkout live.",
+      "next": "Next",
+      "monthly": {
+        "title": "Monthly Pass",
+        "body": "Bonus harian dan reward rutin untuk pemain aktif."
+      },
+      "vip": {
+        "title": "VIP Pass",
+        "body": "Bonus tambahan dan diskon store untuk pemain inti."
+      },
+      "no_ads": {
+        "title": "No Ads",
+        "body": "Tersedia sebagai unlock permanen dan benefit subscription."
+      },
+      "bundle": {
+        "title": "Bundle",
+        "body": "Diamond, pass, atau no-ads akan masuk ke bundle resmi berikutnya."
+      }
+    },
+    "catalog": {
+      "gem_100": {
+        "lane": "Starter lane",
+        "body": "Refill cepat untuk unlock kecil dan langkah awal skill."
+      },
+      "gem_550": {
+        "lane": "Core lane",
+        "body": "Paket tengah yang paling aman untuk push upgrade aktif."
+      },
+      "gem_1200": {
+        "lane": "Power lane",
+        "body": "Dorongan besar untuk skill, skin, dan unlock yang lebih berat."
+      },
+      "gem_6500": {
+        "lane": "Vault lane",
+        "body": "Value tertinggi untuk pemain yang langsung membuka banyak jalur unlock."
+      },
+      "default": {
+        "lane": "Diamond lane",
+        "body": "Unlock premium utama untuk runner profile Anda."
+      }
+    },
     "payment": {
       "label": "Pembayaran",
       "title": "Pilih metode pembayaran global",
@@ -137,7 +208,12 @@
   "dashboard": {
     "kicker": "Dashboard pemain",
     "welcome_label": "Selamat datang kembali",
-    "subtitle": "Pantau saldo, permata, dan riwayat transaksi akun Anda.",
+    "subtitle": "Pantau Game UID, diamond, dan riwayat unlock dari runner profile utama Anda.",
+    "lanes": {
+      "run": "Coins dari run",
+      "store": "Diamond store live",
+      "uid": "UID gate aktif"
+    },
     "actions": {
       "topup": "Top Up",
       "logout": "Logout"

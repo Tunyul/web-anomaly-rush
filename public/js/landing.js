@@ -60,6 +60,15 @@ const renderPlatformButtons = () =>
     )
     .join('');
 
+const renderHeroChips = (items, className) =>
+  (items || [])
+    .map(
+      (item) => `
+        <span class="${className}">${localize(item)}</span>
+    `,
+    )
+    .join('');
+
 const renderHeroBriefItems = (brief) =>
   brief
     .map(
@@ -263,12 +272,32 @@ const renderHeroSection = () => {
                   )
                   .join('')}
             </div>
+            <div class="hero-stage-ambient" aria-hidden="true">
+                <div class="hero-portal-signal"></div>
+                <div class="hero-ambient-orb hero-ambient-orb--left"></div>
+                <div class="hero-ambient-orb hero-ambient-orb--right"></div>
+                <div class="hero-ground-haze"></div>
+            </div>
             <div class="hero-overlay"></div>
             <div class="container hero-layout">
                 <div class="hero-copy reveal">
                     <span class="section-kicker hero-kicker">${localize(slide.badge)}</span>
                     <h1 class="hero-title">${localize(slide.title)}</h1>
                     <p class="hero-body">${localize(slide.body)}</p>
+                    <div class="hero-scene-meta">
+                        <div class="hero-scene-group">
+                            <span class="hero-scene-label">${localize(slide.sceneLabel)}</span>
+                            <div class="hero-scene-chips">
+                                ${renderHeroChips(slide.sceneTags, 'hero-scene-chip')}
+                            </div>
+                        </div>
+                        <div class="hero-scene-group hero-scene-group--reward">
+                            <span class="hero-scene-label">${localize(slide.rewardLabel)}</span>
+                            <div class="hero-scene-chips">
+                                ${renderHeroChips(slide.rewardTags, 'hero-reward-chip')}
+                            </div>
+                        </div>
+                    </div>
                     <div class="hero-actions">
                         <a href="/topup" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang'}</a>
                         <a href="#updateSection" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Updates' : 'Lihat Update'}</a>
@@ -287,6 +316,11 @@ const renderHeroSection = () => {
                     </div>
                     <div class="hero-brief-list">
                         ${renderHeroBriefItems(slide.brief)}
+                    </div>
+                    <div class="hero-alert-card">
+                        <span>${localize(slide.alertLabel)}</span>
+                        <strong>${localize(slide.alertTitle)}</strong>
+                        <p>${localize(slide.alertBody)}</p>
                     </div>
                     <div class="hero-panel-footer">
                         <a href="/dashboard" class="hero-panel-link">
@@ -353,6 +387,9 @@ const renderHubSection = () => {
                                     <span>${localize(item.kicker)}</span>
                                     <h3>${localize(item.title)}</h3>
                                     <p>${localize(item.body)}</p>
+                                    <div class="feature-showcase-chips">
+                                        ${renderHeroChips(item.chips, 'feature-showcase-chip')}
+                                    </div>
                                 </div>
                             </article>
                         `,
@@ -376,6 +413,7 @@ const renderHubSection = () => {
                                     <time>${item.date}</time>
                                 </div>
                                 <h3>${localize(item.title)}</h3>
+                                ${item.body ? `<p>${localize(item.body)}</p>` : ''}
                             </article>
                         `,
                           )

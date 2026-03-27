@@ -712,6 +712,26 @@ input:focus {
   color: var(--text-muted);
 }
 
+.dashboard-lane-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.dashboard-lane-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 2px solid rgba(78, 209, 250, 0.2);
+  background: linear-gradient(180deg, rgba(13, 26, 40, 0.9), rgba(9, 18, 29, 0.88));
+  color: #d5f4ff;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
 .dashboard-grid {
   display: grid;
   grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
