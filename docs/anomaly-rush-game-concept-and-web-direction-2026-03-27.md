@@ -63,6 +63,37 @@ Working tagline direction yang aman:
 - pembelian permanen
 - benefit yang juga bisa masuk subscription
 
+### Product System Yang Dikunci
+
+- store order resmi:
+
+1. `diamond packs`
+2. `Portal Pass`
+3. `Rift VIP`
+4. `Clean Run`
+5. `Portal Bundles`
+
+- nama komersial `monthly pass`: `Portal Pass`
+- nama komersial `VIP pass`: `Rift VIP`
+- nama komersial `no ads`: `Clean Run`
+- `diamond packs` tetap satu-satunya lane checkout live untuk Phase 1
+- `Portal Pass` adalah subscription bulanan dengan:
+- claim diamond harian
+- claim coins harian
+- reward track boost
+- `Rift VIP` adalah layer subscription tertinggi dengan:
+- benefit `Portal Pass`
+- extra daily diamond claim
+- store discount
+- badge VIP pemain
+- `Clean Run` adalah jalur no-ads dengan dua model:
+- unlock permanen
+- otomatis aktif saat pemain punya `Rift VIP`
+- keluarga bundle resmi:
+- `Starter Burst` = diamond + `Portal Pass`
+- `Clean Route Pack` = diamond + `Clean Run`
+- `Rift Vault` = diamond + `Rift VIP` + `Clean Run`
+
 ### Loop Gameplay Yang Terkunci
 
 - model attack: `melee + projectile`
@@ -90,6 +121,45 @@ Working tagline direction yang aman:
 - original sendiri
 - tidak copy nama meme luar mentah
 - tidak generik seperti nama monster placeholder
+
+### World Roster Awal Yang Dikunci
+
+- `Ridgefall Run`
+- fungsi: baseline world utama
+- ciri: bukit, jurang, ground naik turun, rumput cerah, portal ringan
+- `Mistwire Hollow`
+- fungsi: world kabut dan warning hazard
+- ciri: kabut anomali, siluet gangguan, visibility lebih sempit
+- `Portal Orchard`
+- fungsi: world absurd cerah dengan portal liar
+- ciri: warna hidup, anomali lebih ramai, shift ambient lebih sering
+
+### Original Anomaly Roster V0
+
+- `Wobbo Clack`
+- kelas: `chaser`
+- fungsi: mengejar pemain di lane dasar dengan gerakan aneh dan mudah dibaca
+- `Nibnub Zap`
+- kelas: `ranged`
+- fungsi: menembak gangguan ringan dari jarak menengah
+- `Glooper Thornjaw`
+- kelas: `hazard`
+- fungsi: memuntahkan obstacle atau duri anomali di lane
+- `Murmur Coil`
+- kelas: `portal hazard`
+- fungsi: mengganggu ritme ground dan memicu ambient shift
+- `Drumble Stack`
+- kelas: `mini boss`
+- fungsi: menahan lane sempit dan memaksa timing jump atau attack
+- boss signature awal:
+- `Borbok Portal Maw`
+- kelas: `boss`
+- fungsi: muncul di checkpoint atau segment world besar sebagai ancaman utama Phase 1
+- arah rasa:
+- lucu-seram
+- absurd
+- readable cepat
+- tetap original dan tidak bentrok dengan IP luar
 
 Kesimpulan arah:
 
@@ -345,6 +415,26 @@ Prioritas asset:
 3. reward icon
 4. boss alert badge
 
+## Web Asset System V1
+
+- warna portal utama: `ungu-neon`
+- warna portal sekunder: `cyan-aqua`
+- warna reward `coin`: `emas klasik`
+- warna reward `diamond`: `cyan terang`
+- frame card utama: `border gelap + aksen emas`
+- badge warning utama: `kuning-emas`
+- badge anomaly sekunder: `ungu anomaly`
+- silhouette anomaly:
+- bentuk 2D pekat
+- readable cepat
+- boleh punya mata glow atau cutout sederhana
+- jangan semi-detail berat
+- bahasa visual web:
+- surface flat
+- border tegas
+- ambient hidup
+- aksen warna hanya di elemen penting
+
 ## Aturan Desain Supaya Tetap Kuat
 
 - portal dan ancaman harus jadi bahasa visual utama
@@ -517,6 +607,16 @@ Yang masih belum cukup kuat:
 - boss or warning language
 - reward economy language
 - original creature identity
+
+## Batch Lock 2026-03-27
+
+Keputusan yang sekarang dianggap cukup kuat untuk eksekusi web:
+
+- taxonomy store sudah dikunci ke `diamond packs`, `Portal Pass`, `Rift VIP`, `Clean Run`, dan `Portal Bundles`
+- nama produk utama sudah dikunci supaya top-up page tidak lagi memakai label generik
+- tiga world awal sudah dikunci sebagai fondasi surface web dan gameplay direction
+- lima anomaly original awal plus satu boss signature sudah dikunci sebagai source of truth visual awal
+- asset system dasar sudah dikunci: portal ungu-cyan, reward emas-cyan, frame border gelap dengan aksen emas, warning badge kuning
 
 Artinya arah berikutnya untuk web sudah jelas:
 

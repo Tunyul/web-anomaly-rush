@@ -131,6 +131,125 @@
   font-weight: 800;
 }
 
+.product-system {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.product-system-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(126, 220, 255, 0.16);
+}
+
+.product-system-header h3 {
+  color: #fff4ca;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+.product-system-header p {
+  color: rgba(215, 240, 255, 0.74);
+}
+
+.product-system-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.product-lane-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 22px;
+  border: 3px solid rgba(78, 209, 250, 0.2);
+  background: linear-gradient(180deg, rgba(18, 31, 48, 0.94), rgba(11, 21, 33, 0.9));
+}
+
+.product-lane-card--live {
+  border-color: rgba(240, 180, 27, 0.34);
+  background:
+    linear-gradient(180deg, rgba(34, 44, 16, 0.94), rgba(19, 22, 12, 0.92)),
+    linear-gradient(135deg, rgba(255, 223, 128, 0.06), transparent 62%);
+}
+
+.product-lane-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.product-lane-chip,
+.product-lane-kind {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product-lane-chip {
+  border: 2px solid rgba(240, 180, 27, 0.22);
+  background: rgba(255, 214, 92, 0.1);
+  color: #ffe89b;
+}
+
+.product-lane-kind {
+  border: 2px solid rgba(78, 209, 250, 0.22);
+  background: rgba(10, 18, 28, 0.82);
+  color: #d5f4ff;
+}
+
+.product-lane-card strong {
+  color: #fff8d8;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.product-lane-card p {
+  color: rgba(215, 240, 255, 0.74);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.product-lane-points,
+.roadmap-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.product-lane-points li,
+.roadmap-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dff6ff;
+  font-size: 0.86rem;
+}
+
+.product-lane-points li::before,
+.roadmap-list li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffd95b 0%, #f0b41b 100%);
+  flex: 0 0 auto;
+}
+
 .account-summary,
 .account-guest {
   display: flex;
@@ -360,7 +479,7 @@
 
 .store-roadmap-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 14px;
 }
 
@@ -497,16 +616,13 @@
   }
 
   .store-lane-banner,
-  .store-roadmap-header {
+  .store-roadmap-header,
+  .product-system-header {
     grid-template-columns: 1fr;
   }
 
   .store-lane-tags {
     justify-content: flex-start;
-  }
-
-  .store-roadmap-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -523,7 +639,6 @@
   }
 
   .topup-container,
-  .store-roadmap-grid,
   .payment-methods,
   .order-grid {
     grid-template-columns: 1fr;

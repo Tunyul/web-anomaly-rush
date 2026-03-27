@@ -6,6 +6,9 @@
   "welcome": "Welcome to Web Anomaly Rush",
   "nav": {
     "home": "Home",
+    "lanes": "Lanes",
+    "anomaly": "Anomalies",
+    "highlights": "Highlights",
     "features": "Features",
     "news": "News",
     "updates": "Updates",
@@ -65,6 +68,7 @@
       "title": "Player summary",
       "player": "Player",
       "id": "User ID",
+      "hero_note": "Checkout always targets the already verified Game UID.",
       "login_required": "Login is required before creating a top-up order.",
       "login_cta": "Login to continue",
       "note": "Top-up stays locked until this account has a verified Game UID."
@@ -87,7 +91,7 @@
       },
       "roadmap": {
         "label": "Roadmap lane",
-        "title": "Pass, VIP, no-ads, bundles",
+        "title": "Portal Pass, Rift VIP, Clean Run, bundles",
         "body": "The next product lane is already locked in direction, but it is not live in checkout yet."
       }
     },
@@ -101,26 +105,107 @@
         "global": "Global payment"
       }
     },
+    "system": {
+      "label": "Product system",
+      "title": "Official product lanes",
+      "note": "Live, recurring, and bundle lanes are now separated clearly so the store no longer feels like a generic checkout grid.",
+      "state": {
+        "live": "Live",
+        "next": "Next"
+      },
+      "kind": {
+        "diamond": "Diamond lane",
+        "pass": "Recurring",
+        "vip": "Premium",
+        "utility": "Utility",
+        "bundle": "Bundle"
+      },
+      "diamond": {
+        "title": "Diamond Packs",
+        "body": "The main premium unlock that lands directly on a verified Game UID.",
+        "points": {
+          "quick_refill": "Quick refill",
+          "global_payment": "Global payment",
+          "live_checkout": "Live checkout"
+        }
+      },
+      "monthly": {
+        "title": "Portal Pass",
+        "body": "A monthly pass for daily claims, reward-track momentum, and routine progression.",
+        "points": {
+          "daily_claim": "Daily claim",
+          "reward_track": "Reward track",
+          "monthly_lane": "Monthly lane"
+        }
+      },
+      "vip": {
+        "title": "Rift VIP",
+        "body": "The highest subscription layer with stronger bonuses and a store discount.",
+        "points": {
+          "extra_claim": "Extra claim",
+          "store_discount": "Store discount",
+          "vip_badge": "VIP badge"
+        }
+      },
+      "no_ads": {
+        "title": "Clean Run",
+        "body": "The no-ads lane available both as a permanent unlock and a VIP benefit.",
+        "points": {
+          "permanent_unlock": "Permanent unlock",
+          "vip_benefit": "VIP benefit",
+          "smooth_run": "Smooth run"
+        }
+      },
+      "bundle": {
+        "title": "Portal Bundles",
+        "body": "Starter Burst, Clean Route Pack, and Rift Vault merge the main store lanes.",
+        "points": {
+          "pass_stack": "Diamond + pass",
+          "clean_route": "Diamond + no ads",
+          "power_stack": "Power stack"
+        }
+      }
+    },
     "roadmap": {
       "label": "Roadmap",
       "title": "The next lane that is already locked",
       "note": "These products are official direction now, but they are not live in checkout yet.",
       "next": "Next",
       "monthly": {
-        "title": "Monthly Pass",
-        "body": "Daily bonuses and routine rewards for active players."
+        "title": "Portal Pass",
+        "body": "Daily claims, reward-track boosts, and a steadier progression rhythm for active players.",
+        "points": {
+          "daily_diamonds": "Daily diamonds",
+          "daily_coins": "Daily coins",
+          "track_boost": "Track boost"
+        }
       },
       "vip": {
-        "title": "VIP Pass",
-        "body": "Extra bonuses and store discounts for core players."
+        "title": "Rift VIP",
+        "body": "The highest layer for core players who want stronger claims and a store discount.",
+        "points": {
+          "portal_pass": "Portal Pass included",
+          "extra_claim": "Extra claim",
+          "discount": "Store discount"
+        }
       },
       "no_ads": {
-        "title": "No Ads",
-        "body": "Available as both a permanent unlock and a subscription benefit."
+        "title": "Clean Run",
+        "body": "Remove ad interruptions through a permanent unlock or the VIP lane.",
+        "points": {
+          "permanent": "Permanent unlock",
+          "vip": "VIP included",
+          "clean_route": "Smooth route"
+        }
       },
       "bundle": {
-        "title": "Bundle",
-        "body": "Diamonds, passes, or no-ads will move into the next official bundle lane."
+        "title": "Portal Bundles",
+        "body": "Official bundles will merge diamonds, passes, and clean-route utility.",
+        "points": {
+          "starter": "Starter Burst",
+          "clean_route": "Clean Route Pack",
+          "vault": "Rift Vault"
+        }
       }
     },
     "catalog": {
@@ -228,6 +313,51 @@
     "stats": {
       "balance": "Balance",
       "gems": "Gems"
+    },
+    "signals": {
+      "state": {
+        "live": "Live",
+        "track": "Track",
+        "watch": "Watch"
+      },
+      "mission": {
+        "label": "Mission lane",
+        "title": "Daily run targets",
+        "body": "The run rhythm stays fast: jumps, attack chains, and coin routes in the active world.",
+        "targets": "Targets cleared",
+        "world": "Active world",
+        "progress": "Portal route clear",
+        "coin_route": "Coin route",
+        "combo": "Attack chain",
+        "combo_value_ready": "Melee + projectile ready",
+        "combo_value_pending": "UID gate pending"
+      },
+      "reward": {
+        "label": "Reward track",
+        "title": "Player reward track",
+        "body": "Coins still come from the run. Diamonds and larger unlocks are tracked from this panel.",
+        "tier": "Season tier",
+        "diamonds": "Diamonds ready",
+        "progress": "Reward line progress",
+        "pass_lane": "Store lane",
+        "pass_lane_value": "Diamond packs live",
+        "next_unlock": "Next unlock",
+        "next_unlock_value": "Portal Pass"
+      },
+      "warning": {
+        "label": "Boss warning",
+        "title": "Anomaly patrol",
+        "body": "The universe signal stays alive in the dashboard through the active world, anomaly patrol, and the boss gate.",
+        "world": "Active world",
+        "patrol": "Patrol name",
+        "boss_gate": "Boss gate",
+        "boss_gate_value_tracked": "Checkpoint gate tracked",
+        "boss_gate_value_pending": "UID gate pending",
+        "boss_name": "Boss",
+        "signal": "Warning signal",
+        "signal_value_ready": "Portal crack detected",
+        "signal_value_pending": "Verification lock"
+      }
     },
     "history": {
       "label": "Activity",

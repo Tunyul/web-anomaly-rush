@@ -22,9 +22,7 @@ document.addEventListener('app:language-changed', () => {
       state.wallet.balance,
       state.wallet.currency || 'IDR',
     );
-    document.getElementById('accountGems').textContent = Number(
-      state.wallet.gems || 0,
-    ).toLocaleString('id-ID');
+    document.getElementById('accountGems').textContent = formatNumber(state.wallet.gems || 0);
   }
 
   if (state.activeOrder) {
@@ -96,6 +94,11 @@ function formatCurrency(value, currency = 'IDR') {
     currency,
     maximumFractionDigits: currency === 'IDR' ? 0 : 2,
   }).format(Number(value || 0));
+}
+
+function formatNumber(value) {
+  const locale = document.documentElement.lang === 'en' ? 'en-US' : 'id-ID';
+  return Number(value || 0).toLocaleString(locale);
 }
 
 function getPaymentLabel(method) {
@@ -204,9 +207,7 @@ async function fetchWallet() {
       wallet.balance,
       wallet.currency || 'IDR',
     );
-    document.getElementById('accountGems').textContent = Number(wallet.gems || 0).toLocaleString(
-      'id-ID',
-    );
+    document.getElementById('accountGems').textContent = formatNumber(wallet.gems || 0);
   } catch (error) {
     console.error(error);
     setFeedback('warning', t('topup.feedback.wallet_failed', 'Gagal memuat ringkasan wallet.'));

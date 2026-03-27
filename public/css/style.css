@@ -695,6 +695,13 @@ input:focus {
   margin-bottom: 24px;
 }
 
+.runner-signal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
 .dashboard-hero-name {
   margin-bottom: 10px;
   font-family: var(--font-display);
@@ -730,6 +737,141 @@ input:focus {
   color: #d5f4ff;
   font-size: 0.82rem;
   font-weight: 800;
+}
+
+.runner-signal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.runner-signal-card--mission {
+  border-color: rgba(164, 245, 86, 0.28);
+}
+
+.runner-signal-card--reward {
+  border-color: rgba(78, 209, 250, 0.28);
+}
+
+.runner-signal-card--warning {
+  border-color: rgba(240, 180, 27, 0.28);
+}
+
+.runner-signal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.runner-signal-head h2 {
+  font-size: 1.18rem;
+  line-height: 1.2;
+  color: #fff4ca;
+}
+
+.runner-signal-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 2px solid rgba(240, 180, 27, 0.22);
+  background: rgba(255, 214, 92, 0.1);
+  color: #ffe89b;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.runner-signal-copy {
+  color: var(--text-muted);
+}
+
+.runner-signal-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.runner-progress-card {
+  padding: 16px;
+  border-radius: 20px;
+  border: 3px solid rgba(78, 209, 250, 0.18);
+  background: linear-gradient(180deg, rgba(18, 31, 48, 0.9), rgba(11, 21, 33, 0.86));
+}
+
+.runner-progress-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.runner-progress-top span {
+  color: #8fdfff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.runner-progress-top strong {
+  color: #fff8d8;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.runner-progress-track {
+  overflow: hidden;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.runner-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ffd95b 0%, #4ed1fa 52%, #96f13e 100%);
+}
+
+.runner-brief-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.runner-brief-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 3px solid rgba(78, 209, 250, 0.14);
+  background: linear-gradient(180deg, rgba(18, 31, 48, 0.86), rgba(11, 21, 33, 0.82));
+}
+
+.runner-brief-item span {
+  color: #8fdfff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.runner-brief-item strong {
+  color: #fff8d8;
+  font-size: 0.94rem;
+  font-weight: 800;
+  text-align: right;
 }
 
 .dashboard-grid {
@@ -867,6 +1009,7 @@ input:focus {
     grid-template-columns: 1fr;
   }
 
+  .runner-signal-grid,
   .dashboard-hero-stats {
     grid-template-columns: 1fr;
   }
@@ -885,7 +1028,8 @@ input:focus {
   .page-header-main,
   .page-header-actions,
   .account-grid,
-  .dashboard-hero {
+  .dashboard-hero,
+  .runner-signal-grid {
     width: 100%;
   }
 
@@ -900,6 +1044,14 @@ input:focus {
 
   .dashboard-hero-main {
     align-items: flex-start;
+  }
+
+  .runner-signal-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .runner-brief-item {
+    flex-direction: column;
   }
 
   .transaction-item {

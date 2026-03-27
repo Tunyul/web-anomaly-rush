@@ -6,6 +6,9 @@
   "welcome": "Selamat datang di Web Anomaly Rush",
   "nav": {
     "home": "Home",
+    "lanes": "Jalur",
+    "anomaly": "Anomali",
+    "highlights": "Sorotan",
     "features": "Fitur",
     "news": "Berita",
     "updates": "Update",
@@ -65,6 +68,7 @@
       "title": "Ringkasan pemain",
       "player": "Pemain",
       "id": "User ID",
+      "hero_note": "Checkout akan selalu diarahkan ke Game UID yang sudah terverifikasi.",
       "login_required": "Login diperlukan untuk membuat pesanan top-up.",
       "login_cta": "Login untuk melanjutkan",
       "note": "Top-up dikunci sampai Game UID akun ini terverifikasi."
@@ -87,7 +91,7 @@
       },
       "roadmap": {
         "label": "Roadmap lane",
-        "title": "Pass, VIP, no-ads, bundle",
+        "title": "Portal Pass, Rift VIP, Clean Run, bundle",
         "body": "Jalur produk berikutnya sudah dikunci arahnya, tapi belum dibuka ke checkout live."
       }
     },
@@ -101,26 +105,107 @@
         "global": "Global payment"
       }
     },
+    "system": {
+      "label": "Sistem produk",
+      "title": "Jalur produk resmi",
+      "note": "Yang live, yang recurring, dan yang bundle sekarang dipisah jelas supaya store tidak terasa seperti grid checkout generik.",
+      "state": {
+        "live": "Live",
+        "next": "Next"
+      },
+      "kind": {
+        "diamond": "Diamond lane",
+        "pass": "Langganan",
+        "vip": "Premium",
+        "utility": "Utilitas",
+        "bundle": "Bundle"
+      },
+      "diamond": {
+        "title": "Diamond Packs",
+        "body": "Unlock premium utama yang langsung aktif ke Game UID terverifikasi.",
+        "points": {
+          "quick_refill": "Quick refill",
+          "global_payment": "Global payment",
+          "live_checkout": "Live checkout"
+        }
+      },
+      "monthly": {
+        "title": "Portal Pass",
+        "body": "Pass bulanan untuk claim harian, reward track, dan dorongan progres rutin.",
+        "points": {
+          "daily_claim": "Daily claim",
+          "reward_track": "Reward track",
+          "monthly_lane": "Monthly lane"
+        }
+      },
+      "vip": {
+        "title": "Rift VIP",
+        "body": "Layer subscription tertinggi dengan bonus tambahan dan diskon store.",
+        "points": {
+          "extra_claim": "Extra claim",
+          "store_discount": "Store discount",
+          "vip_badge": "VIP badge"
+        }
+      },
+      "no_ads": {
+        "title": "Clean Run",
+        "body": "Jalur no-ads yang tersedia sebagai unlock permanen dan benefit VIP.",
+        "points": {
+          "permanent_unlock": "Permanent unlock",
+          "vip_benefit": "VIP benefit",
+          "smooth_run": "Smooth run"
+        }
+      },
+      "bundle": {
+        "title": "Portal Bundles",
+        "body": "Starter Burst, Clean Route Pack, dan Rift Vault menggabungkan lane utama.",
+        "points": {
+          "pass_stack": "Diamond + pass",
+          "clean_route": "Diamond + no ads",
+          "power_stack": "Power stack"
+        }
+      }
+    },
     "roadmap": {
       "label": "Roadmap",
       "title": "Lane berikutnya yang sudah dikunci",
       "note": "Produk ini sudah menjadi arah resmi, tetapi belum masuk ke checkout live.",
       "next": "Next",
       "monthly": {
-        "title": "Monthly Pass",
-        "body": "Bonus harian dan reward rutin untuk pemain aktif."
+        "title": "Portal Pass",
+        "body": "Claim harian, reward track boost, dan ritme progres rutin untuk pemain aktif.",
+        "points": {
+          "daily_diamonds": "Diamond harian",
+          "daily_coins": "Coins harian",
+          "track_boost": "Track boost"
+        }
       },
       "vip": {
-        "title": "VIP Pass",
-        "body": "Bonus tambahan dan diskon store untuk pemain inti."
+        "title": "Rift VIP",
+        "body": "Layer tertinggi untuk pemain inti yang ingin claim lebih besar dan diskon store.",
+        "points": {
+          "portal_pass": "Portal Pass included",
+          "extra_claim": "Extra claim",
+          "discount": "Store discount"
+        }
       },
       "no_ads": {
-        "title": "No Ads",
-        "body": "Tersedia sebagai unlock permanen dan benefit subscription."
+        "title": "Clean Run",
+        "body": "Hilangkan gangguan iklan lewat unlock permanen atau jalur VIP.",
+        "points": {
+          "permanent": "Permanent unlock",
+          "vip": "VIP included",
+          "clean_route": "Smooth route"
+        }
       },
       "bundle": {
-        "title": "Bundle",
-        "body": "Diamond, pass, atau no-ads akan masuk ke bundle resmi berikutnya."
+        "title": "Portal Bundles",
+        "body": "Bundle resmi akan menggabungkan diamond, pass, dan clean-route utility.",
+        "points": {
+          "starter": "Starter Burst",
+          "clean_route": "Clean Route Pack",
+          "vault": "Rift Vault"
+        }
       }
     },
     "catalog": {
@@ -228,6 +313,51 @@
     "stats": {
       "balance": "Saldo",
       "gems": "Permata"
+    },
+    "signals": {
+      "state": {
+        "live": "Live",
+        "track": "Track",
+        "watch": "Watch"
+      },
+      "mission": {
+        "label": "Mission lane",
+        "title": "Target run harian",
+        "body": "Ritme run tetap cepat: lompat, attack chain, dan route coin di world aktif.",
+        "targets": "Target selesai",
+        "world": "World aktif",
+        "progress": "Portal route clear",
+        "coin_route": "Coin route",
+        "combo": "Attack chain",
+        "combo_value_ready": "Melee + projectile ready",
+        "combo_value_pending": "UID gate pending"
+      },
+      "reward": {
+        "label": "Reward track",
+        "title": "Track reward pemain",
+        "body": "Coins tetap datang dari run. Diamond dan unlock besar dipantau dari panel ini.",
+        "tier": "Tier season",
+        "diamonds": "Diamond ready",
+        "progress": "Reward line progress",
+        "pass_lane": "Store lane",
+        "pass_lane_value": "Diamond packs live",
+        "next_unlock": "Next unlock",
+        "next_unlock_value": "Portal Pass"
+      },
+      "warning": {
+        "label": "Boss warning",
+        "title": "Anomaly patrol",
+        "body": "Universe signal tetap hidup di dashboard melalui world aktif, patroli anomaly, dan boss gate.",
+        "world": "World aktif",
+        "patrol": "Nama patroli",
+        "boss_gate": "Boss gate",
+        "boss_gate_value_tracked": "Checkpoint gate tracked",
+        "boss_gate_value_pending": "UID gate pending",
+        "boss_name": "Boss",
+        "signal": "Warning signal",
+        "signal_value_ready": "Portal crack detected",
+        "signal_value_pending": "Verification lock"
+      }
     },
     "history": {
       "label": "Aktivitas",

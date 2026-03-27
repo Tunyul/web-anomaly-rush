@@ -10,6 +10,9 @@ const landingState = {
 };
 
 const HERO_HASH = '#heroSection';
+const SIGNAL_HASH = '#signalSection';
+const ANOMALY_HASH = '#anomalySection';
+const SPOTLIGHT_HASH = '#spotlightSection';
 const FEATURE_HASH = '#featureSection';
 const UPDATE_HASH = '#updateSection';
 
@@ -77,6 +80,53 @@ const renderHeroBriefItems = (brief) =>
             <span>${localize(item.label)}</span>
             <strong>${localize(item.value)}</strong>
         </div>
+    `,
+    )
+    .join('');
+
+const renderSignalPills = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <span class="signal-board-pill">${localize(item)}</span>
+    `,
+    )
+    .join('');
+
+const renderSignalMetrics = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <div class="signal-metric-card">
+            <span>${localize(item.label)}</span>
+            <strong>${localize(item.value)}</strong>
+        </div>
+    `,
+    )
+    .join('');
+
+const renderSignalItems = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <li class="signal-list-item">
+            <div class="signal-list-icon">
+                <i class="${item.icon}"></i>
+            </div>
+            <div class="signal-list-copy">
+                <span>${localize(item.label)}</span>
+                <strong>${localize(item.value)}</strong>
+            </div>
+        </li>
+    `,
+    )
+    .join('');
+
+const renderAnomalyTags = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <span class="anomaly-tag">${localize(item)}</span>
     `,
     )
     .join('');
@@ -368,10 +418,94 @@ const renderHeroSection = () => {
 
 const renderHubSection = () => {
   const section = document.getElementById('hubSection');
+  const signalBoard = window.landingData.signalBoard;
+  const anomalyRoster = window.landingData.anomalyRoster;
 
   section.innerHTML = `
         <div class="container hub-shell">
-            <div class="hub-grid">
+            <section id="signalSection" class="signal-board reveal">
+                <div class="signal-board-head">
+                    <div class="signal-board-copy">
+                        <span class="section-kicker">${localize(signalBoard.kicker)}</span>
+                        <h2>${localize(signalBoard.title)}</h2>
+                        <p>${localize(signalBoard.body)}</p>
+                    </div>
+                    <div class="signal-board-pills">
+                        ${renderSignalPills(signalBoard.pills)}
+                    </div>
+                </div>
+                <div class="signal-board-grid">
+                    ${signalBoard.lanes
+                      .map(
+                        (lane) => `
+                        <article class="signal-lane signal-lane--${lane.tone}">
+                            <div class="signal-lane-top">
+                                <span class="signal-lane-kicker">${localize(lane.kicker)}</span>
+                                <span class="signal-lane-state">${localize(lane.state)}</span>
+                            </div>
+                            <h3>${localize(lane.title)}</h3>
+                            <p>${localize(lane.body)}</p>
+                            <div class="signal-metric-grid">
+                                ${renderSignalMetrics(lane.metrics)}
+                            </div>
+                            <div class="signal-progress-card">
+                                <div class="signal-progress-top">
+                                    <span>${localize(lane.progress.label)}</span>
+                                    <strong>${localize(lane.progress.value)}</strong>
+                                </div>
+                                <div class="signal-progress-track">
+                                    <span class="signal-progress-fill" style="width: ${lane.progress.percent}%"></span>
+                                </div>
+                            </div>
+                            <ul class="signal-list">
+                                ${renderSignalItems(lane.items)}
+                            </ul>
+                        </article>
+                    `,
+                      )
+                      .join('')}
+                </div>
+            </section>
+
+            <section id="anomalySection" class="anomaly-band reveal">
+                <div class="anomaly-band-head">
+                    <div class="anomaly-band-copy">
+                        <span class="section-kicker">${localize(anomalyRoster.kicker)}</span>
+                        <h2>${localize(anomalyRoster.title)}</h2>
+                        <p>${localize(anomalyRoster.body)}</p>
+                    </div>
+                    <article class="boss-alert-card">
+                        <span class="boss-alert-label">${localize(anomalyRoster.boss.label)}</span>
+                        <strong>${anomalyRoster.boss.name}</strong>
+                        <span class="boss-alert-world">${anomalyRoster.boss.world}</span>
+                        <p>${localize(anomalyRoster.boss.body)}</p>
+                        <div class="boss-alert-meta">
+                            <span class="boss-alert-state">${localize(anomalyRoster.boss.state)}</span>
+                            <div class="boss-alert-tags">
+                                ${renderAnomalyTags(anomalyRoster.boss.tags)}
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                <div class="anomaly-roster-grid">
+                    ${anomalyRoster.patrol
+                      .map(
+                        (item) => `
+                        <article class="anomaly-card anomaly-card--${item.tone}">
+                            <div class="anomaly-card-top">
+                                <span class="anomaly-role">${localize(item.role)}</span>
+                                <span class="anomaly-world">${item.world}</span>
+                            </div>
+                            <strong>${item.name}</strong>
+                            <p>${localize(item.body)}</p>
+                        </article>
+                    `,
+                      )
+                      .join('')}
+                </div>
+            </section>
+
+            <div id="spotlightSection" class="hub-grid">
                 <section id="featureSection" class="hub-panel media-panel reveal">
                     <div class="panel-header">
                         <span class="section-kicker">${localize(window.landingData.hub.features.kicker)}</span>
@@ -525,16 +659,34 @@ const setActiveNavLink = (activeHash) => {
     const isHomeLink = href === '/' || href === HERO_HASH || href === `/${HERO_HASH}`;
     const isActive = activeHash === HERO_HASH ? isHomeLink : href === activeHash;
     link.classList.toggle('active', isActive);
+    if (isActive) {
+      link.setAttribute('aria-current', 'page');
+      return;
+    }
+
+    link.removeAttribute('aria-current');
   });
 };
 
 const resolveLandingHash = (hash = window.location.hash) => {
+  if (hash === SIGNAL_HASH) {
+    return SIGNAL_HASH;
+  }
+
+  if (hash === ANOMALY_HASH) {
+    return ANOMALY_HASH;
+  }
+
+  if (hash === SPOTLIGHT_HASH) {
+    return SPOTLIGHT_HASH;
+  }
+
   if (hash === UPDATE_HASH) {
-    return UPDATE_HASH;
+    return SPOTLIGHT_HASH;
   }
 
   if (hash === FEATURE_HASH) {
-    return FEATURE_HASH;
+    return SPOTLIGHT_HASH;
   }
 
   return HERO_HASH;
@@ -561,18 +713,6 @@ const getActiveNavIntent = () => {
   }
 
   return landingState.navIntentHash;
-};
-
-const getPreferredLandingHash = () => {
-  if (window.location.hash === UPDATE_HASH) {
-    return UPDATE_HASH;
-  }
-
-  if (window.location.hash === FEATURE_HASH) {
-    return FEATURE_HASH;
-  }
-
-  return FEATURE_HASH;
 };
 
 const scrollToSection = (hash, pushHistory = true) => {
@@ -611,7 +751,7 @@ const scrollToSection = (hash, pushHistory = true) => {
   }
 
   if (pushHistory) {
-    window.history.pushState({}, '', nextHash === HERO_HASH ? '/' : nextHash);
+    window.history.pushState({}, '', hash === HERO_HASH ? '/' : hash);
   }
 };
 
@@ -640,22 +780,29 @@ const bindNavigation = () => {
   const navbar = document.querySelector('.landing-nav');
   const mobileButton = document.querySelector('.mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
-  const closeMobileMenu = () => {
+  const setMenuOpen = (isOpen) => {
     if (!navLinks || !mobileButton || !navbar) {
       return;
     }
 
-    navLinks.classList.remove('active');
-    navbar.classList.remove('menu-open');
-    mobileButton.setAttribute('aria-expanded', 'false');
-    mobileButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    navLinks.classList.toggle('active', isOpen);
+    navbar.classList.toggle('menu-open', isOpen);
+    document.body.classList.toggle('nav-menu-open', isOpen);
+    mobileButton.setAttribute('aria-expanded', String(isOpen));
+    mobileButton.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  };
+
+  const closeMobileMenu = () => {
+    setMenuOpen(false);
   };
 
   const updateNavState = () => {
     const heroSection = document.getElementById('heroSection');
-    const hubSection = document.getElementById('hubSection');
-    const featureSection = document.getElementById('featureSection');
-    const updateSection = document.getElementById('updateSection');
+    const signalSection = document.getElementById('signalSection');
+    const anomalySection = document.getElementById('anomalySection');
+    const spotlightSection = document.getElementById('spotlightSection');
     const ctaSection = document.getElementById('ctaSection');
     const floatingRail = document.getElementById('landingFloatRail');
     const scrollY = getScrollY();
@@ -711,30 +858,29 @@ const bindNavigation = () => {
     }
 
     const navAnchor = navbar.offsetHeight + 44;
-    const hubReached = hubSection ? hubSection.getBoundingClientRect().top <= navAnchor : false;
-    const featureReached = featureSection
-      ? featureSection.getBoundingClientRect().top <= navAnchor
-      : false;
-    const updateReached = updateSection
-      ? updateSection.getBoundingClientRect().top <= navAnchor
-      : false;
+    const heroBottom = heroSection
+      ? heroSection.getBoundingClientRect().bottom
+      : Number.POSITIVE_INFINITY;
+    const orderedSections = [
+      { hash: SIGNAL_HASH, element: signalSection },
+      { hash: ANOMALY_HASH, element: anomalySection },
+      { hash: SPOTLIGHT_HASH, element: spotlightSection },
+    ];
 
-    if (!hubReached) {
+    if (heroBottom > navAnchor) {
       setActiveNavLink(HERO_HASH);
       return;
     }
 
-    if (featureReached && updateReached) {
-      setActiveNavLink(getPreferredLandingHash());
-      return;
-    }
+    const activeHash = orderedSections.reduce((currentHash, entry) => {
+      if (!entry.element) {
+        return currentHash;
+      }
 
-    if (updateReached) {
-      setActiveNavLink(UPDATE_HASH);
-      return;
-    }
+      return entry.element.getBoundingClientRect().top <= navAnchor ? entry.hash : currentHash;
+    }, HERO_HASH);
 
-    setActiveNavLink(FEATURE_HASH);
+    setActiveNavLink(activeHash);
   };
 
   document.addEventListener('click', (event) => {
@@ -783,12 +929,7 @@ const bindNavigation = () => {
   if (mobileButton && navLinks) {
     mobileButton.addEventListener('click', (event) => {
       event.stopPropagation();
-      const isOpen = navLinks.classList.toggle('active');
-      navbar.classList.toggle('menu-open', isOpen);
-      mobileButton.setAttribute('aria-expanded', String(isOpen));
-      mobileButton.innerHTML = isOpen
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
+      setMenuOpen(!navLinks.classList.contains('active'));
     });
 
     navLinks.querySelectorAll('a').forEach((link) => {

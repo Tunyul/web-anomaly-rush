@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 2026-03-27
 
+- Expanded the landing navbar information architecture with direct `Jalur` and `Anomali` anchors, then updated landing scroll-state logic so active nav highlighting now tracks the newer mid-page sections instead of collapsing them back into the older feature or update buckets.
+- Collapsed the old `Fitur` and `Update` navbar split into one `Sorotan` lane so the top navigation matches the actual shared content zone, while hero and deep-link jumps can still target the inner `Update` block directly.
+- Fixed the shared-navbar flash on non-landing pages by shipping the full final nav shape in the initial HTML and by stopping the shared nav script from tearing down and rebuilding identical links after load.
+- Hardened the local browser audit flow by replacing fragile `networkidle` waits with DOM-and-selector readiness checks, then added a dedicated landing section-nav audit for the newer hash-linked homepage lanes.
+- Refined the shared navbar with calmer shell styling, cleaner active-state hierarchy, darker utility controls, body scroll locking for the mobile drawer, and consistent Home/auth active behavior across landing and non-landing pages.
+- Locked the Phase 1 store taxonomy and original-universe baseline with official product names, bundle families, three named worlds, five named anomalies, one signature boss, and a tighter web asset system in the core concept doc.
+- Expanded landing with an original-anomaly patrol band and boss warning card so the portal now carries named creature identity instead of only abstract portal atmosphere.
+- Reworked the top-up page into a clearer product system with separated live, recurring, premium, utility, and bundle lanes plus named Portal Pass, Rift VIP, and Clean Run rollout details.
+- Upgraded the dashboard into a stronger runner-profile surface with mission, reward-track, and anomaly-warning boards driven by wallet, UID, and transaction state.
+- Added a landing signal-board layer that frames daily missions, reward-track progress, and official store rollout as compact game-native panels instead of generic mid-page info cards.
 - Reworked the landing, store, and dashboard surfaces around the locked game concept: runner-world baseline, reward-chase language, live diamond-store lane, pass or no-ads roadmap cues, and a more game-native runner-profile presentation.
 - Installed the local media-analysis stack with ImageMagick, ExifTool, FFprobe, and Tesseract, then added stable `doctor:media` and `audit:media` repo commands plus a dedicated tooling guide.
 - Expanded the internal screenshot-reference doc with a sharper gameplay baseline covering the mountain-and-ravine run world, readable threat design, resource loop cues, compact HUD direction, and family-friendly product boundaries.

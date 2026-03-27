@@ -8,6 +8,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelector('.nav-links');
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
   let navFrame = null;
+  const sharedNavConfig = [
+    { href: '/', key: 'nav.home', label: 'Home' },
+    { href: '/#signalSection', key: 'nav.lanes', label: 'Jalur' },
+    { href: '/#anomalySection', key: 'nav.anomaly', label: 'Anomali' },
+    { href: '/#spotlightSection', key: 'nav.highlights', label: 'Sorotan' },
+    { href: '/topup', key: 'nav.topup', label: 'Top Up', className: 'highlight' },
+    { href: '/login', key: 'nav.login', label: 'Masuk', className: 'nav-auth-link' },
+  ];
 
   const getScrollY = () => {
     const lenis = window.__appLenis;
@@ -35,41 +43,66 @@ document.addEventListener('DOMContentLoaded', () => {
     return link;
   };
 
+  const syncNavAnchor = (link, config) => {
+    if (!link || !config) {
+      return;
+    }
+
+    link.href = config.href;
+    link.setAttribute('data-i18n', config.key);
+    link.textContent = config.label;
+    link.className = config.className || '';
+  };
+
   const hydrateSharedNav = () => {
     if (!navLinks) {
       return null;
     }
 
     const languageSelector = navLinks.querySelector('.language-selector');
-    const sharedLinks = [
-      createNavAnchor({ href: '/', key: 'nav.home', label: 'Home' }),
-      createNavAnchor({ href: '/#featureSection', key: 'nav.features', label: 'Fitur' }),
-      createNavAnchor({ href: '/#updateSection', key: 'nav.updates', label: 'Update' }),
-      createNavAnchor({
-        href: '/topup',
-        key: 'nav.topup',
-        label: 'Top Up',
-        className: 'highlight',
-      }),
-      createNavAnchor({
-        href: '/login',
-        key: 'nav.login',
-        label: 'Masuk',
-        className: 'nav-auth-link',
-      }),
-    ];
+    const existingLinks = Array.from(navLinks.children).filter((child) => child.matches('a[href]'));
+    const hasExpectedShape =
+      existingLinks.length === sharedNavConfig.length &&
+      existingLinks.every(
+        (link, index) => link.getAttribute('href') === sharedNavConfig[index].href,
+      );
 
-    navLinks.innerHTML = '';
-    sharedLinks.forEach((link) => navLinks.appendChild(link));
+    if (hasExpectedShape) {
+      existingLinks.forEach((link, index) => {
+        syncNavAnchor(link, sharedNavConfig[index]);
+      });
+    } else {
+      existingLinks.forEach((link) => link.remove());
+      sharedNavConfig.forEach((config) => {
+        const link = createNavAnchor(config);
+        if (languageSelector) {
+          navLinks.insertBefore(link, languageSelector);
+          return;
+        }
 
-    if (languageSelector) {
-      navLinks.appendChild(languageSelector);
+        navLinks.appendChild(link);
+      });
     }
 
     return navLinks.querySelector('.nav-auth-link');
   };
 
   const authLink = hydrateSharedNav();
+
+  const setActiveLink = (link, active) => {
+    if (!link) {
+      return;
+    }
+
+    link.classList.toggle('active', active);
+
+    if (active) {
+      link.setAttribute('aria-current', 'page');
+      return;
+    }
+
+    link.removeAttribute('aria-current');
+  };
 
   const syncAuthLink = () => {
     const user = window.authSession.getUser();
@@ -88,30 +121,39 @@ document.addEventListener('DOMContentLoaded', () => {
       authLink.textContent = 'Masuk';
     }
 
-    navLinks.querySelectorAll('a').forEach((link) => link.classList.remove('active'));
+    const homeLink = navLinks.querySelector('a[href="/"]');
+    const topupLink = navLinks.querySelector('a[href="/topup"]');
+    const authIsActive =
+      (currentPath === '/dashboard' && user) || (currentPath === '/login' && !user);
 
-    if (currentPath === '/topup') {
-      navLinks.querySelector('a[href="/topup"]')?.classList.add('active');
-    } else if (currentPath === '/dashboard' && user) {
-      authLink.classList.add('active');
-    } else if (currentPath === '/login' && !user) {
-      authLink.classList.add('active');
-    }
+    setActiveLink(
+      homeLink,
+      currentPath === '/' || !['/topup', '/dashboard', '/login'].includes(currentPath),
+    );
+    setActiveLink(topupLink, currentPath === '/topup');
+    setActiveLink(authLink, authIsActive);
 
     if (window.updateTranslations) {
       window.updateTranslations();
     }
   };
 
-  const closeMobileMenu = () => {
+  const setMenuOpen = (isOpen) => {
     if (!navbar || !mobileButton || !navLinks) {
       return;
     }
 
-    navLinks.classList.remove('active');
-    navbar.classList.remove('menu-open');
-    mobileButton.setAttribute('aria-expanded', 'false');
-    mobileButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    navLinks.classList.toggle('active', isOpen);
+    navbar.classList.toggle('menu-open', isOpen);
+    document.body.classList.toggle('nav-menu-open', isOpen);
+    mobileButton.setAttribute('aria-expanded', String(isOpen));
+    mobileButton.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  };
+
+  const closeMobileMenu = () => {
+    setMenuOpen(false);
   };
 
   const updateNavState = () => {
@@ -153,12 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mobileButton && navLinks && navbar) {
     mobileButton.addEventListener('click', (event) => {
       event.stopPropagation();
-      const isOpen = navLinks.classList.toggle('active');
-      navbar.classList.toggle('menu-open', isOpen);
-      mobileButton.setAttribute('aria-expanded', String(isOpen));
-      mobileButton.innerHTML = isOpen
-        ? '<i class="fa-solid fa-xmark"></i>'
-        : '<i class="fa-solid fa-bars"></i>';
+      setMenuOpen(!navLinks.classList.contains('active'));
     });
 
     navLinks.querySelectorAll('a').forEach((link) => {

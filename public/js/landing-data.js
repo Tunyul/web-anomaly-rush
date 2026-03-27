@@ -132,18 +132,18 @@ window.landingData = {
       badge: { id: 'Store resmi pemain', en: 'Official player store' },
       title: { id: 'RUN & REWARD', en: 'RUN & REWARD' },
       body: {
-        id: 'Portal ini mengunci update, diamond packs, roadmap pass, bundle, dan no-ads ke satu jalur resmi yang tetap terasa seperti game-nya.',
-        en: 'This portal locks updates, diamond packs, pass roadmap, bundles, and no-ads into one official path that still feels like the game.',
+        id: 'Portal ini mengunci update, diamond packs, Portal Pass, bundle, dan Clean Run ke satu jalur resmi yang tetap terasa seperti game-nya.',
+        en: 'This portal locks updates, diamond packs, Portal Pass, bundles, and Clean Run into one official path that still feels like the game.',
       },
       sceneLabel: { id: 'Store lanes', en: 'Store lanes' },
       sceneTags: [
         { id: 'Diamond packs', en: 'Diamond packs' },
-        { id: 'Monthly pass', en: 'Monthly pass' },
-        { id: 'VIP pass', en: 'VIP pass' },
+        { id: 'Portal Pass', en: 'Portal Pass' },
+        { id: 'Rift VIP', en: 'Rift VIP' },
       ],
       rewardLabel: { id: 'Unlock path', en: 'Unlock path' },
       rewardTags: [
-        { id: 'No ads', en: 'No ads' },
+        { id: 'Clean Run', en: 'Clean Run' },
         { id: 'Bundle', en: 'Bundle' },
         { id: 'Player profile', en: 'Player profile' },
       ],
@@ -163,8 +163,8 @@ window.landingData = {
         {
           label: { id: 'Roadmap', en: 'Roadmap' },
           value: {
-            id: 'Monthly pass, VIP, no-ads, bundle',
-            en: 'Monthly pass, VIP, no-ads, bundle',
+            id: 'Portal Pass, Rift VIP, Clean Run, bundle',
+            en: 'Portal Pass, Rift VIP, Clean Run, bundle',
           },
         },
         {
@@ -183,6 +183,227 @@ window.landingData = {
       },
     },
   ],
+  signalBoard: {
+    kicker: { id: 'Run signal board', en: 'Run signal board' },
+    title: {
+      id: 'Mission, reward, dan store lane sekarang terasa seperti panel game, bukan deretan card informasi biasa.',
+      en: 'Mission, reward, and store lanes now feel like game panels instead of a row of generic info cards.',
+    },
+    body: {
+      id: 'Bagian tengah portal mengambil pola misi, reward season, dan store signal dari UI game supaya identitas runner tetap terasa di luar gameplay.',
+      en: 'The middle of the portal borrows mission, season-reward, and store-signal patterns from the game UI so the runner identity stays present outside gameplay.',
+    },
+    pills: [
+      { id: 'Daily mission', en: 'Daily mission' },
+      { id: 'Reward track', en: 'Reward track' },
+      { id: 'Store lane', en: 'Store lane' },
+    ],
+    lanes: [
+      {
+        tone: 'lime',
+        kicker: { id: 'Mission lane', en: 'Mission lane' },
+        state: { id: 'Live', en: 'Live' },
+        title: {
+          id: 'Run target harian menahan ritme portal tetap ringan dan mudah dibaca.',
+          en: 'Daily run targets keep the portal rhythm light and easy to read.',
+        },
+        body: {
+          id: 'Fokusnya tetap ke run cepat: lompatan, attack chain, dan route coin di world bukit-jurang.',
+          en: 'The focus stays on fast runs: jumps, attack chains, and coin routes through the hill-ravine world.',
+        },
+        metrics: [
+          {
+            label: { id: 'Target selesai', en: 'Targets cleared' },
+            value: { id: '3/5', en: '3/5' },
+          },
+          {
+            label: { id: 'World aktif', en: 'Active world' },
+            value: { id: 'Bukit run', en: 'Hill run' },
+          },
+        ],
+        progress: {
+          label: { id: 'Portal route clear', en: 'Portal route clear' },
+          value: { id: '68%', en: '68%' },
+          percent: 68,
+        },
+        items: [
+          {
+            icon: 'fa-solid fa-coins',
+            label: { id: 'Coin route', en: 'Coin route' },
+            value: { id: '220 coins terkumpul', en: '220 coins collected' },
+          },
+          {
+            icon: 'fa-solid fa-bolt',
+            label: { id: 'Attack chain', en: 'Attack chain' },
+            value: { id: '3 combo aktif', en: '3-combo active' },
+          },
+          {
+            icon: 'fa-solid fa-triangle-exclamation',
+            label: { id: 'Boss warning', en: 'Boss warning' },
+            value: { id: '1 gate di depan', en: '1 gate ahead' },
+          },
+        ],
+      },
+      {
+        tone: 'cyan',
+        kicker: { id: 'Reward track', en: 'Reward track' },
+        state: { id: 'Track', en: 'Track' },
+        title: {
+          id: 'Reward tetap dibaca sebagai jalur progres pemain, bukan sekadar angka store.',
+          en: 'Rewards stay readable as player progression lanes instead of raw store numbers.',
+        },
+        body: {
+          id: 'Coins, diamond, dan skill unlock dibagi seperti season reward panel yang ringkas dan cepat dipindai.',
+          en: 'Coins, diamonds, and skill unlocks are framed like a compact season-reward panel that scans quickly.',
+        },
+        metrics: [
+          {
+            label: { id: 'Tier season', en: 'Season tier' },
+            value: { id: '7/10', en: '7/10' },
+          },
+          {
+            label: { id: 'Diamond track', en: 'Diamond track' },
+            value: { id: '140 ready', en: '140 ready' },
+          },
+        ],
+        progress: {
+          label: { id: 'Reward line progress', en: 'Reward line progress' },
+          value: { id: '74%', en: '74%' },
+          percent: 74,
+        },
+        items: [
+          {
+            icon: 'fa-solid fa-coins',
+            label: { id: 'Coin burst', en: 'Coin burst' },
+            value: { id: '1,200 coins', en: '1,200 coins' },
+          },
+          {
+            icon: 'fa-solid fa-gem',
+            label: { id: 'Diamond cache', en: 'Diamond cache' },
+            value: { id: '140 diamond', en: '140 diamonds' },
+          },
+          {
+            icon: 'fa-solid fa-wand-sparkles',
+            label: { id: 'Skill unlock', en: 'Skill unlock' },
+            value: { id: 'Segment berikutnya', en: 'Next segment' },
+          },
+        ],
+      },
+      {
+        tone: 'gold',
+        kicker: { id: 'Store lane', en: 'Store lane' },
+        state: { id: 'Official', en: 'Official' },
+        title: {
+          id: 'Store resmi menahan yang live, yang roadmap, dan yang butuh UID gate di satu panel.',
+          en: 'The official store keeps live, roadmap, and UID-gated lanes inside one panel.',
+        },
+        body: {
+          id: 'Diamond packs tetap live sekarang. Portal Pass, bundle, dan Clean Run tetap terlihat tanpa dicampur sebagai checkout palsu.',
+          en: 'Diamond packs stay live now. Portal Pass, bundles, and Clean Run stay visible without being mixed into fake checkout states.',
+        },
+        metrics: [
+          {
+            label: { id: 'Live lane', en: 'Live lane' },
+            value: { id: 'Diamond packs', en: 'Diamond packs' },
+          },
+          {
+            label: { id: 'UID gate', en: 'UID gate' },
+            value: { id: 'Verified', en: 'Verified' },
+          },
+        ],
+        progress: {
+          label: { id: 'Store rollout', en: 'Store rollout' },
+          value: { id: 'Phase 1', en: 'Phase 1' },
+          percent: 52,
+        },
+        items: [
+          {
+            icon: 'fa-solid fa-calendar-days',
+            label: { id: 'Portal Pass', en: 'Portal Pass' },
+            value: { id: 'Roadmap', en: 'Roadmap' },
+          },
+          {
+            icon: 'fa-solid fa-crown',
+            label: { id: 'Rift VIP', en: 'Rift VIP' },
+            value: { id: 'Roadmap', en: 'Roadmap' },
+          },
+          {
+            icon: 'fa-solid fa-ban',
+            label: { id: 'Clean Run', en: 'Clean Run' },
+            value: { id: 'Dual option', en: 'Dual option' },
+          },
+        ],
+      },
+    ],
+  },
+  anomalyRoster: {
+    kicker: { id: 'Anomaly patrol', en: 'Anomaly patrol' },
+    title: {
+      id: 'Portal resmi sekarang punya wajah ancaman original sendiri, bukan sekadar atmosfer umum.',
+      en: 'The official portal now has its own original threat faces instead of relying on generic atmosphere.',
+    },
+    body: {
+      id: 'Roster awal ini menjadi source of truth untuk warning, event, boss, dan dekorasi silhouette di surface web.',
+      en: 'This first roster becomes the source of truth for warnings, events, bosses, and silhouette decoration across the web surface.',
+    },
+    patrol: [
+      {
+        tone: 'cyan',
+        role: { id: 'Chaser', en: 'Chaser' },
+        name: 'Wobbo Clack',
+        world: 'Ridgefall Run',
+        body: {
+          id: 'Pemburu lane dasar yang gerakannya aneh tapi tetap cepat dibaca.',
+          en: 'A baseline-lane hunter with odd movement that still reads quickly.',
+        },
+      },
+      {
+        tone: 'lime',
+        role: { id: 'Ranged', en: 'Ranged' },
+        name: 'Nibnub Zap',
+        world: 'Mistwire Hollow',
+        body: {
+          id: 'Gangguan jarak menengah yang menembak pulse ringan dari balik kabut.',
+          en: 'A mid-range nuisance firing light pulses from behind the fog.',
+        },
+      },
+      {
+        tone: 'gold',
+        role: { id: 'Hazard', en: 'Hazard' },
+        name: 'Glooper Thornjaw',
+        world: 'Portal Orchard',
+        body: {
+          id: 'Pemuntah hazard yang memaksa pemain lompat atau ganti timing attack.',
+          en: 'A hazard-spitter that forces the player to jump or change attack timing.',
+        },
+      },
+      {
+        tone: 'purple',
+        role: { id: 'Mini boss', en: 'Mini boss' },
+        name: 'Drumble Stack',
+        world: 'Ridgefall Run',
+        body: {
+          id: 'Penahan jalur sempit yang masuk sebelum gate boss besar terbuka.',
+          en: 'A narrow-lane blocker that appears before the larger boss gate opens.',
+        },
+      },
+    ],
+    boss: {
+      label: { id: 'Boss warning', en: 'Boss warning' },
+      name: 'Borbok Portal Maw',
+      world: 'Mistwire Hollow',
+      state: { id: 'Checkpoint gate tracked', en: 'Checkpoint gate tracked' },
+      body: {
+        id: 'Boss signature awal Phase 1. Muncul di checkpoint besar dan world segment yang pecah oleh portal.',
+        en: 'The opening signature boss for Phase 1. It appears in major checkpoints and portal-broken world segments.',
+      },
+      tags: [
+        { id: 'Original boss', en: 'Original boss' },
+        { id: 'Lucu-seram', en: 'Funny-creepy' },
+        { id: 'Phase 1 alert', en: 'Phase 1 alert' },
+      ],
+    },
+  },
   features: [
     {
       image: 'assets/landing1.png',
@@ -240,8 +461,8 @@ window.landingData = {
     {
       tag: { id: 'Store', en: 'Store' },
       title: {
-        id: 'Diamond packs aktif sekarang. Monthly pass, VIP pass, no-ads, dan bundle dipindah ke roadmap resmi berikutnya.',
-        en: 'Diamond packs are live now. Monthly pass, VIP pass, no-ads, and bundles move into the next official roadmap lane.',
+        id: 'Diamond packs aktif sekarang. Portal Pass, Rift VIP, Clean Run, dan bundle dipindah ke roadmap resmi berikutnya.',
+        en: 'Diamond packs are live now. Portal Pass, Rift VIP, Clean Run, and bundles move into the next official roadmap lane.',
       },
       body: {
         id: 'Lane aktif tidak bercampur dengan produk yang belum siap checkout.',
@@ -299,8 +520,8 @@ window.landingData = {
       icon: 'fa-solid fa-coins',
       title: { id: 'Reward loop', en: 'Reward loop' },
       body: {
-        id: 'Coins tetap dari run. Diamond jadi unlock premium utama. Pass dan no-ads masuk lane resmi berikutnya.',
-        en: 'Coins stay in the run. Diamonds become the main premium unlock. Passes and no-ads move into the next official lane.',
+        id: 'Coins tetap dari run. Diamond jadi unlock premium utama. Portal Pass dan Clean Run masuk lane resmi berikutnya.',
+        en: 'Coins stay in the run. Diamonds become the main premium unlock. Portal Pass and Clean Run move into the next official lane.',
       },
     },
     {
@@ -319,8 +540,8 @@ window.landingData = {
       en: 'Open the official diamond store or continue to the runner profile.',
     },
     body: {
-      id: 'Satu jalur resmi untuk update anomaly, diamond packs, dashboard pemain, dan roadmap pass atau no-ads.',
-      en: 'One official path for anomaly updates, diamond packs, the player dashboard, and the pass or no-ads roadmap.',
+      id: 'Satu jalur resmi untuk update anomaly, diamond packs, dashboard pemain, dan roadmap Portal Pass atau Clean Run.',
+      en: 'One official path for anomaly updates, diamond packs, the player dashboard, and the Portal Pass or Clean Run roadmap.',
     },
     primary: {
       href: '/topup',
@@ -339,8 +560,8 @@ window.landingData = {
       en: 'Official player portal',
     },
     summary: {
-      id: 'Cek update anomaly, buka diamond packs, aktifkan pass, dan buka jalur no-ads dari satu portal resmi Anomaly Rush.',
-      en: 'Check anomaly updates, open diamond packs, activate passes, and unlock the no-ads path from one official Anomaly Rush portal.',
+      id: 'Cek update anomaly, buka diamond packs, aktifkan Portal Pass, dan buka jalur Clean Run dari satu portal resmi Anomaly Rush.',
+      en: 'Check anomaly updates, open diamond packs, activate Portal Pass, and unlock the Clean Run path from one official Anomaly Rush portal.',
     },
     socialLabel: {
       id: 'Channel',
@@ -390,8 +611,7 @@ window.landingData = {
     ],
     quickLinks: [
       { href: '/', label: { id: 'Home', en: 'Home' } },
-      { href: '#featureSection', label: { id: 'Sorotan', en: 'Highlights' } },
-      { href: '#updateSection', label: { id: 'Update', en: 'Updates' } },
+      { href: '#spotlightSection', label: { id: 'Sorotan', en: 'Highlights' } },
       { href: '/topup', label: { id: 'Top Up', en: 'Top Up' } },
       { href: '/dashboard', label: { id: 'Dashboard', en: 'Dashboard' } },
     ],
