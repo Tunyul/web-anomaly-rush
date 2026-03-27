@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0-beta.8] - 2026-03-27
+
+### 2026-03-27
+
+- Smoothed landing and shared navbar motion with lighter scroll-state logic, calmer compact transitions, softer mobile menu reveal, and less abrupt floating social-rail behavior.
+- Removed navbar and floating social-rail shadow layers so those surfaces now match the flatter border-first UI direction.
+- Removed card-level shadow styling across landing, store, shared, and info-page surfaces so panels now rely on clean borders instead of stacked shadow depth.
+- Added a core game-concept doc for Anomaly Rush covering gameplay identity, anomaly tone, reference boundaries, and web-direction guidance.
+- Removed the shared footer shadow layers so the surface now renders flatter and avoids the glitchy stacked-shadow look.
+- Added subtle per-brand accent treatment to social icons in the floating rail and shared footer while keeping the payment strip neutral.
+- Simplified the shared footer into a cleaner game-portal layout with a tighter brand summary, compact social/payment strips, and less visual clutter.
+- Added shared footer copyright text for Wonder World Host Ltd. and a global payment-support strip covering Visa, Mastercard, Apple Pay, Google Pay, and bank transfer.
+- Added a fixed `npm run audit:browser` workflow so local Playwright checks can reuse one stable command instead of repeated ad-hoc `node -e` prompts.
+- Fixed shared `Home` navbar links so they now resolve to `/` instead of `/#heroSection`, while the landing page still scrolls and highlights sections correctly.
+- Fixed landing hero titles so they use the available column width and stay on one line whenever the viewport can actually hold them.
+- Fixed info-page hero titles so desktop headings now use the full available row width instead of wrapping early and leaving inconsistent empty space across pages.
+- Fixed joined-looking display text on portal and info pages by replacing the heavy heading treatment with a calmer display type scale, title-case headings, and tighter non-hero typography rules.
+- Refined the help and legal page UI with calmer typography, cleaner card composition, lighter side panels, and a more consistent mobile/desktop layout.
 - Added T02 parallel-track scaffolding with public launch-scope config, owner-decision notes, placeholder legal/help/support pages, and a shared footer so the public info surface is ready before business policy is final.
 - Added Wave 6 scale-readiness work with readiness checks, optional OpenTelemetry tracing, Redis-backed rate-limit support, and a production PostgreSQL guard.
 - Added Wave 5 database-discipline work with Umzug migrations, baseline schema adoption, and migration-first development bootstrap.
@@ -66,7 +84,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 </details>
 
-## [1.4.0-beta.8] - 2026-03-26
+### 2026-03-26
 
 - Hardened browser auth/session flow and cleaned up login UX/security feedback.
 - Added local custom-domain helper docs and development defaults for smoother localhost variants.
