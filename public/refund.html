@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/info-page.css" />
+    <link rel="stylesheet" href="css/site-footer.css" />
     <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
@@ -37,7 +38,7 @@
           <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
         >
         <div class="nav-links" id="portalNavRefund">
-          <a href="/#heroSection" data-i18n="nav.home">Home</a
+          <a href="/" data-i18n="nav.home">Home</a
           ><a href="/#featureSection" data-i18n="nav.features">Fitur</a
           ><a href="/#updateSection" data-i18n="nav.updates">Update</a
           ><a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a
@@ -68,30 +69,54 @@
     </nav>
     <div class="container page-shell">
       <header class="page-header info-hero">
-        <div class="page-header-main">
-          <div>
-            <p class="page-kicker">Refund scaffold</p>
-            <h1 class="page-title">REFUND POLICY</h1>
+        <div class="info-hero-main">
+          <div class="info-hero-summary">
+            <p class="page-kicker">Refund policy</p>
+            <h1 class="page-title">Refund Policy</h1>
             <p class="info-hero-copy">
-              Aturan refund final belum boleh diasumsikan developer. Struktur halaman ini menyiapkan
-              skenario dan jalur support yang nanti diputuskan owner.
+              Halaman ini memetakan kapan kasus bisa masuk review, siapa pemilik keputusan, dan rute
+              eskalasinya. Refund stance final tetap menunggu owner.
             </p>
+          </div>
+          <div class="info-pill-row" aria-label="Refund coverage">
+            <span class="info-pill"><i class="fa-solid fa-clock-rotate-left"></i> Review path</span>
+            <span class="info-pill"><i class="fa-solid fa-credit-card"></i> Settled payment</span>
+            <span class="info-pill"><i class="fa-solid fa-gift"></i> Grant issue</span>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Owner input</span
-          ><strong data-launch-decision-status>Waiting for owner decision</strong>
+          <span class="section-label">Owner input</span>
+          <strong data-launch-decision-status>Waiting for owner decision</strong>
           <p>Yang belum final: refund stance, exception flow, dan SLA support resmi.</p>
+          <div class="info-status-grid">
+            <div class="info-status-item">
+              <span>Support channel</span>
+              <strong data-launch-support-channel>Pending owner decision</strong>
+            </div>
+            <div class="info-status-item">
+              <span>Payment methods</span>
+              <strong data-launch-payment-methods>Pending owner decision</strong>
+            </div>
+          </div>
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Refund stance final masih menunggu keputusan owner. Jangan anggap semua pembayaran otomatis
-        refundable atau otomatis final tanpa policy resmi.
+        Jangan anggap semua pembayaran otomatis refundable atau otomatis final tanpa policy resmi.
       </div>
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
-            <h2>Skenario refund yang harus diputuskan</h2>
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Decision cases</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-rotate-left"></i></span>
+                <h2>Skenario refund yang harus diputuskan</h2>
+              </div>
+              <p class="info-card-lead">
+                Semua skenario ini menyentuh resiko finansial atau fulfillment dan tidak boleh
+                diasumsikan sepihak.
+              </p>
+            </div>
             <ul class="info-bullet-list">
               <li>payment sukses tetapi grant gagal atau tidak aman</li>
               <li>UID salah dari sisi user sebelum payment settle</li>
@@ -100,7 +125,16 @@
             </ul>
           </section>
           <section class="panel-dark info-card">
-            <h2>Input owner yang dibutuhkan</h2>
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Required inputs</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-file-circle-check"></i></span>
+                <h2>Input owner yang dibutuhkan</h2>
+              </div>
+              <p class="info-card-lead">
+                UI sudah siap untuk menampung keputusan owner tanpa mengubah struktur halaman.
+              </p>
+            </div>
             <div class="info-inline-grid">
               <article class="info-inline-card">
                 <span>Payment methods</span
@@ -118,8 +152,8 @@
             </ul>
           </section>
         </main>
-        <aside class="panel-dark info-sidebar">
-          <section>
+        <aside class="info-sidebar">
+          <section class="panel-dark info-side-card">
             <span class="section-label">Support route</span>
             <div class="scope-summary">
               <div class="scope-summary-item">
@@ -131,7 +165,7 @@
               </div>
             </div>
           </section>
-          <section>
+          <section class="panel-dark info-side-card">
             <span class="section-label">Scope snapshot</span>
             <div class="scope-chip-list" data-launch-chip-list></div>
             <div class="scope-summary">
@@ -144,7 +178,7 @@
               </div>
             </div>
           </section>
-          <section>
+          <section class="panel-dark info-side-card">
             <span class="section-label">Jalur terkait</span>
             <div class="info-link-list">
               <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/help">Help</a

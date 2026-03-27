@@ -6,6 +6,7 @@ const landingState = {
   heroLayoutFrame: null,
   navIntentHash: '',
   navIntentUntil: 0,
+  railHiddenForCta: false,
 };
 
 const HERO_HASH = '#heroSection';
@@ -13,6 +14,22 @@ const FEATURE_HASH = '#featureSection';
 const UPDATE_HASH = '#updateSection';
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const getScrollY = () => {
+  const lenis = window.__appLenis;
+
+  if (lenis && Number.isFinite(lenis.animatedScroll)) {
+    return lenis.animatedScroll;
+  }
+
+  return window.scrollY || window.pageYOffset || 0;
+};
+
+const resolveThresholdState = (isActive, value, enterAt, leaveAt) =>
+  isActive ? value >= leaveAt : value >= enterAt;
+
+const resolveCeilingState = (isActive, value, enterAt, leaveAt) =>
+  isActive ? value <= leaveAt : value <= enterAt;
 
 const getLanguage = () => {
   const language = (window.i18next && i18next.language) || document.documentElement.lang || 'id';
@@ -59,7 +76,7 @@ const renderHeroSocialLinks = () =>
   (window.landingData.socials || [])
     .map(
       (link) => `
-        <a href="${link.href}" class="hero-social-link" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
+        <a href="${link.href}" class="hero-social-link" data-social-platform="${link.key || ''}" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
             <i class="${link.icon}"></i>
             <span>${localize(link.label)}</span>
         </a>
@@ -465,8 +482,11 @@ const startHeroAutoplay = () => {
 };
 
 const setActiveNavLink = (activeHash) => {
-  document.querySelectorAll('.nav-links > a[href^="#"]').forEach((link) => {
-    link.classList.toggle('active', link.getAttribute('href') === activeHash);
+  document.querySelectorAll('.nav-links > a[href]').forEach((link) => {
+    const href = link.getAttribute('href');
+    const isHomeLink = href === '/' || href === HERO_HASH || href === `/${HERO_HASH}`;
+    const isActive = activeHash === HERO_HASH ? isHomeLink : href === activeHash;
+    link.classList.toggle('active', isActive);
   });
 };
 
@@ -553,7 +573,7 @@ const scrollToSection = (hash, pushHistory = true) => {
   }
 
   if (pushHistory) {
-    window.history.pushState({}, '', nextHash);
+    window.history.pushState({}, '', nextHash === HERO_HASH ? '/' : nextHash);
   }
 };
 
@@ -596,21 +616,54 @@ const bindNavigation = () => {
   const updateNavState = () => {
     const heroSection = document.getElementById('heroSection');
     const hubSection = document.getElementById('hubSection');
+    const featureSection = document.getElementById('featureSection');
+    const updateSection = document.getElementById('updateSection');
     const ctaSection = document.getElementById('ctaSection');
     const floatingRail = document.getElementById('landingFloatRail');
+    const scrollY = getScrollY();
     const compactThreshold = heroSection
-      ? Math.max(Math.min(heroSection.offsetHeight * 0.26, 220), 110)
-      : 140;
+      ? Math.max(Math.min(heroSection.offsetHeight * 0.24, 200), 108)
+      : 136;
+    const compactEnter = compactThreshold + 16;
+    const compactLeave = Math.max(compactThreshold - 24, 56);
 
-    navbar.classList.toggle('scrolled', window.scrollY > 24);
-    navbar.classList.toggle('compact', window.scrollY > compactThreshold);
+    navbar.classList.toggle(
+      'scrolled',
+      resolveThresholdState(navbar.classList.contains('scrolled'), scrollY, 24, 10),
+    );
+    navbar.classList.toggle(
+      'compact',
+      resolveThresholdState(
+        navbar.classList.contains('compact'),
+        scrollY,
+        compactEnter,
+        compactLeave,
+      ),
+    );
 
     if (floatingRail && ctaSection) {
-      const hideForCta = ctaSection.getBoundingClientRect().top <= window.innerHeight * 0.78;
-      const shouldShowRail = window.innerWidth > 980 && !hideForCta;
+      landingState.railHiddenForCta = resolveCeilingState(
+        landingState.railHiddenForCta,
+        ctaSection.getBoundingClientRect().top,
+        window.innerHeight * 0.76,
+        window.innerHeight * 0.88,
+      );
+
+      const shouldShowRail =
+        window.innerWidth > 980 &&
+        resolveThresholdState(floatingRail.classList.contains('is-active'), scrollY, 72, 28) &&
+        !landingState.railHiddenForCta;
 
       floatingRail.classList.toggle('is-active', shouldShowRail);
-      floatingRail.classList.toggle('is-compact', window.scrollY > compactThreshold);
+      floatingRail.classList.toggle(
+        'is-compact',
+        resolveThresholdState(
+          floatingRail.classList.contains('is-compact'),
+          scrollY,
+          compactEnter,
+          compactLeave,
+        ),
+      );
     }
 
     const navIntentHash = getActiveNavIntent();
@@ -619,28 +672,50 @@ const bindNavigation = () => {
       return;
     }
 
-    const hubReached = hubSection ? hubSection.getBoundingClientRect().top <= 180 : false;
-    const ctaPassed = ctaSection ? ctaSection.getBoundingClientRect().top <= 180 : false;
+    const navAnchor = navbar.offsetHeight + 44;
+    const hubReached = hubSection ? hubSection.getBoundingClientRect().top <= navAnchor : false;
+    const featureReached = featureSection
+      ? featureSection.getBoundingClientRect().top <= navAnchor
+      : false;
+    const updateReached = updateSection
+      ? updateSection.getBoundingClientRect().top <= navAnchor
+      : false;
 
     if (!hubReached) {
       setActiveNavLink(HERO_HASH);
       return;
     }
 
-    if (ctaPassed || hubReached) {
+    if (featureReached && updateReached) {
       setActiveNavLink(getPreferredLandingHash());
+      return;
     }
+
+    if (updateReached) {
+      setActiveNavLink(UPDATE_HASH);
+      return;
+    }
+
+    setActiveNavLink(FEATURE_HASH);
   };
 
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href^="#"]');
+    const link = event.target.closest('.nav-links > a[href], .hero-actions a[href^="#"]');
 
-    if (!link || link.getAttribute('href') === '#') {
+    if (!link) {
+      return;
+    }
+
+    const href = link.getAttribute('href');
+    const isHomeLink = href === '/' || href === HERO_HASH || href === `/${HERO_HASH}`;
+    const isSectionLink = href?.startsWith('#');
+
+    if (!isHomeLink && (!isSectionLink || href === '#')) {
       return;
     }
 
     event.preventDefault();
-    scrollToSection(link.getAttribute('href'));
+    scrollToSection(isHomeLink ? HERO_HASH : href);
 
     if (navLinks && navLinks.contains(link)) {
       closeMobileMenu();
@@ -659,6 +734,8 @@ const bindNavigation = () => {
   };
 
   window.addEventListener('scroll', requestNavRefresh, { passive: true });
+  window.addEventListener('app:motion-scroll', requestNavRefresh, { passive: true });
+  window.addEventListener('resize', requestNavRefresh, { passive: true });
   window.addEventListener('popstate', () => {
     const nextHash = window.location.hash || HERO_HASH;
     scrollToSection(nextHash, false);

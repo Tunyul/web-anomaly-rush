@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/info-page.css" />
+    <link rel="stylesheet" href="css/site-footer.css" />
     <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
@@ -37,7 +38,7 @@
           <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
         >
         <div class="nav-links" id="portalNavHelp">
-          <a href="/#heroSection" data-i18n="nav.home">Home</a
+          <a href="/" data-i18n="nav.home">Home</a
           ><a href="/#featureSection" data-i18n="nav.features">Fitur</a
           ><a href="/#updateSection" data-i18n="nav.updates">Update</a
           ><a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a
@@ -68,39 +69,71 @@
     </nav>
     <div class="container page-shell">
       <header class="page-header info-hero">
-        <div class="page-header-main">
-          <div>
-            <p class="page-kicker">Support scaffold</p>
-            <h1 class="page-title">HELP CENTER</h1>
+        <div class="info-hero-main">
+          <div class="info-hero-summary">
+            <p class="page-kicker">Help overview</p>
+            <h1 class="page-title">Help Center</h1>
             <p class="info-hero-copy">
-              Struktur bantuan sudah siap. Ini dipakai untuk menampung FAQ dasar, alur top-up, dan
-              jalur eskalasi support sambil menunggu policy final dari owner.
+              Pusat bantuan ini merangkum alur login, verifikasi UID, status order, dan jalur
+              eskalasi dasar. Wording final tetap mengikuti keputusan owner.
             </p>
+          </div>
+          <div class="info-pill-row" aria-label="Help coverage">
+            <span class="info-pill"><i class="fa-solid fa-right-to-bracket"></i> Login flow</span>
+            <span class="info-pill"><i class="fa-solid fa-shield-check"></i> UID verified</span>
+            <span class="info-pill"><i class="fa-solid fa-receipt"></i> Order status</span>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Support status</span
-          ><strong data-launch-support-channel>Pending owner decision</strong>
-          <p>Channel final, jam layanan, dan SLA tetap harus disetujui owner.</p>
+          <span class="section-label">Support status</span>
+          <strong data-launch-decision-status>Waiting for owner decision</strong>
+          <p>Channel final, jam layanan, dan SLA tetap menunggu approval owner.</p>
+          <div class="info-status-grid">
+            <div class="info-status-item">
+              <span>Channel</span>
+              <strong data-launch-support-channel>Pending owner decision</strong>
+            </div>
+            <div class="info-status-item">
+              <span>Hours</span>
+              <strong data-launch-support-hours>Pending owner decision</strong>
+            </div>
+          </div>
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Konten help final masih menunggu keputusan owner. Struktur FAQ dan jalur support sudah aman
-        untuk disiapkan lebih dulu.
+        Halaman ini hanya memuat panduan aman yang tidak bergantung pada wording legal final.
       </div>
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
-            <h2>FAQ dasar yang sudah aman disiapkan</h2>
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Ready now</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-compass"></i></span>
+                <h2>Panduan yang sudah bisa ditampilkan</h2>
+              </div>
+              <p class="info-card-lead">
+                Konten ini aman karena menjelaskan alur produk, bukan keputusan legal atau market.
+              </p>
+            </div>
             <ul class="info-bullet-list">
               <li>cara login dan hubungkan Game UID</li>
               <li>kenapa top-up dikunci sampai UID terverifikasi</li>
-              <li>bagaimana status pending, success, atau needs manual review dibaca user</li>
-              <li>bagaimana user menghubungi support jika order bermasalah</li>
+              <li>cara membaca status pending, success, dan needs manual review</li>
+              <li>jalur eskalasi dasar saat order bermasalah</li>
             </ul>
           </section>
           <section class="panel-dark info-card">
-            <h2>Data operasional yang masih kosong</h2>
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Pending input</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-headset"></i></span>
+                <h2>Data operasional yang masih kosong</h2>
+              </div>
+              <p class="info-card-lead">
+                Blok ini menunggu owner untuk mengisi contact final dan pola eskalasi resmi.
+              </p>
+            </div>
             <div class="info-inline-grid">
               <article class="info-inline-card">
                 <span>Support email</span>
@@ -118,8 +151,8 @@
             </ul>
           </section>
         </main>
-        <aside class="panel-dark info-sidebar">
-          <section>
+        <aside class="info-sidebar">
+          <section class="panel-dark info-side-card">
             <span class="section-label">Current scope</span>
             <div class="scope-chip-list" data-launch-chip-list></div>
             <div class="scope-summary">
@@ -131,7 +164,18 @@
               </div>
             </div>
           </section>
-          <section>
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Support snapshot</span>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Email</span><a data-launch-support-email>Pending owner decision</a>
+              </div>
+              <div class="scope-summary-item">
+                <span>Hours</span><strong data-launch-support-hours>Pending owner decision</strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel-dark info-side-card">
             <span class="section-label">Jalur terkait</span>
             <div class="info-link-list">
               <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a

@@ -7,6 +7,20 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileButton = document.querySelector('.mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
+  let navFrame = null;
+
+  const getScrollY = () => {
+    const lenis = window.__appLenis;
+
+    if (lenis && Number.isFinite(lenis.animatedScroll)) {
+      return lenis.animatedScroll;
+    }
+
+    return window.scrollY || window.pageYOffset || 0;
+  };
+
+  const resolveThresholdState = (isActive, value, enterAt, leaveAt) =>
+    isActive ? value >= leaveAt : value >= enterAt;
 
   const createNavAnchor = ({ href, key, label, className = '' }) => {
     const link = document.createElement('a');
@@ -28,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const languageSelector = navLinks.querySelector('.language-selector');
     const sharedLinks = [
-      createNavAnchor({ href: '/#heroSection', key: 'nav.home', label: 'Home' }),
+      createNavAnchor({ href: '/', key: 'nav.home', label: 'Home' }),
       createNavAnchor({ href: '/#featureSection', key: 'nav.features', label: 'Fitur' }),
       createNavAnchor({ href: '/#updateSection', key: 'nav.updates', label: 'Update' }),
       createNavAnchor({
@@ -105,12 +119,35 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    navbar.classList.toggle('scrolled', window.scrollY > 24);
+    const scrollY = getScrollY();
+    const isScrolled = resolveThresholdState(
+      navbar.classList.contains('scrolled'),
+      scrollY,
+      24,
+      10,
+    );
+    const isCompact = resolveThresholdState(navbar.classList.contains('compact'), scrollY, 92, 54);
+
+    navbar.classList.toggle('scrolled', isScrolled);
+    navbar.classList.toggle('compact', isCompact);
+  };
+
+  const requestNavRefresh = () => {
+    if (navFrame) {
+      return;
+    }
+
+    navFrame = window.requestAnimationFrame(() => {
+      navFrame = null;
+      updateNavState();
+    });
   };
 
   window.authSession.restoreSession().finally(syncAuthLink);
   updateNavState();
-  window.addEventListener('scroll', updateNavState);
+  window.addEventListener('scroll', requestNavRefresh, { passive: true });
+  window.addEventListener('app:motion-scroll', requestNavRefresh, { passive: true });
+  window.addEventListener('resize', requestNavRefresh, { passive: true });
   window.addEventListener('auth:changed', syncAuthLink);
 
   if (mobileButton && navLinks && navbar) {
@@ -144,6 +181,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (window.innerWidth > 980) {
         closeMobileMenu();
       }
+
+      requestNavRefresh();
     });
   }
 });

@@ -1,6 +1,7 @@
 (() => {
   const motionState = {
     lenis: null,
+    lenisScrollUnsubscribe: null,
     resizeFrame: null,
     prefetchedDocuments: new Set(),
     navigationResetTimer: null,
@@ -112,6 +113,11 @@
   };
 
   const destroyLenis = () => {
+    if (motionState.lenisScrollUnsubscribe) {
+      motionState.lenisScrollUnsubscribe();
+      motionState.lenisScrollUnsubscribe = null;
+    }
+
     if (motionState.lenis) {
       motionState.lenis.destroy();
       motionState.lenis = null;
@@ -135,9 +141,13 @@
       autoRaf: true,
       smoothWheel: true,
       syncTouch: false,
-      lerp: 0.08,
-      wheelMultiplier: 0.95,
-      overscroll: true,
+      lerp: 0.072,
+      wheelMultiplier: 0.9,
+      overscroll: false,
+    });
+
+    motionState.lenisScrollUnsubscribe = motionState.lenis.on('scroll', () => {
+      window.dispatchEvent(new Event('app:motion-scroll'));
     });
 
     window.__appLenis = motionState.lenis;

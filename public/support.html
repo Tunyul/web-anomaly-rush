@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/info-page.css" />
+    <link rel="stylesheet" href="css/site-footer.css" />
     <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
@@ -37,7 +38,7 @@
           <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
         >
         <div class="nav-links" id="portalNavSupport">
-          <a href="/#heroSection" data-i18n="nav.home">Home</a
+          <a href="/" data-i18n="nav.home">Home</a
           ><a href="/#featureSection" data-i18n="nav.features">Fitur</a
           ><a href="/#updateSection" data-i18n="nav.updates">Update</a
           ><a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a
@@ -68,30 +69,55 @@
     </nav>
     <div class="container page-shell">
       <header class="page-header info-hero">
-        <div class="page-header-main">
-          <div>
-            <p class="page-kicker">Contact scaffold</p>
-            <h1 class="page-title">SUPPORT CONTACT</h1>
+        <div class="info-hero-main">
+          <div class="info-hero-summary">
+            <p class="page-kicker">Support contact</p>
+            <h1 class="page-title">Support Contact</h1>
             <p class="info-hero-copy">
-              Halaman support ini menyiapkan tempat contact resmi, jam layanan, dan jalur eskalasi.
-              Final contact detail masih menunggu owner.
+              Halaman ini menampung contact resmi, jam layanan, dan rute eskalasi. Detail final
+              tetap menunggu keputusan owner.
             </p>
+          </div>
+          <div class="info-pill-row" aria-label="Support routes">
+            <span class="info-pill"><i class="fa-solid fa-credit-card"></i> Payment issue</span>
+            <span class="info-pill"><i class="fa-solid fa-gift"></i> Grant issue</span>
+            <span class="info-pill"
+              ><i class="fa-solid fa-triangle-exclamation"></i> Manual review</span
+            >
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Contact state</span
-          ><strong data-launch-decision-status>Waiting for owner decision</strong>
+          <span class="section-label">Contact state</span>
+          <strong data-launch-decision-status>Waiting for owner decision</strong>
           <p>Support contact final belum boleh diumumkan tanpa keputusan owner.</p>
+          <div class="info-status-grid">
+            <div class="info-status-item">
+              <span>Email</span>
+              <a data-launch-support-email>Pending owner decision</a>
+            </div>
+            <div class="info-status-item">
+              <span>Hours</span>
+              <strong data-launch-support-hours>Pending owner decision</strong>
+            </div>
+          </div>
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Support contact final masih menunggu keputusan owner. Gunakan halaman ini sebagai shell
-        struktur, bukan sumber contact resmi final.
+        Halaman ini hanya menjadi shell operasional. Jangan perlakukan sebagai contact resmi final.
       </div>
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
-            <h2>Placeholder support detail</h2>
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Contact block</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-address-book"></i></span>
+                <h2>Rincian contact yang akan dipublikasikan</h2>
+              </div>
+              <p class="info-card-lead">
+                Semua field di bawah ini sudah punya slot UI, tinggal diisi setelah owner lock.
+              </p>
+            </div>
             <div class="info-inline-grid">
               <article class="info-inline-card">
                 <span>Email</span>
@@ -111,7 +137,16 @@
             </div>
           </section>
           <section class="panel-dark info-card">
-            <h2>Data yang nanti harus disahkan owner</h2>
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Owner lock</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-clipboard-check"></i></span>
+                <h2>Hal yang masih harus disahkan owner</h2>
+              </div>
+              <p class="info-card-lead">
+                Rute support harus jelas sebelum page ini dipakai sebagai surface publik.
+              </p>
+            </div>
             <ul class="info-bullet-list">
               <li>email atau channel support yang benar-benar dijaga</li>
               <li>SLA balasan yang berani diumumkan ke user</li>
@@ -120,8 +155,8 @@
             </ul>
           </section>
         </main>
-        <aside class="panel-dark info-sidebar">
-          <section>
+        <aside class="info-sidebar">
+          <section class="panel-dark info-side-card">
             <span class="section-label">Launch scope</span>
             <div class="scope-chip-list" data-launch-chip-list></div>
             <div class="scope-summary">
@@ -139,7 +174,20 @@
               </div>
             </div>
           </section>
-          <section>
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Support snapshot</span>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Channel</span
+                ><strong data-launch-support-channel>Pending owner decision</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Legal status</span
+                ><strong data-launch-legal-status>Pending owner decision</strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel-dark info-side-card">
             <span class="section-label">Jalur terkait</span>
             <div class="info-link-list">
               <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a
