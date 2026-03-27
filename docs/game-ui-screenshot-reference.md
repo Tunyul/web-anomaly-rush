@@ -250,6 +250,144 @@ Yang diambil untuk web:
 - iconografi dan ilustrasi web harus tetap ringan dan readable
 - loading / empty state di web harus sederhana dan tetap in-universe
 
+## Update Analisis 2026-03-27
+
+Analisis ulang ini dipakai untuk mengunci acuan game yang sedang dikembangkan sekarang, bukan hanya acuan visual web.
+
+### 1. Baseline gameplay world yang sudah nyata
+
+Referensi:
+
+- [Screenshot 2026-03-13 135000.png](./assets/game-screenshots/Screenshot%202026-03-13%20135000.png)
+- [Screenshot 2026-03-13 135010.png](./assets/game-screenshots/Screenshot%202026-03-13%20135010.png)
+- [Screenshot 2026-03-13 134950.png](./assets/game-screenshots/Screenshot%202026-03-13%20134950.png)
+
+Yang terlihat jelas:
+
+- game memakai perspektif `2D side runner` murni
+- pemain bergerak dari kiri ke kanan
+- world baseline adalah bukit atau gunung bertumpuk
+- ada jurang antar platform
+- ground naik turun dan memaksa timing loncat
+- langit cerah, awan besar, dan layer hijau lembut jadi identitas dunia utama
+
+Implikasi untuk game yang sedang dikerjakan:
+
+- baseline world yang paling aman untuk dikembangkan sekarang memang `bukit-gunung + jurang + ground naik turun`
+- portal, ambient shift, atau world variant harus dibangun di atas baseline ini, bukan menggantinya total sejak awal
+- karakter pemain tetap harus kecil tapi sangat readable terhadap background
+
+### 2. Ancaman dan hazard harus tetap ringan dan terbaca
+
+Referensi:
+
+- [Screenshot 2026-03-13 135010.png](./assets/game-screenshots/Screenshot%202026-03-13%20135010.png)
+- [Screenshot 2026-03-13 135000.png](./assets/game-screenshots/Screenshot%202026-03-13%20135000.png)
+
+Yang terlihat jelas:
+
+- hazard dan musuh tidak realistis
+- bentuk ancaman sederhana, kontras, dan langsung terbaca
+- ada musuh kubus, hazard berduri, dan collectible yang ditempatkan jelas di jalur run
+- tidak ada gore, darah, atau feedback visual berat
+
+Implikasi untuk game yang sedang dikerjakan:
+
+- arah ancaman harus tetap `family-friendly`, absurd, dan tidak traumatik
+- desain anomaly atau boss nanti harus mengikuti aturan keterbacaan ini
+- ancaman boleh aneh, tetapi silhouette harus tetap bersih dan cepat dikenali saat run cepat
+
+### 3. Resource loop sudah kebaca dari screenshot
+
+Referensi:
+
+- [Screenshot 2026-03-13 134555.png](./assets/game-screenshots/Screenshot%202026-03-13%20134555.png)
+- [Screenshot 2026-03-13 134808.png](./assets/game-screenshots/Screenshot%202026-03-13%20134808.png)
+- [Screenshot 2026-03-13 134630.png](./assets/game-screenshots/Screenshot%202026-03-13%20134630.png)
+
+Yang terlihat jelas:
+
+- `coin` divisualkan sebagai token emas
+- `diamond` atau `gems` divisualkan biru terang
+- store, season reward, dan gameplay semua memakai bahasa resource yang sama
+- reward loop sudah terkunci ke `collect -> progress -> claim -> upgrade`
+
+Implikasi untuk game yang sedang dikerjakan:
+
+- keputusan ekonomi yang sudah dicatat di dokumen konsep sudah cocok dengan screenshot nyata
+- `coins` memang pantas untuk reward umum dan progres dasar
+- `diamond` memang pantas sebagai premium currency utama
+- season reward, store, dan gameplay harus terus berbicara dalam sistem simbol yang sama
+
+### 4. HUD dan sistem meta sudah sederhana, tidak berat
+
+Referensi:
+
+- [Screenshot 2026-03-13 134555.png](./assets/game-screenshots/Screenshot%202026-03-13%20134555.png)
+- [Screenshot 2026-03-13 134800.png](./assets/game-screenshots/Screenshot%202026-03-13%20134800.png)
+- [Screenshot 2026-03-13 134813.png](./assets/game-screenshots/Screenshot%202026-03-13%20134813.png)
+
+Yang terlihat jelas:
+
+- status pemain, currency, trophy, dan XP selalu tampil ringkas
+- profile pemain tidak kompleks
+- progres skill dipisah rapi ke blok kecil
+- semua angka penting mudah dipindai cepat
+
+Implikasi untuk game yang sedang dikerjakan:
+
+- game tidak perlu HUD berat
+- semua panel meta harus tetap ringkas, besar, dan cepat dibaca
+- dashboard web juga harus mengikuti rasa ini: ringkas, jelas, tidak seperti admin backend
+
+### 5. Bahasa UI inti game sudah sangat jelas
+
+Referensi:
+
+- [Screenshot 2026-03-13 134624.png](./assets/game-screenshots/Screenshot%202026-03-13%20134624.png)
+- [Screenshot 2026-03-13 134800.png](./assets/game-screenshots/Screenshot%202026-03-13%20134800.png)
+- [Screenshot 2026-03-13 134601.png](./assets/game-screenshots/Screenshot%202026-03-13%20134601.png)
+
+Yang terlihat jelas:
+
+- modal memakai frame besar, rounded, dan kontras
+- outline emas sangat dominan pada panel penting
+- tombol utama besar dan dibedakan per warna
+- `close button` kuning bulat dengan `X` sudah jadi pola berulang
+- tab misi memakai active state yang tegas
+
+Implikasi untuk game yang sedang dikerjakan:
+
+- bahasa UI game inti sudah kuat
+- kalau nanti dibuat boss warning, portal event, atau anomaly alert, bentuknya harus tetap mengikuti bahasa UI ini
+- variasi baru harus terasa satu keluarga visual dengan panel yang sudah ada
+
+### 6. Batas yang tidak boleh dilanggar
+
+Screenshot yang ada menunjukkan arah produk yang sangat jelas:
+
+- game ini bukan horror gelap
+- game ini bukan survivor realistis
+- game ini bukan battle UI yang padat
+- game ini adalah runner absurd, cerah, ramah, dan cepat dibaca
+
+Artinya:
+
+- desain anomaly baru harus tetap original, tetapi jangan menggeser game ke horror berat
+- boss baru harus terasa spesial tanpa merusak rating semua umur
+- animasi web dan art direction web harus mengambil `energi arcade cerah` ini, bukan sekadar membuat portal gelap yang dramatis
+
+## Kesimpulan Acuan Produk Saat Ini
+
+Untuk produk yang sedang dikembangkan sekarang, acuan paling aman dan paling akurat adalah:
+
+- loop inti: `2D endless side runner`
+- dunia baseline: `bukit-gunung, jurang, ground naik turun`
+- ancaman: `aneh, ringan, absurd, readable`
+- resource: `coins` dan `diamond` sebagai bahasa progres utama
+- UI tone: `rounded, tebal, kontras, ramah`
+- rating rasa: `family-friendly absurd runner`, tanpa gore dan tanpa horror berat
+
 ## Keputusan Visual Untuk Web
 
 Kunci utama untuk implementasi web:

@@ -15,6 +15,89 @@ Dokumen ini menyimpan:
 - batas referensi agar brand tidak jadi copy tempelan
 - arahan visual dan animasi yang cocok untuk web resmi
 
+## Keputusan Terkunci Saat Ini
+
+### Identitas Produk
+
+- nama resmi publik: `Anomaly Rush`
+- host atau domain handoff yang disebut saat ini: `anomaly-rush.wonderhostword.com`
+- status domain: `provisional`, karena input masih berbentuk ingatan dan belum dikunci sebagai final source of truth
+
+### Arah Brand
+
+- web harus menjual game buatan sendiri sekaligus jalur top-up resmi game itu
+- tagline final belum dikunci per kalimat, tetapi arah tagline sudah jelas:
+- harus `SEO-friendly`
+- harus mudah dibaca secara global
+- harus menekankan `official game portal` dan `game top-up`
+
+Working tagline direction yang aman:
+
+- `Official game portal and top-up center for Anomaly Rush`
+
+### Target Umur Dan Tone
+
+- target umur: semua umur
+- target rasa: ramah, ringan, absurd, dan cocok untuk anak, remaja, serta dewasa
+- fungsi emosional: hiburan pelepas stres, bukan horror berat
+- tone absurd yang diinginkan: `brainrot-lite`, bukan chaos yang agresif atau kasar
+
+### Rating Konten
+
+- tidak ada gore
+- tidak ada kekerasan visual berat
+- saat game over, pemain hanya jatuh dari ground
+- batas visual seram harus tetap ringan dan tidak traumatik
+
+### Sistem Progress Dan Monetisasi
+
+- `coins` adalah resource hasil run biasa
+- fungsi `coins`: upgrade dasar dan skin umum
+- `diamond` adalah mata uang premium utama
+- `diamond` tetap bisa didapat sedikit dari gameplay
+- fokus top-up utama: `diamond`, `subscription`, dan `bundle`
+- model `subscription` dibaca sebagai dua lapis:
+- `monthly pass` untuk bonus harian dan reward
+- `VIP pass` untuk bonus dan diskon store
+- model `no ads`: dua opsi
+- pembelian permanen
+- benefit yang juga bisa masuk subscription
+
+### Loop Gameplay Yang Terkunci
+
+- model attack: `melee + projectile`
+- struktur run: endless, tetapi dibagi per `stage` atau `world segment`
+- kemunculan boss: campuran `checkpoint` dan `world`
+- fungsi portal: kadang pindah dunia, kadang hanya ubah ambient
+- run memiliki `power-up sementara` dan `skill aktif`
+
+### Baseline Dunia, Boss, Dan Naming
+
+- roster `world` penuh masih konsep
+- baseline run world yang sudah terasa benar:
+- bukit atau gunung
+- jurang
+- ground naik turun
+- arah visual ini sudah sejalan dengan screenshot game dan asset internal yang ada
+- boss final masih konsep
+- desain boss harus tetap `original`
+- desain boss tidak boleh terlalu dekat ke copyright luar
+- desain boss juga tidak boleh jatuh ke monster generik tanpa identitas
+- naming style yang diinginkan: `brainrot-flavored original naming`
+- arah naming:
+- absurd
+- aneh
+- original sendiri
+- tidak copy nama meme luar mentah
+- tidak generik seperti nama monster placeholder
+
+Kesimpulan arah:
+
+- Anomaly Rush harus dibaca sebagai `family-friendly absurd runner`
+- ancaman tetap ada, tetapi level ancamannya ringan
+- lucu, aneh, dan ganggu lebih penting daripada gelap, brutal, atau seram berat
+- monetisasi harus terasa seperti `reward unlock`, bukan checkout generik
+
 ## Konsep Inti Game
 
 Anomaly Rush adalah game `2D endless side runner` dari kiri ke kanan.
@@ -23,18 +106,21 @@ Pemain:
 
 - berlari terus ke kanan
 - melompat
-- menyerang
+- menyerang dengan `melee` dan `projectile`
 - menghindari rintangan
 - melawan atau menghindari makhluk anomali
 - mengumpulkan `coins` dan `diamond`
+- memakai `power-up sementara`
+- memakai `skill aktif`
 
 Progress utama:
 
-- `coins` dan `diamond` dipakai untuk beli skin
+- `coins` dipakai untuk upgrade dasar dan skin umum
+- `diamond` menjadi mata uang premium utama
 - resource dipakai untuk upgrade skill
-- setiap level atau run melewati portal
-- portal membawa pemain ke dunia dan ambient anomali yang berbeda
-- nanti ada `boss` pada fase tertentu
+- run tetap endless, tetapi dibagi per `stage` atau `world segment`
+- portal kadang membawa pemain ke dunia baru, kadang hanya mengubah ambient
+- `boss` muncul lewat campuran checkpoint dan world progression
 
 ## Fantasi Pemain
 
@@ -100,12 +186,14 @@ Loop dunia yang cocok:
 
 - run dimulai di satu lane dunia
 - pemain masuk portal
-- ambient dunia berubah
+- ambient dunia bisa berubah
+- kadang dunia penuh ikut berubah
 - jenis anomali dan hazard berubah
 - ritme level ikut berubah
 
 Jenis variasi yang bisa dipakai:
 
+- dunia bukit atau gunung dengan jurang dan ground naik turun sebagai baseline yang sudah cocok
 - dunia berkabut
 - dunia malam neon
 - dunia hutan rusak
@@ -120,6 +208,11 @@ Variasi ancaman:
 - falling hazard
 - mini boss
 - boss besar di checkpoint tertentu
+
+Catatan:
+
+- boss identity masih belum dikunci bentuk finalnya
+- batas desain boss harus `original`, `tidak terlalu dekat ke IP luar`, dan `tidak generik`
 
 ## Pilar Identitas Visual
 
@@ -258,6 +351,147 @@ Prioritas asset:
 - social, payment, dan legal tetap sekunder
 - absurd boleh, tapi harus tetap terbaca
 - lucu-seram lebih kuat daripada horror gelap penuh
+
+## Input Keputusan Yang Masih Dibutuhkan
+
+Dokumen ini sudah cukup untuk arah.
+
+Dokumen ini belum cukup untuk eksekusi penuh.
+
+Input yang masih wajib dikunci:
+
+### 1. Identitas Produk
+
+- nama pendek resmi game yang akan selalu dipakai di web
+- tagline final yang akan dipakai konsisten di hero, metadata, dan store surface
+- intensitas tone final antara `playful absurd`, `chaotic absurd`, dan `spooky playful`
+- apakah host `anomaly-rush.wonderhostword.com` benar-benar domain final publik atau hanya host sementara
+
+### 2. Loop Gameplay Yang Harus Konsisten
+
+- apakah ada companion system
+- bagaimana perbedaan fungsi `melee`, `projectile`, `power-up`, dan `skill aktif`
+- apakah semua world punya boss sendiri atau ada boss yang dipakai lintas world
+
+### 3. Sistem Progress Dan Ekonomi
+
+- apakah `diamond` dipakai juga untuk skin premium, revive, atau item utilitas lain
+- apakah `skin` hanya kosmetik atau memberi modifier ringan
+- apakah `upgrade skill` permanen atau hanya per season
+- batas benefit `monthly pass`
+- batas benefit `VIP pass`
+- relasi antara `monthly pass`, `VIP pass`, dan `no ads`
+
+### 4. Struktur Store Dan Monetisasi Web
+
+- kategori store final yang akan dipakai di web
+- urutan kategori prioritas di halaman top-up
+- nama komersial untuk `monthly pass`
+- nama komersial untuk `VIP pass`
+- apakah ada pass musiman
+- apakah ada bundle `skin + diamond + no ads`
+
+Kategori minimum yang perlu dikunci:
+
+- `diamond packs`
+- `monthly pass`
+- `VIP pass`
+- `no ads`
+- `starter or boost bundles`
+
+### 5. Dunia Dan Anomali Original
+
+- daftar 3 sampai 7 dunia utama
+- roster final selain baseline bukit atau gunung dengan jurang
+- daftar 5 sampai 10 anomaly original awal
+- kelas anomaly: `chaser`, `hazard`, `ranged`, `mini boss`, `boss`
+- daftar nama anomaly original awal yang sudah terasa brainrot tetapi tetap original
+- satu boss signature untuk kebutuhan hero dan alert visual
+
+Set minimum yang dibutuhkan untuk web:
+
+- 3 silhouette anomaly
+- 1 boss silhouette
+- 2 portal variation
+- 1 hazard icon family
+
+### 6. Brand Guardrail
+
+- hal yang wajib dihindari agar tidak terlalu dekat dengan meme luar
+- batas humor agar tidak jadi web parody
+- batas horror agar tidak bentrok dengan target umur
+- kata-kata yang boleh dipakai di brand copy
+- kata-kata yang tidak boleh dipakai di brand copy
+- batas naming agar tetap `brainrot-like` tetapi tetap original
+
+### 7. Web Direction Yang Masih Harus Dikunci
+
+- urutan CTA utama landing
+- isi `anomaly alert strip`
+- apakah hero lebih menonjolkan `update`, `top-up`, atau `event`
+- apakah dashboard menampilkan `coin` dan `diamond` langsung
+- apakah top-up page menampilkan motif `unlock path`
+- apakah support/legal page tetap netral atau ikut sedikit world flavor
+
+### 8. Asset Dan Sistem Visual
+
+- warna portal utama
+- warna coin
+- warna diamond
+- bentuk warning badge
+- bentuk frame card yang paling khas untuk Anomaly Rush
+- apakah silhouette anomaly 2D hitam pekat atau semi-detail
+
+Sistem asset minimum:
+
+- portal ring pack
+- anomaly silhouette pack
+- reward icon pack
+- alert and hazard badge pack
+
+### 9. Copywriting System
+
+- bahasa brand utama: `Indonesia`, `English`, atau dual sejak awal
+- istilah resmi untuk `top-up`, `subscription`, `no ads`, `skin`, dan `boost`
+- istilah resmi untuk status order
+- istilah resmi untuk event alert dan boss warning
+- gaya headline: pendek agresif atau pendek absurd
+
+### 10. Operasional Dan Legal
+
+- entitas legal final
+- market aktif saat launch
+- payment methods yang benar-benar aktif
+- refund stance final
+- support email atau channel final
+- jam layanan
+- guest checkout on atau off
+- UID verified wajib atau tidak
+
+## Keputusan Minimum Supaya Eksekusi Web Tidak Generik
+
+Kalau hanya mau mengunci minimum yang paling berpengaruh, yang harus ada dulu:
+
+1. tagline brand
+2. fungsi `coins` dan `diamond`
+3. kategori store final
+4. subscription benefit
+5. `no ads` model
+6. 3 dunia utama
+7. 5 anomaly original awal
+8. 1 boss signature
+9. warna portal utama
+10. voice copy utama
+
+## Status Kesiapan
+
+Status saat ini:
+
+- arah konsep: cukup
+- arah atmosfer: cukup
+- arah web visual: cukup
+- spesifikasi eksekusi penuh: belum cukup
+- kebutuhan keputusan owner atau product: masih banyak
 - web harus mendukung trust dan transaksi, jadi jangan terlalu chaotic
 
 ## Keputusan Penting
