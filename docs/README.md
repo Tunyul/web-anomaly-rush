@@ -28,6 +28,7 @@ This folder stores planning notes, architecture references, checkpoints, and del
 
 ## Content And Landing References
 
+- [`anomaly-rush-game-concept-and-web-direction-2026-03-27.md`](./anomaly-rush-game-concept-and-web-direction-2026-03-27.md)
 - [`landing-data-reference.md`](./landing-data-reference.md)
 - [`landing-data-backup-2026-03-14.md`](./landing-data-backup-2026-03-14.md)
 - [`the-ants-similar-portal-reference-2026-03-15.md`](./the-ants-similar-portal-reference-2026-03-15.md)

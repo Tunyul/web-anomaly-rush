@@ -21,6 +21,7 @@ Peran halaman beranda:
 
 Dokumen analisis referensi eksternal ada di:
 
+- [docs/anomaly-rush-game-concept-and-web-direction-2026-03-27.md](./anomaly-rush-game-concept-and-web-direction-2026-03-27.md)
 - [docs/game-ui-screenshot-reference.md](./game-ui-screenshot-reference.md)
 - [docs/mobile-game-web-topup-reference-analysis.md](./mobile-game-web-topup-reference-analysis.md)
 - [docs/the-ants-similar-portal-reference-2026-03-15.md](./the-ants-similar-portal-reference-2026-03-15.md)
