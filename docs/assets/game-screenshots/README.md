@@ -13,6 +13,8 @@ Aturan:
 - pakai file asli screenshot bila memungkinkan
 - jangan rename asal-asalan; pakai nama yang deskriptif
 - kalau perlu, tambahkan prefix kategori
+- audit folder ini dengan `npm run audit:media -- docs/assets/game-screenshots`
+- kalau screenshot penuh teks UI, pakai `npm run audit:media -- docs/assets/game-screenshots --ocr`
 
 Format nama yang disarankan:
 

@@ -24,6 +24,7 @@ This folder stores planning notes, architecture references, checkpoints, and del
 - [`airwallex-global-topup.md`](./airwallex-global-topup.md)
 - [`mobile-game-web-topup-reference-analysis.md`](./mobile-game-web-topup-reference-analysis.md)
 - [`game-ui-screenshot-reference.md`](./game-ui-screenshot-reference.md)
+- [`media-analysis-tooling-2026-03-27.md`](./media-analysis-tooling-2026-03-27.md)
 - [`vscode-mcp-setup.md`](./vscode-mcp-setup.md)
 
 ## Content And Landing References

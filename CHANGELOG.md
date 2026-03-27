@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0-beta.1] - 2026-03-27
+
+### 2026-03-27
+
+- Reworked the landing, store, and dashboard surfaces around the locked game concept: runner-world baseline, reward-chase language, live diamond-store lane, pass or no-ads roadmap cues, and a more game-native runner-profile presentation.
+- Installed the local media-analysis stack with ImageMagick, ExifTool, FFprobe, and Tesseract, then added stable `doctor:media` and `audit:media` repo commands plus a dedicated tooling guide.
+- Expanded the internal screenshot-reference doc with a sharper gameplay baseline covering the mountain-and-ravine run world, readable threat design, resource loop cues, compact HUD direction, and family-friendly product boundaries.
+- Logged the current mountain-or-hill run-world baseline, the original-boss constraint, and the brainrot-flavored but non-derivative naming direction.
+- Locked the third set of concept decisions covering attack style, endless-stage structure, boss timing, portal behavior, and temporary power-up plus active-skill support.
+- Locked the second set of concept decisions covering coins, premium-diamond strategy, top-up scope, two-layer subscription direction, and no-ads monetization.
+- Locked the first set of Anomaly Rush concept decisions, including the public game name, tagline direction, family-friendly tone, and non-gore content boundary.
+- Added a decision-checklist section to the Anomaly Rush concept doc so unresolved product, anomaly, economy, asset, copy, and web-direction inputs are now explicit.
+
 ## [1.4.0-beta.8] - 2026-03-27
 
 ### 2026-03-27

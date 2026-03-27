@@ -1,6 +1,6 @@
 {
   "name": "web-anomaly-rush",
-  "version": "1.4.0-beta.8",
+  "version": "1.5.0-beta.1",
   "description": "Secure game profile and web top-up platform",
   "main": "src/server.js",
   "scripts": {
@@ -19,6 +19,8 @@
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:install": "playwright install chromium",
     "audit:browser": "node scripts/browser-audit.js",
+    "audit:media": "node scripts/media-audit.js",
+    "doctor:media": "node scripts/media-tooling-doctor.js",
     "migrate:up": "node scripts/db-migrate.js up",
     "migrate:down": "node scripts/db-migrate.js down",
     "migrate:status": "node scripts/db-migrate.js status",
