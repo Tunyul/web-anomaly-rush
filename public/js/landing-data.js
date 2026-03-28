@@ -138,7 +138,7 @@ window.landingData = {
   ],
   heroSlides: [
     {
-      image: 'assets/landing1.png',
+      image: 'assets/brand-hero-portal-v1.jpg',
       badge: { id: 'Official operations portal', en: 'Official operations portal' },
       title: { id: 'ANOMALY RUSH', en: 'ANOMALY RUSH' },
       body: {
@@ -194,7 +194,7 @@ window.landingData = {
       },
     },
     {
-      image: 'assets/landing2.png',
+      image: 'assets/brand-hero-command-v1.jpg',
       badge: { id: 'Account and command log', en: 'Account and command log' },
       title: { id: 'TRACK PLAYER STATE', en: 'TRACK PLAYER STATE' },
       body: {
@@ -466,7 +466,7 @@ window.landingData = {
   },
   features: [
     {
-      image: 'assets/landing1.png',
+      image: 'assets/brand-hero-portal-v1.jpg',
       kicker: { id: 'Signal board', en: 'Signal board' },
       title: {
         id: 'Landing sekarang membaca seperti official hub dengan event, release, dan store notice yang benar-benar berguna.',
@@ -483,7 +483,7 @@ window.landingData = {
       ],
     },
     {
-      image: 'assets/landing2.png',
+      image: 'assets/brand-hero-command-v1.jpg',
       kicker: { id: 'Official store', en: 'Official store' },
       title: {
         id: 'Store resmi memisahkan katalog live, roadmap produk berikutnya, dan ringkasan payment agar lebih mudah dipindai.',
@@ -500,7 +500,7 @@ window.landingData = {
       ],
     },
     {
-      image: 'assets/landing1.png',
+      image: 'assets/brand-hero-portal-v1.jpg',
       kicker: { id: 'Help and policy', en: 'Help and policy' },
       title: {
         id: 'Help, support, refund, privacy, dan terms sekarang terasa seperti halaman publik yang diterbitkan.',

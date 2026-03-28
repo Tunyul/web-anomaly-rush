@@ -1,0 +1,46 @@
+[
+  {
+    "variant": "desktop",
+    "target": "/dashboard",
+    "file": "/home/tayo/projects/web-anomaly-rush/tmp/shot-audit-2026-03-28/desktop-dashboard-auth.png",
+    "meta": {
+      "pathname": "/dashboard",
+      "title": "My Account - Anomaly Rush",
+      "h1": "Dashboard Akun",
+      "height": 2358
+    }
+  },
+  {
+    "variant": "desktop",
+    "target": "/topup",
+    "file": "/home/tayo/projects/web-anomaly-rush/tmp/shot-audit-2026-03-28/desktop-topup-auth.png",
+    "meta": {
+      "pathname": "/topup",
+      "title": "Store Resmi - Anomaly Rush",
+      "h1": "Store Resmi",
+      "height": 2559
+    }
+  },
+  {
+    "variant": "mobile",
+    "target": "/dashboard",
+    "file": "/home/tayo/projects/web-anomaly-rush/tmp/shot-audit-2026-03-28/mobile-dashboard-auth.png",
+    "meta": {
+      "pathname": "/dashboard",
+      "title": "My Account - Anomaly Rush",
+      "h1": "Dashboard Akun",
+      "height": 4142
+    }
+  },
+  {
+    "variant": "mobile",
+    "target": "/topup",
+    "file": "/home/tayo/projects/web-anomaly-rush/tmp/shot-audit-2026-03-28/mobile-topup-auth.png",
+    "meta": {
+      "pathname": "/topup",
+      "title": "Store Resmi - Anomaly Rush",
+      "h1": "Store Resmi",
+      "height": 5256
+    }
+  }
+]

@@ -21,6 +21,8 @@
     "audit:browser": "node scripts/browser-audit.js",
     "audit:media": "node scripts/media-audit.js",
     "doctor:media": "node scripts/media-tooling-doctor.js",
+    "imagegen": "bash scripts/imagegen-local.sh",
+    "imagegen:doctor": "bash scripts/imagegen-local.sh --doctor",
     "migrate:up": "node scripts/db-migrate.js up",
     "migrate:down": "node scripts/db-migrate.js down",
     "migrate:status": "node scripts/db-migrate.js status",

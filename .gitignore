@@ -13,3 +13,7 @@ test-results/
 .lighthouseci/
 logs/*.log
 test-mcp.js
+.venv-imagegen/
+output/imagegen/
+tmp/imagegen/
+__pycache__/

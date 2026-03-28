@@ -32,7 +32,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 10px 12px;
-  border: 2px solid rgba(8, 16, 25, 0.92);
+  border: 2px solid rgba(78, 209, 250, 0.16);
   border-radius: 32px;
   background:
     linear-gradient(180deg, rgba(18, 29, 43, 0.98), rgba(11, 19, 29, 0.96)), rgba(12, 20, 31, 0.96);
@@ -58,8 +58,14 @@
   min-width: 0;
   padding: 8px 14px 8px 10px;
   border-radius: 24px;
-  border: 2px solid rgba(241, 184, 39, 0.22);
-  background: linear-gradient(180deg, rgba(16, 28, 42, 0.98), rgba(10, 18, 28, 0.96));
+  border: 2px solid rgba(78, 209, 250, 0.24);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(78, 209, 250, 0.22), transparent 30%),
+    radial-gradient(circle at 74% 30%, rgba(255, 220, 116, 0.14), transparent 34%),
+    linear-gradient(180deg, rgba(16, 28, 42, 0.98), rgba(10, 18, 28, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 22px rgba(2, 6, 10, 0.24);
   text-decoration: none;
   transition:
     gap 0.28s cubic-bezier(0.22, 1, 0.36, 1),
@@ -70,8 +76,11 @@
 }
 
 .landing-brand:hover {
-  border-color: rgba(78, 209, 250, 0.34);
-  background: linear-gradient(180deg, rgba(20, 35, 53, 0.98), rgba(12, 20, 31, 0.96));
+  border-color: rgba(255, 224, 130, 0.34);
+  background:
+    radial-gradient(circle at 18% 22%, rgba(78, 209, 250, 0.26), transparent 30%),
+    radial-gradient(circle at 74% 30%, rgba(255, 220, 116, 0.18), transparent 34%),
+    linear-gradient(180deg, rgba(20, 35, 53, 0.98), rgba(12, 20, 31, 0.96));
 }
 
 .landing-nav.compact .landing-brand {
@@ -83,15 +92,24 @@
 .landing-brand-mark {
   width: 58px;
   height: 58px;
+  border-radius: 18px;
+  filter: drop-shadow(0 8px 14px rgba(4, 9, 14, 0.3)) drop-shadow(0 0 10px rgba(78, 209, 250, 0.16));
   transition:
     width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .landing-nav.compact .landing-brand-mark {
   width: 46px;
   height: 46px;
+}
+
+.landing-brand:hover .landing-brand-mark {
+  transform: translateY(-1px) scale(1.02);
+  filter: drop-shadow(0 10px 16px rgba(4, 9, 14, 0.34))
+    drop-shadow(0 0 12px rgba(255, 224, 130, 0.18));
 }
 
 .landing-brand-copy {
@@ -102,11 +120,11 @@
 }
 
 .landing-brand-copy strong {
-  color: #fff4cb;
+  color: #fff7d6;
   font-family: 'Fredoka', sans-serif;
   font-size: 1.12rem;
   line-height: 1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-shadow: none;
   transition:
     font-size 0.24s cubic-bezier(0.22, 1, 0.36, 1),
@@ -118,9 +136,9 @@
 }
 
 .landing-brand-copy span {
-  color: rgba(255, 255, 255, 0.86);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  color: rgba(163, 255, 211, 0.92);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   transition:
     font-size 0.24s cubic-bezier(0.22, 1, 0.36, 1),
