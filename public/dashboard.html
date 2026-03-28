@@ -137,133 +137,43 @@
         </article>
       </section>
 
-      <section class="runner-signal-grid" aria-label="Portal guidance">
-        <article class="panel-dark runner-signal-card runner-signal-card--mission">
-          <div class="runner-signal-head">
-            <div>
-              <p class="section-label">Jalur akun</p>
-              <h2>Akun tertaut tetap menjadi pemilik setiap order</h2>
-            </div>
-            <span class="runner-signal-badge">Linked</span>
+      <section class="dashboard-quick-grid" aria-label="Portal guidance">
+        <article class="panel-dark dashboard-quick-card">
+          <div class="dashboard-quick-top">
+            <p class="section-label">Jalur akun</p>
+            <span class="dashboard-quick-badge">Linked</span>
           </div>
-          <p class="runner-signal-copy">
-            Dashboard ini tidak dipakai sebagai landing generik. Fungsinya adalah menahan akun,
-            target Game UID, wallet, dan jejak order dalam satu panel yang sama.
-          </p>
-          <div class="runner-signal-metrics">
-            <div class="metric-card">
-              <span>Pemilik</span>
-              <strong>Akun login</strong>
-            </div>
-            <div class="metric-card">
-              <span>Target</span>
-              <strong>Game UID verified</strong>
-            </div>
-          </div>
-          <div class="runner-progress-card">
-            <div class="runner-progress-top">
-              <span>Gate checkout</span>
-              <strong>Aktif sesudah verifikasi UID</strong>
-            </div>
-            <div class="runner-progress-track">
-              <span class="runner-progress-fill" style="width: 66%"></span>
-            </div>
-          </div>
-          <ul class="runner-brief-list">
-            <li class="runner-brief-item">
-              <span>Dashboard</span>
-              <strong>Akun, wallet, dan jejak receipt</strong>
-            </li>
-            <li class="runner-brief-item">
-              <span>Gate UID</span>
-              <strong>Top up tetap terkunci sebelum verifikasi</strong>
-            </li>
+          <h2>Akun tetap menjadi pemilik semua order</h2>
+          <p>Dashboard dipakai untuk UID, wallet, dan jejak order. Bukan landing kedua.</p>
+          <ul class="dashboard-quick-list">
+            <li>Login memegang owner order</li>
+            <li>UID verified membuka checkout</li>
           </ul>
         </article>
 
-        <article class="panel-dark runner-signal-card runner-signal-card--reward">
-          <div class="runner-signal-head">
-            <div>
-              <p class="section-label">Status store</p>
-              <h2>Katalog live dan roadmap tetap dipisah jelas</h2>
-            </div>
-            <span class="runner-signal-badge">Live</span>
+        <article class="panel-dark dashboard-quick-card">
+          <div class="dashboard-quick-top">
+            <p class="section-label">Status store</p>
+            <span class="dashboard-quick-badge">Live</span>
           </div>
-          <p class="runner-signal-copy">
-            Diamond packs tetap menjadi lane live. Produk berikutnya masih terlihat di store resmi,
-            tetapi tidak dicampur ke checkout aktif.
-          </p>
-          <div class="runner-signal-metrics">
-            <div class="metric-card">
-              <span>Katalog live</span>
-              <strong>Diamond packs</strong>
-            </div>
-            <div class="metric-card">
-              <span>Pembayaran</span>
-              <strong>Metode resmi saja</strong>
-            </div>
-          </div>
-          <div class="runner-progress-card">
-            <div class="runner-progress-top">
-              <span>Kejelasan store</span>
-              <strong>Katalog dan roadmap dipisah</strong>
-            </div>
-            <div class="runner-progress-track">
-              <span class="runner-progress-fill" style="width: 84%"></span>
-            </div>
-          </div>
-          <ul class="runner-brief-list">
-            <li class="runner-brief-item">
-              <span>Lane aktif</span>
-              <strong>Katalog recharge tetap live</strong>
-            </li>
-            <li class="runner-brief-item">
-              <span>Lane berikutnya</span>
-              <strong>Pass dan utility tetap di roadmap</strong>
-            </li>
+          <h2>Store tetap fokus ke lane yang sedang aktif</h2>
+          <p>Katalog live dan roadmap dipisah supaya keputusan pembelian tetap cepat.</p>
+          <ul class="dashboard-quick-list">
+            <li>Diamond packs tetap menjadi lane live</li>
+            <li>Pembayaran hanya lewat metode resmi</li>
           </ul>
         </article>
 
-        <article class="panel-dark runner-signal-card runner-signal-card--warning">
-          <div class="runner-signal-head">
-            <div>
-              <p class="section-label">Jalur bantuan</p>
-              <h2>Issue order tetap ditangani dekat dengan policy docs</h2>
-            </div>
-            <span class="runner-signal-badge">Docs</span>
+        <article class="panel-dark dashboard-quick-card">
+          <div class="dashboard-quick-top">
+            <p class="section-label">Jalur bantuan</p>
+            <span class="dashboard-quick-badge">Docs</span>
           </div>
-          <p class="runner-signal-copy">
-            Help, support, refund, privacy, dan terms sekarang menjadi lapisan publik yang menjaga
-            bukti order, batas layanan, dan jalur review tetap mudah diikuti.
-          </p>
-          <div class="runner-signal-metrics">
-            <div class="metric-card">
-              <span>Help center</span>
-              <strong>Panduan flow dan eskalasi</strong>
-            </div>
-            <div class="metric-card">
-              <span>Support desk</span>
-              <strong>Issue order, payment, dan grant</strong>
-            </div>
-          </div>
-          <div class="runner-progress-card">
-            <div class="runner-progress-top">
-              <span>Jejak issue</span>
-              <strong>Receipt tetap satu jalur</strong>
-            </div>
-            <div class="runner-progress-track">
-              <span class="runner-progress-fill" style="width: 100%"></span>
-            </div>
-          </div>
-          <ul class="runner-brief-list">
-            <li class="runner-brief-item">
-              <span>Review path</span>
-              <strong>Manual review bila bukti menuntutnya</strong>
-            </li>
-            <li class="runner-brief-item">
-              <span>Policy docs</span>
-              <strong>Diterbitkan dekat dengan flow store</strong>
-            </li>
+          <h2>Bantuan tetap dekat dengan flow order</h2>
+          <p>Help, support, dan policy dipakai untuk issue order, payment, dan grant.</p>
+          <ul class="dashboard-quick-list">
+            <li>Receipt tetap satu jalur dengan akun</li>
+            <li>Manual review hanya saat bukti menuntutnya</li>
           </ul>
         </article>
       </section>
