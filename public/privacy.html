@@ -38,10 +38,10 @@
           <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
         >
         <div class="nav-links" id="portalNavPrivacy">
-          <a href="/" data-i18n="nav.home">Home</a><a href="/jalur" data-i18n="nav.lanes">Jalur</a
-          ><a href="/anomali" data-i18n="nav.anomaly">Anomali</a
-          ><a href="/sorotan" data-i18n="nav.highlights">Sorotan</a
+          <a href="/" data-i18n="nav.home">Home</a
+          ><a href="/update" data-i18n="nav.updates">Update</a
           ><a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a
+          ><a href="/help" data-i18n="nav.help">Help</a
           ><a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
           <div class="language-selector">
             <button class="lang-btn" type="button">
@@ -71,11 +71,12 @@
       <header class="page-header info-hero">
         <div class="info-hero-main">
           <div class="info-hero-summary">
-            <p class="page-kicker">Privacy overview</p>
+            <p class="page-kicker">Data use</p>
             <h1 class="page-title">Privacy Policy</h1>
             <p class="info-hero-copy">
-              Halaman ini merangkum data akun, UID, transaksi, dan log operasional yang dipakai
-              portal. Final wording tetap harus mengikuti data flow nyata.
+              Privacy policy ini menjelaskan data akun, linked UID, transaksi, payment metadata, dan
+              log operasional yang dipakai portal untuk auth, fulfillment, support, dan kontrol
+              risiko.
             </p>
           </div>
           <div class="info-pill-row" aria-label="Privacy coverage">
@@ -85,9 +86,12 @@
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Legal status</span>
+          <span class="section-label">Publication state</span>
           <strong data-launch-legal-status>Draft pending owner review</strong>
-          <p>Blok ini menyiapkan kategori data dan vendor, bukan wording legal final.</p>
+          <p>
+            Struktur data dan tujuan penggunaan sudah bisa dipublikasikan. Entitas legal dan contact
+            publik final tetap dapat berubah setelah owner review.
+          </p>
           <div class="info-status-grid">
             <div class="info-status-item">
               <span>Primary market</span>
@@ -101,51 +105,109 @@
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Final wording harus mengikuti data flow nyata, vendor aktif, dan support policy resmi.
+        Halaman ini mengikuti implementasi portal saat ini dan menjelaskan data minimum yang memang
+        dibutuhkan untuk login, fulfillment, support, dan audit dasar.
       </div>
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Confirmed data</span>
+              <span class="info-card-eyebrow">Collected data</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-database"></i></span>
-                <h2>Data yang sudah jelas dipakai portal</h2>
+                <h2>Data yang memang dipakai portal</h2>
               </div>
               <p class="info-card-lead">
-                Bagian ini mengikuti implementasi yang sudah ada di repo dan tidak menunggu owner.
+                Kategori ini mengikuti flow backend dan front-end yang sekarang ada di repo.
               </p>
             </div>
             <ul class="info-bullet-list">
-              <li>akun web menyimpan email, username, role, dan token sesi yang relevan</li>
-              <li>portal menyimpan Game UID terhubung, status verifikasi, dan riwayat transaksi</li>
-              <li>request ID, log error, dan monitoring dipakai untuk operasi dan support</li>
+              <li>
+                akun web menyimpan email, username, role, hash password, token sesi, dan metadata
+                login yang relevan
+              </li>
+              <li>
+                portal menyimpan Game UID terhubung, status verifikasi, player summary dasar, serta
+                histori order dan transaksi
+              </li>
+              <li>
+                metadata payment, order ID, currency, amount, dan status settlement dipakai untuk
+                fulfillment, receipt, dan manual review
+              </li>
+              <li>
+                request ID, log error, dan data observability dipakai untuk operasi, audit dasar,
+                dan penanganan insiden
+              </li>
             </ul>
           </section>
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Pending owner</span>
+              <span class="info-card-eyebrow">Use and sharing</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-file-shield"></i></span>
-                <h2>Hal yang masih harus dikunci</h2>
+                <h2>Tujuan penggunaan dan pihak penerima data</h2>
               </div>
               <p class="info-card-lead">
-                Policy final tetap bergantung pada market aktif, vendor yang diumumkan, dan legal
-                basis wording.
+                Data dipakai hanya sejauh diperlukan untuk menjalankan layanan top-up dan
+                mengendalikan risikonya.
               </p>
             </div>
             <div class="info-inline-grid">
               <article class="info-inline-card">
-                <span>Markets</span><strong data-launch-markets>Pending owner decision</strong>
+                <span>Payment provider</span><strong>Airwallex</strong>
               </article>
               <article class="info-inline-card">
-                <span>Games</span><strong data-launch-games>Pending owner decision</strong>
+                <span>Portal ops</span><strong>Auth, support, fulfillment</strong>
               </article>
             </div>
             <ul class="info-bullet-list">
-              <li>vendor pihak ketiga yang diumumkan ke user</li>
-              <li>alamat entitas, support contact, dan basis market aktif</li>
-              <li>retention policy final dan dasar legal wording</li>
+              <li>
+                data akun dipakai untuk login, kontrol akses, pemulihan sesi, dan pengamanan portal
+              </li>
+              <li>
+                data UID dan player summary dipakai untuk memverifikasi target fulfillment sebelum
+                order diproses
+              </li>
+              <li>
+                data order dan payment dipakai untuk membuat receipt, settlement, grant, fraud
+                check, dan manual review
+              </li>
+              <li>
+                data dapat diakses oleh operator internal yang menangani support, fulfillment, atau
+                investigasi insiden, dan dibagikan ke provider payment bila dibutuhkan oleh flow
+                checkout
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel-dark info-card">
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Retention and control</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-lock"></i></span>
+                <h2>Retensi, keamanan, dan kendali user</h2>
+              </div>
+              <p class="info-card-lead">
+                Bagian ini menjadi baseline kebijakan publik portal sampai wording final diputuskan.
+              </p>
+            </div>
+            <ul class="info-bullet-list">
+              <li>
+                data disimpan selama diperlukan untuk operasi layanan, audit dasar, pencatatan
+                transaksi, penanganan dispute, atau kewajiban hukum
+              </li>
+              <li>
+                portal menerapkan kontrol akses, session handling, logging yang direduksi, dan
+                pemisahan env secret untuk menekan kebocoran data
+              </li>
+              <li>
+                user dapat meminta koreksi data akun atau meminta penjelasan data yang dipakai
+                melalui channel support resmi setelah channel itu dipublikasikan
+              </li>
+              <li>
+                permintaan hapus data dapat dibatasi oleh kebutuhan pencatatan transaksi,
+                penyelesaian dispute, atau kewajiban hukum yang masih berjalan
+              </li>
             </ul>
           </section>
         </main>
@@ -180,7 +242,7 @@
             </div>
           </section>
           <section class="panel-dark info-side-card">
-            <span class="section-label">Jalur terkait</span>
+            <span class="section-label">Halaman terkait</span>
             <div class="info-link-list">
               <a href="/terms">Terms</a><a href="/refund">Refund</a><a href="/help">Help</a
               ><a href="/support">Support</a>

@@ -14,6 +14,7 @@
     "updates": "Update",
     "community": "Komunitas",
     "topup": "Top Up",
+    "help": "Help",
     "login": "Masuk",
     "dashboard": "Dashboard"
   },
@@ -44,7 +45,7 @@
   },
   "login": {
     "title": "Anomaly Rush",
-    "subtitle": "Portal Top-Up & Profil",
+    "subtitle": "Portal akun, store, dan command log",
     "label_id": "Username / Email",
     "placeholder_id": "Contoh: ranger01 atau nama@email.com",
     "label_pass": "Password",
@@ -62,10 +63,10 @@
     "error_server": "Terjadi gangguan server."
   },
   "topup": {
-    "kicker": "Top-up pribadi",
+    "kicker": "Store resmi",
     "account": {
       "label": "Akun saya",
-      "title": "Ringkasan pemain",
+      "title": "Ringkasan akun",
       "player": "Pemain",
       "id": "User ID",
       "hero_note": "Checkout akan selalu diarahkan ke Game UID yang sudah terverifikasi.",
@@ -80,41 +81,41 @@
     },
     "overview": {
       "active": {
-        "label": "Lane aktif",
-        "title": "Diamond packs live",
-        "body": "Checkout resmi sekarang fokus ke diamond packs yang masuk ke Game UID terverifikasi."
+        "label": "Store live",
+        "title": "Katalog recharge resmi",
+        "body": "Checkout resmi saat ini membuka diamond packs untuk Game UID yang sudah verified."
       },
       "reward": {
-        "label": "Reward loop",
-        "title": "Coins dari run, diamond dari store",
-        "body": "Coins tetap datang dari gameplay. Store resmi fokus ke unlock premium utama."
+        "label": "Target akun",
+        "title": "Setiap order mengikuti target player",
+        "body": "Portal menjaga supaya recharge masuk ke akun yang benar dan receipt mudah ditelusuri."
       },
       "roadmap": {
-        "label": "Roadmap lane",
-        "title": "Portal Pass, Rift VIP, Clean Run, bundle",
-        "body": "Jalur produk berikutnya sudah dikunci arahnya, tapi belum dibuka ke checkout live."
+        "label": "Produk berikutnya",
+        "title": "Expedition Pass, Command Access, Sweep Permit, Sector Bundle",
+        "body": "Lane berikutnya tetap terlihat sebagai roadmap, tetapi tidak masuk ke checkout live."
       }
     },
     "lane": {
-      "live_label": "Lane aktif",
-      "live_title": "Diamond store resmi",
-      "live_body": "Coins tetap milik run. Diamond tetap jadi unlock premium utama yang aktif di store ini.",
+      "live_label": "Store resmi",
+      "live_title": "Recharge checkout resmi",
+      "live_body": "Pilih pack live, bayar lewat metode resmi, lalu telusuri status order dari dashboard akun.",
       "tags": {
-        "uid": "UID gate",
+        "uid": "UID verified",
         "diamond": "Diamond packs",
         "global": "Global payment"
       }
     },
     "system": {
-      "label": "Sistem produk",
-      "title": "Jalur produk resmi",
-      "note": "Yang live, yang recurring, dan yang bundle sekarang dipisah jelas supaya store tidak terasa seperti grid checkout generik.",
+      "label": "Peta produk",
+      "title": "Susunan lane store resmi",
+      "note": "Katalog live dan lane berikutnya dipisah supaya store resmi tetap cepat dipindai.",
       "state": {
         "live": "Live",
         "next": "Next"
       },
       "kind": {
-        "diamond": "Diamond lane",
+        "diamond": "Diamond packs",
         "pass": "Langganan",
         "vip": "Premium",
         "utility": "Utilitas",
@@ -130,104 +131,104 @@
         }
       },
       "monthly": {
-        "title": "Portal Pass",
-        "body": "Pass bulanan untuk claim harian, reward track, dan dorongan progres rutin.",
+        "title": "Expedition Pass",
+        "body": "Pass berkala untuk claim harian dan progress event portal.",
         "points": {
           "daily_claim": "Daily claim",
-          "reward_track": "Reward track",
-          "monthly_lane": "Monthly lane"
+          "reward_track": "Event track",
+          "monthly_lane": "Lane berkala"
         }
       },
       "vip": {
-        "title": "Rift VIP",
-        "body": "Layer subscription tertinggi dengan bonus tambahan dan diskon store.",
+        "title": "Command Access",
+        "body": "Tier premium dengan claim tambahan, badge, dan prioritas benefit store.",
         "points": {
           "extra_claim": "Extra claim",
-          "store_discount": "Store discount",
-          "vip_badge": "VIP badge"
+          "store_discount": "Benefit store",
+          "vip_badge": "Access badge"
         }
       },
       "no_ads": {
-        "title": "Clean Run",
-        "body": "Jalur no-ads yang tersedia sebagai unlock permanen dan benefit VIP.",
+        "title": "Sweep Permit",
+        "body": "Utility lane untuk sesi yang lebih bersih dan benefit tanpa gangguan.",
         "points": {
-          "permanent_unlock": "Permanent unlock",
-          "vip_benefit": "VIP benefit",
-          "smooth_run": "Smooth run"
+          "permanent_unlock": "Utility unlock",
+          "vip_benefit": "Priority lane",
+          "smooth_run": "Fast route"
         }
       },
       "bundle": {
-        "title": "Portal Bundles",
-        "body": "Starter Burst, Clean Route Pack, dan Rift Vault menggabungkan lane utama.",
+        "title": "Sector Bundles",
+        "body": "Bundle resmi yang menggabungkan diamond, pass, dan utility ke satu lane.",
         "points": {
           "pass_stack": "Diamond + pass",
-          "clean_route": "Diamond + no ads",
-          "power_stack": "Power stack"
+          "clean_route": "Diamond + utility",
+          "power_stack": "Strike bundle"
         }
       }
     },
     "roadmap": {
       "label": "Roadmap",
-      "title": "Lane berikutnya yang sudah dikunci",
-      "note": "Produk ini sudah menjadi arah resmi, tetapi belum masuk ke checkout live.",
+      "title": "Produk berikutnya yang sudah dikunci",
+      "note": "Produk ini sudah menjadi arah resmi, tetapi belum masuk ke katalog live.",
       "next": "Next",
       "monthly": {
-        "title": "Portal Pass",
-        "body": "Claim harian, reward track boost, dan ritme progres rutin untuk pemain aktif.",
+        "title": "Expedition Pass",
+        "body": "Claim harian dan progress track untuk player yang aktif setiap hari.",
         "points": {
           "daily_diamonds": "Diamond harian",
-          "daily_coins": "Coins harian",
+          "daily_coins": "Credits harian",
           "track_boost": "Track boost"
         }
       },
       "vip": {
-        "title": "Rift VIP",
-        "body": "Layer tertinggi untuk pemain inti yang ingin claim lebih besar dan diskon store.",
+        "title": "Command Access",
+        "body": "Tier tertinggi untuk player inti yang ingin claim lebih besar dan benefit store tambahan.",
         "points": {
-          "portal_pass": "Portal Pass included",
+          "portal_pass": "Expedition Pass included",
           "extra_claim": "Extra claim",
-          "discount": "Store discount"
+          "discount": "Store benefit"
         }
       },
       "no_ads": {
-        "title": "Clean Run",
-        "body": "Hilangkan gangguan iklan lewat unlock permanen atau jalur VIP.",
+        "title": "Sweep Permit",
+        "body": "Utility lane untuk sesi yang lebih ringan dan route yang lebih cepat.",
         "points": {
-          "permanent": "Permanent unlock",
-          "vip": "VIP included",
-          "clean_route": "Smooth route"
+          "permanent": "Utility unlock",
+          "vip": "Priority route",
+          "clean_route": "Fast route"
         }
       },
       "bundle": {
-        "title": "Portal Bundles",
-        "body": "Bundle resmi akan menggabungkan diamond, pass, dan clean-route utility.",
+        "title": "Sector Bundles",
+        "body": "Bundle resmi akan menggabungkan diamond, pass, dan utility lane dalam satu paket.",
         "points": {
-          "starter": "Starter Burst",
-          "clean_route": "Clean Route Pack",
-          "vault": "Rift Vault"
+          "starter": "Scout Bundle",
+          "clean_route": "Sweep Bundle",
+          "vault": "Archive Vault"
         }
       }
     },
     "catalog": {
       "gem_100": {
-        "lane": "Starter lane",
-        "body": "Refill cepat untuk unlock kecil dan langkah awal skill."
+        "lane": "Scout pack",
+        "body": "Isi cepat untuk jalur ringan, trial awal, dan pembelian pertama."
       },
       "gem_550": {
-        "lane": "Core lane",
-        "body": "Paket tengah yang paling aman untuk push upgrade aktif."
+        "lane": "Field pack",
+        "body": "Pilihan tengah yang aman untuk recharge rutin dan event aktif."
       },
       "gem_1200": {
-        "lane": "Power lane",
-        "body": "Dorongan besar untuk skill, skin, dan unlock yang lebih berat."
+        "lane": "Breach pack",
+        "body": "Nominal lebih besar untuk player yang butuh stok diamond lebih tebal."
       },
       "gem_6500": {
-        "lane": "Vault lane",
-        "body": "Value tertinggi untuk pemain yang langsung membuka banyak jalur unlock."
+        "lane": "Archive pack",
+        "body": "Nilai tertinggi untuk sesi panjang, event berat, dan cadangan diamond besar."
       },
       "default": {
-        "lane": "Diamond lane",
-        "body": "Unlock premium utama untuk runner profile Anda."
+        "lane": "Diamond pack",
+        "body": "Paket resmi untuk pengisian diamond ke akun Anomaly Rush Anda."
       }
     },
     "payment": {
@@ -291,20 +292,21 @@
     "topup_locked": "Link dan verifikasi Game UID dulu sebelum top-up."
   },
   "dashboard": {
-    "kicker": "Dashboard pemain",
+    "kicker": "Akun pemain",
     "welcome_label": "Selamat datang kembali",
-    "subtitle": "Pantau Game UID, diamond, dan riwayat unlock dari runner profile utama Anda.",
+    "subtitle": "Pantau Game UID, wallet, dan order trail dari satu panel akun resmi.",
     "lanes": {
-      "run": "Coins dari run",
-      "store": "Diamond store live",
-      "uid": "UID gate aktif"
+      "run": "UID verified",
+      "store": "Order trail",
+      "uid": "Help docs"
     },
     "actions": {
+      "admin": "Admin Panel",
       "topup": "Top Up",
       "logout": "Logout"
     },
     "account": {
-      "label": "Profil",
+      "label": "Akun",
       "title": "Akun saya",
       "username": "Username",
       "user_id": "User ID",
@@ -312,51 +314,51 @@
     },
     "stats": {
       "balance": "Saldo",
-      "gems": "Permata"
+      "gems": "Diamond"
     },
     "signals": {
       "state": {
         "live": "Live",
-        "track": "Track",
-        "watch": "Watch"
+        "track": "Akun",
+        "watch": "Support"
       },
       "mission": {
-        "label": "Mission lane",
-        "title": "Target run harian",
-        "body": "Ritme run tetap cepat: lompat, attack chain, dan route coin di world aktif.",
-        "targets": "Target selesai",
-        "world": "World aktif",
-        "progress": "Portal route clear",
-        "coin_route": "Coin route",
-        "combo": "Attack chain",
-        "combo_value_ready": "Melee + projectile ready",
-        "combo_value_pending": "UID gate pending"
+        "label": "Akun",
+        "title": "Status akun",
+        "body": "Panel akun utama menampilkan identitas user, UID, dan wallet tanpa dekorasi yang tidak membantu checkout.",
+        "targets": "UID",
+        "world": "Status",
+        "progress": "Kesiapan akun",
+        "coin_route": "Wallet",
+        "combo": "Catatan",
+        "combo_value_ready": "Akun siap checkout",
+        "combo_value_pending": "UID belum verified"
       },
       "reward": {
-        "label": "Reward track",
-        "title": "Track reward pemain",
-        "body": "Coins tetap datang dari run. Diamond dan unlock besar dipantau dari panel ini.",
-        "tier": "Tier season",
-        "diamonds": "Diamond ready",
-        "progress": "Reward line progress",
-        "pass_lane": "Store lane",
-        "pass_lane_value": "Diamond packs live",
-        "next_unlock": "Next unlock",
+        "label": "Order",
+        "title": "Status transaksi",
+        "body": "Riwayat order dan status pembayaran tetap jadi pusat observasi sesudah top-up.",
+        "tier": "Jumlah order",
+        "diamonds": "Diamond",
+        "progress": "Progress order",
+        "pass_lane": "Produk live",
+        "pass_lane_value": "Diamond packs",
+        "next_unlock": "Produk berikutnya",
         "next_unlock_value": "Portal Pass"
       },
       "warning": {
-        "label": "Boss warning",
-        "title": "Anomaly patrol",
-        "body": "Universe signal tetap hidup di dashboard melalui world aktif, patroli anomaly, dan boss gate.",
-        "world": "World aktif",
-        "patrol": "Nama patroli",
-        "boss_gate": "Boss gate",
-        "boss_gate_value_tracked": "Checkpoint gate tracked",
-        "boss_gate_value_pending": "UID gate pending",
-        "boss_name": "Boss",
-        "signal": "Warning signal",
-        "signal_value_ready": "Portal crack detected",
-        "signal_value_pending": "Verification lock"
+        "label": "Support",
+        "title": "Batas bantuan",
+        "body": "Halaman bantuan dan legal menangani refund review, bukti order, dan batas dukungan Phase 1.",
+        "world": "Channel",
+        "patrol": "SLA",
+        "boss_gate": "Review",
+        "boss_gate_value_tracked": "Review manual bila perlu",
+        "boss_gate_value_pending": "Kontak owner belum final",
+        "boss_name": "Policy",
+        "signal": "Status",
+        "signal_value_ready": "Surface legal aktif",
+        "signal_value_pending": "Menunggu owner"
       }
     },
     "history": {

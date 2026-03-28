@@ -18,7 +18,14 @@ process.env.LOG_LEVEL = 'error';
 const app = require('../src/app');
 const config = require('../src/config/env');
 const { runMigrations } = require('../src/db/migrator');
-const { sequelize, Wallet, AuditLog, TopupTransaction, GrantLedger } = require('../src/models');
+const {
+  sequelize,
+  User,
+  Wallet,
+  AuditLog,
+  TopupTransaction,
+  GrantLedger,
+} = require('../src/models');
 
 let server;
 let baseUrl;
@@ -128,6 +135,12 @@ const linkAndVerifyUid = async (registered, gameUid) => {
   assert.equal(verifyResult.body.verified, true);
 
   return verifyResult.body;
+};
+
+const promoteToAdmin = async (registered) => {
+  const user = await User.findByPk(registered.user.id);
+  user.role = 'admin';
+  await user.save({ fields: ['role'] });
 };
 
 before(async () => {
@@ -330,23 +343,48 @@ test('readiness endpoint reports config, dependency, and migration status', asyn
   assert.equal(readinessResult.body.checks.rateLimitStore.mode, 'memory');
 });
 
-test('launch scope endpoint exposes owner-pending placeholders and static info pages respond', async () => {
+test('launch scope endpoint exposes phase 1 draft state and legal pages publish concrete draft content', async () => {
   const scopeResult = await request('/api/v1/public/launch-scope');
 
   assert.equal(scopeResult.response.status, 200);
   assert.equal(scopeResult.body.status, 'ok');
+  assert.equal(scopeResult.body.launchScope.status, 'phase_1_draft_ready_for_owner_review');
   assert.equal(scopeResult.body.launchScope.ownerDecisionPending, true);
+  assert.equal(scopeResult.body.launchScope.legalStatus, 'phase_1_draft_ready_for_owner_review');
   assert.equal(scopeResult.body.launchScope.primaryMarket, '');
   assert.deepEqual(scopeResult.body.launchScope.currencies, ['IDR']);
   assert.equal(scopeResult.body.launchScope.uidVerificationRequired, true);
   assert.equal(scopeResult.body.launchScope.guestCheckoutEnabled, false);
+  assert.equal(scopeResult.body.launchScope.supportChannel, 'Contact pending publication');
+  assert.equal(scopeResult.body.launchScope.supportHours, 'Hours published after owner approval');
 
-  for (const pathname of ['/terms', '/privacy', '/refund', '/help', '/support']) {
+  const pageChecks = {
+    '/terms': [
+      'Terms ini menjelaskan siapa yang boleh memakai portal',
+      'Aturan order, payment, dan manual review',
+    ],
+    '/privacy': [
+      'Privacy policy ini menjelaskan data akun, linked UID, transaksi, payment metadata',
+      'Tujuan penggunaan dan pihak penerima data',
+    ],
+    '/refund': [
+      'Refund policy ini menjelaskan kapan order perlu direview',
+      'Data yang harus dikirim dan kemungkinan hasil',
+    ],
+    '/help': ['Gunakan halaman ini untuk memahami jalur resmi portal', 'Kapan eskalasi dibutuhkan'],
+    '/support': ['boundary support portal', 'Issue yang berada di luar scope support portal'],
+  };
+
+  for (const [pathname, snippets] of Object.entries(pageChecks)) {
     const response = await fetch(`${baseUrl}${pathname}`);
     const body = await response.text();
 
     assert.equal(response.status, 200);
-    assert.match(body, /Pending owner decision|menunggu keputusan owner/i);
+    assert.match(body, /owner/i);
+
+    for (const snippet of snippets) {
+      assert.match(body, new RegExp(snippet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    }
   }
 });
 
@@ -769,6 +807,81 @@ test('dev simulator is disabled outside development and uses the same settlement
 
   const wallet = await Wallet.findOne({ where: { user_id: registered.user.id } });
   assert.equal(wallet.gems, 1200);
+
+  config.env = originalEnv;
+});
+
+test('admin overview exposes monitoring data and admin actions can toggle users and settle pending mock orders', async () => {
+  const admin = await registerUser();
+  await promoteToAdmin(admin);
+
+  const registered = await registerUser();
+  await linkAndVerifyUid(registered, 'ar-admin-8008');
+
+  const orderResult = await request('/api/v1/topup/create-order', {
+    method: 'POST',
+    headers: authHeaders(registered.token),
+    body: {
+      product_id: 'gem_100',
+      payment_method: 'card',
+    },
+  });
+
+  assert.equal(orderResult.response.status, 201);
+
+  const forbiddenOverview = await request('/api/v1/admin/overview', {
+    headers: authHeaders(registered.token),
+  });
+
+  assert.equal(forbiddenOverview.response.status, 403);
+  assert.equal(forbiddenOverview.body.code, 'AUTH_ADMIN_REQUIRED');
+
+  const overview = await request('/api/v1/admin/overview', {
+    headers: authHeaders(admin.token),
+  });
+
+  assert.equal(overview.response.status, 200);
+  assert.ok(overview.body.stats.total_users >= 2);
+  assert.ok(overview.body.recent_users.some((user) => user.id === registered.user.id));
+  assert.ok(
+    overview.body.recent_transactions.some(
+      (transaction) => transaction.order_id === orderResult.body.order_id,
+    ),
+  );
+
+  const toggleOff = await request(`/api/v1/admin/users/${registered.user.id}/toggle-active`, {
+    method: 'POST',
+    headers: authHeaders(admin.token),
+  });
+
+  assert.equal(toggleOff.response.status, 200);
+  assert.equal(toggleOff.body.user.is_active, false);
+
+  const toggleOn = await request(`/api/v1/admin/users/${registered.user.id}/toggle-active`, {
+    method: 'POST',
+    headers: authHeaders(admin.token),
+  });
+
+  assert.equal(toggleOn.response.status, 200);
+  assert.equal(toggleOn.body.user.is_active, true);
+
+  const originalEnv = config.env;
+  config.env = 'development';
+
+  const simulated = await request(
+    `/api/v1/admin/transactions/${encodeURIComponent(orderResult.body.order_id)}/simulate-success`,
+    {
+      method: 'POST',
+      headers: authHeaders(admin.token),
+    },
+  );
+
+  assert.equal(simulated.response.status, 200);
+  assert.equal(simulated.body.status, 'success');
+  assert.equal(simulated.body.transaction.order_id, orderResult.body.order_id);
+
+  const wallet = await Wallet.findOne({ where: { user_id: registered.user.id } });
+  assert.equal(wallet.gems, 100);
 
   config.env = originalEnv;
 });

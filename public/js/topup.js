@@ -115,34 +115,34 @@ function getPaymentLabel(method) {
 function getProductDescriptor(product) {
   const descriptors = {
     gem_100: {
-      lane: t('topup.catalog.gem_100.lane', 'Starter lane'),
+      lane: t('topup.catalog.gem_100.lane', 'Scout pack'),
       body: t(
         'topup.catalog.gem_100.body',
-        'Refill cepat untuk unlock kecil dan langkah awal skill.',
+        'Isi cepat untuk jalur ringan, trial awal, dan pembelian pertama.',
       ),
       tier: 'starter',
     },
     gem_550: {
-      lane: t('topup.catalog.gem_550.lane', 'Core lane'),
+      lane: t('topup.catalog.gem_550.lane', 'Field pack'),
       body: t(
         'topup.catalog.gem_550.body',
-        'Paket tengah yang paling aman untuk push upgrade aktif.',
+        'Pilihan tengah yang aman untuk recharge rutin dan event aktif.',
       ),
       tier: 'core',
     },
     gem_1200: {
-      lane: t('topup.catalog.gem_1200.lane', 'Power lane'),
+      lane: t('topup.catalog.gem_1200.lane', 'Breach pack'),
       body: t(
         'topup.catalog.gem_1200.body',
-        'Dorongan besar untuk skill, skin, dan unlock yang lebih berat.',
+        'Nominal lebih besar untuk player yang butuh stok diamond lebih tebal.',
       ),
       tier: 'power',
     },
     gem_6500: {
-      lane: t('topup.catalog.gem_6500.lane', 'Vault lane'),
+      lane: t('topup.catalog.gem_6500.lane', 'Archive pack'),
       body: t(
         'topup.catalog.gem_6500.body',
-        'Value tertinggi untuk pemain yang langsung membuka banyak jalur unlock.',
+        'Nilai tertinggi untuk sesi panjang, event berat, dan cadangan diamond besar.',
       ),
       tier: 'vault',
     },
@@ -150,8 +150,8 @@ function getProductDescriptor(product) {
 
   return (
     descriptors[product.id] || {
-      lane: t('topup.catalog.default.lane', 'Diamond lane'),
-      body: t('topup.catalog.default.body', 'Unlock premium utama untuk runner profile Anda.'),
+      lane: t('topup.catalog.default.lane', 'Diamond pack'),
+      body: t('topup.catalog.default.body', 'Paket resmi untuk pengisian diamond akun Anda.'),
       tier: 'default',
     }
   );

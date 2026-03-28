@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Runner Profile - Anomaly Rush</title>
+    <title>My Account - Anomaly Rush</title>
     <link rel="icon" type="image/x-icon" href="assets/logo.svg" />
     <meta name="theme-color" content="#76D629" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,10 +42,9 @@
 
         <div class="nav-links" id="portalNavDashboard">
           <a href="/" data-i18n="nav.home">Home</a>
-          <a href="/jalur" data-i18n="nav.lanes">Jalur</a>
-          <a href="/anomali" data-i18n="nav.anomaly">Anomali</a>
-          <a href="/sorotan" data-i18n="nav.highlights">Sorotan</a>
+          <a href="/update" data-i18n="nav.updates">Update</a>
           <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
+          <a href="/help" data-i18n="nav.help">Help</a>
           <a href="/dashboard" class="nav-auth-link active" data-i18n="nav.dashboard">Dashboard</a>
 
           <div class="language-selector">
@@ -79,8 +78,8 @@
       <header class="page-header dashboard-topbar">
         <div class="page-header-main">
           <div>
-            <p class="page-kicker" data-i18n="dashboard.kicker">Dashboard pemain</p>
-            <h1 class="page-title">Runner Profile</h1>
+            <p class="page-kicker" data-i18n="dashboard.kicker">Akun pemain</p>
+            <h1 class="page-title">Dashboard Akun</h1>
           </div>
         </div>
       </header>
@@ -92,24 +91,25 @@
           <div id="dashboardAvatar" class="dashboard-avatar">AR</div>
           <div>
             <p class="section-label" data-i18n="dashboard.welcome_label">Selamat datang kembali</p>
-            <h2 id="welcomeName" class="dashboard-hero-name">Petualang</h2>
+            <h2 id="welcomeName" class="dashboard-hero-name">Player</h2>
             <p class="dashboard-hero-copy" data-i18n="dashboard.subtitle">
-              Pantau saldo, permata, dan riwayat transaksi akun Anda.
+              Pantau Game UID, wallet, dan order trail dari satu panel akun resmi.
             </p>
             <div class="dashboard-lane-strip">
-              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.run"
-                >Coins dari run</span
-              >
-              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.store"
-                >Diamond store live</span
-              >
-              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.uid"
-                >UID gate aktif</span
-              >
+              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.run">UID verified</span>
+              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.store">Order trail</span>
+              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.uid">Help docs</span>
             </div>
           </div>
         </div>
         <div class="dashboard-hero-actions">
+          <a
+            id="adminPanelLink"
+            href="/admin"
+            class="btn btn-secondary hidden"
+            data-i18n="dashboard.actions.admin"
+            >Admin Panel</a
+          >
           <a href="/topup" class="btn btn-primary" data-i18n="nav.topup">Top Up</a>
           <button
             id="logoutButton"
@@ -137,45 +137,46 @@
         </article>
       </section>
 
-      <section class="runner-signal-grid">
+      <section class="runner-signal-grid" aria-label="Portal guidance">
         <article class="panel-dark runner-signal-card runner-signal-card--mission">
           <div class="runner-signal-head">
             <div>
-              <p class="section-label" data-i18n="dashboard.signals.mission.label">Mission lane</p>
-              <h2 data-i18n="dashboard.signals.mission.title">Target run harian</h2>
+              <p class="section-label">Jalur akun</p>
+              <h2>Akun tertaut tetap menjadi pemilik setiap order</h2>
             </div>
-            <span class="runner-signal-badge" data-i18n="dashboard.signals.state.live">Live</span>
+            <span class="runner-signal-badge">Linked</span>
           </div>
-          <p class="runner-signal-copy" data-i18n="dashboard.signals.mission.body">
-            Ritme run tetap cepat: lompat, attack chain, dan route coin di world aktif.
+          <p class="runner-signal-copy">
+            Dashboard ini tidak dipakai sebagai landing generik. Fungsinya adalah menahan akun,
+            target Game UID, wallet, dan jejak order dalam satu panel yang sama.
           </p>
           <div class="runner-signal-metrics">
             <div class="metric-card">
-              <span data-i18n="dashboard.signals.mission.targets">Target selesai</span>
-              <strong id="missionTargetsValue">-</strong>
+              <span>Pemilik</span>
+              <strong>Akun login</strong>
             </div>
             <div class="metric-card">
-              <span data-i18n="dashboard.signals.mission.world">World aktif</span>
-              <strong id="missionWorldValue">-</strong>
+              <span>Target</span>
+              <strong>Game UID verified</strong>
             </div>
           </div>
           <div class="runner-progress-card">
             <div class="runner-progress-top">
-              <span data-i18n="dashboard.signals.mission.progress">Portal route clear</span>
-              <strong id="missionProgressValue">-</strong>
+              <span>Gate checkout</span>
+              <strong>Aktif sesudah verifikasi UID</strong>
             </div>
             <div class="runner-progress-track">
-              <span id="missionProgressFill" class="runner-progress-fill"></span>
+              <span class="runner-progress-fill" style="width: 66%"></span>
             </div>
           </div>
           <ul class="runner-brief-list">
             <li class="runner-brief-item">
-              <span data-i18n="dashboard.signals.mission.coin_route">Coin route</span>
-              <strong id="missionCoinRouteValue">-</strong>
+              <span>Dashboard</span>
+              <strong>Akun, wallet, dan jejak receipt</strong>
             </li>
             <li class="runner-brief-item">
-              <span data-i18n="dashboard.signals.mission.combo">Attack chain</span>
-              <strong id="missionComboValue">-</strong>
+              <span>Gate UID</span>
+              <strong>Top up tetap terkunci sebelum verifikasi</strong>
             </li>
           </ul>
         </article>
@@ -183,43 +184,42 @@
         <article class="panel-dark runner-signal-card runner-signal-card--reward">
           <div class="runner-signal-head">
             <div>
-              <p class="section-label" data-i18n="dashboard.signals.reward.label">Reward track</p>
-              <h2 data-i18n="dashboard.signals.reward.title">Track reward pemain</h2>
+              <p class="section-label">Status store</p>
+              <h2>Katalog live dan roadmap tetap dipisah jelas</h2>
             </div>
-            <span class="runner-signal-badge" data-i18n="dashboard.signals.state.track">Track</span>
+            <span class="runner-signal-badge">Live</span>
           </div>
-          <p class="runner-signal-copy" data-i18n="dashboard.signals.reward.body">
-            Coins tetap datang dari run. Diamond dan unlock besar dipantau dari panel ini.
+          <p class="runner-signal-copy">
+            Diamond packs tetap menjadi lane live. Produk berikutnya masih terlihat di store resmi,
+            tetapi tidak dicampur ke checkout aktif.
           </p>
           <div class="runner-signal-metrics">
             <div class="metric-card">
-              <span data-i18n="dashboard.signals.reward.tier">Tier season</span>
-              <strong id="rewardTierValue">-</strong>
+              <span>Katalog live</span>
+              <strong>Diamond packs</strong>
             </div>
             <div class="metric-card">
-              <span data-i18n="dashboard.signals.reward.diamonds">Diamond ready</span>
-              <strong id="rewardDiamondValue">-</strong>
+              <span>Pembayaran</span>
+              <strong>Metode resmi saja</strong>
             </div>
           </div>
           <div class="runner-progress-card">
             <div class="runner-progress-top">
-              <span data-i18n="dashboard.signals.reward.progress">Reward line progress</span>
-              <strong id="rewardProgressValue">-</strong>
+              <span>Kejelasan store</span>
+              <strong>Katalog dan roadmap dipisah</strong>
             </div>
             <div class="runner-progress-track">
-              <span id="rewardProgressFill" class="runner-progress-fill"></span>
+              <span class="runner-progress-fill" style="width: 84%"></span>
             </div>
           </div>
           <ul class="runner-brief-list">
             <li class="runner-brief-item">
-              <span data-i18n="dashboard.signals.reward.pass_lane">Store lane</span>
-              <strong data-i18n="dashboard.signals.reward.pass_lane_value"
-                >Diamond packs live</strong
-              >
+              <span>Lane aktif</span>
+              <strong>Katalog recharge tetap live</strong>
             </li>
             <li class="runner-brief-item">
-              <span data-i18n="dashboard.signals.reward.next_unlock">Next unlock</span>
-              <strong data-i18n="dashboard.signals.reward.next_unlock_value">Portal Pass</strong>
+              <span>Lane berikutnya</span>
+              <strong>Pass dan utility tetap di roadmap</strong>
             </li>
           </ul>
         </article>
@@ -227,42 +227,42 @@
         <article class="panel-dark runner-signal-card runner-signal-card--warning">
           <div class="runner-signal-head">
             <div>
-              <p class="section-label" data-i18n="dashboard.signals.warning.label">Boss warning</p>
-              <h2 data-i18n="dashboard.signals.warning.title">Anomaly patrol</h2>
+              <p class="section-label">Jalur bantuan</p>
+              <h2>Issue order tetap ditangani dekat dengan policy docs</h2>
             </div>
-            <span class="runner-signal-badge" data-i18n="dashboard.signals.state.watch">Watch</span>
+            <span class="runner-signal-badge">Docs</span>
           </div>
-          <p class="runner-signal-copy" data-i18n="dashboard.signals.warning.body">
-            Universe signal tetap hidup di dashboard melalui world aktif, patroli anomaly, dan boss
-            gate.
+          <p class="runner-signal-copy">
+            Help, support, refund, privacy, dan terms sekarang menjadi lapisan publik yang menjaga
+            bukti order, batas layanan, dan jalur review tetap mudah diikuti.
           </p>
           <div class="runner-signal-metrics">
             <div class="metric-card">
-              <span data-i18n="dashboard.signals.warning.world">World aktif</span>
-              <strong id="warningWorldValue">-</strong>
+              <span>Help center</span>
+              <strong>Panduan flow dan eskalasi</strong>
             </div>
             <div class="metric-card">
-              <span data-i18n="dashboard.signals.warning.patrol">Patrol name</span>
-              <strong id="warningPatrolValue">-</strong>
+              <span>Support desk</span>
+              <strong>Issue order, payment, dan grant</strong>
             </div>
           </div>
           <div class="runner-progress-card">
             <div class="runner-progress-top">
-              <span data-i18n="dashboard.signals.warning.boss_gate">Boss gate</span>
-              <strong id="warningBossGateValue">-</strong>
+              <span>Jejak issue</span>
+              <strong>Receipt tetap satu jalur</strong>
             </div>
             <div class="runner-progress-track">
-              <span id="warningProgressFill" class="runner-progress-fill"></span>
+              <span class="runner-progress-fill" style="width: 100%"></span>
             </div>
           </div>
           <ul class="runner-brief-list">
             <li class="runner-brief-item">
-              <span data-i18n="dashboard.signals.warning.boss_name">Boss</span>
-              <strong id="warningBossNameValue">Borbok Portal Maw</strong>
+              <span>Review path</span>
+              <strong>Manual review bila bukti menuntutnya</strong>
             </li>
             <li class="runner-brief-item">
-              <span data-i18n="dashboard.signals.warning.signal">Warning signal</span>
-              <strong id="warningSignalValue">-</strong>
+              <span>Policy docs</span>
+              <strong>Diterbitkan dekat dengan flow store</strong>
             </li>
           </ul>
         </article>
@@ -273,7 +273,7 @@
           <div class="section-heading">
             <div class="step-badge">1</div>
             <div>
-              <p class="section-label" data-i18n="dashboard.account.label">Profil</p>
+              <p class="section-label" data-i18n="dashboard.account.label">Akun</p>
               <h2 data-i18n="dashboard.account.title">Akun saya</h2>
             </div>
           </div>

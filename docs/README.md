@@ -21,6 +21,7 @@ This folder stores planning notes, architecture references, checkpoints, and del
 - [`web-hardening-stability-plan-2026-03-15.md`](./web-hardening-stability-plan-2026-03-15.md)
 - [`solo-dev-maturity-execution-plan-2026-03-26.md`](./solo-dev-maturity-execution-plan-2026-03-26.md)
 - [`t02-owner-decision-pack-2026-03-26.md`](./t02-owner-decision-pack-2026-03-26.md)
+- [`t02-compliance-phase-1-draft-2026-03-28.md`](./t02-compliance-phase-1-draft-2026-03-28.md)
 - [`airwallex-global-topup.md`](./airwallex-global-topup.md)
 - [`mobile-game-web-topup-reference-analysis.md`](./mobile-game-web-topup-reference-analysis.md)
 - [`game-ui-screenshot-reference.md`](./game-ui-screenshot-reference.md)
@@ -32,6 +33,7 @@ This folder stores planning notes, architecture references, checkpoints, and del
 - [`anomaly-rush-game-concept-and-web-direction-2026-03-27.md`](./anomaly-rush-game-concept-and-web-direction-2026-03-27.md)
 - [`landing-data-reference.md`](./landing-data-reference.md)
 - [`landing-data-backup-2026-03-14.md`](./landing-data-backup-2026-03-14.md)
+- [`official-strategy-game-site-benchmark-2026-03-28.md`](./official-strategy-game-site-benchmark-2026-03-28.md)
 - [`the-ants-similar-portal-reference-2026-03-15.md`](./the-ants-similar-portal-reference-2026-03-15.md)
 
 ## Asset Notes

@@ -38,10 +38,10 @@
           <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
         >
         <div class="nav-links" id="portalNavRefund">
-          <a href="/" data-i18n="nav.home">Home</a><a href="/jalur" data-i18n="nav.lanes">Jalur</a
-          ><a href="/anomali" data-i18n="nav.anomaly">Anomali</a
-          ><a href="/sorotan" data-i18n="nav.highlights">Sorotan</a
+          <a href="/" data-i18n="nav.home">Home</a
+          ><a href="/update" data-i18n="nav.updates">Update</a
           ><a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a
+          ><a href="/help" data-i18n="nav.help">Help</a
           ><a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
           <div class="language-selector">
             <button class="lang-btn" type="button">
@@ -71,11 +71,11 @@
       <header class="page-header info-hero">
         <div class="info-hero-main">
           <div class="info-hero-summary">
-            <p class="page-kicker">Refund policy</p>
+            <p class="page-kicker">Order review</p>
             <h1 class="page-title">Refund Policy</h1>
             <p class="info-hero-copy">
-              Halaman ini memetakan kapan kasus bisa masuk review, siapa pemilik keputusan, dan rute
-              eskalasinya. Refund stance final tetap menunggu owner.
+              Refund policy ini menjelaskan kapan order perlu direview, kapan grant correction
+              diprioritaskan, dan kapan refund dapat dipertimbangkan dari jalur top-up resmi.
             </p>
           </div>
           <div class="info-pill-row" aria-label="Refund coverage">
@@ -85,9 +85,12 @@
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Owner input</span>
+          <span class="section-label">Publication state</span>
           <strong data-launch-decision-status>Waiting for owner decision</strong>
-          <p>Yang belum final: refund stance, exception flow, dan SLA support resmi.</p>
+          <p>
+            Default publik saat ini tetap manual review first. Pengecualian final dan SLA support
+            masih bisa disempurnakan setelah owner review.
+          </p>
           <div class="info-status-grid">
             <div class="info-status-item">
               <span>Support channel</span>
@@ -101,38 +104,51 @@
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Jangan anggap semua pembayaran otomatis refundable atau otomatis final tanpa policy resmi.
+        Payment yang berhasil tidak otomatis refundable, tetapi juga tidak otomatis final bila grant
+        atau settlement masih bermasalah.
       </div>
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Decision cases</span>
+              <span class="info-card-eyebrow">Review baseline</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-rotate-left"></i></span>
-                <h2>Skenario refund yang harus diputuskan</h2>
+                <h2>Prinsip review order</h2>
               </div>
               <p class="info-card-lead">
-                Semua skenario ini menyentuh resiko finansial atau fulfillment dan tidak boleh
-                diasumsikan sepihak.
+                Baseline ini dipakai sampai aturan final disahkan. Titik beratnya adalah akurasi
+                grant dan pencegahan penyalahgunaan.
               </p>
             </div>
             <ul class="info-bullet-list">
-              <li>payment sukses tetapi grant gagal atau tidak aman</li>
-              <li>UID salah dari sisi user sebelum payment settle</li>
-              <li>duplicate payment, cancelled checkout, atau dispute dari provider</li>
-              <li>manual review dan support escalation saat fulfillment belum final</li>
+              <li>
+                refund adalah pengecualian, bukan hasil default setiap order yang sudah dibayar
+              </li>
+              <li>
+                semua klaim refund atau reversal masuk manual review dengan bukti yang bisa
+                diverifikasi
+              </li>
+              <li>
+                order yang sudah dibayar dan berhasil digrant ke UID yang linked normalnya dianggap
+                final
+              </li>
+              <li>
+                kewajiban hukum, kewajiban provider, atau bug fulfillment yang terbukti dapat
+                mengubah hasil review
+              </li>
             </ul>
           </section>
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Required inputs</span>
+              <span class="info-card-eyebrow">Reviewable cases</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-file-circle-check"></i></span>
-                <h2>Input owner yang dibutuhkan</h2>
+                <h2>Kasus yang layak masuk review</h2>
               </div>
               <p class="info-card-lead">
-                UI sudah siap untuk menampung keputusan owner tanpa mengubah struktur halaman.
+                Review manual dipakai untuk kasus yang menyentuh uang, charge duplication, atau
+                grant yang gagal diverifikasi.
               </p>
             </div>
             <div class="info-inline-grid">
@@ -146,9 +162,54 @@
               </article>
             </div>
             <ul class="info-bullet-list">
-              <li>refund boleh, terbatas, atau case-by-case manual</li>
-              <li>siapa owner operasional untuk keputusan manual review</li>
-              <li>berapa lama SLA jawaban support yang berani diumumkan ke user</li>
+              <li>
+                payment settle tetapi grant gagal, tertahan, atau tidak bisa diverifikasi dengan
+                aman
+              </li>
+              <li>
+                duplicate payment yang terbukti menghasilkan satu entitlement atau tidak
+                menghasilkan grant yang setara
+              </li>
+              <li>
+                provider error, cancelled flow, atau reversal case yang meninggalkan mismatch antara
+                saldo dan fulfillment
+              </li>
+              <li>
+                kewajiban hukum atau provider dispute yang mewajibkan investigasi dan tindak lanjut
+                operator
+              </li>
+            </ul>
+          </section>
+
+          <section class="panel-dark info-card">
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Submission rules</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-envelope-open-text"></i></span>
+                <h2>Data yang harus dikirim dan kemungkinan hasil</h2>
+              </div>
+              <p class="info-card-lead">
+                Klaim tanpa bukti tidak bisa diprioritaskan. Support butuh data yang cukup untuk
+                menelusuri payment dan grant.
+              </p>
+            </div>
+            <ul class="info-bullet-list">
+              <li>
+                sertakan order ID, Game UID yang linked, waktu transaksi, nominal, currency, dan
+                bukti payment yang relevan
+              </li>
+              <li>
+                jelaskan hasil yang diterima user: belum masuk, double charge, duplicate grant, atau
+                status order tidak sinkron
+              </li>
+              <li>
+                hasil review dapat berupa reject, grant correction, refund, atau eskalasi manual
+                lanjutan tergantung bukti dan status fulfillment
+              </li>
+              <li>
+                permintaan refund karena berubah pikiran setelah grant berhasil, salah persepsi
+                terhadap package yang sudah jelas, atau issue di luar portal normalnya ditolak
+              </li>
             </ul>
           </section>
         </main>
@@ -179,7 +240,7 @@
             </div>
           </section>
           <section class="panel-dark info-side-card">
-            <span class="section-label">Jalur terkait</span>
+            <span class="section-label">Halaman terkait</span>
             <div class="info-link-list">
               <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/help">Help</a
               ><a href="/support">Support</a>

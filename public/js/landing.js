@@ -17,17 +17,17 @@ const SPOTLIGHT_PATH = '/sorotan';
 const UPDATE_PATH = '/update';
 const LANDING_ROUTE_MAP = new Map([
   [HOME_PATH, { selector: '#heroSection', navHref: HOME_PATH }],
-  [SIGNAL_PATH, { selector: '#signalSection', navHref: SIGNAL_PATH }],
-  [ANOMALY_PATH, { selector: '#anomalySection', navHref: ANOMALY_PATH }],
-  [SPOTLIGHT_PATH, { selector: '#spotlightSection', navHref: SPOTLIGHT_PATH }],
-  [UPDATE_PATH, { selector: '#updateSection', navHref: SPOTLIGHT_PATH }],
+  [SIGNAL_PATH, { selector: '#signalSection', navHref: UPDATE_PATH }],
+  [ANOMALY_PATH, { selector: '#anomalySection', navHref: UPDATE_PATH }],
+  [SPOTLIGHT_PATH, { selector: '#spotlightSection', navHref: UPDATE_PATH }],
+  [UPDATE_PATH, { selector: '#updateSection', navHref: UPDATE_PATH }],
 ]);
 const LEGACY_HASH_ROUTE_MAP = new Map([
   ['#heroSection', HOME_PATH],
-  ['#signalSection', SIGNAL_PATH],
-  ['#anomalySection', ANOMALY_PATH],
-  ['#spotlightSection', SPOTLIGHT_PATH],
-  ['#featureSection', SPOTLIGHT_PATH],
+  ['#signalSection', UPDATE_PATH],
+  ['#anomalySection', UPDATE_PATH],
+  ['#spotlightSection', UPDATE_PATH],
+  ['#featureSection', UPDATE_PATH],
   ['#updateSection', UPDATE_PATH],
 ]);
 
@@ -217,6 +217,102 @@ const renderAnomalyTags = (items) =>
     )
     .join('');
 
+const renderUpdateSpotlightMetrics = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <div class="update-spotlight-metric">
+            <span>${localize(item.label)}</span>
+            <strong>${localize(item.value)}</strong>
+        </div>
+    `,
+    )
+    .join('');
+
+const renderUpdateSpotlightPoints = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <li class="update-spotlight-point">
+            <i class="fa-solid fa-check"></i>
+            <span>${localize(item)}</span>
+        </li>
+    `,
+    )
+    .join('');
+
+const renderUpdateStatusCards = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <article class="update-status-card">
+            <div class="update-status-icon">
+                <i class="${item.icon}"></i>
+            </div>
+            <div class="update-status-copy">
+                <span>${localize(item.label)}</span>
+                <strong>${localize(item.value)}</strong>
+                <p>${localize(item.body)}</p>
+            </div>
+        </article>
+    `,
+    )
+    .join('');
+
+const renderUpdateFeed = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <article class="update-feed-item">
+            <div class="update-feed-top">
+                <div class="update-feed-tag-row">
+                    <span class="update-feed-icon">
+                        <i class="${item.icon}"></i>
+                    </span>
+                    <span class="update-feed-tag">${localize(item.tag)}</span>
+                </div>
+                <time>${item.date}</time>
+            </div>
+            <h3>${localize(item.title)}</h3>
+            ${item.body ? `<p>${localize(item.body)}</p>` : ''}
+            ${
+              item.href && item.cta
+                ? `
+                  <a href="${item.href}" class="update-feed-link">
+                      <span>${localize(item.cta)}</span>
+                      <i class="fa-solid fa-arrow-right"></i>
+                  </a>
+                `
+                : ''
+            }
+        </article>
+    `,
+    )
+    .join('');
+
+const resolveUpdateActionClass = (tone) => {
+  switch (tone) {
+    case 'primary':
+      return 'btn btn-primary update-action-link';
+    case 'accent':
+      return 'btn btn-accent update-action-link';
+    default:
+      return 'btn btn-secondary update-action-link';
+  }
+};
+
+const renderUpdateActions = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <a href="${item.href}" class="${resolveUpdateActionClass(item.tone)}">
+            <i class="${item.icon}"></i>
+            <span>${localize(item.label)}</span>
+        </a>
+    `,
+    )
+    .join('');
+
 const renderHeroSocialLinks = () =>
   (window.landingData.socials || [])
     .map(
@@ -369,9 +465,9 @@ const updateHeroSection = () => {
   section.querySelector('.hero-panel-meta').textContent = localize(slide.panelMeta);
   section.querySelector('.hero-brief-list').innerHTML = renderHeroBriefItems(slide.brief);
   section.querySelector('[data-hero-cta="topup"]').textContent =
-    getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang';
+    getLanguage() === 'en' ? 'Open Store' : 'Buka Store';
   section.querySelector('[data-hero-cta="updates"]').textContent =
-    getLanguage() === 'en' ? 'View Updates' : 'Lihat Update';
+    getLanguage() === 'en' ? 'View Signals' : 'Lihat Signal';
 
   section.querySelectorAll('.hero-media').forEach((media, index) => {
     media.classList.toggle('is-active', index === landingState.heroIndex);
@@ -436,8 +532,8 @@ const renderHeroSection = () => {
                         </div>
                     </div>
                     <div class="hero-actions">
-                        <a href="/topup" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Top Up Now' : 'Top Up Sekarang'}</a>
-                        <a href="/update" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Updates' : 'Lihat Update'}</a>
+                        <a href="/topup" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Open Store' : 'Buka Store'}</a>
+                        <a href="/update" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Signals' : 'Lihat Signal'}</a>
                     </div>
                     <div class="hero-platform-stack">
                         <span class="hero-platform-label">${getLanguage() === 'en' ? 'Available on' : 'Tersedia di'}</span>
@@ -624,21 +720,33 @@ const renderHubSection = () => {
                         <span class="section-kicker">${localize(window.landingData.hub.updates.kicker)}</span>
                         <h2>${localize(window.landingData.hub.updates.title)}</h2>
                     </div>
-                    <div class="update-list">
-                        ${window.landingData.updates
-                          .map(
-                            (item, index) => `
-                            <article class="update-item${index === 0 ? ' is-featured' : ' is-compact'}">
-                                <div class="update-meta">
-                                    <span class="update-tag">${localize(item.tag)}</span>
-                                    <time>${item.date}</time>
+                    <div class="update-board">
+                        <article class="update-spotlight">
+                            <div class="update-spotlight-top">
+                                <div class="update-spotlight-head">
+                                    <span class="update-spotlight-badge">${localize(window.landingData.updateSpotlight.badge)}</span>
+                                    <strong>${window.landingData.updateSpotlight.version}</strong>
                                 </div>
-                                <h3>${localize(item.title)}</h3>
-                                ${item.body ? `<p>${localize(item.body)}</p>` : ''}
-                            </article>
-                        `,
-                          )
-                          .join('')}
+                                <time>${window.landingData.updateSpotlight.date}</time>
+                            </div>
+                            <h3>${localize(window.landingData.updateSpotlight.title)}</h3>
+                            <p>${localize(window.landingData.updateSpotlight.body)}</p>
+                            <div class="update-spotlight-metrics">
+                                ${renderUpdateSpotlightMetrics(window.landingData.updateSpotlight.metrics)}
+                            </div>
+                            <ul class="update-spotlight-points">
+                                ${renderUpdateSpotlightPoints(window.landingData.updateSpotlight.points)}
+                            </ul>
+                        </article>
+                        <div class="update-status-grid">
+                            ${renderUpdateStatusCards(window.landingData.updateStatus)}
+                        </div>
+                        <div class="update-feed">
+                            ${renderUpdateFeed(window.landingData.updates)}
+                        </div>
+                        <div class="update-action-row">
+                            ${renderUpdateActions(window.landingData.updateActions)}
+                        </div>
                     </div>
                 </section>
             </div>
@@ -905,9 +1013,8 @@ const bindNavigation = () => {
 
   const updateNavState = () => {
     const heroSection = document.getElementById('heroSection');
-    const signalSection = document.getElementById('signalSection');
-    const anomalySection = document.getElementById('anomalySection');
-    const spotlightSection = document.getElementById('spotlightSection');
+    const hubSection = document.getElementById('hubSection');
+    const updateSection = document.getElementById('updateSection');
     const ctaSection = document.getElementById('ctaSection');
     const floatingRail = document.getElementById('landingFloatRail');
     const scrollY = getScrollY();
@@ -966,26 +1073,23 @@ const bindNavigation = () => {
     const heroBottom = heroSection
       ? heroSection.getBoundingClientRect().bottom
       : Number.POSITIVE_INFINITY;
-    const orderedSections = [
-      { path: SIGNAL_PATH, element: signalSection },
-      { path: ANOMALY_PATH, element: anomalySection },
-      { path: SPOTLIGHT_PATH, element: spotlightSection },
-    ];
 
     if (heroBottom > navAnchor) {
       setActiveNavLink(HOME_PATH);
       return;
     }
 
-    const activePath = orderedSections.reduce((currentPath, entry) => {
-      if (!entry.element) {
-        return currentPath;
-      }
+    if (updateSection && updateSection.getBoundingClientRect().top <= window.innerHeight * 0.72) {
+      setActiveNavLink(UPDATE_PATH);
+      return;
+    }
 
-      return entry.element.getBoundingClientRect().top <= navAnchor ? entry.path : currentPath;
-    }, HOME_PATH);
+    if (hubSection && hubSection.getBoundingClientRect().top <= navAnchor) {
+      setActiveNavLink(UPDATE_PATH);
+      return;
+    }
 
-    setActiveNavLink(activePath);
+    setActiveNavLink(HOME_PATH);
   };
 
   document.addEventListener('click', (event) => {

@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  const textFallback = 'Pending owner decision';
+  const textFallback = 'Current draft publication';
 
   const humanizeToken = (value) => {
     const normalized = String(value || '').trim();
@@ -18,8 +18,9 @@ document.addEventListener('DOMContentLoaded', () => {
       google_pay: 'Google Pay',
       bank_transfer: 'Bank transfer',
       'anomaly-rush': 'Anomaly Rush',
-      owner_review_pending: 'Owner review pending',
+      owner_review_pending: 'Owner review in progress',
       draft_pending_owner_review: 'Draft pending owner review',
+      phase_1_draft_ready_for_owner_review: 'Phase 1 public draft',
     };
 
     return (

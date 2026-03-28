@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Diamond Store - Anomaly Rush</title>
+    <title>Store Resmi - Anomaly Rush</title>
     <link rel="icon" type="image/x-icon" href="assets/logo.svg" />
     <meta name="theme-color" content="#42A5F5" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,10 +43,9 @@
 
         <div class="nav-links" id="portalNavTopup">
           <a href="/" data-i18n="nav.home">Home</a>
-          <a href="/jalur" data-i18n="nav.lanes">Jalur</a>
-          <a href="/anomali" data-i18n="nav.anomaly">Anomali</a>
-          <a href="/sorotan" data-i18n="nav.highlights">Sorotan</a>
+          <a href="/update" data-i18n="nav.updates">Update</a>
           <a href="/topup" class="highlight active" data-i18n="nav.topup">Top Up</a>
+          <a href="/help" data-i18n="nav.help">Help</a>
           <a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
 
           <div class="language-selector">
@@ -83,40 +82,44 @@
             >Kembali</a
           >
           <div>
-            <p class="page-kicker" data-i18n="topup.kicker">Top-up pribadi</p>
-            <h1 class="page-title">Diamond Store</h1>
+            <p class="page-kicker" data-i18n="topup.kicker">Store resmi</p>
+            <h1 class="page-title">Store Resmi</h1>
           </div>
         </div>
         <div class="page-header-actions store-header-actions">
-          <span class="header-chip">Diamond Packs</span>
-          <span class="header-chip">Pass Roadmap</span>
-          <span class="header-chip">UID Verified</span>
-          <span class="header-chip">Official Store</span>
+          <span class="header-chip">Katalog Live</span>
+          <span class="header-chip">UID Tertaut</span>
+          <span class="header-chip">Jejak Receipt</span>
+          <span class="header-chip">Pembayaran Resmi</span>
         </div>
       </header>
 
       <section class="store-overview">
         <article class="panel-dark store-overview-card">
-          <span class="section-label" data-i18n="topup.overview.active.label">Lane aktif</span>
-          <strong data-i18n="topup.overview.active.title">Diamond packs live</strong>
+          <span class="section-label" data-i18n="topup.overview.active.label">Store live</span>
+          <strong data-i18n="topup.overview.active.title">Katalog recharge resmi</strong>
           <p data-i18n="topup.overview.active.body">
-            Checkout resmi sekarang fokus ke diamond packs yang masuk ke Game UID terverifikasi.
+            Checkout resmi saat ini membuka diamond packs untuk Game UID yang sudah verified.
           </p>
         </article>
         <article class="panel-dark store-overview-card">
-          <span class="section-label" data-i18n="topup.overview.reward.label">Reward loop</span>
+          <span class="section-label" data-i18n="topup.overview.reward.label">Target akun</span>
           <strong data-i18n="topup.overview.reward.title"
-            >Coins dari run, diamond dari store</strong
+            >Setiap order mengikuti target player</strong
           >
           <p data-i18n="topup.overview.reward.body">
-            Coins tetap datang dari gameplay. Store resmi fokus ke unlock premium utama.
+            Portal menjaga supaya recharge masuk ke akun yang benar dan receipt mudah ditelusuri.
           </p>
         </article>
         <article class="panel-dark store-overview-card">
-          <span class="section-label" data-i18n="topup.overview.roadmap.label">Roadmap lane</span>
-          <strong data-i18n="topup.overview.roadmap.title">Pass, VIP, no-ads, bundle</strong>
+          <span class="section-label" data-i18n="topup.overview.roadmap.label"
+            >Produk berikutnya</span
+          >
+          <strong data-i18n="topup.overview.roadmap.title"
+            >Expedition Pass, Command Access, Sweep Permit, Sector Bundle</strong
+          >
           <p data-i18n="topup.overview.roadmap.body">
-            Jalur produk berikutnya sudah dikunci arahnya, tapi belum dibuka ke checkout live.
+            Lane berikutnya tetap terlihat sebagai roadmap, tetapi tidak masuk ke checkout live.
           </p>
         </article>
       </section>
@@ -244,15 +247,15 @@
             </div>
             <div class="store-lane-banner">
               <div class="store-lane-copy">
-                <span class="section-label" data-i18n="topup.lane.live_label">Lane aktif</span>
-                <strong data-i18n="topup.lane.live_title">Diamond store resmi</strong>
+                <span class="section-label" data-i18n="topup.lane.live_label">Store resmi</span>
+                <strong data-i18n="topup.lane.live_title">Diamond checkout resmi</strong>
                 <p data-i18n="topup.lane.live_body">
-                  Coins tetap milik run. Diamond tetap jadi unlock premium utama yang aktif di store
-                  ini.
+                  Pilih pack live, bayar lewat metode resmi, lalu lacak status order di dashboard
+                  akun.
                 </p>
               </div>
               <div class="store-lane-tags">
-                <span data-i18n="topup.lane.tags.uid">UID gate</span>
+                <span data-i18n="topup.lane.tags.uid">UID verified</span>
                 <span data-i18n="topup.lane.tags.diamond">Diamond packs</span>
                 <span data-i18n="topup.lane.tags.global">Global payment</span>
               </div>
@@ -260,12 +263,11 @@
             <section class="product-system" aria-label="Store product system">
               <div class="product-system-header">
                 <div>
-                  <span class="section-label" data-i18n="topup.system.label">Product system</span>
-                  <h3 data-i18n="topup.system.title">Jalur produk resmi</h3>
+                  <span class="section-label" data-i18n="topup.system.label">Peta produk</span>
+                  <h3 data-i18n="topup.system.title">Susunan lane store resmi</h3>
                 </div>
                 <p data-i18n="topup.system.note">
-                  Yang live, yang recurring, dan yang bundle sekarang dipisah jelas supaya store
-                  tidak terasa seperti grid checkout generik.
+                  Katalog live dan lane berikutnya dipisah supaya store resmi tetap cepat dipindai.
                 </p>
               </div>
               <div class="product-system-grid">
@@ -273,7 +275,7 @@
                   <div class="product-lane-top">
                     <span class="product-lane-chip" data-i18n="topup.system.state.live">Live</span>
                     <span class="product-lane-kind" data-i18n="topup.system.kind.diamond"
-                      >Diamond lane</span
+                      >Diamond packs</span
                     >
                   </div>
                   <strong data-i18n="topup.system.diamond.title">Diamond Packs</strong>
@@ -293,14 +295,14 @@
                       >Recurring</span
                     >
                   </div>
-                  <strong data-i18n="topup.system.monthly.title">Portal Pass</strong>
+                  <strong data-i18n="topup.system.monthly.title">Expedition Pass</strong>
                   <p data-i18n="topup.system.monthly.body">
-                    Pass bulanan untuk claim harian, reward track, dan dorongan progres rutin.
+                    Pass berkala untuk claim harian dan progress event portal.
                   </p>
                   <ul class="product-lane-points">
                     <li data-i18n="topup.system.monthly.points.daily_claim">Daily claim</li>
-                    <li data-i18n="topup.system.monthly.points.reward_track">Reward track</li>
-                    <li data-i18n="topup.system.monthly.points.monthly_lane">Monthly lane</li>
+                    <li data-i18n="topup.system.monthly.points.reward_track">Event track</li>
+                    <li data-i18n="topup.system.monthly.points.monthly_lane">Lane berkala</li>
                   </ul>
                 </article>
                 <article class="product-lane-card">
@@ -308,14 +310,14 @@
                     <span class="product-lane-chip" data-i18n="topup.system.state.next">Next</span>
                     <span class="product-lane-kind" data-i18n="topup.system.kind.vip">Premium</span>
                   </div>
-                  <strong data-i18n="topup.system.vip.title">Rift VIP</strong>
+                  <strong data-i18n="topup.system.vip.title">Command Access</strong>
                   <p data-i18n="topup.system.vip.body">
-                    Layer subscription tertinggi dengan bonus tambahan dan diskon store.
+                    Tier premium dengan claim tambahan, badge, dan prioritas benefit store.
                   </p>
                   <ul class="product-lane-points">
                     <li data-i18n="topup.system.vip.points.extra_claim">Extra claim</li>
-                    <li data-i18n="topup.system.vip.points.store_discount">Store discount</li>
-                    <li data-i18n="topup.system.vip.points.vip_badge">VIP badge</li>
+                    <li data-i18n="topup.system.vip.points.store_discount">Benefit store</li>
+                    <li data-i18n="topup.system.vip.points.vip_badge">Access badge</li>
                   </ul>
                 </article>
                 <article class="product-lane-card">
@@ -325,16 +327,14 @@
                       >Utility</span
                     >
                   </div>
-                  <strong data-i18n="topup.system.no_ads.title">Clean Run</strong>
+                  <strong data-i18n="topup.system.no_ads.title">Sweep Permit</strong>
                   <p data-i18n="topup.system.no_ads.body">
-                    Jalur no-ads yang tersedia sebagai unlock permanen dan benefit VIP.
+                    Utility lane untuk sesi yang lebih bersih dan benefit tanpa gangguan.
                   </p>
                   <ul class="product-lane-points">
-                    <li data-i18n="topup.system.no_ads.points.permanent_unlock">
-                      Permanent unlock
-                    </li>
-                    <li data-i18n="topup.system.no_ads.points.vip_benefit">VIP benefit</li>
-                    <li data-i18n="topup.system.no_ads.points.smooth_run">Smooth run</li>
+                    <li data-i18n="topup.system.no_ads.points.permanent_unlock">Utility unlock</li>
+                    <li data-i18n="topup.system.no_ads.points.vip_benefit">Priority lane</li>
+                    <li data-i18n="topup.system.no_ads.points.smooth_run">Fast route</li>
                   </ul>
                 </article>
                 <article class="product-lane-card">
@@ -344,14 +344,14 @@
                       >Bundle</span
                     >
                   </div>
-                  <strong data-i18n="topup.system.bundle.title">Portal Bundles</strong>
+                  <strong data-i18n="topup.system.bundle.title">Sector Bundles</strong>
                   <p data-i18n="topup.system.bundle.body">
-                    Starter Burst, Clean Route Pack, dan Rift Vault menggabungkan lane utama.
+                    Bundle resmi yang menggabungkan diamond, pass, dan utility ke satu lane.
                   </p>
                   <ul class="product-lane-points">
                     <li data-i18n="topup.system.bundle.points.pass_stack">Diamond + pass</li>
-                    <li data-i18n="topup.system.bundle.points.clean_route">Diamond + no ads</li>
-                    <li data-i18n="topup.system.bundle.points.power_stack">Power stack</li>
+                    <li data-i18n="topup.system.bundle.points.clean_route">Diamond + utility</li>
+                    <li data-i18n="topup.system.bundle.points.power_stack">Strike bundle</li>
                   </ul>
                 </article>
               </div>
@@ -365,59 +365,63 @@
               <div class="store-roadmap-header">
                 <div>
                   <span class="section-label" data-i18n="topup.roadmap.label">Roadmap</span>
-                  <h3 data-i18n="topup.roadmap.title">Lane berikutnya yang sudah dikunci</h3>
+                  <h3 data-i18n="topup.roadmap.title">Produk berikutnya yang sudah dikunci</h3>
                 </div>
                 <p data-i18n="topup.roadmap.note">
-                  Produk ini sudah menjadi arah resmi, tetapi belum masuk ke checkout live.
+                  Produk ini sudah menjadi arah resmi, tetapi belum masuk ke katalog live.
                 </p>
               </div>
               <div class="store-roadmap-grid">
                 <article class="roadmap-card">
                   <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                  <strong data-i18n="topup.roadmap.monthly.title">Portal Pass</strong>
+                  <strong data-i18n="topup.roadmap.monthly.title">Expedition Pass</strong>
                   <p data-i18n="topup.roadmap.monthly.body">
-                    Claim harian, reward track boost, dan ritme progres rutin untuk pemain aktif.
+                    Claim harian dan progress track untuk player yang aktif setiap hari.
                   </p>
                   <ul class="roadmap-list">
                     <li data-i18n="topup.roadmap.monthly.points.daily_diamonds">Diamond harian</li>
-                    <li data-i18n="topup.roadmap.monthly.points.daily_coins">Coins harian</li>
+                    <li data-i18n="topup.roadmap.monthly.points.daily_coins">Credits harian</li>
                     <li data-i18n="topup.roadmap.monthly.points.track_boost">Track boost</li>
                   </ul>
                 </article>
                 <article class="roadmap-card">
                   <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                  <strong data-i18n="topup.roadmap.vip.title">Rift VIP</strong>
+                  <strong data-i18n="topup.roadmap.vip.title">Command Access</strong>
                   <p data-i18n="topup.roadmap.vip.body">
-                    Layer tertinggi untuk pemain inti yang ingin claim lebih besar dan diskon store.
+                    Tier tertinggi untuk player inti yang ingin claim lebih besar dan benefit store
+                    tambahan.
                   </p>
                   <ul class="roadmap-list">
-                    <li data-i18n="topup.roadmap.vip.points.portal_pass">Portal Pass included</li>
+                    <li data-i18n="topup.roadmap.vip.points.portal_pass">
+                      Expedition Pass included
+                    </li>
                     <li data-i18n="topup.roadmap.vip.points.extra_claim">Extra claim</li>
-                    <li data-i18n="topup.roadmap.vip.points.discount">Store discount</li>
+                    <li data-i18n="topup.roadmap.vip.points.discount">Store benefit</li>
                   </ul>
                 </article>
                 <article class="roadmap-card">
                   <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                  <strong data-i18n="topup.roadmap.no_ads.title">Clean Run</strong>
+                  <strong data-i18n="topup.roadmap.no_ads.title">Sweep Permit</strong>
                   <p data-i18n="topup.roadmap.no_ads.body">
-                    Hilangkan gangguan iklan lewat unlock permanen atau jalur VIP.
+                    Utility lane untuk sesi yang lebih ringan dan route yang lebih cepat.
                   </p>
                   <ul class="roadmap-list">
-                    <li data-i18n="topup.roadmap.no_ads.points.permanent">Permanent unlock</li>
-                    <li data-i18n="topup.roadmap.no_ads.points.vip">VIP included</li>
-                    <li data-i18n="topup.roadmap.no_ads.points.clean_route">Smooth route</li>
+                    <li data-i18n="topup.roadmap.no_ads.points.permanent">Utility unlock</li>
+                    <li data-i18n="topup.roadmap.no_ads.points.vip">Priority route</li>
+                    <li data-i18n="topup.roadmap.no_ads.points.clean_route">Fast route</li>
                   </ul>
                 </article>
                 <article class="roadmap-card">
                   <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                  <strong data-i18n="topup.roadmap.bundle.title">Portal Bundles</strong>
+                  <strong data-i18n="topup.roadmap.bundle.title">Sector Bundles</strong>
                   <p data-i18n="topup.roadmap.bundle.body">
-                    Bundle resmi akan menggabungkan diamond, pass, dan clean-route utility.
+                    Bundle resmi akan menggabungkan diamond, pass, dan utility lane dalam satu
+                    paket.
                   </p>
                   <ul class="roadmap-list">
-                    <li data-i18n="topup.roadmap.bundle.points.starter">Starter Burst</li>
-                    <li data-i18n="topup.roadmap.bundle.points.clean_route">Clean Route Pack</li>
-                    <li data-i18n="topup.roadmap.bundle.points.vault">Rift Vault</li>
+                    <li data-i18n="topup.roadmap.bundle.points.starter">Scout Bundle</li>
+                    <li data-i18n="topup.roadmap.bundle.points.clean_route">Sweep Bundle</li>
+                    <li data-i18n="topup.roadmap.bundle.points.vault">Archive Vault</li>
                   </ul>
                 </article>
               </div>
