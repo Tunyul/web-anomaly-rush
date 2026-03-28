@@ -26,7 +26,13 @@
     window.setTimeout(callback, Math.min(timeout, 900));
   };
 
-  const canUseLenis = () => typeof window.Lenis === 'function' && !reducedMotionQuery.matches;
+  const isLandingDeepLinkRoute = () => {
+    const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+    return document.body.classList.contains('landing-page') && pathname !== '/';
+  };
+
+  const canUseLenis = () =>
+    typeof window.Lenis === 'function' && !reducedMotionQuery.matches && !isLandingDeepLinkRoute();
 
   const canPrefetchDocuments = () => {
     const connection = navigator.connection;
@@ -282,7 +288,8 @@
 
   const bindRoutePrefetch = () => {
     const warmLink = (event) => {
-      const anchor = event.target.closest('a[href]');
+      const target = event.target;
+      const anchor = target instanceof Element ? target.closest('a[href]') : null;
 
       if (anchor) {
         prefetchDocument(anchor);
@@ -297,7 +304,8 @@
 
   const bindRouteTransitions = () => {
     document.addEventListener('click', (event) => {
-      const anchor = event.target.closest('a[href]');
+      const target = event.target;
+      const anchor = target instanceof Element ? target.closest('a[href]') : null;
       const url = resolveInternalUrl(anchor);
 
       if (!anchor || !isCrossDocumentNavigation(url) || isModifiedNavigationEvent(event)) {

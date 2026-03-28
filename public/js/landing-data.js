@@ -3,17 +3,79 @@ window.landingData = {
     features: {
       kicker: { id: 'Portal resmi', en: 'Official portal' },
       title: {
-        id: 'News, store resmi, dan akses akun sekarang hidup dalam satu portal yang jelas.',
-        en: 'News, the official store, and account access now live inside one clear portal.',
+        id: 'Store, akun, dan bantuan dipisah jelas dalam satu portal resmi.',
+        en: 'Store, account, and support are clearly split inside one official portal.',
       },
     },
     updates: {
       kicker: { id: 'Signal board', en: 'Signal board' },
       title: {
-        id: 'Event, status store, dan jalur bantuan ditempatkan dekat dengan aksi utama user.',
-        en: 'Events, store status, and support routes are surfaced close to the user action path.',
+        id: 'Update penting ditempatkan dekat dengan aksi utama user.',
+        en: 'Important updates stay close to the main user actions.',
       },
     },
+  },
+  portalPillars: {
+    kicker: { id: 'Core portal lanes', en: 'Core portal lanes' },
+    title: {
+      id: 'Portal ini dibangun untuk tiga pekerjaan inti.',
+      en: 'This portal is built for three core jobs.',
+    },
+    body: {
+      id: 'Masuk, isi, lalu telusuri order tanpa layer tambahan yang tidak membantu keputusan user.',
+      en: 'Sign in, recharge, then trace the order without extra layers that do not help user decisions.',
+    },
+  },
+  surfaceHighlights: {
+    kicker: { id: 'Portal surfaces', en: 'Portal surfaces' },
+    title: {
+      id: 'Setiap halaman memegang satu fungsi yang tegas.',
+      en: 'Each page holds one clear job.',
+    },
+    items: [
+      {
+        label: { id: 'Home', en: 'Home' },
+        title: { id: 'Signal board dan pintu masuk resmi', en: 'Signal board and official entry' },
+        body: {
+          id: 'Landing memegang orientasi singkat, update penting, dan rute ke store atau dashboard.',
+          en: 'The landing page holds a short orientation, important updates, and routes to the store or dashboard.',
+        },
+        tags: [
+          { id: 'Signal', en: 'Signal' },
+          { id: 'Store', en: 'Store' },
+          { id: 'Account', en: 'Account' },
+        ],
+      },
+      {
+        label: { id: 'Store', en: 'Store' },
+        title: { id: 'Checkout fokus ke paket live', en: 'Checkout focused on live packs' },
+        body: {
+          id: 'Katalog, payment, dan ringkasan order diletakkan dekat tanpa blok roadmap yang mendominasi halaman.',
+          en: 'Catalog, payment, and order summary stay close together without roadmap blocks dominating the page.',
+        },
+        tags: [
+          { id: 'UID gate', en: 'UID gate' },
+          { id: 'Live packs', en: 'Live packs' },
+          { id: 'Receipt', en: 'Receipt' },
+        ],
+      },
+      {
+        label: { id: 'Account', en: 'Account' },
+        title: {
+          id: 'Dashboard menjaga status akun dan jejak order',
+          en: 'Dashboard keeps account state and order trail',
+        },
+        body: {
+          id: 'UID, wallet, dan history dibaca cepat tanpa kartu yang berulang dan tanpa panel dekoratif.',
+          en: 'UID, wallet, and history scan quickly without repeated cards and without decorative panels.',
+        },
+        tags: [
+          { id: 'UID', en: 'UID' },
+          { id: 'Wallet', en: 'Wallet' },
+          { id: 'History', en: 'History' },
+        ],
+      },
+    ],
   },
   socials: [
     {
@@ -80,8 +142,8 @@ window.landingData = {
       badge: { id: 'Official operations portal', en: 'Official operations portal' },
       title: { id: 'ANOMALY RUSH', en: 'ANOMALY RUSH' },
       body: {
-        id: 'Masuk ke portal resmi untuk membaca signal board, membuka store resmi, dan mengarahkan setiap order ke Game UID yang sudah verified.',
-        en: 'Enter the official portal to read the signal board, open the official store, and route every order to a verified Game UID.',
+        id: 'Masuk ke portal resmi, baca signal penting, lalu arahkan order ke Game UID yang sudah verified.',
+        en: 'Enter the official portal, read the key signals, then route the order to a verified Game UID.',
       },
       sceneLabel: { id: 'Portal lanes', en: 'Portal lanes' },
       sceneTags: [
@@ -127,8 +189,8 @@ window.landingData = {
         en: 'The homepage still reads like a game portal',
       },
       alertBody: {
-        id: 'Landing menjelaskan world signal, release aktif, dan jalur resmi portal tanpa berubah menjadi halaman kasir polos.',
-        en: 'The landing page explains world signals, the active release, and the official portal routes without collapsing into a plain cashier page.',
+        id: 'Landing hanya memegang konteks, update penting, dan akses ke halaman operasional.',
+        en: 'The landing page only holds context, important updates, and access to the operational pages.',
       },
     },
     {
@@ -136,8 +198,8 @@ window.landingData = {
       badge: { id: 'Account and command log', en: 'Account and command log' },
       title: { id: 'TRACK PLAYER STATE', en: 'TRACK PLAYER STATE' },
       body: {
-        id: 'Dashboard menahan Game UID, wallet, dan riwayat order dalam satu command surface yang ringkas dan mudah dibaca.',
-        en: 'The dashboard keeps the Game UID, wallet, and order history inside one compact command surface that scans quickly.',
+        id: 'Dashboard menahan UID, wallet, dan riwayat order dalam satu surface yang cepat dipindai.',
+        en: 'The dashboard keeps the UID, wallet, and order history in one surface that scans quickly.',
       },
       sceneLabel: { id: 'Player state', en: 'Player state' },
       sceneTags: [
@@ -176,8 +238,8 @@ window.landingData = {
         en: 'The dashboard is reduced to the important jobs',
       },
       alertBody: {
-        id: 'Tidak ada panel dekoratif yang menutupi status player. Fokusnya tetap akun, target UID, dan jejak order.',
-        en: 'No decorative panels bury the player state. The focus stays on the account, the UID target, and the order trail.',
+        id: 'Fokus tetap akun, target UID, dan jejak order.',
+        en: 'The focus stays on the account, the UID target, and the order trail.',
       },
     },
   ],
@@ -188,8 +250,8 @@ window.landingData = {
       en: 'Every Anomaly Rush order passes through three core checkpoints.',
     },
     body: {
-      id: 'Akun web membuka akses, Game UID mengunci target, lalu dashboard menjaga receipt dan status order tetap mudah ditelusuri.',
-      en: 'The web account opens access, the Game UID locks the target, and the dashboard keeps receipts and order status easy to trace.',
+      id: 'Akses akun, target UID, lalu jejak order. Tidak ada jalur checkout anonim.',
+      en: 'Account access, UID target, then order trace. There is no anonymous checkout lane.',
     },
     pills: [
       { id: 'Account access', en: 'Account access' },
@@ -202,12 +264,12 @@ window.landingData = {
         kicker: { id: 'Step 1', en: 'Step 1' },
         state: { id: 'Access', en: 'Access' },
         title: {
-          id: 'Masuk ke akun portal sebelum store atau dashboard dibuka penuh.',
-          en: 'Sign in to the portal account before the store or dashboard opens fully.',
+          id: 'Login membuka store dan dashboard.',
+          en: 'Login opens the store and dashboard.',
         },
         body: {
-          id: 'Akun web menjadi pemilik resmi order, wallet, dan histori receipt yang tampil di portal.',
-          en: 'The web account becomes the official owner of the order, wallet state, and receipt history shown inside the portal.',
+          id: 'Akun web menjadi pemilik order, wallet, dan history receipt.',
+          en: 'The web account becomes the owner of the order, wallet, and receipt history.',
         },
         metrics: [
           {
@@ -247,12 +309,12 @@ window.landingData = {
         kicker: { id: 'Step 2', en: 'Step 2' },
         state: { id: 'Target lock', en: 'Target lock' },
         title: {
-          id: 'Game UID harus linked dan verified sebelum user membuat order resmi.',
-          en: 'The Game UID must be linked and verified before the user creates an official order.',
+          id: 'Game UID harus linked dan verified.',
+          en: 'The Game UID must be linked and verified.',
         },
         body: {
-          id: 'Portal menjaga supaya setiap pembelian masuk ke target player yang jelas, bukan ke jalur anonim.',
-          en: 'The portal makes sure every purchase lands on a clear player target instead of an anonymous payment path.',
+          id: 'Setiap pembelian diarahkan ke target player yang jelas.',
+          en: 'Every purchase is routed to a clear player target.',
         },
         metrics: [
           {
@@ -292,12 +354,12 @@ window.landingData = {
         kicker: { id: 'Step 3', en: 'Step 3' },
         state: { id: 'Trace', en: 'Trace' },
         title: {
-          id: 'Sesudah checkout, dashboard dan help pages memegang jejak order yang sama.',
-          en: 'After checkout, the dashboard and help pages hold the same order trail.',
+          id: 'Dashboard dan help memegang jejak order yang sama.',
+          en: 'The dashboard and help pages hold the same order trail.',
         },
         body: {
-          id: 'Receipt, status payment, dan kebutuhan manual review tetap berada dalam satu ekosistem portal resmi.',
-          en: 'Receipts, payment status, and any manual-review need stay inside one official portal ecosystem.',
+          id: 'Receipt, payment status, dan manual review tetap berada dalam satu jalur resmi.',
+          en: 'Receipts, payment status, and manual review stay inside one official route.',
         },
         metrics: [
           {
@@ -337,12 +399,12 @@ window.landingData = {
   anomalyRoster: {
     kicker: { id: 'Portal pillars', en: 'Portal pillars' },
     title: {
-      id: 'Portal Anomaly Rush tidak hanya memuat store, tetapi juga konteks dunia, identitas player, dan jalur support.',
-      en: 'The Anomaly Rush portal does not only hold the store. It also carries world context, player identity, and support routes.',
+      id: 'Portal tetap terasa seperti game, tetapi flow utamanya dibatasi jelas.',
+      en: 'The portal still feels like a game, but the main flow stays clearly bounded.',
     },
     body: {
-      id: 'Empat pilar ini menjaga homepage tetap terasa seperti official hub game mobile, bukan satu halaman checkout yang terisolasi.',
-      en: 'These four pillars keep the homepage feeling like an official mobile game hub rather than an isolated checkout page.',
+      id: 'Atmosfer tetap hidup, tetapi navigasi tidak boleh tenggelam di bawah dekorasi atau lore.',
+      en: 'The atmosphere stays alive, but navigation must not sink under decoration or lore.',
     },
     patrol: [
       {

@@ -104,6 +104,25 @@ const getLandingRouteMeta = (request = window.location.pathname) =>
 const getRequestedLandingPath = () =>
   resolveLandingPath(window.location.pathname, window.location.hash);
 
+const isLandingTargetSettled = (path) => {
+  const routeMeta = getLandingRouteMeta(path);
+  const target = document.querySelector(routeMeta.selector);
+  const navbar = document.querySelector('.landing-nav');
+
+  if (!target || !navbar) {
+    return false;
+  }
+
+  if (path === HOME_PATH) {
+    return (window.scrollY || window.pageYOffset || 0) <= 4;
+  }
+
+  const targetTop = target.getBoundingClientRect().top;
+  const navBottom = navbar.getBoundingClientRect().bottom;
+
+  return targetTop >= navBottom - 24 && targetTop <= navBottom + 72;
+};
+
 const getScrollY = () => {
   const lenis = window.__appLenis;
 
@@ -204,57 +223,6 @@ const renderSignalItems = (items) =>
                 <strong>${localize(item.value)}</strong>
             </div>
         </li>
-    `,
-    )
-    .join('');
-
-const renderAnomalyTags = (items) =>
-  (items || [])
-    .map(
-      (item) => `
-        <span class="anomaly-tag">${localize(item)}</span>
-    `,
-    )
-    .join('');
-
-const renderUpdateSpotlightMetrics = (items) =>
-  (items || [])
-    .map(
-      (item) => `
-        <div class="update-spotlight-metric">
-            <span>${localize(item.label)}</span>
-            <strong>${localize(item.value)}</strong>
-        </div>
-    `,
-    )
-    .join('');
-
-const renderUpdateSpotlightPoints = (items) =>
-  (items || [])
-    .map(
-      (item) => `
-        <li class="update-spotlight-point">
-            <i class="fa-solid fa-check"></i>
-            <span>${localize(item)}</span>
-        </li>
-    `,
-    )
-    .join('');
-
-const renderUpdateStatusCards = (items) =>
-  (items || [])
-    .map(
-      (item) => `
-        <article class="update-status-card">
-            <div class="update-status-icon">
-                <i class="${item.icon}"></i>
-            </div>
-            <div class="update-status-copy">
-                <span>${localize(item.label)}</span>
-                <strong>${localize(item.value)}</strong>
-                <p>${localize(item.body)}</p>
-            </div>
-        </article>
     `,
     )
     .join('');
@@ -602,7 +570,11 @@ const renderHeroSection = () => {
 const renderHubSection = () => {
   const section = document.getElementById('hubSection');
   const signalBoard = window.landingData.signalBoard;
-  const anomalyRoster = window.landingData.anomalyRoster;
+  const portalPillars = window.landingData.portalPillars;
+  const trustHighlights = window.landingData.trustHighlights || [];
+  const surfaceHighlights = window.landingData.surfaceHighlights;
+  const updates = (window.landingData.updates || []).slice(0, 3);
+  const updateActions = (window.landingData.updateActions || []).slice(0, 3);
 
   section.innerHTML = `
         <div class="container hub-shell">
@@ -650,37 +622,39 @@ const renderHubSection = () => {
                 </div>
             </section>
 
-            <section id="anomalySection" class="anomaly-band reveal">
-                <div class="anomaly-band-head">
-                    <div class="anomaly-band-copy">
-                        <span class="section-kicker">${localize(anomalyRoster.kicker)}</span>
-                        <h2>${localize(anomalyRoster.title)}</h2>
-                        <p>${localize(anomalyRoster.body)}</p>
-                    </div>
-                    <article class="boss-alert-card">
-                        <span class="boss-alert-label">${localize(anomalyRoster.boss.label)}</span>
-                        <strong>${anomalyRoster.boss.name}</strong>
-                        <span class="boss-alert-world">${anomalyRoster.boss.world}</span>
-                        <p>${localize(anomalyRoster.boss.body)}</p>
-                        <div class="boss-alert-meta">
-                            <span class="boss-alert-state">${localize(anomalyRoster.boss.state)}</span>
-                            <div class="boss-alert-tags">
-                                ${renderAnomalyTags(anomalyRoster.boss.tags)}
-                            </div>
-                        </div>
-                    </article>
+            <section id="updateSection" class="hub-panel update-panel reveal">
+                <div class="panel-header">
+                    <span class="section-kicker">${localize(window.landingData.hub.updates.kicker)}</span>
+                    <h2>${localize(window.landingData.hub.updates.title)}</h2>
                 </div>
-                <div class="anomaly-roster-grid">
-                    ${anomalyRoster.patrol
+                <div class="update-board update-board--compact">
+                    <div class="update-feed update-feed--compact">
+                        ${renderUpdateFeed(updates)}
+                    </div>
+                    <div class="update-action-row">
+                        ${renderUpdateActions(updateActions)}
+                    </div>
+                </div>
+            </section>
+
+            <section id="anomalySection" class="anomaly-band anomaly-band--compact reveal">
+                <div class="anomaly-band-head anomaly-band-head--compact">
+                    <div class="anomaly-band-copy">
+                        <span class="section-kicker">${localize(portalPillars.kicker)}</span>
+                        <h2>${localize(portalPillars.title)}</h2>
+                        <p>${localize(portalPillars.body)}</p>
+                    </div>
+                </div>
+                <div class="portal-pillars-grid">
+                    ${trustHighlights
                       .map(
                         (item) => `
-                        <article class="anomaly-card anomaly-card--${item.tone}">
-                            <div class="anomaly-card-top">
-                                <span class="anomaly-role">${localize(item.role)}</span>
-                                <span class="anomaly-world">${item.world}</span>
+                        <article class="portal-pillar-card">
+                            <div class="portal-pillar-icon">
+                                <i class="${item.icon}"></i>
                             </div>
-                            <strong>${item.name}</strong>
-                            <p>${localize(item.body)}</p>
+                            <span>${localize(item.label)}</span>
+                            <strong>${localize(item.value)}</strong>
                         </article>
                     `,
                       )
@@ -688,25 +662,22 @@ const renderHubSection = () => {
                 </div>
             </section>
 
-            <div id="spotlightSection" class="hub-grid">
+            <div id="spotlightSection" class="hub-grid hub-grid--compact hub-grid--single">
                 <section id="featureSection" class="hub-panel media-panel reveal">
                     <div class="panel-header">
-                        <span class="section-kicker">${localize(window.landingData.hub.features.kicker)}</span>
-                        <h2>${localize(window.landingData.hub.features.title)}</h2>
+                        <span class="section-kicker">${localize(surfaceHighlights.kicker)}</span>
+                        <h2>${localize(surfaceHighlights.title)}</h2>
                     </div>
-                    <div class="feature-showcase-list">
-                        ${window.landingData.features
+                    <div class="surface-highlight-grid">
+                        ${surfaceHighlights.items
                           .map(
                             (item) => `
-                            <article class="feature-showcase-item">
-                                <div class="feature-showcase-media" style="background-image: url('${item.image}')"></div>
-                                <div class="feature-showcase-copy">
-                                    <span>${localize(item.kicker)}</span>
-                                    <h3>${localize(item.title)}</h3>
-                                    <p>${localize(item.body)}</p>
-                                    <div class="feature-showcase-chips">
-                                        ${renderHeroChips(item.chips, 'feature-showcase-chip')}
-                                    </div>
+                            <article class="surface-highlight-card">
+                                <span>${localize(item.label)}</span>
+                                <h3>${localize(item.title)}</h3>
+                                <p>${localize(item.body)}</p>
+                                <div class="surface-highlight-tags">
+                                    ${renderHeroChips(item.tags, 'surface-highlight-chip')}
                                 </div>
                             </article>
                         `,
@@ -714,58 +685,7 @@ const renderHubSection = () => {
                           .join('')}
                     </div>
                 </section>
-
-                <section id="updateSection" class="hub-panel update-panel reveal">
-                    <div class="panel-header">
-                        <span class="section-kicker">${localize(window.landingData.hub.updates.kicker)}</span>
-                        <h2>${localize(window.landingData.hub.updates.title)}</h2>
-                    </div>
-                    <div class="update-board">
-                        <article class="update-spotlight">
-                            <div class="update-spotlight-top">
-                                <div class="update-spotlight-head">
-                                    <span class="update-spotlight-badge">${localize(window.landingData.updateSpotlight.badge)}</span>
-                                    <strong>${window.landingData.updateSpotlight.version}</strong>
-                                </div>
-                                <time>${window.landingData.updateSpotlight.date}</time>
-                            </div>
-                            <h3>${localize(window.landingData.updateSpotlight.title)}</h3>
-                            <p>${localize(window.landingData.updateSpotlight.body)}</p>
-                            <div class="update-spotlight-metrics">
-                                ${renderUpdateSpotlightMetrics(window.landingData.updateSpotlight.metrics)}
-                            </div>
-                            <ul class="update-spotlight-points">
-                                ${renderUpdateSpotlightPoints(window.landingData.updateSpotlight.points)}
-                            </ul>
-                        </article>
-                        <div class="update-status-grid">
-                            ${renderUpdateStatusCards(window.landingData.updateStatus)}
-                        </div>
-                        <div class="update-feed">
-                            ${renderUpdateFeed(window.landingData.updates)}
-                        </div>
-                        <div class="update-action-row">
-                            ${renderUpdateActions(window.landingData.updateActions)}
-                        </div>
-                    </div>
-                </section>
             </div>
-
-            <section class="system-strip reveal">
-                ${window.landingData.systems
-                  .map(
-                    (item) => `
-                    <article class="system-card">
-                        <div class="system-icon">
-                            <i class="${item.icon}"></i>
-                        </div>
-                        <h3>${localize(item.title)}</h3>
-                        <p>${localize(item.body)}</p>
-                    </article>
-                `,
-                  )
-                  .join('')}
-            </section>
         </div>
     `;
 };
@@ -901,6 +821,27 @@ const flushPendingRouteSync = () => {
   scrollToSection(requestedPath, { pushHistory: false, immediate: true });
 };
 
+const settleLandingRoute = (path, attempts = 12) => {
+  if (path === HOME_PATH) {
+    return;
+  }
+
+  let remaining = Math.max(1, attempts);
+
+  const step = () => {
+    scrollToSection(path, { pushHistory: false, immediate: true });
+
+    if (isLandingTargetSettled(path) || remaining <= 1) {
+      return;
+    }
+
+    remaining -= 1;
+    window.requestAnimationFrame(step);
+  };
+
+  window.requestAnimationFrame(step);
+};
+
 const getActiveNavIntent = () => {
   if (!landingState.navIntentPath || landingState.navIntentUntil <= 0) {
     return '';
@@ -942,10 +883,10 @@ const scrollToSection = (request, options = {}) => {
 
   if (immediate) {
     const immediateTop = targetPath === HOME_PATH ? 0 : targetTop;
-    window.scrollTo({
-      top: immediateTop,
-      behavior: 'auto',
-    });
+    const previousScrollBehavior = document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior = 'auto';
+    window.scrollTo(0, immediateTop);
+    document.documentElement.style.scrollBehavior = previousScrollBehavior;
   } else if (lenis && !prefersReducedMotion()) {
     if (targetPath === HOME_PATH) {
       lenis.scrollTo(0, { immediate, duration: immediate ? 0 : 0.9 });
@@ -1093,7 +1034,8 @@ const bindNavigation = () => {
   };
 
   document.addEventListener('click', (event) => {
-    const link = event.target.closest('a[href]');
+    const target = event.target;
+    const link = target instanceof Element ? target.closest('a[href]') : null;
 
     if (!link) {
       return;
@@ -1203,10 +1145,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (requestedPath !== HOME_PATH) {
     requestRouteSync(6);
     setNavIntent(requestedPath);
-    window.requestAnimationFrame(() => {
-      scrollToSection(requestedPath, { pushHistory: false, immediate: true });
-      flushPendingRouteSync();
-    });
+    settleLandingRoute(requestedPath, 18);
     [90, 180, 300, 420, 540].forEach((delay) => {
       window.setTimeout(() => {
         flushPendingRouteSync();
@@ -1217,6 +1156,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.fonts?.ready) {
     document.fonts.ready.then(() => {
       scheduleHeroLayoutStabilization();
+      settleLandingRoute(requestedPath, 8);
       flushPendingRouteSync();
     });
   }
@@ -1228,6 +1168,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener(
     'load',
     () => {
+      settleLandingRoute(requestedPath, 6);
       flushPendingRouteSync();
     },
     { once: true },
@@ -1238,6 +1179,7 @@ document.addEventListener('app:language-changed', () => {
   renderLanding();
   if (getRequestedLandingPath() !== HOME_PATH) {
     requestRouteSync(1);
+    settleLandingRoute(getRequestedLandingPath(), 8);
     window.requestAnimationFrame(() => {
       flushPendingRouteSync();
     });
