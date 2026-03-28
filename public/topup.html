@@ -127,6 +127,175 @@
       <div id="pageFeedback" class="status-banner hidden" role="status"></div>
 
       <div class="topup-layout">
+        <section class="store-main">
+          <div class="panel-dark store-section">
+            <div class="section-heading">
+              <div class="step-badge">2</div>
+              <div>
+                <p class="section-label" data-i18n="topup.products.label">Paket</p>
+                <h2 data-i18n="topup.products.title">Pilih item top-up</h2>
+              </div>
+            </div>
+            <div class="store-lane-banner">
+              <div class="store-lane-copy">
+                <span class="section-label" data-i18n="topup.lane.live_label">Store resmi</span>
+                <strong>Checkout live untuk paket aktif</strong>
+                <p data-i18n="topup.lane.live_body">
+                  Pilih pack live, bayar lewat metode resmi, lalu lacak status order di dashboard.
+                </p>
+              </div>
+              <div class="store-lane-tags">
+                <span data-i18n="topup.lane.tags.uid">UID verified</span>
+                <span data-i18n="topup.lane.tags.diamond">Diamond packs</span>
+                <span data-i18n="topup.lane.tags.global">Global payment</span>
+              </div>
+            </div>
+            <div class="topup-container" id="productsGrid">
+              <div class="grid-loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-dark store-section">
+            <div class="section-heading">
+              <div class="step-badge">3</div>
+              <div>
+                <p class="section-label" data-i18n="topup.payment.label">Pembayaran</p>
+                <h2 data-i18n="topup.payment.title">Pilih metode pembayaran</h2>
+              </div>
+            </div>
+
+            <div class="payment-methods">
+              <button class="payment-option selected" data-payment="card" type="button">
+                <i class="fa-regular fa-credit-card"></i>
+                <span data-i18n="topup.payment.card">Card</span>
+              </button>
+              <button class="payment-option" data-payment="apple_pay" type="button">
+                <i class="fa-brands fa-apple-pay"></i>
+                <span data-i18n="topup.payment.apple_pay">Apple Pay</span>
+              </button>
+              <button class="payment-option" data-payment="google_pay" type="button">
+                <i class="fa-brands fa-google-pay"></i>
+                <span data-i18n="topup.payment.google_pay">Google Pay</span>
+              </button>
+              <button class="payment-option" data-payment="bank_transfer" type="button">
+                <i class="fa-solid fa-building-columns"></i>
+                <span data-i18n="topup.payment.bank_transfer">Bank Transfer</span>
+              </button>
+            </div>
+
+            <div class="selection-summary">
+              <div class="summary-row">
+                <span data-i18n="topup.summary.package">Paket</span>
+                <strong id="selectedPackage">-</strong>
+              </div>
+              <div class="summary-row">
+                <span data-i18n="topup.summary.payment">Pembayaran</span>
+                <strong id="selectedPayment">Card</strong>
+              </div>
+              <div class="summary-row total">
+                <span data-i18n="topup.summary.total">Total</span>
+                <strong id="selectedTotal">Rp 0</strong>
+              </div>
+            </div>
+
+            <button
+              id="btnPay"
+              class="btn btn-primary pay-button"
+              type="button"
+              data-i18n="topup.payment.submit"
+            >
+              Buat Pesanan
+            </button>
+          </div>
+
+          <section id="orderCard" class="panel-dark store-section hidden">
+            <div class="section-heading">
+              <div class="step-badge">4</div>
+              <div>
+                <p class="section-label" data-i18n="topup.order.label">Status</p>
+                <h2 data-i18n="topup.order.title">Pesanan terbaru</h2>
+              </div>
+            </div>
+
+            <div class="order-grid">
+              <div class="metric-card">
+                <span data-i18n="topup.order.order_id">Order ID</span>
+                <strong id="orderIdValue">-</strong>
+              </div>
+              <div class="metric-card">
+                <span data-i18n="topup.order.status">Status</span>
+                <strong id="orderStatusValue">-</strong>
+              </div>
+              <div class="metric-card">
+                <span data-i18n="topup.order.amount">Nominal</span>
+                <strong id="orderAmountValue">-</strong>
+              </div>
+            </div>
+
+            <p class="order-note" data-i18n="topup.order.note">
+              Order tetap berstatus pending sampai server menerima konfirmasi pembayaran.
+            </p>
+
+            <div class="order-actions">
+              <a
+                id="paymentLink"
+                class="btn btn-secondary"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="topup.order.payment_link"
+              >
+                Buka link pembayaran
+              </a>
+              <button
+                id="simulateButton"
+                class="btn btn-accent hidden"
+                type="button"
+                data-i18n="topup.order.simulate"
+              >
+                Simulasikan sukses
+              </button>
+              <a href="/dashboard" class="btn btn-primary" data-i18n="topup.order.dashboard">
+                Ke dashboard
+              </a>
+            </div>
+          </section>
+
+          <section class="store-roadmap store-roadmap--compact" aria-label="Store roadmap">
+            <div class="store-roadmap-header">
+              <div>
+                <span class="section-label" data-i18n="topup.roadmap.label">Roadmap</span>
+                <h3>Lane berikutnya tetap terlihat, tapi tidak mengganggu checkout</h3>
+              </div>
+              <p>Ringkasan ini cukup untuk arah tanpa menambah beban baca.</p>
+            </div>
+            <div class="store-roadmap-grid store-roadmap-grid--compact">
+              <article class="roadmap-card">
+                <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
+                <strong data-i18n="topup.roadmap.monthly.title">Expedition Pass</strong>
+                <p>Recurring lane untuk claim harian dan progress track.</p>
+              </article>
+              <article class="roadmap-card">
+                <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
+                <strong data-i18n="topup.roadmap.vip.title">Command Access</strong>
+                <p>Premium lane untuk benefit store dan claim tambahan.</p>
+              </article>
+              <article class="roadmap-card">
+                <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
+                <strong data-i18n="topup.roadmap.no_ads.title">Sweep Permit</strong>
+                <p>Utility lane untuk sesi lebih ringan dan route lebih cepat.</p>
+              </article>
+              <article class="roadmap-card">
+                <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
+                <strong data-i18n="topup.roadmap.bundle.title">Sector Bundles</strong>
+                <p>Bundle resmi untuk menggabungkan beberapa lane dalam satu paket.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
         <aside class="panel-dark account-panel">
           <div class="section-heading">
             <div class="step-badge">1</div>
@@ -235,174 +404,6 @@
             >
           </div>
         </aside>
-
-        <section class="store-main">
-          <div class="panel-dark store-section">
-            <div class="section-heading">
-              <div class="step-badge">2</div>
-              <div>
-                <p class="section-label" data-i18n="topup.products.label">Paket</p>
-                <h2 data-i18n="topup.products.title">Pilih item top-up</h2>
-              </div>
-            </div>
-            <div class="store-lane-banner">
-              <div class="store-lane-copy">
-                <span class="section-label" data-i18n="topup.lane.live_label">Store resmi</span>
-                <strong>Checkout live untuk paket yang benar-benar aktif</strong>
-                <p data-i18n="topup.lane.live_body">
-                  Pilih pack live, bayar lewat metode resmi, lalu lacak status order di dashboard.
-                </p>
-              </div>
-              <div class="store-lane-tags">
-                <span data-i18n="topup.lane.tags.uid">UID verified</span>
-                <span data-i18n="topup.lane.tags.diamond">Diamond packs</span>
-                <span data-i18n="topup.lane.tags.global">Global payment</span>
-              </div>
-            </div>
-            <div class="topup-container" id="productsGrid">
-              <div class="grid-loading">
-                <i class="fa-solid fa-spinner fa-spin"></i>
-              </div>
-            </div>
-            <section class="store-roadmap store-roadmap--compact" aria-label="Store roadmap">
-              <div class="store-roadmap-header">
-                <div>
-                  <span class="section-label" data-i18n="topup.roadmap.label">Roadmap</span>
-                  <h3>Lane berikutnya tetap terlihat, tetapi tidak mengganggu checkout live</h3>
-                </div>
-                <p>Ringkasan ini cukup untuk memberi arah tanpa menambah beban baca halaman.</p>
-              </div>
-              <div class="store-roadmap-grid store-roadmap-grid--compact">
-                <article class="roadmap-card">
-                  <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                  <strong data-i18n="topup.roadmap.monthly.title">Expedition Pass</strong>
-                  <p>Recurring lane untuk claim harian dan progress track.</p>
-                </article>
-                <article class="roadmap-card">
-                  <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                  <strong data-i18n="topup.roadmap.vip.title">Command Access</strong>
-                  <p>Premium lane untuk benefit store dan claim tambahan.</p>
-                </article>
-                <article class="roadmap-card">
-                  <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                  <strong data-i18n="topup.roadmap.no_ads.title">Sweep Permit</strong>
-                  <p>Utility lane untuk sesi yang lebih ringan dan route lebih cepat.</p>
-                </article>
-                <article class="roadmap-card">
-                  <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                  <strong data-i18n="topup.roadmap.bundle.title">Sector Bundles</strong>
-                  <p>Bundle resmi untuk menggabungkan beberapa lane dalam satu paket.</p>
-                </article>
-              </div>
-            </section>
-          </div>
-
-          <div class="panel-dark store-section">
-            <div class="section-heading">
-              <div class="step-badge">3</div>
-              <div>
-                <p class="section-label" data-i18n="topup.payment.label">Pembayaran</p>
-                <h2 data-i18n="topup.payment.title">Pilih metode pembayaran</h2>
-              </div>
-            </div>
-
-            <div class="payment-methods">
-              <button class="payment-option selected" data-payment="card" type="button">
-                <i class="fa-regular fa-credit-card"></i>
-                <span data-i18n="topup.payment.card">Card</span>
-              </button>
-              <button class="payment-option" data-payment="apple_pay" type="button">
-                <i class="fa-brands fa-apple-pay"></i>
-                <span data-i18n="topup.payment.apple_pay">Apple Pay</span>
-              </button>
-              <button class="payment-option" data-payment="google_pay" type="button">
-                <i class="fa-brands fa-google-pay"></i>
-                <span data-i18n="topup.payment.google_pay">Google Pay</span>
-              </button>
-              <button class="payment-option" data-payment="bank_transfer" type="button">
-                <i class="fa-solid fa-building-columns"></i>
-                <span data-i18n="topup.payment.bank_transfer">Bank Transfer</span>
-              </button>
-            </div>
-
-            <div class="selection-summary">
-              <div class="summary-row">
-                <span data-i18n="topup.summary.package">Paket</span>
-                <strong id="selectedPackage">-</strong>
-              </div>
-              <div class="summary-row">
-                <span data-i18n="topup.summary.payment">Pembayaran</span>
-                <strong id="selectedPayment">Card</strong>
-              </div>
-              <div class="summary-row total">
-                <span data-i18n="topup.summary.total">Total</span>
-                <strong id="selectedTotal">Rp 0</strong>
-              </div>
-            </div>
-
-            <button
-              id="btnPay"
-              class="btn btn-primary pay-button"
-              type="button"
-              data-i18n="topup.payment.submit"
-            >
-              Buat Pesanan
-            </button>
-          </div>
-
-          <section id="orderCard" class="panel-dark store-section hidden">
-            <div class="section-heading">
-              <div class="step-badge">4</div>
-              <div>
-                <p class="section-label" data-i18n="topup.order.label">Status</p>
-                <h2 data-i18n="topup.order.title">Pesanan terbaru</h2>
-              </div>
-            </div>
-
-            <div class="order-grid">
-              <div class="metric-card">
-                <span data-i18n="topup.order.order_id">Order ID</span>
-                <strong id="orderIdValue">-</strong>
-              </div>
-              <div class="metric-card">
-                <span data-i18n="topup.order.status">Status</span>
-                <strong id="orderStatusValue">-</strong>
-              </div>
-              <div class="metric-card">
-                <span data-i18n="topup.order.amount">Nominal</span>
-                <strong id="orderAmountValue">-</strong>
-              </div>
-            </div>
-
-            <p class="order-note" data-i18n="topup.order.note">
-              Order tetap berstatus pending sampai server menerima konfirmasi pembayaran.
-            </p>
-
-            <div class="order-actions">
-              <a
-                id="paymentLink"
-                class="btn btn-secondary"
-                href="#"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-i18n="topup.order.payment_link"
-              >
-                Buka link pembayaran
-              </a>
-              <button
-                id="simulateButton"
-                class="btn btn-accent hidden"
-                type="button"
-                data-i18n="topup.order.simulate"
-              >
-                Simulasikan sukses
-              </button>
-              <a href="/dashboard" class="btn btn-primary" data-i18n="topup.order.dashboard">
-                Ke dashboard
-              </a>
-            </div>
-          </section>
-        </section>
       </div>
     </div>
 

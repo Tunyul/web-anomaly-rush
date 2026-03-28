@@ -189,6 +189,22 @@ const renderHeroBriefItems = (brief) =>
     )
     .join('');
 
+const getHeroNextStepCopy = () => {
+  if (getLanguage() === 'en') {
+    return {
+      eyebrow: 'Next lane',
+      title: 'Live signal board sits directly below the hero.',
+      cta: 'Open signals',
+    };
+  }
+
+  return {
+    eyebrow: 'Lane berikutnya',
+    title: 'Signal board live ada tepat di bawah hero.',
+    cta: 'Buka signal',
+  };
+};
+
 const renderSignalPills = (items) =>
   (items || [])
     .map(
@@ -461,6 +477,7 @@ const renderHeroSection = () => {
   const section = document.getElementById('heroSection');
   const slides = window.landingData.heroSlides;
   const slide = slides[landingState.heroIndex];
+  const nextStep = getHeroNextStepCopy();
 
   section.innerHTML = `
         <div class="hero-stage">
@@ -502,6 +519,16 @@ const renderHeroSection = () => {
                     <div class="hero-actions">
                         <a href="/topup" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Open Store' : 'Buka Store'}</a>
                         <a href="/update" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Signals' : 'Lihat Signal'}</a>
+                    </div>
+                    <div class="hero-next-step">
+                        <div class="hero-next-copy">
+                            <span>${nextStep.eyebrow}</span>
+                            <strong>${nextStep.title}</strong>
+                        </div>
+                        <a href="/update" class="hero-next-link">
+                            <span>${nextStep.cta}</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
                     </div>
                     <div class="hero-platform-stack">
                         <span class="hero-platform-label">${getLanguage() === 'en' ? 'Available on' : 'Tersedia di'}</span>
@@ -745,7 +772,15 @@ const observeRevealItems = () => {
     },
   );
 
+  const revealImmediately = prefersReducedMotion() || window.innerWidth <= 768;
+  const initialRevealLimit = window.innerHeight * 2.2;
+
   document.querySelectorAll('.reveal').forEach((item) => {
+    if (revealImmediately || item.getBoundingClientRect().top <= initialRevealLimit) {
+      item.classList.add('is-visible');
+      return;
+    }
+
     landingState.observer.observe(item);
   });
 };

@@ -950,8 +950,14 @@ input:focus {
   gap: 20px;
 }
 
+.account-summary-card {
+  position: sticky;
+  top: 108px;
+  align-self: start;
+}
+
 .history-card {
-  min-height: 420px;
+  min-height: 340px;
 }
 
 .transaction-list {
@@ -1077,6 +1083,10 @@ input:focus {
 
   .dashboard-grid {
     grid-template-columns: 1fr;
+  }
+
+  .account-summary-card {
+    position: static;
   }
 
   .runner-signal-grid,

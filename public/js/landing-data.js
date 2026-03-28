@@ -37,8 +37,8 @@ window.landingData = {
         label: { id: 'Home', en: 'Home' },
         title: { id: 'Signal board dan pintu masuk resmi', en: 'Signal board and official entry' },
         body: {
-          id: 'Landing memegang orientasi singkat, update penting, dan rute ke store atau dashboard.',
-          en: 'The landing page holds a short orientation, important updates, and routes to the store or dashboard.',
+          id: 'Landing memegang orientasi singkat, update aktif, dan akses cepat ke store atau dashboard.',
+          en: 'The landing page holds a short orientation, the active update, and quick access to the store or dashboard.',
         },
         tags: [
           { id: 'Signal', en: 'Signal' },
@@ -50,8 +50,8 @@ window.landingData = {
         label: { id: 'Store', en: 'Store' },
         title: { id: 'Checkout fokus ke paket live', en: 'Checkout focused on live packs' },
         body: {
-          id: 'Katalog, payment, dan ringkasan order diletakkan dekat tanpa blok roadmap yang mendominasi halaman.',
-          en: 'Catalog, payment, and order summary stay close together without roadmap blocks dominating the page.',
+          id: 'Katalog, payment, dan ringkasan order dijaga rapat supaya checkout cepat dipindai.',
+          en: 'Catalog, payment, and order summary stay tight so checkout scans quickly.',
         },
         tags: [
           { id: 'UID gate', en: 'UID gate' },
@@ -66,8 +66,8 @@ window.landingData = {
           en: 'Dashboard keeps account state and order trail',
         },
         body: {
-          id: 'UID, wallet, dan history dibaca cepat tanpa kartu yang berulang dan tanpa panel dekoratif.',
-          en: 'UID, wallet, and history scan quickly without repeated cards and without decorative panels.',
+          id: 'UID, wallet, dan history dibaca cepat tanpa kartu berulang.',
+          en: 'UID, wallet, and history scan quickly without repeated cards.',
         },
         tags: [
           { id: 'UID', en: 'UID' },
@@ -142,8 +142,8 @@ window.landingData = {
       badge: { id: 'Official operations portal', en: 'Official operations portal' },
       title: { id: 'ANOMALY RUSH', en: 'ANOMALY RUSH' },
       body: {
-        id: 'Masuk ke portal resmi, baca signal penting, lalu arahkan order ke Game UID yang sudah verified.',
-        en: 'Enter the official portal, read the key signals, then route the order to a verified Game UID.',
+        id: 'Masuk, cek signal aktif, lalu arahkan order ke Game UID yang sudah verified.',
+        en: 'Sign in, check the live signal, then route the order to a verified Game UID.',
       },
       sceneLabel: { id: 'Portal lanes', en: 'Portal lanes' },
       sceneTags: [
@@ -167,19 +167,19 @@ window.landingData = {
         {
           label: { id: 'Signal board', en: 'Signal board' },
           value: {
-            id: 'Release, event, dan store notice',
-            en: 'Release, event, and store notices',
+            id: 'Release dan store notice',
+            en: 'Release and store notices',
           },
         },
         {
           label: { id: 'Aturan order', en: 'Order rule' },
-          value: { id: 'Login + Game UID verified', en: 'Login + verified Game UID' },
+          value: { id: 'Login + UID verified', en: 'Login + verified UID' },
         },
         {
           label: { id: 'Sesudah bayar', en: 'After payment' },
           value: {
-            id: 'Receipt dan history di dashboard',
-            en: 'Receipt and history in the dashboard',
+            id: 'Receipt masuk dashboard',
+            en: 'Receipts land in the dashboard',
           },
         },
       ],
@@ -189,8 +189,8 @@ window.landingData = {
         en: 'The homepage still reads like a game portal',
       },
       alertBody: {
-        id: 'Landing hanya memegang konteks, update penting, dan akses ke halaman operasional.',
-        en: 'The landing page only holds context, important updates, and access to the operational pages.',
+        id: 'Landing memegang konteks, update penting, dan akses ke halaman operasional.',
+        en: 'The landing page holds context, important updates, and access to the operational pages.',
       },
     },
     {
@@ -198,8 +198,8 @@ window.landingData = {
       badge: { id: 'Account and command log', en: 'Account and command log' },
       title: { id: 'TRACK PLAYER STATE', en: 'TRACK PLAYER STATE' },
       body: {
-        id: 'Dashboard menahan UID, wallet, dan riwayat order dalam satu surface yang cepat dipindai.',
-        en: 'The dashboard keeps the UID, wallet, and order history in one surface that scans quickly.',
+        id: 'Dashboard menahan UID, wallet, dan riwayat order dalam satu surface ringkas.',
+        en: 'The dashboard keeps UID, wallet, and order history in one compact surface.',
       },
       sceneLabel: { id: 'Player state', en: 'Player state' },
       sceneTags: [
@@ -225,7 +225,7 @@ window.landingData = {
         },
         {
           label: { id: 'Bantuan', en: 'Help' },
-          value: { id: 'Order, payment, dan grant', en: 'Order, payment, and grant' },
+          value: { id: 'Order, payment, grant', en: 'Order, payment, and grant' },
         },
         {
           label: { id: 'Policy', en: 'Policy' },
@@ -250,8 +250,8 @@ window.landingData = {
       en: 'Every Anomaly Rush order passes through three core checkpoints.',
     },
     body: {
-      id: 'Akses akun, target UID, lalu jejak order. Tidak ada jalur checkout anonim.',
-      en: 'Account access, UID target, then order trace. There is no anonymous checkout lane.',
+      id: 'Akses akun, target UID, lalu jejak order. Checkout anonim tetap mati.',
+      en: 'Account access, UID target, then order trace. Anonymous checkout stays off.',
     },
     pills: [
       { id: 'Account access', en: 'Account access' },

@@ -53,7 +53,7 @@
 
       .auth-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(340px, 408px);
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 392px);
         gap: 20px;
         width: min(1120px, 100%);
         align-items: stretch;
@@ -61,9 +61,9 @@
 
       .auth-panel {
         display: grid;
-        gap: 16px;
+        gap: 14px;
         align-content: start;
-        padding: clamp(22px, 2.6vw, 30px);
+        padding: clamp(20px, 2.2vw, 26px);
         border: 1px solid rgba(78, 209, 250, 0.18);
         background:
           linear-gradient(180deg, rgba(13, 22, 34, 0.96), rgba(8, 15, 23, 0.98)),
@@ -89,7 +89,7 @@
       .auth-panel-title {
         margin: 0;
         font-family: var(--font-display);
-        font-size: clamp(2.2rem, 5vw, 3.6rem);
+        font-size: clamp(2rem, 4.6vw, 3.1rem);
         font-weight: 900;
         line-height: 0.96;
         letter-spacing: -0.04em;
@@ -97,9 +97,9 @@
       }
 
       .auth-panel-copy {
-        max-width: 52ch;
+        max-width: 46ch;
         color: rgba(223, 245, 255, 0.84);
-        line-height: 1.62;
+        line-height: 1.56;
       }
 
       .auth-panel-pills {
@@ -132,8 +132,8 @@
       .auth-side-card {
         display: grid;
         gap: 8px;
-        min-height: 128px;
-        padding: 16px;
+        min-height: 108px;
+        padding: 14px;
         border-radius: 22px;
         border: 1px solid rgba(255, 224, 130, 0.18);
         background:
@@ -162,31 +162,13 @@
         line-height: 1.56;
       }
 
-      .auth-route-list {
-        display: grid;
-        gap: 12px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .auth-route-list li {
-        position: relative;
-        padding-left: 18px;
+      .auth-compact-note {
+        padding: 14px 16px;
+        border-radius: 20px;
+        border: 1px solid rgba(78, 209, 250, 0.18);
+        background: rgba(78, 209, 250, 0.08);
         color: rgba(232, 247, 255, 0.92);
-        line-height: 1.66;
-      }
-
-      .auth-route-list li::before {
-        content: '';
-        position: absolute;
-        top: 0.72em;
-        left: 0;
-        width: 6px;
-        height: 6px;
-        border-radius: 999px;
-        background: #8fe8ff;
-        box-shadow: 0 0 0 4px rgba(78, 209, 250, 0.14);
+        line-height: 1.56;
       }
 
       .password-field {
@@ -309,10 +291,6 @@
         .auth-panel {
           padding: 22px;
         }
-
-        .auth-route-list {
-          display: none;
-        }
       }
     </style>
   </head>
@@ -370,7 +348,7 @@
             <h1 class="auth-panel-title">Masuk ke portal resmi</h1>
             <p class="auth-panel-copy">
               Login membuka store, dashboard, dan jejak order. Semua pembelian tetap dikunci ke akun
-              portal dan Game UID yang sudah diverifikasi.
+              portal dan Game UID terverifikasi.
             </p>
           </div>
           <div class="auth-panel-pills" aria-label="Ringkasan portal">
@@ -387,14 +365,13 @@
             <article class="auth-side-card">
               <span>Sesudah pembayaran</span>
               <strong>Dashboard memegang receipt</strong>
-              <p>Status order dan jalur bantuan tetap menempel ke akun yang sama.</p>
+              <p>Status order tetap menempel ke akun yang sama.</p>
             </article>
           </div>
-          <ul class="auth-route-list">
-            <li>Home memegang signal penting dan entry resmi ke store.</li>
-            <li>Store dipisah agar katalog live mudah dipindai.</li>
-            <li>Help dan policy tetap dekat dengan flow order.</li>
-          </ul>
+          <div class="auth-compact-note">
+            Home memegang signal penting. Store dipisah agar katalog live mudah dipindai. Help dan
+            policy tetap dekat dengan flow order.
+          </div>
         </section>
 
         <div class="card auth-box">

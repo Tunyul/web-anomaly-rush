@@ -81,6 +81,78 @@ document.addEventListener('DOMContentLoaded', () => {
     container.innerHTML = chips.map((label) => `<span class="scope-chip">${label}</span>`).join('');
   };
 
+  const setupInfoCardAccordions = () => {
+    const cards = Array.from(document.querySelectorAll('.info-card'));
+
+    if (!cards.length) {
+      return;
+    }
+
+    const mediaQuery = window.matchMedia('(max-width: 720px)');
+    const labels = document.documentElement.lang?.startsWith('en')
+      ? { open: 'Open details', close: 'Hide details' }
+      : { open: 'Buka detail', close: 'Sembunyikan' };
+
+    const setCardState = (card, collapsed) => {
+      const button = card.querySelector('.info-card-toggle');
+      const body = card.querySelector('.info-card-body');
+
+      if (!button || !body) {
+        return;
+      }
+
+      card.classList.toggle('is-collapsed', collapsed);
+      button.setAttribute('aria-expanded', String(!collapsed));
+      button.textContent = collapsed ? labels.open : labels.close;
+      body.hidden = collapsed;
+    };
+
+    cards.forEach((card, index) => {
+      const head = card.querySelector('.info-card-head');
+
+      if (!head || card.dataset.accordionReady === 'true') {
+        return;
+      }
+
+      const body = document.createElement('div');
+      body.className = 'info-card-body';
+      body.id = `infoCardBody${index + 1}`;
+
+      while (head.nextSibling) {
+        body.appendChild(head.nextSibling);
+      }
+
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'info-card-toggle';
+      toggle.setAttribute('aria-controls', body.id);
+
+      toggle.addEventListener('click', () => {
+        setCardState(card, !card.classList.contains('is-collapsed'));
+      });
+
+      head.appendChild(toggle);
+      card.appendChild(body);
+      card.dataset.accordionReady = 'true';
+    });
+
+    const syncAccordion = () => {
+      const mobile = mediaQuery.matches;
+
+      cards.forEach((card, index) => {
+        setCardState(card, mobile ? index !== 0 : false);
+      });
+    };
+
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', syncAccordion);
+    } else if (typeof mediaQuery.addListener === 'function') {
+      mediaQuery.addListener(syncAccordion);
+    }
+
+    syncAccordion();
+  };
+
   const updateScope = async () => {
     try {
       const response = await fetch('/api/v1/public/launch-scope');
@@ -127,5 +199,6 @@ document.addEventListener('DOMContentLoaded', () => {
     yearNode.textContent = String(new Date().getFullYear());
   }
 
+  setupInfoCardAccordions();
   void updateScope();
 });

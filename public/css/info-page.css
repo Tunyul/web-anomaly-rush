@@ -249,6 +249,28 @@
   gap: 8px;
 }
 
+.info-card-body {
+  display: grid;
+  gap: 14px;
+}
+
+.info-card-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(78, 209, 250, 0.2);
+  border-radius: 999px;
+  background: rgba(78, 209, 250, 0.08);
+  color: #e7f5ff;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .info-card-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -485,6 +507,14 @@
     grid-template-columns: 1fr;
   }
 
+  .info-card-head {
+    gap: 10px;
+  }
+
+  .info-card-toggle {
+    display: inline-flex;
+  }
+
   .info-status-item,
   .scope-summary-item {
     flex-direction: column;
@@ -522,6 +552,10 @@
 
   .info-card-title-row {
     align-items: flex-start;
+  }
+
+  .info-card.is-collapsed .info-card-body {
+    display: none;
   }
 
   .info-pill-row {
