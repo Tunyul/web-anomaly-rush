@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0-beta.2.1] - 2026-03-28
+
+### UI Polish & Asset Management
+
+- Expanded logo SVG with enhanced design system and visual hierarchy
+- Refined responsive CSS across portal-nav, landing, footer, and info-page components
+- Updated HTML templates (login, index, dashboard) with improved UI structure
+- Integrated brand asset collection (hero-command, hero-portal, runner-portrait, social-card)
+- Added local image generation workflow with scripts and documentation
+- Enhanced package.json with refined dependencies and asset pipeline configuration
+- Expanded .gitignore to cover build and asset generation artifacts
+- Completed comprehensive screenshot audit (desktop/mobile) for all portal surfaces
+- Established asset management infrastructure for production-ready beta phase
+
+<details>
+<summary>Detail: CSS & Template Refinements</summary>
+
+- Portal-nav: Improved navigation layout and responsive behavior
+- Landing CSS: Optimized landing page styling with better spacing and typography
+- Info-page CSS: Enhanced policy/support page styling
+- Site-footer CSS: Refined footer component with better visual consistency
+- Login template: Improved form layout and accessibility
+- Index template: Enhanced home page structure and interactivity
+
+</details>
+
+<details>
+<summary>Detail: Brand Assets & Image Generation</summary>
+
+- Added brand asset collection (JPG) for hero and social card usage
+- Created local image generation workflow with Python and shell scripts
+- Added comprehensive documentation for local asset generation process
+- Captured full screenshot audit suite for QA and design validation
+- Established infrastructure for automated brand asset validation
+
+</details>
+
 ## [1.5.0-beta.2] - 2026-03-28
 
 - Upgraded the landing `Update` section into a clearer release board with one featured release card, quick store-status cards, a tighter update feed, and direct actions to top-up, help, and login.
