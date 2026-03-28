@@ -1,6 +1,6 @@
 const { DataTypes } = require('sequelize');
 const { sequelize } = require('../config/database');
-const bcrypt = require('bcrypt');
+const { verifyPassword } = require('../utils/passwords');
 
 const User = sequelize.define(
   'User',
@@ -62,7 +62,8 @@ const User = sequelize.define(
 
 // Instance method to check password
 User.prototype.checkPassword = async function (password) {
-  return await bcrypt.compare(password, this.password_hash);
+  const result = await verifyPassword(password, this.password_hash);
+  return result.valid;
 };
 
 module.exports = User;

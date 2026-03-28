@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - Anomaly Rush</title>
+    <link rel="icon" type="image/x-icon" href="assets/logo.svg" />
+    <meta name="theme-color" content="#76D629" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="admin-page">
+    <div class="admin-backdrop"></div>
+
+    <main class="container page-shell admin-shell">
+      <header class="panel-dark admin-header">
+        <div class="admin-header-copy">
+          <p class="page-kicker">Admin panel</p>
+          <h1 class="page-title">Monitor Portal</h1>
+          <p class="admin-subtitle">
+            Satu halaman untuk memantau user, UID, wallet, order, dan audit log tanpa pindah-pindah
+            view.
+          </p>
+          <div class="admin-identity-row">
+            <span class="admin-chip"><i class="fa-solid fa-shield-halved"></i> Admin</span>
+            <span class="admin-chip" id="adminIdentityChip">Memuat sesi...</span>
+          </div>
+        </div>
+
+        <div class="admin-header-actions">
+          <a href="/dashboard" class="btn btn-secondary">
+            <i class="fa-solid fa-table-columns"></i>
+            Dashboard
+          </a>
+          <a href="/topup" class="btn btn-primary">
+            <i class="fa-solid fa-gem"></i>
+            Top Up
+          </a>
+          <button id="adminRefreshButton" class="btn btn-accent" type="button">
+            <i class="fa-solid fa-rotate-right"></i>
+            Refresh
+          </button>
+          <button id="adminLogoutButton" class="btn btn-tertiary" type="button">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <div id="adminFeedback" class="status-banner hidden" role="status"></div>
+
+      <section class="admin-summary-grid" aria-label="Portal summary">
+        <article class="metric-card">
+          <span>Total user</span>
+          <strong id="adminStatUsers">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>User aktif</span>
+          <strong id="adminStatActiveUsers">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>UID verified</span>
+          <strong id="adminStatVerifiedUsers">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>Order pending</span>
+          <strong id="adminStatPendingOrders">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>Manual review</span>
+          <strong id="adminStatManualReviewOrders">-</strong>
+        </article>
+        <article class="metric-card">
+          <span>Paid volume</span>
+          <strong id="adminStatPaidVolume">-</strong>
+        </article>
+      </section>
+
+      <section class="panel-dark admin-section">
+        <div class="admin-section-head">
+          <div>
+            <p class="section-label">Order monitor</p>
+            <h2>Order terbaru</h2>
+          </div>
+          <div class="admin-filter-row">
+            <button class="admin-filter-btn active" type="button" data-admin-filter="all">
+              Semua
+            </button>
+            <button class="admin-filter-btn" type="button" data-admin-filter="pending">
+              Pending
+            </button>
+            <button class="admin-filter-btn" type="button" data-admin-filter="needs_manual_review">
+              Manual review
+            </button>
+            <button class="admin-filter-btn" type="button" data-admin-filter="success">
+              Success
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-table-shell">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Order</th>
+                <th>User</th>
+                <th>Status</th>
+                <th>Pembayaran</th>
+                <th>Game UID</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTransactionsBody">
+              <tr>
+                <td colspan="6" class="admin-empty">Memuat order...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-dual-grid">
+        <section class="panel-dark admin-section">
+          <div class="admin-section-head">
+            <div>
+              <p class="section-label">User monitor</p>
+              <h2>User terbaru</h2>
+            </div>
+          </div>
+
+          <div class="admin-table-shell">
+            <table class="admin-table admin-table--users">
+              <thead>
+                <tr>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>UID</th>
+                  <th>Wallet</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersBody">
+                <tr>
+                  <td colspan="6" class="admin-empty">Memuat user...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-dark admin-section">
+          <div class="admin-section-head">
+            <div>
+              <p class="section-label">Audit stream</p>
+              <h2>Log terbaru</h2>
+            </div>
+          </div>
+
+          <div id="adminAuditList" class="admin-audit-list">
+            <div class="admin-empty admin-empty--card">Memuat audit log...</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="js/auth-session.js"></script>
+    <script src="js/admin.js"></script>
+  </body>
+</html>

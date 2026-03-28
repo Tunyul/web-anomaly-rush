@@ -1,16 +1,7 @@
 const API_URL = '/api/v1';
 let latestTransactions = [];
 let latestUidStatus = null;
-let latestWallet = null;
 const getCurrentUser = () => window.authSession.getUser();
-const WORLD_ROTATION = ['Ridgefall Run', 'Mistwire Hollow', 'Portal Orchard'];
-const PATROL_ROTATION = [
-  'Wobbo Clack',
-  'Nibnub Zap',
-  'Glooper Thornjaw',
-  'Murmur Coil',
-  'Drumble Stack',
-];
 
 document.addEventListener('DOMContentLoaded', () => {
   initDashboard();
@@ -20,7 +11,6 @@ document.addEventListener('app:language-changed', () => {
   hydrateProfile();
   renderTransactions(latestTransactions);
   renderGameUidState();
-  syncRunnerSignals();
 });
 
 window.loadTransactions = fetchTransactions;
@@ -79,76 +69,20 @@ function bindUidEvents() {
 
 function hydrateProfile() {
   const user = getCurrentUser() || {};
-  const username = user.username || 'Petualang';
+  const username = user.username || 'Player';
   document.getElementById('welcomeName').textContent = username;
   document.getElementById('profileName').textContent = username;
   document.getElementById('profileId').textContent = user.id || '-';
   document.getElementById('profileRole').textContent = user.role || '-';
   document.getElementById('heroUserId').textContent = user.id || '-';
   document.getElementById('dashboardAvatar').textContent = username.slice(0, 2).toUpperCase();
-}
-
-function setProgressFill(id, percent) {
-  const target = document.getElementById(id);
-
-  if (!target) {
-    return;
-  }
-
-  target.style.width = `${Math.max(0, Math.min(100, percent))}%`;
-}
-
-function syncRunnerSignals() {
-  const gems = Number(latestWallet?.gems || 0);
-  const transactionCount = latestTransactions.length;
-  const uidVerified = Boolean(latestUidStatus?.verified);
-  const world = WORLD_ROTATION[(transactionCount + (uidVerified ? 1 : 0)) % WORLD_ROTATION.length];
-  const patrol =
-    PATROL_ROTATION[
-      (transactionCount + Math.max(0, Math.floor(gems / 150))) % PATROL_ROTATION.length
-    ];
-  const missionTargets = Math.min(
-    5,
-    Math.max(1, 1 + (transactionCount % 4) + (uidVerified ? 1 : 0)),
-  );
-  const missionProgress = Math.min(92, 34 + transactionCount * 12 + (uidVerified ? 14 : 0));
-  const rewardTier = Math.min(10, Math.max(1, Math.floor(gems / 120) + 1));
-  const rewardProgress = Math.min(96, 22 + Math.floor(gems / 25) + transactionCount * 4);
-  const warningProgress = uidVerified ? 76 : 34;
-
-  document.getElementById('missionTargetsValue').textContent = `${missionTargets}/5`;
-  document.getElementById('missionWorldValue').textContent = world;
-  document.getElementById('missionProgressValue').textContent = `${missionProgress}%`;
-  document.getElementById('missionCoinRouteValue').textContent = `${formatNumber(
-    transactionCount * 180 + (uidVerified ? 320 : 140),
-  )} coins`;
-  document.getElementById('missionComboValue').textContent = uidVerified
-    ? t('dashboard.signals.mission.combo_value_ready', 'Melee + projectile ready')
-    : t('dashboard.signals.mission.combo_value_pending', 'UID gate pending');
-
-  document.getElementById('rewardTierValue').textContent = `${rewardTier}/10`;
-  document.getElementById('rewardDiamondValue').textContent = formatNumber(gems);
-  document.getElementById('rewardProgressValue').textContent = `${rewardProgress}%`;
-
-  document.getElementById('warningWorldValue').textContent = world;
-  document.getElementById('warningPatrolValue').textContent = patrol;
-  document.getElementById('warningBossGateValue').textContent = uidVerified
-    ? t('dashboard.signals.warning.boss_gate_value_tracked', 'Checkpoint gate tracked')
-    : t('dashboard.signals.warning.boss_gate_value_pending', 'UID gate pending');
-  document.getElementById('warningSignalValue').textContent = uidVerified
-    ? t('dashboard.signals.warning.signal_value_ready', 'Portal crack detected')
-    : t('dashboard.signals.warning.signal_value_pending', 'Verification lock');
-
-  setProgressFill('missionProgressFill', missionProgress);
-  setProgressFill('rewardProgressFill', rewardProgress);
-  setProgressFill('warningProgressFill', warningProgress);
+  document.getElementById('adminPanelLink').classList.toggle('hidden', user.role !== 'admin');
 }
 
 async function fetchGameUidStatus() {
   try {
     latestUidStatus = await window.gameUidApi.fetchStatus();
     renderGameUidState();
-    syncRunnerSignals();
   } catch (error) {
     console.error(error);
     setFeedback('warning', t('uid.status_failed', 'Gagal memuat status Game UID.'));
@@ -170,14 +104,10 @@ async function fetchWallet() {
     }
 
     const wallet = await response.json();
-    latestWallet = wallet;
     document.getElementById('balanceDisplay').textContent = formatCurrency(wallet.balance);
     document.getElementById('gemsDisplay').textContent = formatNumber(wallet.gems || 0);
-    syncRunnerSignals();
   } catch (error) {
     console.error(error);
-    latestWallet = null;
-    syncRunnerSignals();
     setFeedback('warning', t('dashboard.feedback.wallet_failed', 'Gagal memuat wallet.'));
   }
 }
@@ -205,7 +135,6 @@ async function fetchTransactions() {
 
     latestTransactions = await response.json();
     renderTransactions(latestTransactions);
-    syncRunnerSignals();
   } catch (error) {
     console.error(error);
     latestTransactions = [];
@@ -217,7 +146,6 @@ async function fetchTransactions() {
     list.appendChild(failure);
 
     setFeedback('warning', t('dashboard.history.error', 'Riwayat transaksi gagal dimuat.'));
-    syncRunnerSignals();
   }
 }
 
@@ -355,7 +283,6 @@ function renderGameUidState() {
   }
 
   uidBanner.classList.remove('hidden');
-  syncRunnerSignals();
 }
 
 async function handleLinkUid(event) {

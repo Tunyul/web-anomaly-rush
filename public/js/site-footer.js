@@ -21,18 +21,15 @@
     }
 
     if (href === '#signalSection') {
-      return '/jalur';
+      return '/update';
     }
 
-    if (href === '#anomalySection') {
-      return '/anomali';
-    }
-
-    if (href === '#featureSection' || href === '#spotlightSection') {
-      return '/sorotan';
-    }
-
-    if (href === '#updateSection') {
+    if (
+      href === '#anomalySection' ||
+      href === '#featureSection' ||
+      href === '#spotlightSection' ||
+      href === '#updateSection'
+    ) {
       return '/update';
     }
 

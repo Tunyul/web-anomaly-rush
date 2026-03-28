@@ -8,7 +8,7 @@ const options = {
     openapi: '3.0.3',
     info: {
       title: 'Web Anomaly Rush API',
-      version: '1.5.0-beta.1',
+      version: '1.5.0-beta.2',
       description:
         'API docs for auth, Game UID verification, top-up flow, and supporting endpoints.',
     },
@@ -255,7 +255,7 @@ const options = {
           properties: {
             status: {
               type: 'string',
-              example: 'owner_review_pending',
+              example: 'phase_1_draft_ready_for_owner_review',
             },
             ownerDecisionPending: {
               type: 'boolean',
@@ -291,7 +291,7 @@ const options = {
             },
             legalStatus: {
               type: 'string',
-              example: 'draft_pending_owner_review',
+              example: 'phase_1_draft_ready_for_owner_review',
             },
             supportEmail: {
               type: 'string',
@@ -299,11 +299,11 @@ const options = {
             },
             supportChannel: {
               type: 'string',
-              example: '',
+              example: 'Contact pending publication',
             },
             supportHours: {
               type: 'string',
-              example: '',
+              example: 'Hours published after owner approval',
             },
           },
         },
@@ -390,24 +390,33 @@ const options = {
   apis: [path.join(__dirname, '../app.js'), path.join(__dirname, '../routes/*.js')],
 };
 
-const openApiSpec = swaggerJsdoc(options);
+let openApiSpec;
+
+const getOpenApiSpec = () => {
+  if (!openApiSpec) {
+    openApiSpec = swaggerJsdoc(options);
+  }
+
+  return openApiSpec;
+};
 
 const registerOpenApi = (app) => {
   app.get('/api-docs.json', (req, res) => {
-    res.json(openApiSpec);
+    res.json(getOpenApiSpec());
   });
 
-  app.use(
-    '/api-docs',
-    swaggerUi.serve,
-    swaggerUi.setup(openApiSpec, {
+  const renderOpenApiUi = (req, res, next) =>
+    swaggerUi.setup(getOpenApiSpec(), {
       explorer: true,
       customSiteTitle: 'Web Anomaly Rush API Docs',
-    }),
-  );
+    })(req, res, next);
+
+  app.use('/api-docs', swaggerUi.serve);
+  app.get('/api-docs', renderOpenApiUi);
+  app.get('/api-docs/', renderOpenApiUi);
 };
 
 module.exports = {
-  openApiSpec,
+  getOpenApiSpec,
   registerOpenApi,
 };

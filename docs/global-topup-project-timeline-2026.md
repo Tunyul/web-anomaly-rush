@@ -146,3 +146,54 @@ Kesimpulan operasional:
 - rekomendasi hardening dan repo-maturity untuk `26 Mar 2026` itu `benar` sebagai kerja pendukung kualitas dan closure T01
 - rekomendasi itu `bukan` bukti bahwa `T02 Compliance` sudah selesai
 - status timeline yang jujur tetap: `T02` masih `Pending`, bersifat `owner-dependent`, dan harus ditutup sebagai blok terpisah sesudah keputusan bisnis turun
+
+## Sinkronisasi Realisasi 27 Mar 2026
+
+Catatan ini melanjutkan pemisahan antara `rencana timeline` dan `realisasi repo` pada hari aktif kedua blok `T02`.
+
+- Blok aktif pada timeline tetap `T02 Compliance`, tetapi pekerjaan compliance inti masih belum bisa ditutup pada `27 Mar 2026`.
+- Review `KYB/KYC Airwallex`, legal minimum, refund stance, support boundary, dan market awal tetap membutuhkan keputusan owner, jadi developer tetap tidak mengunci wording atau policy final sendiri.
+- Waktu kerja `27 Mar 2026` dipakai untuk menutup fondasi identitas produk, alat analisa, dan jalur navigasi portal supaya saat keputusan bisnis turun, implementasi tidak perlu balik lagi ke struktur dasar.
+
+Batch yang benar-benar terjadi di repo pada `27 Mar 2026`:
+
+- Product lock batch: penguncian konsep inti `Anomaly Rush` untuk gameplay, tone `family-friendly absurd runner`, ekonomi `coins` dan `diamond`, dua-layer subscription, model `no ads`, baseline world, roster anomali awal, boss signature, dan arah asset web.
+- Portal identity batch: landing, top-up, dashboard, help/legal, footer, dan sistem heading dirapikan agar berbicara dalam bahasa produk game yang sama, bukan kombinasi panel admin dan store generik.
+- Media tooling batch: pemasangan `ImageMagick`, `ExifTool`, `FFprobe`, dan `Tesseract`, lalu penambahan jalur `doctor` dan `audit` repo untuk analisa media dan browser.
+- Screenshot reference batch: pembacaan screenshot game aktif dipakai untuk mengunci baseline visual `bukit-gunung, jurang, ground naik turun`, readability threat, reward loop, dan batas family-friendly.
+- Navigation batch: navbar diperluas ke `Jalur`, `Anomali`, dan `Sorotan`, lalu section URL publik dibersihkan dari hash menjadi alias route `/jalur`, `/anomali`, `/sorotan`, dan `/update`, termasuk sinkronisasi footer, CTA, dan audit browser lintas halaman.
+- Release batch: release dinaikkan ke `1.5.0-beta.1`, changelog harian `27 Mar 2026` disinkronkan, tag release dibuat, dan perubahan didorong ke remote.
+
+Kesimpulan operasional:
+
+- kerja `27 Mar 2026` `bukan` closure compliance
+- kerja `27 Mar 2026` adalah `product lock + portal identity + tooling + navigation cleanup`
+- status timeline yang jujur tetap: `T02` masih `Pending`, tetap `owner-dependent`, tetapi jalur implementasi portal sudah jauh lebih siap dan tidak lagi generik
+
+## Sinkronisasi Realisasi 28 Mar 2026
+
+Catatan ini menutup bagian `owner-independent` dari blok `T02` tanpa memalsukan fakta bahwa beberapa keputusan bisnis masih tertahan.
+
+- keputusan owner untuk market final, identitas legal, support contact publik, dan refund exception final masih belum turun, jadi blok `T02` secara makro tetap `Pending`
+- gap kerja yang masih bisa dikerjakan developer dari konteks `27 Mar 2026` sekarang sudah ditutup melalui draft compliance Phase 1, support boundary, dan legal minimum yang eksplisit
+- target kerja `28 Mar 2026` sekarang selesai karena halaman `Terms`, `Privacy`, dan `Refund` sudah berubah dari scaffold menjadi draft operasional yang nyata
+- halaman `Help` dan `Support` ikut dirapikan agar jalur eskalasi, scope support, dan bukti minimum untuk investigasi tidak lagi samar
+- source of truth `launch-scope` sekarang memberi status draft Phase 1 dan state publikasi support, bukan hanya placeholder kosong
+- portal publik juga sudah dipaksa kembali ke fungsi inti sebagai web top-up resmi, bukan dashboard misi atau panel dekoratif
+- area admin sementara sekarang sudah punya satu halaman monitor operasional untuk user, order, wallet, UID, dan audit log
+
+Batch yang benar-benar terjadi di repo pada `28 Mar 2026`:
+
+- Draft compliance note: dokumen [docs/t02-compliance-phase-1-draft-2026-03-28.md](./t02-compliance-phase-1-draft-2026-03-28.md) dibuat untuk menutup baseline operasional, legal minimum, support boundary, dan blocker owner yang masih tersisa.
+- Draft legal pages: halaman `Terms`, `Privacy`, dan `Refund` diubah menjadi draft Phase 1 yang memuat service scope, data categories, refund review cases, evidence requirement, dan batas tanggung jawab yang konsisten dengan flow backend.
+- Support boundary pass: halaman `Help` dan `Support` dirapikan agar issue yang ditangani, issue di luar scope, dan data minimum untuk investigasi tampil jelas.
+- Launch-scope draft pass: fallback config `launch-scope` diubah agar state draft dan publikasi support terbaca lebih jujur di surface publik.
+- Portal refocus batch: landing, top-up, dashboard, help/legal, shared nav, footer, dan copy pendukung dikembalikan ke konteks `official top-up webstore`, sementara jargon mission board, lane dekoratif, dan anomaly tracker dibuang dari surface user.
+- Admin panel batch: halaman `/admin` ditambahkan sebagai monitor satu view untuk statistik user, wallet, `Game UID`, transaksi, dan audit log dengan tombol refresh, filter status, copy order atau email, toggle active user, dan simulasi success untuk flow mock development.
+- Auth/startup cleanup batch: warning `url.parse()` dihilangkan lewat lazy OpenAPI load, password flow aktif dipindahkan ke `scrypt`, fallback `bcrypt` lama dipertahankan untuk kompatibilitas, dan coverage backend ditambah untuk admin monitor serta aksi admin.
+
+Kesimpulan operasional:
+
+- kerja `28 Mar 2026` `menyelesaikan` target draft policy harian
+- kerja `28 Mar 2026` `menutup` bagian compliance yang bisa dikerjakan tanpa owner sekaligus merapikan ulang surface portal dan monitor admin agar siap dipakai
+- blok `T02` tetap lanjut ke `29 Mar 2026` untuk finalisasi risk boundary dan daftar blocker legal atau operasional yang masih tersisa

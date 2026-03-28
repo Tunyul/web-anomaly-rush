@@ -1,0 +1,5 @@
+Tanggal	Tugas Utama	Detail Aktivitas	Jenis Pekerjaan	Status
+28 Mar 2026	Manual Log	T02 Compliance: ubah Terms, Privacy, dan Refund Policy menjadi draft Phase 1; kunci support boundary; sinkronkan launch-scope draft; dan catat closure owner-independent di docs/t02-compliance-phase-1-draft-2026-03-28.md.	Admin/Setup	Completed
+28 Mar 2026	Manual Log	Portal Refocus Batch: kembalikan landing, top-up, dashboard, help/legal, shared nav, dan footer ke fungsi webstore top-up resmi; hilangkan mission board, anomaly tracker, dan copy meta internal yang tidak membantu user checkout.	Coding	Completed
+28 Mar 2026	Manual Log	Admin Panel Batch: tambah halaman admin satu layar untuk ringkasan user, UID, wallet, order, dan audit log; pasang filter status, copy actions, toggle active user, dan simulasi success untuk flow mock development.	Coding	Completed
+28 Mar 2026	Manual Log	Auth/Startup Cleanup Batch: hilangkan warning url.parse() dengan lazy OpenAPI load, pindahkan hashing aktif ke scrypt, pertahankan fallback bcrypt lama dengan rehash-on-login, dan tambah coverage backend untuk admin flow.	Coding	Completed

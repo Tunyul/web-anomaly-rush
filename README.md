@@ -1,7 +1,7 @@
 # Web Anomaly Rush
 
 ![Status](https://img.shields.io/badge/status-active-success.svg)
-![Release](https://img.shields.io/badge/release-1.5.0--beta.1-blue.svg)
+![Release](https://img.shields.io/badge/release-1.5.0--beta.2-blue.svg)
 ![Branch](https://img.shields.io/badge/branch-develop-informational.svg)
 ![License](https://img.shields.io/badge/license-ISC-blue.svg)
 
@@ -12,15 +12,15 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 | Item                          | Status                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | Branch shown in GitLab        | `develop`                                                                                  |
-| Current release marker        | `1.5.0-beta.1`                                                                             |
-| Local automated API suite     | `18/18` passing                                                                            |
+| Current release marker        | `1.5.0-beta.2`                                                                             |
+| Local automated API suite     | `19/19` passing                                                                            |
 | Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
 | Real game backend integration | Not connected yet, still stubbed                                                           |
 | Real live payment readiness   | Not final yet, still sandbox / mock oriented                                               |
 
 ## What Is Working Now
 
-- Secure auth foundation with bcrypt, JWT, validation, and audit log basics
+- Secure auth foundation with `scrypt` password hashing, JWT, validation, and audit log basics
 - UID linking plus challenge-based verification
 - Verified-UID guard before order creation
 - Top-up order creation and transaction history
@@ -126,7 +126,7 @@ To create a pipeline later, run it manually in GitLab with `RUN_GITLAB_CI=1` aft
 - For production, set secure JWT secrets, a real database target, and explicit `CORS_ORIGINS`
 - For backend monitoring, set `SENTRY_DSN` plus optional `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE`, `SENTRY_SAMPLE_RATE`, and `SENTRY_TRACES_SAMPLE_RATE`
 - For scale-ready deployments, optional `REDIS_*` variables enable shared rate limiting and optional `OTEL_*` variables enable trace export to an OTLP collector
-- For T02 preparation, optional `LAUNCH_*` and `SUPPORT_*` variables define owner-pending launch scope and support placeholders without hard-coding them into page templates
+- For T02 preparation, optional `LAUNCH_*` and `SUPPORT_*` variables define the Phase 1 draft launch scope, legal status, and support publication state without hard-coding them into page templates
 - Production startup now fails fast unless the database target is PostgreSQL
 - Development startup now applies pending migrations automatically; existing full local schemas are adopted once as the migration baseline
 

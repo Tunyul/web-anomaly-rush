@@ -10,10 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
   let navFrame = null;
   const sharedNavConfig = [
     { href: '/', key: 'nav.home', label: 'Home' },
-    { href: '/jalur', key: 'nav.lanes', label: 'Jalur' },
-    { href: '/anomali', key: 'nav.anomaly', label: 'Anomali' },
-    { href: '/sorotan', key: 'nav.highlights', label: 'Sorotan' },
+    { href: '/update', key: 'nav.updates', label: 'Update' },
     { href: '/topup', key: 'nav.topup', label: 'Top Up', className: 'highlight' },
+    { href: '/help', key: 'nav.help', label: 'Help' },
     { href: '/login', key: 'nav.login', label: 'Masuk', className: 'nav-auth-link' },
   ];
 
@@ -122,15 +121,18 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const homeLink = navLinks.querySelector('a[href="/"]');
+    const updatesLink = navLinks.querySelector('a[href="/update"]');
     const topupLink = navLinks.querySelector('a[href="/topup"]');
+    const helpLink = navLinks.querySelector('a[href="/help"]');
     const authIsActive =
       (currentPath === '/dashboard' && user) || (currentPath === '/login' && !user);
+    const helpPaths = ['/help', '/support', '/terms', '/privacy', '/refund'];
+    const updatePaths = ['/update', '/jalur', '/anomali', '/sorotan'];
 
-    setActiveLink(
-      homeLink,
-      currentPath === '/' || !['/topup', '/dashboard', '/login'].includes(currentPath),
-    );
+    setActiveLink(homeLink, currentPath === '/');
+    setActiveLink(updatesLink, updatePaths.includes(currentPath));
     setActiveLink(topupLink, currentPath === '/topup');
+    setActiveLink(helpLink, helpPaths.includes(currentPath));
     setActiveLink(authLink, authIsActive);
 
     if (window.updateTranslations) {

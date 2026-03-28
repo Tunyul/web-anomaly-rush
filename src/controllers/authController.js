@@ -1,6 +1,6 @@
 const { User, Wallet, AuditLog, sequelize } = require('../models');
-const bcrypt = require('bcrypt');
 const { generateTokens, verifyRefreshToken } = require('../utils/auth');
+const { hashPassword, verifyPassword } = require('../utils/passwords');
 const { validationResult } = require('express-validator');
 const config = require('../config/env');
 const logger = require('../config/logger');
@@ -91,9 +91,8 @@ exports.register = async (req, res, next) => {
       return res.status(409).json({ error: 'Email or Username already in use.' });
     }
 
-    // 2. Hash Password (Assuming User model hooks handle this, but explicit here is fine too)
-    const salt = await bcrypt.genSalt(12);
-    const passwordHash = await bcrypt.hash(password, salt);
+    // 2. Hash Password
+    const passwordHash = await hashPassword(password);
 
     // 3. Create User
     const newUser = await User.create(
@@ -167,11 +166,15 @@ exports.login = async (req, res, next) => {
       return res.status(401).json(AUTH_INVALID_LOGIN_RESPONSE);
     }
 
-    // Check Password
-    // Assuming user model has checkPassword method, if not, use bcrypt.compare directly
-    const isValid = await bcrypt.compare(password, user.password_hash);
-    if (!isValid) {
+    const passwordState = await verifyPassword(password, user.password_hash);
+
+    if (!passwordState.valid) {
       return res.status(401).json(AUTH_INVALID_LOGIN_RESPONSE);
+    }
+
+    if (passwordState.needsRehash) {
+      user.password_hash = await hashPassword(password);
+      await user.save({ fields: ['password_hash'] });
     }
 
     const tokens = generateTokens(user, { rememberMe });

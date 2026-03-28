@@ -17,7 +17,7 @@ const buildLaunchScope = () => {
   const activeMarkets = parseList(process.env.LAUNCH_ACTIVE_MARKETS || primaryMarket);
 
   return {
-    status: process.env.LAUNCH_SCOPE_STATUS || 'owner_review_pending',
+    status: process.env.LAUNCH_SCOPE_STATUS || 'phase_1_draft_ready_for_owner_review',
     ownerDecisionPending: parseBoolean(process.env.LAUNCH_OWNER_DECISION_PENDING, true),
     primaryMarket,
     activeMarkets,
@@ -28,10 +28,10 @@ const buildLaunchScope = () => {
     games: parseList(process.env.LAUNCH_ACTIVE_GAMES || 'anomaly-rush'),
     guestCheckoutEnabled: parseBoolean(process.env.LAUNCH_GUEST_CHECKOUT_ENABLED, false),
     uidVerificationRequired: parseBoolean(process.env.LAUNCH_UID_VERIFICATION_REQUIRED, true),
-    legalStatus: process.env.LAUNCH_LEGAL_STATUS || 'draft_pending_owner_review',
+    legalStatus: process.env.LAUNCH_LEGAL_STATUS || 'phase_1_draft_ready_for_owner_review',
     supportEmail: process.env.SUPPORT_EMAIL || '',
-    supportChannel: process.env.SUPPORT_CHANNEL || '',
-    supportHours: process.env.SUPPORT_HOURS || '',
+    supportChannel: process.env.SUPPORT_CHANNEL || 'Contact pending publication',
+    supportHours: process.env.SUPPORT_HOURS || 'Hours published after owner approval',
   };
 };
 

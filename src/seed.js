@@ -1,6 +1,6 @@
 const { sequelize, User, Wallet } = require('./models');
-const bcrypt = require('bcrypt');
 const { runMigrations } = require('./db/migrator');
+const { hashPassword } = require('./utils/passwords');
 require('dotenv').config(); // Load env
 
 async function seed() {
@@ -8,8 +8,7 @@ async function seed() {
     await sequelize.authenticate();
     await runMigrations({ allowLegacyBaselineAdoption: true });
 
-    const salt = await bcrypt.genSalt(12);
-    const passwordHash = await bcrypt.hash('password123', salt);
+    const passwordHash = await hashPassword('password123');
 
     const [user, created] = await User.findOrCreate({
       where: { username: 'gamer1' },

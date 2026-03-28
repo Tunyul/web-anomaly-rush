@@ -1,6 +1,6 @@
 const { sequelize, User, Wallet } = require('./models');
-const bcrypt = require('bcrypt');
 const { runMigrations } = require('./db/migrator');
+const { hashPassword } = require('./utils/passwords');
 require('dotenv').config();
 
 async function seed() {
@@ -8,9 +8,8 @@ async function seed() {
     await sequelize.authenticate();
     await runMigrations({ allowLegacyBaselineAdoption: true });
 
-    const salt = await bcrypt.genSalt(12);
     // Password khusus untuk admin: ano8899
-    const passwordHash = await bcrypt.hash('ano8899', salt);
+    const passwordHash = await hashPassword('ano8899');
 
     // Cek manual apakah user sudah ada
     let user = await User.findOne({ where: { username: 'rush1111' } });

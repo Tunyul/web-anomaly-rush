@@ -23,23 +23,18 @@ const SHARED_NAV_SOURCE_PAGES = [
   '/refund',
 ];
 const CROSS_PAGE_NAV_CASES = [
-  ['/topup', '/jalur', 'signalSection', '/jalur'],
-  ['/topup', '/anomali', 'anomalySection', '/anomali'],
-  ['/help', '/sorotan', 'spotlightSection', '/sorotan'],
+  ['/topup', '/update', 'updateSection', '/update'],
+  ['/help', '/update', 'updateSection', '/update'],
 ];
 const DIRECT_LANDING_ROUTE_CASES = [
-  ['/jalur', 'signalSection', '/jalur', '/jalur'],
-  ['/anomali', 'anomalySection', '/anomali', '/anomali'],
-  ['/sorotan', 'spotlightSection', '/sorotan', '/sorotan'],
-  ['/update', 'updateSection', '/update', '/sorotan'],
+  ['/jalur', 'signalSection', '/jalur', '/update'],
+  ['/anomali', 'anomalySection', '/anomali', '/update'],
+  ['/sorotan', 'spotlightSection', '/sorotan', '/update'],
+  ['/update', 'updateSection', '/update', '/update'],
 ];
 const INFO_PAGES = ['/help', '/support', '/terms', '/privacy', '/refund'];
 const FOOTER_PAGES = ['/', '/topup', '/help'];
-const LANDING_SECTION_LINKS = [
-  ['/jalur', 'signalSection'],
-  ['/anomali', 'anomalySection'],
-  ['/sorotan', 'spotlightSection'],
-];
+const LANDING_SECTION_LINKS = [['/update', 'updateSection']];
 
 const PRESET = (process.argv[2] || 'full').trim().toLowerCase();
 
@@ -157,15 +152,17 @@ const auditSharedNavSource = async () => {
   for (const path of SHARED_NAV_SOURCE_PAGES) {
     const html = await fetchPortalHtml(path);
 
-    assertAudit(html.includes('/jalur'), `Static nav source is missing /jalur on ${path}`);
-    assertAudit(html.includes('/anomali'), `Static nav source is missing /anomali on ${path}`);
-    assertAudit(html.includes('/sorotan'), `Static nav source is missing /sorotan on ${path}`);
+    assertAudit(html.includes('href="/"'), `Static nav source is missing / on ${path}`);
+    assertAudit(html.includes('/update'), `Static nav source is missing /update on ${path}`);
+    assertAudit(html.includes('/topup'), `Static nav source is missing /topup on ${path}`);
+    assertAudit(html.includes('/help'), `Static nav source is missing /help on ${path}`);
 
     results.push({
       path,
-      hasSignal: html.includes('/jalur'),
-      hasAnomaly: html.includes('/anomali'),
-      hasSpotlight: html.includes('/sorotan'),
+      hasHome: html.includes('href="/"'),
+      hasUpdate: html.includes('/update'),
+      hasTopup: html.includes('/topup'),
+      hasHelp: html.includes('/help'),
     });
   }
 
@@ -277,7 +274,7 @@ const auditDirectLandingRoutes = async (browser) => {
 
 const auditLandingNavSections = async (browser) => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await gotoPortalPage(page, '/', '.nav-links > a[href="/jalur"]');
+  await gotoPortalPage(page, '/', '.nav-links > a[href="/update"]');
 
   const hrefs = await page
     .locator('.nav-links > a[href]')
@@ -333,7 +330,7 @@ const auditLandingNavSections = async (browser) => {
 
   const deepLinkResult = await page.evaluate(() => {
     const active = document.querySelector('.nav-links > a.active');
-    const target = document.getElementById('spotlightSection');
+    const target = document.getElementById('updateSection');
     const navbar = document.querySelector('.landing-nav');
 
     return {
@@ -353,7 +350,7 @@ const auditLandingNavSections = async (browser) => {
   );
   assertAudit(deepLinkResult.hash === '', `Landing update CTA kept hash "${deepLinkResult.hash}"`);
   assertAudit(
-    deepLinkResult.activeHref === '/sorotan',
+    deepLinkResult.activeHref === '/update',
     `Landing update CTA active href mismatch: "${deepLinkResult.activeHref}"`,
   );
   assertAudit(

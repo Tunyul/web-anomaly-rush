@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const config = require('../config/env');
+const { User } = require('../models');
 
 const AUTH_TOKEN_MISSING_RESPONSE = Object.freeze({
   error: 'Authentication required.',
@@ -9,6 +10,11 @@ const AUTH_TOKEN_MISSING_RESPONSE = Object.freeze({
 const AUTH_TOKEN_INVALID_RESPONSE = Object.freeze({
   error: 'Authentication required.',
   code: 'AUTH_TOKEN_INVALID',
+});
+
+const AUTH_ADMIN_REQUIRED_RESPONSE = Object.freeze({
+  error: 'Admin access required.',
+  code: 'AUTH_ADMIN_REQUIRED',
 });
 
 const verifyToken = (req, res, next) => {
@@ -28,6 +34,24 @@ const verifyToken = (req, res, next) => {
   }
 };
 
+const requireAdmin = async (req, res, next) => {
+  try {
+    const user = await User.findByPk(req.user?.id, {
+      attributes: ['id', 'role', 'is_active'],
+    });
+
+    if (!user || !user.is_active || user.role !== 'admin') {
+      return res.status(403).json(AUTH_ADMIN_REQUIRED_RESPONSE);
+    }
+
+    req.adminUser = user;
+    next();
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   verifyToken,
+  requireAdmin,
 };

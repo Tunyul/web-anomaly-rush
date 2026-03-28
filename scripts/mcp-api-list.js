@@ -13,13 +13,16 @@ const routesDir = path.join(__dirname, '../src/routes');
 console.log('\n🔗 API Endpoints Quick Reference\n');
 
 const categories = {
-  Auth: 'authRoutes.js',
-  Topup: 'topupRoutes.js',
-  User: 'userRoutes.js',
-  Product: 'productRoutes.js',
+  Auth: { file: 'authRoutes.js', prefix: '/api/v1/auth' },
+  Topup: { file: 'topupRoutes.js', prefix: '/api/v1/topup' },
+  User: { file: 'userRoutes.js', prefix: '/api/v1/users' },
+  Product: { file: 'productRoutes.js', prefix: '/api/v1/products' },
+  Public: { file: 'publicRoutes.js', prefix: '/api/v1/public' },
+  Admin: { file: 'adminRoutes.js', prefix: '/api/v1/admin' },
 };
 
-Object.entries(categories).forEach(([label, file]) => {
+Object.entries(categories).forEach(([label, config]) => {
+  const { file, prefix } = config;
   const filePath = path.join(routesDir, file);
 
   if (!fs.existsSync(filePath)) {
@@ -32,10 +35,10 @@ Object.entries(categories).forEach(([label, file]) => {
 
   // Simple regex to find router.get/post/put/delete patterns
   const patterns = [
-    { method: 'GET', regex: /router\.get\(['"](\/[^'"]*)['"]/g },
-    { method: 'POST', regex: /router\.post\(['"](\/[^'"]*)['"]/g },
-    { method: 'PUT', regex: /router\.put\(['"](\/[^'"]*)['"]/g },
-    { method: 'DELETE', regex: /router\.delete\(['"](\/[^'"]*)['"]/g },
+    { method: 'GET', regex: /router\.get\(\s*['"](\/[^'"]*)['"]/g },
+    { method: 'POST', regex: /router\.post\(\s*['"](\/[^'"]*)['"]/g },
+    { method: 'PUT', regex: /router\.put\(\s*['"](\/[^'"]*)['"]/g },
+    { method: 'DELETE', regex: /router\.delete\(\s*['"](\/[^'"]*)['"]/g },
   ];
 
   const endpoints = [];
@@ -56,7 +59,7 @@ Object.entries(categories).forEach(([label, file]) => {
         PUT: '🔄',
         DELETE: '🗑️',
       };
-      console.log(`  ${colors[method]} ${method.padEnd(6)} /api/v1${path}`);
+      console.log(`  ${colors[method]} ${method.padEnd(6)} ${prefix}${path}`);
     });
   }
 });

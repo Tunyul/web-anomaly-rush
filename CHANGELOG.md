@@ -7,7 +7,83 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0-beta.2] - 2026-03-28
+
+- Upgraded the landing `Update` section into a clearer release board with one featured release card, quick store-status cards, a tighter update feed, and direct actions to top-up, help, and login.
+- Bumped release markers to `1.5.0-beta.2` across package metadata, docs, and OpenAPI so the visible release state matches the current portal batch.
+- Synced stale repo audit helpers by fixing the MCP API quick reference prefixes and aligning the browser audit script with the newer `Home / Update / Top Up / Help` navigation model.
+
+<details>
+<summary>Detail: Update Board Refresh</summary>
+
+- Reframed the update panel around release scanning instead of plain notice cards, so users can understand current store scope, checkout rules, and support availability in one pass.
+- Added a featured release card with version marker, key rollout points, and compact metrics for live product scope, account gating, and support readiness.
+- Added a quick status strip for official store scope, account-linked checkout, and help/legal availability, then tightened the feed cards into smaller action-oriented notices.
+- Added direct action buttons from the update board to top-up, login, and help so the section functions as a control surface instead of a decorative bulletin.
+
+</details>
+
+<details>
+<summary>Detail: Audit Sync</summary>
+
+- Fixed the MCP API listing helper so it now prints the correct `/api/v1/auth`, `/api/v1/topup`, `/api/v1/users`, `/api/v1/products`, `/api/v1/public`, and `/api/v1/admin` prefixes.
+- Added the admin route group to the MCP quick reference output so operational routes are no longer invisible during local audits.
+- Updated the browser audit script to validate the current shared-nav model and current `/update` landing behavior instead of older `/jalur`, `/anomali`, and `/sorotan` links that are no longer rendered in shared navigation.
+
+</details>
+
 ## [1.5.0-beta.1] - 2026-03-27
+
+### 2026-03-28
+
+- Completed the owner-independent `T02 Compliance` draft pass with a Phase 1 compliance note, concrete `Terms`/`Privacy`/`Refund` wording, clearer support-boundary copy, and a more honest public `launch-scope` draft state.
+- Refocused the portal back to its real Phase 1 job as an official top-up webstore, removing mission-board, anomaly-tracker, and decorative dashboard framing from the public surface.
+- Simplified the dashboard so it now centers on account, linked `Game UID`, wallet, transaction history, and an admin entry point that only appears for admin sessions.
+- Added a one-page admin panel for monitoring users, wallet state, `Game UID` verification, orders, and audit logs, with direct operational buttons for refresh, filtering, copy actions, user activation toggles, and dev-only mock settlement.
+- Eliminated the `url.parse()` startup deprecation by lazy-loading OpenAPI generation and moving the active password path to `crypto.scrypt`, while keeping compatibility for legacy `bcrypt` hashes through fallback verification and rehash-on-login.
+- Expanded backend coverage for admin monitoring and actions, then updated auth-related seed paths so the new password utility is used consistently across active flows.
+
+<details>
+<summary>Detail: T02 Compliance Draft and Timeline Sync</summary>
+
+- Added a dedicated `T02` Phase 1 compliance draft note covering legal minimum, support boundary, operational assumptions, and the owner-dependent items that still block final compliance closure.
+- Replaced placeholder content in `Terms`, `Privacy`, and `Refund` with concrete draft text covering service scope, data categories, refund review cases, evidence requirements, and responsibility limits that match the current backend flow.
+- Reworked `Help` and `Support` so issue categories, investigation requirements, support exclusions, and escalation boundaries are explicit instead of implied by scaffold copy.
+- Updated the public `launch-scope` config and info-page rendering so draft-state and support publication status now read like real Phase 1 rollout metadata rather than empty placeholders.
+- Synced the timeline markdown and CSV so `27 Mar 2026` remains logged as product-lock or tooling or navigation work, while `28 Mar 2026` is recorded as owner-independent compliance closure without falsely marking macro `T02` as complete.
+
+</details>
+
+<details>
+<summary>Detail: Portal Refocus to Top-Up</summary>
+
+- Rewrote landing copy and board content so the homepage now explains the actual user flow: login and verify `Game UID`, choose diamond packs and payment, then track order status or reach help if something goes wrong.
+- Removed dashboard mission, reward-track, anomaly-watch, and similar decorative boards so the account area now focuses on web account data, wallet balance, linked UID, and transaction history only.
+- Simplified the shared navigation and footer direction to `Home / Update / Top Up / Help`, and cleaned supporting copy across landing, login, top-up, help, support, and legal pages so the portal reads like an official webstore instead of a pseudo game menu.
+- Cleaned top-up content so live products, roadmap products, payment context, and order-status language now speak in clear store terms rather than in lore-heavy or board-heavy framing.
+
+</details>
+
+<details>
+<summary>Detail: Admin Panel</summary>
+
+- Added a dedicated `/admin` page with a single-view monitoring layout covering summary metrics, recent orders, recent users, and recent audit logs.
+- Added backend admin routes for overview data, user active-state toggling, and admin-triggered mock settlement for development checkout flows.
+- Added admin authorization middleware that checks both role and active status instead of trusting a client-side role flag.
+- Added UI actions for refreshing the panel, filtering transactions by status, copying order IDs, opening payment links, copying user emails, and disabling or reactivating user accounts.
+- Added a dashboard admin entry button that only appears when the authenticated session belongs to an admin account.
+
+</details>
+
+<details>
+<summary>Detail: Auth and Startup Cleanup</summary>
+
+- Refactored OpenAPI registration so Swagger generation is loaded lazily and no longer pulls deprecated URL parsing behavior into normal app startup.
+- Added a shared password utility built on `crypto.scrypt`, then moved active auth, user-model, and seed flows onto that utility.
+- Preserved login compatibility for legacy `bcrypt` password hashes by falling back to lazy verification and rewriting successful legacy logins back into the current `scrypt` format.
+- Added API coverage for the new admin routes and for the admin-side mock settlement path, keeping the development-only guard explicit in tests.
+
+</details>
 
 ### 2026-03-27
 
