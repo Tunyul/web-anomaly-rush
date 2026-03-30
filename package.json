@@ -38,6 +38,7 @@
     "mcp:logs": "node scripts/mcp-logs-tail.js",
     "mcp:chrome-devtools": "node scripts/mcp-chrome-devtools.js",
     "mcp:eslint": "node scripts/mcp-eslint.js",
+    "mcp:game-backend": "node scripts/mcp-game-backend.js",
     "live": "livereload public --wait 100",
     "prepare": "husky"
   },
@@ -92,6 +93,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
     "livereload": "^0.10.3",
+    "localtunnel": "^2.0.2",
     "nodemon": "^3.0.2",
     "prettier": "^3.8.1"
   },

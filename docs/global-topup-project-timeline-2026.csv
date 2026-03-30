@@ -25,8 +25,10 @@ Tanggal,Tugas Utama,Detail Aktivitas,Jenis Pekerjaan,Status
 28 Mar 2026,Manual Log,"Portal Refocus Batch: kembalikan landing, top-up, dashboard, help/legal, shared nav, dan footer ke fungsi webstore top-up resmi; hilangkan mission board, anomaly tracker, dan copy meta internal yang tidak membantu user checkout.",Coding,Completed
 28 Mar 2026,Manual Log,"Admin Panel Batch: tambah halaman admin satu layar untuk ringkasan user, UID, wallet, order, dan audit log; pasang filter status, copy actions, toggle active user, dan simulasi success untuk flow mock development.",Coding,Completed
 28 Mar 2026,Manual Log,"Auth/Startup Cleanup Batch: hilangkan warning url.parse() dengan lazy OpenAPI load, pindahkan hashing aktif ke scrypt, pertahankan fallback bcrypt lama dengan rehash-on-login, dan tambah coverage backend untuk admin flow.",Coding,Completed
-29 Mar 2026,Manual Log,T02 Compliance: Finalisasi risk boundary market dan daftar blocker legal atau operasional.,Admin/Setup,Pending
-30 Mar 2026,Update Development,T03 Catalog: Mapping SKU game ke SKU web dan struktur katalog awal.,Review/Plan,Pending
+28 Mar 2026,Manual Log,"UI Polish & Brand Assets Batch: ekspansi UI polish dengan brand asset management, local image generation workflow, dan preparasi asset untuk production.",Coding,Completed
+28 Mar 2026,Manual Log,"Dokumentasi Changelog Batch: update changelog untuk UI polish dan asset management phase, sinkronkan v1.5.0-beta.2 ke master changelog.",Admin/Setup,Completed
+29 Mar 2026,Manual Log,"T02 Compliance: finalisasi risk boundary Phase 1 dan daftar blocker B1-B7 di docs/t02-compliance-phase-1-draft-2026-03-28.md; penutupan penuh tetap menunggu owner; tanpa bump versi rilis (tetap v1.5.0-beta.2).",Admin/Setup,Completed
+30 Mar 2026,Manual Log,"T03 Catalog: struktur katalog awal — mapping SKU web/engine, catalogIntegrity + test/catalog.test.js, OpenAPI diamond_* + category, docs/t03-catalog-source-of-truth.md, taut di landing-data-reference; pricing matrix & status provider lanjut 1-3 Apr; tanpa bump versi.",Review/Plan,Completed
 1 Apr 2026,Manual Log,T03 Catalog: Tetapkan pricing matrix bonus dasar dan aturan currency awal.,Review/Plan,Pending
 2 Apr 2026,Manual Log,T03 Catalog: Finalisasi model status order internal dan mapping status provider.,Review/Plan,Pending
 3 Apr 2026,Manual Log,T03 Catalog: Tutup source of truth katalog dan metadata checkout yang dipakai backend.,Review/Plan,Pending

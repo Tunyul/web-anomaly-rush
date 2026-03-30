@@ -13,7 +13,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | Branch shown in GitLab        | `develop`                                                                                  |
 | Current release marker        | `1.5.0-beta.2`                                                                             |
-| Local automated API suite     | `19/19` passing                                                                            |
+| Local automated API suite     | `20/20` passing                                                                            |
 | Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
 | Real game backend integration | Not connected yet, still stubbed                                                           |
 | Real live payment readiness   | Not final yet, still sandbox / mock oriented                                               |

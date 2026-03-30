@@ -191,9 +191,41 @@ Batch yang benar-benar terjadi di repo pada `28 Mar 2026`:
 - Portal refocus batch: landing, top-up, dashboard, help/legal, shared nav, footer, dan copy pendukung dikembalikan ke konteks `official top-up webstore`, sementara jargon mission board, lane dekoratif, dan anomaly tracker dibuang dari surface user.
 - Admin panel batch: halaman `/admin` ditambahkan sebagai monitor satu view untuk statistik user, wallet, `Game UID`, transaksi, dan audit log dengan tombol refresh, filter status, copy order atau email, toggle active user, dan simulasi success untuk flow mock development.
 - Auth/startup cleanup batch: warning `url.parse()` dihilangkan lewat lazy OpenAPI load, password flow aktif dipindahkan ke `scrypt`, fallback `bcrypt` lama dipertahankan untuk kompatibilitas, dan coverage backend ditambah untuk admin monitor serta aksi admin.
+- UI polish & brand assets batch: perapihan CSS portal (nav, landing, footer, info-page), template terkait, integrasi aset merek (hero, portrait, social card), alur generate gambar lokal, dan audit screenshot permukaan portal.
+- Dokumentasi changelog batch: catatan rilis dan marker **v1.5.0-beta.2** diselaraskan di `CHANGELOG` dan metadata publik untuk batch 28 Mar (lihat entri changelog tanggal tersebut).
 
 Kesimpulan operasional:
 
 - kerja `28 Mar 2026` `menyelesaikan` target draft policy harian
 - kerja `28 Mar 2026` `menutup` bagian compliance yang bisa dikerjakan tanpa owner sekaligus merapikan ulang surface portal dan monitor admin agar siap dipakai
-- blok `T02` tetap lanjut ke `29 Mar 2026` untuk finalisasi risk boundary dan daftar blocker legal atau operasional yang masih tersisa
+- **Catatan versi:** pada tanggal **29–30 Mar 2026** pembaruan berikutnya adalah **dokumentasi timeline, compliance, dan katalog** serta **kode pendamping katalog**; **tidak ada kenaikan nomor versi rilis** — marker rilis yang dipakai tetap **1.5.0-beta.2** (`package.json`, README, OpenAPI `info.version`, sesuai keputusan menjaga versi stabil).
+
+## Sinkronisasi Realisasi 29 Mar 2026
+
+Pekerjaan yang tercatat selesai (sisi developer, tanpa bump versi):
+
+- **Risk boundary Phase 1** (asumsi operasional hingga owner mengisi market/legal) ditulis di [docs/t02-compliance-phase-1-draft-2026-03-28.md](./t02-compliance-phase-1-draft-2026-03-28.md).
+- **Daftar blocker operasional/legal B1–B7** (entitas, market, support, refund, metode bayar, KYB Airwallex, integrasi game backend) dengan kolom pemilik dan dampak.
+- **Status dokumen T02** diperbarui (header + _Closure Status_): penutupan penuh T02 tetap menunggu **Remaining Owner Blockers**.
+
+## Sinkronisasi Realisasi 30 Mar 2026
+
+Pekerjaan yang tercatat selesai (**T03** hari ke-1, tanpa bump versi):
+
+- Dokumen [docs/t03-catalog-source-of-truth.md](./t03-catalog-source-of-truth.md): matriks produk Phase 1, aturan satu-ke-satu `id` antara `src/utils/products.js` dan `src/utils/skuMapper.js`, catatan `amount` tampilan vs grant.
+- **Integritas katalog:** `src/utils/catalogIntegrity.js` dan `test/catalog.test.js` (guard selaras category/`type`).
+- **OpenAPI:** contoh `product_id` / transaksi memakai `diamond_*`, schema `ProductResponse` + field `category`, contoh harga selaras katalog.
+- **Rujukan docs:** taut katalog di [docs/landing-data-reference.md](./landing-data-reference.md).
+- **Worklog/README:** catatan batch dan jumlah tes otomatis diperbarui (tanpa mengubah nomor versi rilis).
+
+Yang **sengaja belum** dimasukkan ke tanggal ini (tetap jadwal **1–3 Apr 2026**): pricing matrix penuh, mapping status order ↔ provider, penutupan metadata checkout final.
+
+## Ringkasan realisasi 28–30 Mar 2026
+
+| Tanggal    | Fokus utama                                                                                                               | Output disetujui catat                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **28 Mar** | T02 draft tanpa owner; portal refocus; admin monitor; auth/OpenAPI cleanup; UI polish & aset; changelog **v1.5.0-beta.2** | Halaman legal/help, launch-scope jujur, `/admin`, scrypt path, aset merek, changelog |
+| **29 Mar** | Risk boundary + blocker B1–B7                                                                                             | Tambahan seksi di `t02-compliance-phase-1-draft-2026-03-28.md`                       |
+| **30 Mar** | T03 struktur katalog awal                                                                                                 | `t03-catalog-source-of-truth.md`, `catalogIntegrity`, tes, OpenAPI, CSV timeline     |
+
+**Versi:** seluruh pembaruan **28–30 Mar 2026** di atas **tidak** mengganti nomor versi paket; rilis acuan tetap **1.5.0-beta.2**.

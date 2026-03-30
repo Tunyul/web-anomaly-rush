@@ -7,51 +7,47 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.5.0-beta.2.1] - 2026-03-28
+## [1.5.0-beta.2] - 2026-03-30
 
-### UI Polish & Asset Management
+This release consolidates significant progress in user interface refinement, documentation, and backend hardening. It introduces a comprehensive admin panel, a clearer top-up focus across the portal, and foundational compliance and catalog integrity systems. The user-facing experience is now more polished and aligned with its core function as a web store.
 
-- Expanded logo SVG with enhanced design system and visual hierarchy
-- Refined responsive CSS across portal-nav, landing, footer, and info-page components
-- Updated HTML templates (login, index, dashboard) with improved UI structure
-- Integrated brand asset collection (hero-command, hero-portal, runner-portrait, social-card)
-- Added local image generation workflow with scripts and documentation
-- Enhanced package.json with refined dependencies and asset pipeline configuration
-- Expanded .gitignore to cover build and asset generation artifacts
-- Completed comprehensive screenshot audit (desktop/mobile) for all portal surfaces
-- Established asset management infrastructure for production-ready beta phase
+### Added
+
+- **Admin Panel**: A new `/admin` page for monitoring users, wallets, orders, and audit logs, including operational controls for user management and mock settlement.
+- **Catalog Integrity System**: Introduced automated tests (`test/catalog.test.js`) and documentation (`docs/t03-catalog-source-of-truth.md`) to ensure consistency between the product catalog, SKU maps, and API definitions.
+- **Compliance & Legal Foundation**: Shipped initial drafts for `Terms`, `Privacy`, and `Refund` pages. Added `T02` documentation defining Phase 1 compliance boundaries and identifying owner-dependent blockers.
+- **Password Hashing Upgrade**: Implemented a new password utility using modern `crypto.scrypt` while maintaining login compatibility for legacy `bcrypt` hashes via a rehash-on-login mechanism.
+
+### Changed
+
+- **Portal Refocus**: The entire application has been refocused to prioritize the top-up workflow. Decorative UI elements (e.g., mission boards, anomaly trackers) have been removed in favor of a clear, functional web store experience.
+- **UI/UX Polish**:
+  - The landing page's "Update" section was redesigned into a detailed release board.
+  - The user dashboard is simplified to focus on account details, wallet balance, and transaction history.
+  - Navigation and visual assets were refined across the site for better consistency and a cleaner aesthetic.
+- **API & Documentation Alignment**: OpenAPI schemas and examples were updated to match the live product catalog data (`diamond_*` SKUs, IDR currency), ensuring API documentation is accurate.
+
+### Fixed
+
+- **Startup Deprecation**: Eliminated a `url.parse()` deprecation warning by lazy-loading the OpenAPI generator.
+- **Internal Tooling**: Corrected outdated API prefixes in the MCP audit helper scripts.
+- **Navigation**: Smoothed cross-page navigation and corrected active-state highlighting for landing page sections.
+
+---
 
 <details>
-<summary>Detail: CSS & Template Refinements</summary>
+<summary><strong>Expand for Detailed Chronological Log (Mar 28-30)</strong></summary>
 
-- Portal-nav: Improved navigation layout and responsive behavior
-- Landing CSS: Optimized landing page styling with better spacing and typography
-- Info-page CSS: Enhanced policy/support page styling
-- Site-footer CSS: Refined footer component with better visual consistency
-- Login template: Improved form layout and accessibility
-- Index template: Enhanced home page structure and interactivity
+Versi **`1.5.0-beta.2`** pertama kali ditandai **2026-03-28**; entri di bawah ini diurutkan **kronologis** (28 → 29 → 30). Tanggal pada judul versi = **perubahan terakhir** yang dicatat untuk rilis ini (**tanpa bump semver** pada tambahan 29–30 Mar).
 
-</details>
-
-<details>
-<summary>Detail: Brand Assets & Image Generation</summary>
-
-- Added brand asset collection (JPG) for hero and social card usage
-- Created local image generation workflow with Python and shell scripts
-- Added comprehensive documentation for local asset generation process
-- Captured full screenshot audit suite for QA and design validation
-- Established infrastructure for automated brand asset validation
-
-</details>
-
-## [1.5.0-beta.2] - 2026-03-28
+### 2026-03-28
 
 - Upgraded the landing `Update` section into a clearer release board with one featured release card, quick store-status cards, a tighter update feed, and direct actions to top-up, help, and login.
 - Bumped release markers to `1.5.0-beta.2` across package metadata, docs, and OpenAPI so the visible release state matches the current portal batch.
 - Synced stale repo audit helpers by fixing the MCP API quick reference prefixes and aligning the browser audit script with the newer `Home / Update / Top Up / Help` navigation model.
 
 <details>
-<summary>Detail: Update Board Refresh</summary>
+<summary>Detail: Update Board Refresh (2026-03-28)</summary>
 
 - Reframed the update panel around release scanning instead of plain notice cards, so users can understand current store scope, checkout rules, and support availability in one pass.
 - Added a featured release card with version marker, key rollout points, and compact metrics for live product scope, account gating, and support readiness.
@@ -61,13 +57,51 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 </details>
 
 <details>
-<summary>Detail: Audit Sync</summary>
+<summary>Detail: Audit Sync (2026-03-28)</summary>
 
 - Fixed the MCP API listing helper so it now prints the correct `/api/v1/auth`, `/api/v1/topup`, `/api/v1/users`, `/api/v1/products`, `/api/v1/public`, and `/api/v1/admin` prefixes.
 - Added the admin route group to the MCP quick reference output so operational routes are no longer invisible during local audits.
 - Updated the browser audit script to validate the current shared-nav model and current `/update` landing behavior instead of older `/jalur`, `/anomali`, and `/sorotan` links that are no longer rendered in shared navigation.
 
 </details>
+
+### 2026-03-29
+
+- Closed the **developer-facing** slice of **T02** documentation by adding **Phase 1 risk boundary** (operational assumptions until owner publishes market, legal entity, and support finality) to `docs/t02-compliance-phase-1-draft-2026-03-28.md`.
+- Added **blocker register B1–B7** (legal entity, Phase 1 geography, support channel/hours, refund exceptions, published payment methods/currencies, Airwallex KYB readiness, game backend UID/grant contract) with owning role and impact.
+- Updated **T02** draft **Closure Status** and header note; **macro T02** completion remains **blocked on owner decisions** listed in that doc.
+- Logged **29 Mar** as **Completed** in `docs/global-topup-project-timeline-2026.csv` and recorded **Sinkronisasi Realisasi 29 Mar 2026** in `docs/global-topup-project-timeline-2026.md`.
+
+<details>
+<summary>Detail: T02 risk boundary and compliance blockers (2026-03-29)</summary>
+
+- Risk boundary covers product scope (**Anomaly Rush** portal only), geography placeholders pending `LAUNCH_*` env, Airwallex as primary PSP, login + verified UID requirement, no automatic refunds, and third-party data handling at a high level.
+- Blockers B1–B7 are documented for owner/ops follow-up without inventing final legal wording or market lists.
+- Timeline CSV notes **no semver bump** for **29–30 Mar** work; shipping marker stays **1.5.0-beta.2**.
+
+</details>
+
+### 2026-03-30
+
+- Shipped **T03 day one**: `docs/t03-catalog-source-of-truth.md` as the Phase 1 **catalog matrix** and rules keeping `src/utils/products.js` aligned with `src/utils/skuMapper.js`; scoped **1–3 Apr** follow-ups (pricing matrix, provider↔order status mapping, checkout metadata closure).
+- Introduced `src/utils/catalogIntegrity.js` (`validateCatalogAlignment`) and `test/catalog.test.js`; raised documented automated suite count to **20** tests and synced the **README** snapshot table.
+- Refined **OpenAPI** catalog surfaces: `ProductResponse` now exposes **`category`**, and examples use **`diamond_*`** IDs with **IDR** sample prices consistent with `products.js` (including create-order and transaction samples).
+- Linked the catalog reference from `docs/landing-data-reference.md`.
+- Extended project tracking docs: **28–30 Mar** summary blocks and **30 Mar** CSV row in `docs/global-topup-project-timeline-2026.{md,csv}`, plus Phase 2.5 / **T03** kickoff notes in `docs/worklog-2026-03-28-03-29.md`.
+- Patched long-form timeline narrative so the **28 Mar** UI polish, brand asset, and changelog batches are explicitly called out where they were previously only listed in the CSV.
+
+<details>
+<summary>Detail: T03 catalog integrity and OpenAPI alignment (2026-03-30)</summary>
+
+- `validateCatalogAlignment` enforces symmetric `id` coverage between the checkout catalog and `SKU_MAP`, and matches `products[].category` to SKU `type`.
+- OpenAPI samples were drifting (`gem_*` placeholders); they now mirror live `diamond_*` identifiers used by `/api/v1/products` and order APIs.
+- `t03-catalog-source-of-truth.md` records display `amount` vs engine grant amounts for non-currency SKUs to prevent future checkout copy drift.
+
+</details>
+
+</details>
+
+---
 
 ## [1.5.0-beta.1] - 2026-03-27
 
