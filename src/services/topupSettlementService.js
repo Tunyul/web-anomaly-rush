@@ -1,5 +1,4 @@
 const { TopupTransaction, GrantLedger, Wallet, AuditLog, sequelize } = require('../models');
-const products = require('../utils/products');
 const { getEngineSkuMapping } = require('../utils/skuMapper');
 const { submitGrant } = require('./gameBackendService');
 
@@ -550,15 +549,70 @@ const handleNonSuccessSettlement = async ({
   };
 };
 
-const settleTopup = async ({
-  referenceId,
-  providerStatus,
-  providerAmount,
-  externalRef,
-  ipAddress,
-  userAgent,
-}) => {
+const withTransaction = async (callback) => {
+  const transaction = await sequelize.transaction();
+  try {
+    const result = await callback(transaction);
+    await transaction.commit();
+    return result;
+  } catch (error) {
+    await transaction.rollback();
+    if (error.name === 'SequelizeUniqueConstraintError') {
+      return {
+        state: 'already_processed',
+      };
+    }
+    throw error;
+  }
+};
+
+const _settleTopupInTransaction = async (
+  { referenceId, providerStatus, providerAmount, externalRef, ipAddress, userAgent },
+  transactionContext,
+) => {
+  const transaction = await findTransactionOrThrow({
+    referenceId,
+    transactionContext,
+  });
+
+  if (transaction.status === 'success') {
+    return {
+      state: 'already_processed',
+      transaction,
+    };
+  }
+
   const normalizedStatus = normalizeProviderStatus(providerStatus);
+  const providerReference = externalRef || transaction.external_ref || null;
+
+  if (normalizedStatus === 'success') {
+    return handleSuccessfulSettlement({
+      transaction,
+      transactionContext,
+      providerStatus,
+      providerAmount,
+      providerReference,
+      referenceId,
+      ipAddress,
+      userAgent,
+    });
+  }
+
+  return handleNonSuccessSettlement({
+    transaction,
+    transactionContext,
+    normalizedStatus,
+    providerStatus,
+    providerAmount,
+    providerReference,
+    referenceId,
+    ipAddress,
+    userAgent,
+  });
+};
+
+const settleTopup = async (settlementArgs) => {
+  const normalizedStatus = normalizeProviderStatus(settlementArgs.providerStatus);
 
   if (!normalizedStatus) {
     const error = new Error('Unsupported payment status');
@@ -566,61 +620,9 @@ const settleTopup = async ({
     throw error;
   }
 
-  const transactionContext = await sequelize.transaction();
-
-  try {
-    const transaction = await findTransactionOrThrow({
-      referenceId,
-      transactionContext,
-    });
-
-    if (transaction.status === 'success') {
-      await transactionContext.rollback();
-
-      return {
-        state: 'already_processed',
-        transaction,
-      };
-    }
-
-    const providerReference = externalRef || transaction.external_ref || null;
-    const result =
-      normalizedStatus === 'success'
-        ? await handleSuccessfulSettlement({
-            transaction,
-            transactionContext,
-            providerStatus,
-            providerAmount,
-            providerReference,
-            referenceId,
-            ipAddress,
-            userAgent,
-          })
-        : await handleNonSuccessSettlement({
-            transaction,
-            transactionContext,
-            normalizedStatus,
-            providerStatus,
-            providerAmount,
-            providerReference,
-            referenceId,
-            ipAddress,
-            userAgent,
-          });
-
-    await transactionContext.commit();
-    return result;
-  } catch (error) {
-    await transactionContext.rollback();
-
-    if (error.name === 'SequelizeUniqueConstraintError') {
-      return {
-        state: 'already_processed',
-      };
-    }
-
-    throw error;
-  }
+  return withTransaction((transactionContext) =>
+    _settleTopupInTransaction(settlementArgs, transactionContext),
+  );
 };
 
 module.exports = {

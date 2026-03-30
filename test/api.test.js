@@ -502,7 +502,7 @@ test('create-order requires a verified game uid and stores the target uid on new
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'gem_100',
+      product_id: 'diamond_100',
       payment_method: 'card',
     },
   });
@@ -527,7 +527,7 @@ test('create-order requires a verified game uid and stores the target uid on new
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'gem_100',
+      product_id: 'diamond_100',
       payment_method: 'card',
     },
   });
@@ -556,7 +556,7 @@ test('webhook requires a valid signature, settles once, and transactions include
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'gem_550',
+      product_id: 'diamond_550',
       payment_method: 'google_pay',
     },
   });
@@ -618,7 +618,7 @@ test('webhook requires a valid signature, settles once, and transactions include
   });
   const metadata = JSON.parse(transaction.metadata);
 
-  assert.equal(wallet.gems, 550);
+  assert.equal(wallet.gems, 600);
   assert.equal(ledgerEntries.length, 1);
   assert.equal(transaction.status, 'success');
   assert.equal(transaction.game_uid, verifiedStatus.game_uid);
@@ -636,7 +636,7 @@ test('webhook requires a valid signature, settles once, and transactions include
   assert.equal(transactionsResponse.response.status, 200);
   assert.equal(transactionsResponse.body.length, 1);
   assert.equal(transactionsResponse.body[0].status, 'success');
-  assert.equal(transactionsResponse.body[0].granted_amount, 550);
+  assert.equal(transactionsResponse.body[0].granted_amount, 600);
   assert.equal(transactionsResponse.body[0].payment_method, 'google_pay');
   assert.equal(transactionsResponse.body[0].game_uid, verifiedStatus.game_uid);
   assert.equal(transactionsResponse.body[0].grant_status, 'success');
@@ -650,7 +650,7 @@ test('cancelled webhook keeps the order cancelled and skips any grant', async ()
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'gem_100',
+      product_id: 'diamond_100',
       payment_method: 'card',
     },
   });
@@ -698,7 +698,7 @@ test('successful payment can fall back to manual review when grant acknowledgmen
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'gem_100',
+      product_id: 'diamond_100',
       payment_method: 'card',
     },
   });
@@ -772,7 +772,7 @@ test('dev simulator is disabled outside development and uses the same settlement
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'gem_1200',
+      product_id: 'diamond_100',
       payment_method: 'bank_transfer',
     },
   });
@@ -806,7 +806,7 @@ test('dev simulator is disabled outside development and uses the same settlement
   assert.equal(simulated.body.status, 'success');
 
   const wallet = await Wallet.findOne({ where: { user_id: registered.user.id } });
-  assert.equal(wallet.gems, 1200);
+  assert.equal(wallet.gems, 100);
 
   config.env = originalEnv;
 });
@@ -822,7 +822,7 @@ test('admin overview exposes monitoring data and admin actions can toggle users 
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'gem_100',
+      product_id: 'diamond_100',
       payment_method: 'card',
     },
   });
