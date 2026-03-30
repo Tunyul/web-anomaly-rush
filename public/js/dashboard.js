@@ -172,7 +172,8 @@ function renderTransactions(transactions) {
     iconWrap.className = 'transaction-icon';
 
     const icon = document.createElement('i');
-    icon.className = transaction.grant_type === 'gems' ? 'fa-solid fa-gem' : 'fa-solid fa-wallet';
+    icon.className =
+      transaction.grant_type === 'gems' ? 'fa-solid fa-diamond' : 'fa-solid fa-wallet';
     iconWrap.appendChild(icon);
 
     const meta = document.createElement('div');
@@ -205,7 +206,7 @@ function renderTransactions(transactions) {
         : transaction.requested_grant_amount;
     amount.textContent =
       transaction.grant_type === 'gems'
-        ? `+${Number(displayGrantAmount || 0).toLocaleString('id-ID')} ${t('dashboard.stats.gems', 'Permata')}`
+        ? `+${Number(displayGrantAmount || 0).toLocaleString('id-ID')} ${t('dashboard.stats.gems', 'Diamond')}`
         : formatCurrency(displayGrantAmount || transaction.amount);
 
     const status = document.createElement('span');

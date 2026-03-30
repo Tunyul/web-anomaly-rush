@@ -114,44 +114,60 @@ function getPaymentLabel(method) {
 
 function getProductDescriptor(product) {
   const descriptors = {
-    gem_100: {
-      lane: t('topup.catalog.gem_100.lane', 'Scout pack'),
+    diamond_100: {
+      lane: t('topup.catalog.diamond_100.lane', 'Scout pack'),
       body: t(
-        'topup.catalog.gem_100.body',
+        'topup.catalog.diamond_100.body',
         'Isi cepat untuk jalur ringan, trial awal, dan pembelian pertama.',
       ),
       tier: 'starter',
     },
-    gem_550: {
-      lane: t('topup.catalog.gem_550.lane', 'Field pack'),
+    diamond_550: {
+      lane: t('topup.catalog.diamond_550.lane', 'Field pack'),
       body: t(
-        'topup.catalog.gem_550.body',
+        'topup.catalog.diamond_550.body',
         'Pilihan tengah yang aman untuk recharge rutin dan event aktif.',
       ),
       tier: 'core',
     },
-    gem_1200: {
-      lane: t('topup.catalog.gem_1200.lane', 'Breach pack'),
+    portal_pass: {
+      lane: t('topup.catalog.portal_pass.lane', 'Monthly Pass'),
       body: t(
-        'topup.catalog.gem_1200.body',
-        'Nominal lebih besar untuk player yang butuh stok diamond lebih tebal.',
+        'topup.catalog.portal_pass.body',
+        'Klaim diamond harian dan bonus reward track boost bulanan.',
       ),
       tier: 'power',
     },
-    gem_6500: {
-      lane: t('topup.catalog.gem_6500.lane', 'Archive pack'),
+    rift_vip: {
+      lane: t('topup.catalog.rift_vip.lane', 'VIP Pass'),
       body: t(
-        'topup.catalog.gem_6500.body',
-        'Nilai tertinggi untuk sesi panjang, event berat, dan cadangan diamond besar.',
+        'topup.catalog.rift_vip.body',
+        'Extra daily claim, diskon store, dan VIP badge khusus.',
       ),
       tier: 'vault',
+    },
+    clean_run: {
+      lane: t('topup.catalog.clean_run.lane', 'Permanent Utility'),
+      body: t(
+        'topup.catalog.clean_run.body',
+        'Hilangkan iklan selamanya. Bermain mulus tanpa jeda.',
+      ),
+      tier: 'core',
+    },
+    bundle_starter: {
+      lane: t('topup.catalog.bundle_starter.lane', 'Value Bundle'),
+      body: t(
+        'topup.catalog.bundle_starter.body',
+        'Diamond + Portal Pass sekaligus untuk awal yang cepat.',
+      ),
+      tier: 'power',
     },
   };
 
   return (
     descriptors[product.id] || {
-      lane: t('topup.catalog.default.lane', 'Diamond pack'),
-      body: t('topup.catalog.default.body', 'Paket resmi untuk pengisian diamond akun Anda.'),
+      lane: t('topup.catalog.default.lane', 'Power Unlock'),
+      body: t('topup.catalog.default.body', 'Akses resmi untuk progres akun Anomaly Rush Anda.'),
       tier: 'default',
     }
   );
@@ -279,7 +295,7 @@ function renderProducts() {
     iconWrap.className = 'item-icon';
 
     const icon = document.createElement('i');
-    icon.className = product.icon_class || 'fa-solid fa-gem';
+    icon.className = product.icon_class || 'fa-solid fa-diamond';
     iconWrap.appendChild(icon);
 
     const amount = document.createElement('div');

@@ -604,7 +604,7 @@ window.landingData = {
       cta: { id: 'Lihat board', en: 'View board' },
     },
     {
-      icon: 'fa-solid fa-gem',
+      icon: 'fa-solid fa-diamond',
       tag: { id: 'Store', en: 'Store' },
       title: {
         id: 'Store resmi memisahkan produk live dan lane roadmap dengan lebih disiplin.',

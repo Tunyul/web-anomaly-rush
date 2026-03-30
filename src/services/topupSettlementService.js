@@ -1,5 +1,6 @@
 const { TopupTransaction, GrantLedger, Wallet, AuditLog, sequelize } = require('../models');
 const products = require('../utils/products');
+const { getEngineSkuMapping } = require('../utils/skuMapper');
 const { submitGrant } = require('./gameBackendService');
 
 const SUCCESS_STATUSES = new Set(['PAID', 'SUCCESS']);
@@ -123,12 +124,16 @@ const getGrantDetails = (transaction, providerAmount) => {
   const metadata = getTransactionMetadata(transaction);
 
   if (metadata.product_id) {
-    const product = products.find((item) => item.id === metadata.product_id);
+    // Phase 3: Gunakan SkuMapper untuk kalkulasi amount & engine SKU.
+    // Default false untuk isFirstTime, ini akan dimodifikasi di fase lanjutan ketika histori dicek.
+    const mapping = getEngineSkuMapping(metadata.product_id, false);
 
     return {
-      grantType: 'gems',
-      grantAmount: product ? product.amount : Number(metadata.gems_amount || 0),
+      grantType: mapping.type === 'currency' ? 'gems' : mapping.type,
+      grantAmount:
+        mapping.totalAmount > 0 ? mapping.totalAmount : Number(metadata.gems_amount || 0),
       productId: metadata.product_id,
+      engineSku: mapping.engineSku,
     };
   }
 
@@ -136,6 +141,7 @@ const getGrantDetails = (transaction, providerAmount) => {
     grantType: 'balance',
     grantAmount: Number(providerAmount || transaction.amount || 0),
     productId: null,
+    engineSku: null,
   };
 };
 
@@ -415,7 +421,10 @@ const handleSuccessfulSettlement = async ({
     userId: transaction.user_id,
     transactionContext,
   });
-  const { grantAmount, grantType, productId } = getGrantDetails(transaction, providerAmount);
+  const { grantAmount, grantType, productId, engineSku } = getGrantDetails(
+    transaction,
+    providerAmount,
+  );
   const occurredAt = new Date().toISOString();
 
   await markTransactionPaid({
@@ -445,6 +454,7 @@ const handleSuccessfulSettlement = async ({
     grantType,
     grantAmount,
     productId,
+    engineSku,
     currency: transaction.currency,
     paymentProvider: grantingMetadata.provider || 'airwallex',
     providerReference,

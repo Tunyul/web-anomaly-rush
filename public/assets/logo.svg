@@ -31,19 +31,6 @@
     </linearGradient>
   </defs>
 
-  <rect width="256" height="256" rx="58" fill="url(#bg)" />
-  <rect width="256" height="256" rx="58" fill="url(#ambient)" />
-  <rect
-    x="20"
-    y="20"
-    width="216"
-    height="216"
-    rx="46"
-    fill="none"
-    stroke="#FFFFFF"
-    stroke-opacity="0.06"
-    stroke-width="2"
-  />
 
   <circle cx="128" cy="128" r="84" fill="none" stroke="#08131E" stroke-width="26" />
   <circle
