@@ -43,6 +43,10 @@ Aturan:
 - Asset visual landing harus direferensikan dari file ini.
 - Jangan hardcode konten landing langsung di [public/index.html](../public/index.html).
 
+Acuan katalog checkout dan mapping SKU engine (backend) ada di:
+
+- [docs/t03-catalog-source-of-truth.md](./t03-catalog-source-of-truth.md)
+
 ## Renderer
 
 Renderer landing ada di:
