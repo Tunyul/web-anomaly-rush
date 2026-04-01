@@ -19,8 +19,9 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
   </head>
-  <body class="admin-page">
+  <body class="admin-page with-portal-nav">
     <div class="admin-backdrop"></div>
+    <nav class="navbar landing-nav" aria-label="Primary"></nav>
 
     <main class="container page-shell admin-shell">
       <header class="panel-dark admin-header">
@@ -174,7 +175,12 @@
       </section>
     </main>
 
+    <footer id="landingFooter" class="landing-footer" data-shared-footer></footer>
+
     <script src="js/auth-session.js"></script>
+    <script src="js/language.js"></script>
     <script src="js/admin.js"></script>
+    <script src="js/portal-nav.js"></script>
+    <script src="js/site-footer.js"></script>
   </body>
 </html>

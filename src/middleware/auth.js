@@ -17,7 +17,7 @@ const AUTH_ADMIN_REQUIRED_RESPONSE = Object.freeze({
   code: 'AUTH_ADMIN_REQUIRED',
 });
 
-const verifyToken = (req, res, next) => {
+const verifyToken = async (req, res, next) => {
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1]; // Bearer TOKEN
 
@@ -25,12 +25,26 @@ const verifyToken = (req, res, next) => {
     return res.status(401).json(AUTH_TOKEN_MISSING_RESPONSE);
   }
 
+  let decoded;
   try {
-    const decoded = jwt.verify(token, config.jwtSecret);
-    req.user = decoded;
-    next();
+    decoded = jwt.verify(token, config.jwtSecret);
   } catch {
     return res.status(403).json(AUTH_TOKEN_INVALID_RESPONSE);
+  }
+
+  try {
+    const user = await User.findByPk(decoded.id, {
+      attributes: ['id', 'is_active'],
+    });
+
+    if (!user || !user.is_active) {
+      return res.status(403).json(AUTH_TOKEN_INVALID_RESPONSE);
+    }
+
+    req.user = decoded;
+    next();
+  } catch (error) {
+    next(error);
   }
 };
 

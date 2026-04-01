@@ -20,7 +20,7 @@ const errorHandler = (err, req, res, _next) => {
     error: message,
   };
 
-  if (err.code) {
+  if (err.code && statusCode < 500) {
     payload.code = err.code;
   }
 

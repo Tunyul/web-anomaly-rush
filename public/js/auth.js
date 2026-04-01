@@ -1,16 +1,5 @@
 const API_URL = '/api/v1';
 
-function t(key, fallback) {
-  if (typeof i18next !== 'undefined') {
-    const translated = i18next.t(key);
-    if (translated && translated !== key) {
-      return translated;
-    }
-  }
-
-  return fallback;
-}
-
 function readJsonSafely(response) {
   return response.json().catch(() => null);
 }

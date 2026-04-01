@@ -1,0 +1,175 @@
+function renderAccountState() {
+  const user = getCurrentUser();
+  const signedIn = document.getElementById('accountSignedIn');
+  const signedOut = document.getElementById('accountSignedOut');
+  const uidPanel = document.getElementById('uidPanel');
+
+  if (user) {
+    signedIn.classList.remove('hidden');
+    signedOut.classList.add('hidden');
+    uidPanel.classList.remove('hidden');
+    document.getElementById('accountUsername').textContent = user.username || '-';
+    document.getElementById('accountHeroName').textContent = user.username || '-';
+    document.getElementById('accountUserId').textContent = user.id || '-';
+  } else {
+    signedIn.classList.add('hidden');
+    signedOut.classList.remove('hidden');
+    uidPanel.classList.add('hidden');
+  }
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  state.products.forEach((product, index) => {
+    const descriptor = getProductDescriptor(product);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'item-card';
+    button.dataset.productId = product.id;
+    button.dataset.productTier = descriptor.tier;
+    button.setAttribute('role', 'radio');
+    button.setAttribute('aria-checked', 'false');
+    button.setAttribute('tabindex', index === 0 ? '0' : '-1');
+    button.addEventListener('click', () => selectProduct(product.id));
+
+    if (product.bonus) {
+      const ribbon = document.createElement('span');
+      ribbon.className = 'ribbon';
+      ribbon.textContent = product.bonus;
+      button.appendChild(ribbon);
+    }
+
+    const iconWrap = document.createElement('div');
+    iconWrap.className = 'item-icon';
+
+    const icon = document.createElement('i');
+    icon.className = product.icon_class || 'fa-solid fa-diamond';
+    iconWrap.appendChild(icon);
+
+    const contentWrap = document.createElement('div');
+    contentWrap.className = 'item-content';
+
+    const amount = document.createElement('h3');
+    amount.className = 'item-amount';
+    amount.textContent = product.name;
+    amount.title = product.name;
+
+    const lane = document.createElement('span');
+    lane.className = 'item-lane';
+    lane.textContent = descriptor.lane;
+
+    const note = document.createElement('p');
+    note.className = 'item-note';
+    note.textContent = descriptor.body;
+    note.title = descriptor.body;
+
+    const price = document.createElement('div');
+    price.className = 'item-price';
+    price.textContent = formatCurrency(product.price);
+
+    contentWrap.appendChild(lane);
+    contentWrap.appendChild(amount);
+    contentWrap.appendChild(note);
+    contentWrap.appendChild(price);
+
+    button.appendChild(iconWrap);
+    button.appendChild(contentWrap);
+    grid.appendChild(button);
+  });
+}
+
+function updateSelectionSummary() {
+  const product = getSelectedProduct();
+
+  document.getElementById('selectedPackage').textContent = product ? product.name : '-';
+  document.getElementById('selectedPayment').textContent = getPaymentLabel(state.selectedPayment);
+  document.getElementById('selectedTotal').textContent = product
+    ? formatCurrency(product.price, product.currency || 'IDR')
+    : formatCurrency(0);
+}
+
+function updatePayButtonState(isLoading = false) {
+  const button = document.getElementById('btnPay');
+  const canSubmit = Boolean(getCurrentUser() && getSelectedProduct() && state.uidStatus?.verified);
+  button.disabled = !canSubmit || isLoading;
+}
+
+function renderGameUidState() {
+  const user = getCurrentUser();
+  const status = state.uidStatus;
+  const uidValue = document.getElementById('uidValue');
+  const uidStatusValue = document.getElementById('uidStatusValue');
+  const uidPlayerSummary = document.getElementById('uidPlayerSummary');
+  const uidBanner = document.getElementById('uidBanner');
+  const uidChallengeCard = document.getElementById('uidChallengeCard');
+  const uidChallengeCode = document.getElementById('uidChallengeCode');
+  const uidChallengeInstructions = document.getElementById('uidChallengeInstructions');
+  const gameUidInput = document.getElementById('gameUidInput');
+
+  uidValue.textContent = status?.game_uid || t('uid.not_linked', 'Belum tertaut');
+  uidStatusValue.textContent = getUidStatusText(status);
+  gameUidInput.value = status?.game_uid || '';
+
+  if (status?.player_summary) {
+    const summary = status.player_summary;
+    uidPlayerSummary.textContent = `${summary.player_name} • Lv ${summary.level} • ${summary.region}`;
+    uidPlayerSummary.classList.remove('hidden');
+    document.getElementById('accountHeroName').textContent =
+      summary.player_name || user?.username || '-';
+  } else {
+    uidPlayerSummary.classList.add('hidden');
+    document.getElementById('accountHeroName').textContent = user?.username || '-';
+  }
+
+  if (!status?.linked) {
+    uidBanner.textContent = t('uid.link_required', 'Link Game UID dulu sebelum top-up dibuka.');
+    uidBanner.className = 'status-banner status-warning';
+    uidChallengeCard.classList.add('hidden');
+  } else if (!status.verified) {
+    uidBanner.textContent = t(
+      'uid.verification_required',
+      'Selesaikan challenge lalu konfirmasi verifikasi agar top-up aktif.',
+    );
+    uidBanner.className = 'status-banner status-warning';
+    uidChallengeCard.classList.remove('hidden');
+    uidChallengeCode.textContent = status.challenge?.challenge_code || '-';
+    uidChallengeInstructions.textContent =
+      status.challenge?.instructions ||
+      t('uid.challenge_help', 'Gunakan kode challenge ini lalu konfirmasi verifikasi.');
+  } else {
+    uidBanner.textContent = t(
+      'uid.verified_note',
+      'Top-up akan diarahkan ke Game UID terverifikasi ini.',
+    );
+    uidBanner.className = 'status-banner status-success';
+    uidChallengeCard.classList.add('hidden');
+  }
+
+  uidBanner.classList.remove('hidden');
+}
+
+function renderOrder(order, statusOverride) {
+  state.activeOrder = statusOverride ? { ...order, status: statusOverride } : order;
+
+  document.getElementById('orderCard').classList.remove('hidden');
+  document.getElementById('orderIdValue').textContent = state.activeOrder.order_id;
+  document.getElementById('orderStatusValue').textContent = String(
+    state.activeOrder.status,
+  ).toUpperCase();
+  document.getElementById('orderAmountValue').textContent = formatCurrency(
+    state.activeOrder.amount,
+    state.activeOrder.currency || 'IDR',
+  );
+
+  const paymentLink = document.getElementById('paymentLink');
+  const hasPaymentUrl = Boolean(state.activeOrder.payment_url);
+  paymentLink.href = hasPaymentUrl ? state.activeOrder.payment_url : '#';
+  paymentLink.classList.toggle('hidden', !hasPaymentUrl);
+
+  const simulateButton = document.getElementById('simulateButton');
+  const canSimulate = isLocalDevelopmentHost(window.location.hostname);
+  simulateButton.classList.toggle('hidden', !canSimulate || !state.activeOrder.mock_mode);
+}

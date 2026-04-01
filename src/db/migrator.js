@@ -2,6 +2,7 @@ const path = require('path');
 const { Umzug, SequelizeStorage } = require('umzug');
 const { sequelize } = require('../config/database');
 const logger = require('../config/logger');
+const config = require('../config/env');
 
 const APP_TABLE_NAMES = Object.freeze([
   'users',
@@ -112,6 +113,10 @@ const runMigrations = async (options = {}) => {
 };
 
 const revertMigrations = async (options = {}) => {
+  if (config.env === 'production') {
+    throw new Error('Database downgrades are strictly forbidden in production.');
+  }
+
   const migrator = getMigrator();
   return migrator.down(options);
 };

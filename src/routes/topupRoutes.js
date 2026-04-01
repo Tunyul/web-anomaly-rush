@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const topupController = require('../controllers/topupController');
 const { verifyToken } = require('../middleware/auth');
+const { topupCreateOrderValidation, topupSimulateValidation } = require('../middleware/validation');
 
 // Endpoint untuk User membuat order (Butuh Login)
 /**
@@ -38,7 +39,7 @@ const { verifyToken } = require('../middleware/auth');
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-router.post('/create-order', verifyToken, topupController.createOrder);
+router.post('/create-order', verifyToken, topupCreateOrderValidation, topupController.createOrder);
 
 // Endpoint untuk simulasi pembayaran di development
 /**
@@ -69,7 +70,12 @@ router.post('/create-order', verifyToken, topupController.createOrder);
  *             schema:
  *               $ref: '#/components/schemas/ErrorResponse'
  */
-router.post('/dev/simulate-success', verifyToken, topupController.simulateSuccess);
+router.post(
+  '/dev/simulate-success',
+  verifyToken,
+  topupSimulateValidation,
+  topupController.simulateSuccess,
+);
 
 // Endpoint untuk Webhook (Dipanggil oleh Server Airwallex, tidak butuh login user tapi butuh validasi signature)
 /**

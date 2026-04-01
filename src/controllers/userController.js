@@ -11,11 +11,15 @@ const {
 
 exports.checkUser = async (req, res, next) => {
   try {
-    const { identifier } = req.params;
+    const identifier = String(req.params.identifier || '').trim();
+
+    if (!identifier) {
+      return res.status(400).json({ error: 'Identifier is required' });
+    }
 
     // Check by ID or Username
     const whereClause = {};
-    if (!isNaN(identifier)) {
+    if (/^\d+$/.test(identifier)) {
       whereClause[Op.or] = [{ id: identifier }, { username: identifier }];
     } else {
       whereClause.username = identifier;
@@ -79,13 +83,11 @@ exports.linkGameUid = async (req, res, next) => {
   }
 
   const normalizedGameUid = normalizeGameUid(req.body.game_uid);
-  const transaction = await sequelize.transaction();
 
   try {
-    const user = await User.findByPk(req.user.id, { transaction });
+    const user = await User.findByPk(req.user.id);
 
     if (!user) {
-      await transaction.rollback();
       return res.status(404).json({ error: 'User not found' });
     }
 
@@ -94,17 +96,73 @@ exports.linkGameUid = async (req, res, next) => {
         game_uid: normalizedGameUid,
         id: { [Op.ne]: user.id },
       },
-      transaction,
     });
 
     if (existingLink) {
+      await AuditLog.create({
+        user_id: user.id,
+        action: 'GAME_UID_LINK_REJECTED',
+        entity_type: 'User',
+        entity_id: user.id.toString(),
+        changes: JSON.stringify({ game_uid: normalizedGameUid, reason: 'already_linked' }),
+        ip_address: req.ip,
+        user_agent: req.headers['user-agent'],
+      });
+
+      return res.status(409).json({ error: 'Game UID is already linked to another account.' });
+    }
+
+    const previousGameUid = user.game_uid || null;
+
+    const challenge = startUidVerification({
+      userId: user.id,
+      gameUid: normalizedGameUid,
+    });
+
+    const transaction = await sequelize.transaction();
+
+    try {
+      const lockedUser = await User.findByPk(user.id, {
+        transaction,
+        lock: transaction.LOCK.UPDATE,
+      });
+
+      const concurrentLink = await User.findOne({
+        where: {
+          game_uid: normalizedGameUid,
+          id: { [Op.ne]: lockedUser.id },
+        },
+        transaction,
+        lock: transaction.LOCK.UPDATE,
+      });
+
+      if (concurrentLink) {
+        await transaction.rollback();
+        return res
+          .status(409)
+          .json({ error: 'Game UID was linked by another account during processing.' });
+      }
+
+      lockedUser.game_uid = normalizedGameUid;
+      lockedUser.game_uid_verified = false;
+      lockedUser.game_uid_verified_at = null;
+      lockedUser.game_uid_link_method = 'challenge';
+      await lockedUser.save({ transaction });
+
       await AuditLog.create(
         {
-          user_id: user.id,
-          action: 'GAME_UID_LINK_REJECTED',
+          user_id: lockedUser.id,
+          action:
+            previousGameUid && previousGameUid !== normalizedGameUid
+              ? 'GAME_UID_RELINK_INIT'
+              : 'GAME_UID_LINK_INIT',
           entity_type: 'User',
-          entity_id: user.id.toString(),
-          changes: JSON.stringify({ game_uid: normalizedGameUid, reason: 'already_linked' }),
+          entity_id: lockedUser.id.toString(),
+          changes: JSON.stringify({
+            previous_game_uid: previousGameUid,
+            next_game_uid: normalizedGameUid,
+            challenge_code: challenge.challenge_code,
+          }),
           ip_address: req.ip,
           user_agent: req.headers['user-agent'],
         },
@@ -112,49 +170,16 @@ exports.linkGameUid = async (req, res, next) => {
       );
 
       await transaction.commit();
-      return res.status(409).json({ error: 'Game UID is already linked to another account.' });
+
+      res.json({
+        message: 'Game UID linked. Complete the challenge and confirm verification.',
+        ...serializeGameUidStatus(lockedUser, { includeChallenge: true }),
+      });
+    } catch (innerError) {
+      await transaction.rollback();
+      throw innerError;
     }
-
-    const previousGameUid = user.game_uid || null;
-    user.game_uid = normalizedGameUid;
-    user.game_uid_verified = false;
-    user.game_uid_verified_at = null;
-    user.game_uid_link_method = 'challenge';
-    await user.save({ transaction });
-
-    const challenge = startUidVerification({
-      userId: user.id,
-      gameUid: normalizedGameUid,
-    });
-
-    await AuditLog.create(
-      {
-        user_id: user.id,
-        action:
-          previousGameUid && previousGameUid !== normalizedGameUid
-            ? 'GAME_UID_RELINK_INIT'
-            : 'GAME_UID_LINK_INIT',
-        entity_type: 'User',
-        entity_id: user.id.toString(),
-        changes: JSON.stringify({
-          previous_game_uid: previousGameUid,
-          next_game_uid: normalizedGameUid,
-          challenge_code: challenge.challenge_code,
-        }),
-        ip_address: req.ip,
-        user_agent: req.headers['user-agent'],
-      },
-      { transaction },
-    );
-
-    await transaction.commit();
-
-    res.json({
-      message: 'Game UID linked. Complete the challenge and confirm verification.',
-      ...serializeGameUidStatus(user, { includeChallenge: true }),
-    });
   } catch (error) {
-    await transaction.rollback();
     next(error);
   }
 };
@@ -165,55 +190,71 @@ exports.verifyGameUid = async (req, res, next) => {
     return res.status(400).json({ errors: errors.array() });
   }
 
-  const transaction = await sequelize.transaction();
-
   try {
-    const user = await User.findByPk(req.user.id, { transaction });
+    const user = await User.findByPk(req.user.id);
 
     if (!user) {
-      await transaction.rollback();
       return res.status(404).json({ error: 'User not found' });
     }
 
     if (!user.game_uid) {
-      await transaction.rollback();
       return res.status(400).json({ error: 'Link a game UID before verifying it.' });
     }
 
+    const preflightGameUid = user.game_uid;
+
     const verification = confirmUidVerification({
       userId: user.id,
-      gameUid: user.game_uid,
+      gameUid: preflightGameUid,
       challengeToken: req.body.challenge_token,
     });
 
-    user.game_uid_verified = true;
-    user.game_uid_verified_at = verification.verified_at;
-    await user.save({ transaction });
+    const transaction = await sequelize.transaction();
 
-    await AuditLog.create(
-      {
-        user_id: user.id,
-        action: 'GAME_UID_VERIFIED',
-        entity_type: 'User',
-        entity_id: user.id.toString(),
-        changes: JSON.stringify({
-          game_uid: normalizeGameUid(user.game_uid),
-          verified_at: verification.verified_at,
-        }),
-        ip_address: req.ip,
-        user_agent: req.headers['user-agent'],
-      },
-      { transaction },
-    );
+    try {
+      const lockedUser = await User.findByPk(user.id, {
+        transaction,
+        lock: transaction.LOCK.UPDATE,
+      });
 
-    await transaction.commit();
+      if (lockedUser.game_uid !== preflightGameUid) {
+        await transaction.rollback();
+        return res
+          .status(409)
+          .json({ error: 'Account UID state changed during verification. Please restart.' });
+      }
 
-    res.json({
-      message: 'Game UID verified successfully.',
-      ...serializeGameUidStatus(user, { includeChallenge: false }),
-    });
+      lockedUser.game_uid_verified = true;
+      lockedUser.game_uid_verified_at = verification.verified_at;
+      await lockedUser.save({ transaction });
+
+      await AuditLog.create(
+        {
+          user_id: lockedUser.id,
+          action: 'GAME_UID_VERIFIED',
+          entity_type: 'User',
+          entity_id: lockedUser.id.toString(),
+          changes: JSON.stringify({
+            game_uid: normalizeGameUid(lockedUser.game_uid),
+            verified_at: verification.verified_at,
+          }),
+          ip_address: req.ip,
+          user_agent: req.headers['user-agent'],
+        },
+        { transaction },
+      );
+
+      await transaction.commit();
+
+      res.json({
+        message: 'Game UID verified successfully.',
+        ...serializeGameUidStatus(lockedUser, { includeChallenge: false }),
+      });
+    } catch (innerError) {
+      await transaction.rollback();
+      throw innerError;
+    }
   } catch (error) {
-    await transaction.rollback();
     next(error);
   }
 };

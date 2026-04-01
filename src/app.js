@@ -28,6 +28,10 @@ const publicRoutes = require('./routes/publicRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
+
+// Trust the first proxy hop to ensure rate limiters correctly identify client IPs instead of the reverse proxy's IP
+app.set('trust proxy', 1);
+
 const publicDir = path.join(__dirname, '../public');
 const liveReloadEnabled = config.env === 'development' && process.env.LIVE_RELOAD === '1';
 
@@ -73,6 +77,11 @@ const buildHelmetOptions = () => {
 
   return {
     crossOriginEmbedderPolicy: false,
+    strictTransportSecurity: {
+      maxAge: 31536000,
+      includeSubDomains: true,
+      preload: true,
+    },
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
@@ -164,6 +173,10 @@ const sendPage = async (req, res, fileName) => {
 
 // Security Middleware
 app.use(helmet(buildHelmetOptions()));
+app.use((req, res, next) => {
+  res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+  next();
+});
 app.use(cors(buildCorsOptions()));
 app.use(compression());
 app.use(attachRequestContext);
@@ -180,6 +193,16 @@ app.use(
 
 // I18n Middleware
 app.use(i18nextMiddleware.handle(i18next));
+
+// Normalize locale requests for browser clients (e.g., en-US to en)
+app.get('/locales/:lng/:file', (req, res, next) => {
+  const { lng, file } = req.params;
+  if (lng.includes('-')) {
+    const shortLng = lng.split('-')[0];
+    return res.redirect(301, `/locales/${shortLng}/${file}`);
+  }
+  next();
+});
 
 // Clean page URLs
 app.use((req, res, next) => {
@@ -244,6 +267,12 @@ const limiter = rateLimit({
 });
 app.use('/api', limiter); // Apply only to API routes
 
+app.use('/api', (req, res, next) => {
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.setHeader('Pragma', 'no-cache');
+  next();
+});
+
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: config.env === 'production' ? 10 : 150,
@@ -256,6 +285,21 @@ const authLimiter = rateLimit({
   },
   store: buildRateLimitStore('auth'),
 });
+
+const refreshLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: config.env === 'production' ? 30 : 300, // More lenient than login
+  skipSuccessfulRequests: true,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    error: 'Too many session refresh attempts.',
+    code: 'AUTH_REFRESH_RATE_LIMITED',
+  },
+  store: buildRateLimitStore('auth_refresh'),
+});
+
+app.use('/api/v1/auth/refresh', refreshLimiter);
 app.use('/api/v1/auth/login', authLimiter);
 app.use('/api/v1/auth/register', authLimiter);
 

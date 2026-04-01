@@ -211,7 +211,7 @@ exports.refresh = async (req, res, _next) => {
     const user = await User.findByPk(decoded.id);
     const rememberMe = Boolean(decoded.remember);
 
-    if (!user) {
+    if (!user || !user.is_active) {
       clearRefreshCookie(res);
       return res.status(401).json(AUTH_SESSION_INVALID_RESPONSE);
     }

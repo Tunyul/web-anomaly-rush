@@ -1,13 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
-  if (document.body.classList.contains('landing-page')) {
-    return;
-  }
-
   const navbar = document.querySelector('.landing-nav');
   const mobileButton = document.querySelector('.mobile-menu-btn');
   const navLinks = document.querySelector('.nav-links');
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
   let navFrame = null;
+  let lastFocusedElement = null; // To store focus before opening menu
   const sharedNavConfig = [
     { href: '/', key: 'nav.home', label: 'Home' },
     { href: '/update', key: 'nav.updates', label: 'Update' },
@@ -120,6 +117,13 @@ document.addEventListener('DOMContentLoaded', () => {
       authLink.textContent = 'Masuk';
     }
 
+    if (document.body.classList.contains('landing-page')) {
+      if (window.updateTranslations) {
+        window.updateTranslations();
+      }
+      return;
+    }
+
     const homeLink = navLinks.querySelector('a[href="/"]');
     const updatesLink = navLinks.querySelector('a[href="/update"]');
     const topupLink = navLinks.querySelector('a[href="/topup"]');
@@ -154,8 +158,50 @@ document.addEventListener('DOMContentLoaded', () => {
       : '<i class="fa-solid fa-bars"></i>';
   };
 
+  const getFocusableElements = (container) => {
+    return Array.from(
+      container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => el.offsetWidth > 0 || el.offsetHeight > 0 || el === document.activeElement);
+  };
+
+  const trapFocus = (event) => {
+    const { key } = event;
+
+    if (key !== 'Tab') {
+      return;
+    }
+
+    const focusableElements = getFocusableElements(navLinks);
+    if (focusableElements.length === 0) {
+      return;
+    }
+
+    const firstFocusableElement = focusableElements[0];
+    const lastFocusableElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey) {
+      // Shift + Tab
+      if (document.activeElement === firstFocusableElement) {
+        lastFocusableElement.focus();
+        event.preventDefault();
+      }
+    } else {
+      // Tab
+      if (document.activeElement === lastFocusableElement) {
+        firstFocusableElement.focus();
+        event.preventDefault();
+      }
+    }
+  };
+
   const closeMobileMenu = () => {
     setMenuOpen(false);
+    if (lastFocusedElement) {
+      lastFocusedElement.focus(); // Restore focus to the element that opened the menu
+      lastFocusedElement = null;
+    }
   };
 
   const updateNavState = () => {
@@ -197,7 +243,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mobileButton && navLinks && navbar) {
     mobileButton.addEventListener('click', (event) => {
       event.stopPropagation();
-      setMenuOpen(!navLinks.classList.contains('active'));
+      const isOpening = !navLinks.classList.contains('active');
+      setMenuOpen(isOpening);
+      if (isOpening) {
+        lastFocusedElement = document.activeElement; // Save currently focused element
+        // Move focus inside the menu for accessibility
+        setTimeout(() => {
+          const firstFocusable = getFocusableElements(navLinks)[0];
+          firstFocusable?.focus();
+        }, 0); // Use setTimeout to ensure DOM is ready
+        navLinks.addEventListener('keydown', trapFocus);
+      } else {
+        navLinks.removeEventListener('keydown', trapFocus);
+      }
     });
 
     navLinks.querySelectorAll('a').forEach((link) => {
@@ -207,18 +265,21 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('click', (event) => {
       if (!navbar.contains(event.target)) {
         closeMobileMenu();
+        // Focus restoration handled in closeMobileMenu itself
       }
     });
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
         closeMobileMenu();
+        // Focus restoration handled in closeMobileMenu itself
       }
     });
 
     window.addEventListener('resize', () => {
       if (window.innerWidth > 980) {
         closeMobileMenu();
+        // Focus restoration handled in closeMobileMenu itself
       }
 
       requestNavRefresh();

@@ -3,6 +3,7 @@ const products = require('../utils/products');
 const logger = require('../config/logger');
 const config = require('../config/env');
 const { settleTopup } = require('../services/topupSettlementService');
+const { validationResult } = require('express-validator');
 const {
   createPaymentSession,
   verifyWebhookSignature,
@@ -13,6 +14,11 @@ const {
 
 // --- 1. Create Top-up Order ---
 exports.createOrder = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
+
   const { product_id, payment_method } = req.body;
   const userId = req.user.id; // From JWT
 
@@ -22,18 +28,14 @@ exports.createOrder = async (req, res, next) => {
     return res.status(400).json({ error: 'Invalid Product ID' });
   }
 
-  const t = await sequelize.transaction();
-
   try {
     const user = await User.findByPk(userId);
 
     if (!user) {
-      await t.rollback();
       return res.status(404).json({ error: 'User not found' });
     }
 
     if (!user.game_uid || !user.game_uid_verified) {
-      await t.rollback();
       return res.status(403).json({
         error: 'Verified game UID is required before creating an order.',
       });
@@ -57,60 +59,83 @@ exports.createOrder = async (req, res, next) => {
       throw providerError;
     }
 
-    // Create Pending Transaction
-    await TopupTransaction.create(
-      {
-        user_id: userId,
+    const t = await sequelize.transaction();
+
+    try {
+      const lockedUser = await User.findByPk(userId, {
+        transaction: t,
+        lock: t.LOCK.SHARE,
+      });
+
+      if (
+        !lockedUser ||
+        !lockedUser.game_uid ||
+        !lockedUser.game_uid_verified ||
+        lockedUser.game_uid !== user.game_uid
+      ) {
+        await t.rollback();
+        return res
+          .status(409)
+          .json({ error: 'Account UID state changed during checkout. Please try again.' });
+      }
+
+      // Create Pending Transaction
+      await TopupTransaction.create(
+        {
+          user_id: userId,
+          order_id: orderId,
+          amount: product.price,
+          currency: product.currency,
+          status: 'pending',
+          payment_method: selectedPaymentMethod,
+          external_ref: paymentSession.providerReference || null,
+          game_uid: lockedUser.game_uid,
+          metadata: JSON.stringify({
+            provider: 'airwallex',
+            product_id: product.id,
+            product_name: product.name,
+            gems_amount: product.amount,
+            game_uid: lockedUser.game_uid,
+            payment_url: paymentSession.paymentUrl,
+            provider_reference: paymentSession.providerReference,
+            provider_mock: Boolean(paymentSession.metadata?.mock),
+          }),
+        },
+        { transaction: t },
+      );
+
+      // Log Audit
+      await AuditLog.create(
+        {
+          user_id: userId,
+          action: 'TOPUP_INIT',
+          entity_type: 'TopupTransaction',
+          entity_id: orderId,
+          changes: JSON.stringify({ product_id, amount: product.price }),
+          ip_address: req.ip,
+        },
+        { transaction: t },
+      );
+
+      await t.commit();
+
+      logger.info(`Topup order created: ${orderId} by user ${userId}`);
+
+      res.status(201).json({
         order_id: orderId,
         amount: product.price,
         currency: product.currency,
+        payment_url: paymentSession.paymentUrl,
         status: 'pending',
-        payment_method: selectedPaymentMethod,
-        external_ref: paymentSession.providerReference || null,
-        game_uid: user.game_uid,
-        metadata: JSON.stringify({
-          provider: 'airwallex',
-          product_id: product.id,
-          product_name: product.name,
-          gems_amount: product.amount,
-          game_uid: user.game_uid,
-          payment_url: paymentSession.paymentUrl,
-          provider_reference: paymentSession.providerReference,
-          provider_mock: Boolean(paymentSession.metadata?.mock),
-        }),
-      },
-      { transaction: t },
-    );
-
-    // Log Audit
-    await AuditLog.create(
-      {
-        user_id: userId,
-        action: 'TOPUP_INIT',
-        entity_type: 'TopupTransaction',
-        entity_id: orderId,
-        changes: JSON.stringify({ product_id, amount: product.price }),
-        ip_address: req.ip,
-      },
-      { transaction: t },
-    );
-
-    await t.commit();
-
-    logger.info(`Topup order created: ${orderId} by user ${userId}`);
-
-    res.status(201).json({
-      order_id: orderId,
-      amount: product.price,
-      currency: product.currency,
-      payment_url: paymentSession.paymentUrl,
-      status: 'pending',
-      provider: 'airwallex',
-      game_uid: user.game_uid,
-      mock_mode: Boolean(paymentSession.metadata?.mock),
-    });
+        provider: 'airwallex',
+        game_uid: lockedUser.game_uid,
+        mock_mode: Boolean(paymentSession.metadata?.mock),
+      });
+    } catch (innerError) {
+      await t.rollback();
+      throw innerError;
+    }
   } catch (error) {
-    await t.rollback();
     next(error);
   }
 };
@@ -159,15 +184,16 @@ exports.handleWebhook = async (req, res, next) => {
 };
 
 exports.simulateSuccess = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
+
   if (config.env !== 'development' || (!isAirwallexMockMode() && isAirwallexConfigured())) {
     return res.status(404).json({ error: 'Not found' });
   }
 
   const { order_id } = req.body;
-
-  if (!order_id) {
-    return res.status(400).json({ error: 'order_id is required' });
-  }
 
   try {
     const transaction = await TopupTransaction.findOne({

@@ -3,8 +3,9 @@ const { body } = require('express-validator');
 const rememberMeValidation = body('rememberMe').optional().isBoolean().toBoolean();
 
 const registerValidation = [
-  body('email').isEmail().withMessage('Format email tidak valid'),
+  body('email').trim().normalizeEmail().isEmail().withMessage('Format email tidak valid'),
   body('username')
+    .trim()
     .isLength({ min: 3 })
     .withMessage('Username minimal 3 karakter')
     .matches(/^[a-zA-Z0-9_]+$/)
@@ -14,7 +15,7 @@ const registerValidation = [
 ];
 
 const loginValidation = [
-  body('identifier').notEmpty().withMessage('Email atau Username wajib diisi'),
+  body('identifier').trim().notEmpty().withMessage('Email atau Username wajib diisi'),
   body('password').notEmpty().withMessage('Password wajib diisi'),
   rememberMeValidation,
 ];
@@ -31,7 +32,30 @@ const gameUidLinkValidation = [
 ];
 
 const gameUidVerifyValidation = [
-  body('challenge_token').trim().notEmpty().withMessage('Challenge token wajib diisi'),
+  body('challenge_token').trim().escape().notEmpty().withMessage('Challenge token wajib diisi'),
+];
+
+const topupCreateOrderValidation = [
+  body('product_id')
+    .trim()
+    .notEmpty()
+    .withMessage('Product ID wajib diisi')
+    .isLength({ max: 64 })
+    .withMessage('Product ID terlalu panjang'),
+  body('payment_method')
+    .optional()
+    .trim()
+    .isLength({ max: 64 })
+    .withMessage('Payment method terlalu panjang'),
+];
+
+const topupSimulateValidation = [
+  body('order_id')
+    .trim()
+    .notEmpty()
+    .withMessage('Order ID wajib diisi')
+    .isLength({ max: 128 })
+    .withMessage('Order ID terlalu panjang'),
 ];
 
 module.exports = {
@@ -39,4 +63,6 @@ module.exports = {
   loginValidation,
   gameUidLinkValidation,
   gameUidVerifyValidation,
+  topupCreateOrderValidation,
+  topupSimulateValidation,
 };

@@ -1,3 +1,28 @@
+window.formatCurrency = function (value, currency = 'IDR') {
+  const locale = currency === 'IDR' ? 'id-ID' : 'en-US';
+  return new Intl.NumberFormat(locale, {
+    style: 'currency',
+    currency,
+    maximumFractionDigits: currency === 'IDR' ? 0 : 2,
+  }).format(Number(value || 0));
+};
+
+window.formatNumber = function (value) {
+  const locale = document.documentElement.lang === 'en' ? 'en-US' : 'id-ID';
+  return Number(value || 0).toLocaleString(locale);
+};
+
+window.t = function (key, fallback) {
+  if (typeof i18next !== 'undefined') {
+    const translated = i18next.t(key);
+    if (translated && translated !== key) {
+      return translated;
+    }
+  }
+
+  return fallback;
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Initialize UI Elements
   const langBtn = document.querySelector('.lang-btn');
@@ -5,6 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentLangText = document.getElementById('currentLangText');
   const currentLangFlag = document.getElementById('currentLangFlag');
   const langOptions = document.querySelectorAll('.lang-option');
+
+  if (langBtn) {
+    langBtn.setAttribute('aria-haspopup', 'listbox');
+    langBtn.setAttribute('aria-expanded', 'false');
+  }
 
   // 2. Initialize i18next
   if (typeof i18next !== 'undefined') {
@@ -90,12 +120,16 @@ document.addEventListener('DOMContentLoaded', () => {
       // Highlight active option
       langOptions.forEach((opt) => {
         const optLang = opt.getAttribute('data-lang');
-        if (optLang === shortLng) {
+        const isSelected = optLang === shortLng;
+
+        if (isSelected) {
           opt.style.backgroundColor = 'rgba(255, 204, 0, 0.2)';
           opt.style.color = '#FFCC00';
+          opt.setAttribute('aria-selected', 'true');
         } else {
           opt.style.backgroundColor = '';
           opt.style.color = '';
+          opt.setAttribute('aria-selected', 'false');
         }
       });
     }
@@ -107,6 +141,13 @@ document.addEventListener('DOMContentLoaded', () => {
         changeLanguage(lng);
         if (langDropdown) langDropdown.classList.remove('show');
       });
+
+      opt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          opt.click();
+        }
+      });
     });
   }
 
@@ -114,12 +155,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (langBtn && langDropdown) {
     langBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      langDropdown.classList.toggle('show');
+      const isShowing = langDropdown.classList.toggle('show');
+      langBtn.setAttribute('aria-expanded', String(isShowing));
     });
 
     document.addEventListener('click', (e) => {
       if (!langBtn.contains(e.target) && !langDropdown.contains(e.target)) {
         langDropdown.classList.remove('show');
+        langBtn.setAttribute('aria-expanded', 'false');
       }
     });
   }
