@@ -62,6 +62,8 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
     and help or legal pages so first paint is less blocked by head scripts.
   - Replaced the heavy `flag-icons` dependency with lightweight built-in `ID/EN` language badges
     to remove unnecessary CSS from every public page.
+  - Self-hosted the shared `Fredoka` and `Nunito` fonts, then preloaded them from local assets so
+    public pages no longer depend on late Google Fonts fetches for navbar text metrics.
 - **Landing Performance Pass**:
   - Converted the landing hero backgrounds to WebP, preloaded the first hero asset, and removed
     the download-badge strip from the hero so the first screen is lighter and easier to scan.
@@ -108,6 +110,9 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
 - **Navbar Bootstrap Drift**: Stopped delayed nav mutations by bootstrapping the preferred
   language and nav labels before i18n hydration, syncing the auth link immediately before and
   after session restore, and preventing the navbar from morphing through page view transitions.
+- **Navbar Webfont Swap Drift**: Removed the last 1-2 second navbar width shift after page
+  changes by replacing external Google Fonts fetches with preloaded local font files, so brand
+  labels, nav links, and language controls render with stable text metrics from first paint.
 - **Public SEO Drift**: Replaced non-functional support email anchors with plain text placeholders
   so help and legal pages no longer ship uncrawlable links.
 - **Asset Noise in Production**: Removed the stale Lenis source-map tail that triggered avoidable
