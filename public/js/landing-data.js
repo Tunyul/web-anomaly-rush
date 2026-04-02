@@ -80,8 +80,8 @@ window.landingData = {
   ],
   updateSpotlight: {
     badge: { id: 'Portal refresh', en: 'Portal refresh' },
-    version: '1.5.0-beta.2',
-    date: '2026.03.28',
+    version: '1.5.0-beta.3',
+    date: '2026.04.02',
     title: {
       id: 'Portal kini fokus pada update, store resmi, dan top-up yang terikat ke akun.',
       en: 'The portal now focuses on updates, the official store, and account-linked top-up.',

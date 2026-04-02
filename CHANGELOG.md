@@ -7,6 +7,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.0-beta.3] - 2026-04-02
+
+This release stabilizes the post-beta.2 portal batches. It closes the gap between the
+refactored modules and the live browser behavior by restoring missing UI pieces,
+reconnecting broken route changes, tightening auth refresh behavior, and aligning
+admin and public content with the current product catalog.
+
+### Added
+
+- **Dedicated UI Modules Activated**: Enabled the split `dashboard-ui`, `landing-renderer`,
+  `hero-slider`, `topup-ui`, and `topup-utils` runtime files as active pieces of the app.
+- **Dashboard UID Copy Action**: Added the missing challenge copy control to the dashboard UID
+  verification panel so the challenge flow works consistently outside top-up.
+
+### Changed
+
+- **Landing Flow Stabilization**:
+  - Restored floating social links, update action rows, platform badges, and slide-specific hero
+    content by reconnecting the renderer to current landing data.
+  - Rewrote unclear public copy so the portal explains updates, store access, help, and order
+    tracking in direct terms.
+- **Top-up and Account Flow**:
+  - Reduced duplicate auth refresh calls and improved route prefetch coverage to make page
+    switches feel more stable.
+  - Let the modular dashboard renderer own account, UID, and transaction presentation again.
+- **Admin Surface**: Restored backward-compatible overview payload fields and removed timing issues
+  that could leave transaction panels in a stale loading state.
+
+### Fixed
+
+- **Broken Page Navigation**: Fixed landing route interception so clicks to `/topup` and other
+  real pages no longer get trapped by section-scroll logic.
+- **Carousel Drift**: Fixed hero slides so scene tags, reward tags, and alert cards update with
+  the active slide instead of showing stale content.
+- **Runtime Errors**: Removed `getCurrentUser is not defined` failures on authenticated pages.
+- **Test Contract Drift**: Restored admin overview compatibility and kept draft legal/support
+  content aligned with API expectations.
+
 ## [1.5.0-beta.2] - 2026-03-30
 
 This release consolidates significant progress in user interface refinement, documentation, and backend hardening. It introduces a comprehensive admin panel, a clearer top-up focus across the portal, and foundational compliance and catalog integrity systems. The user-facing experience is now more polished and aligned with its core function as a web store.
