@@ -128,12 +128,24 @@ const createPaymentSession = async ({
   paymentMethod,
 }) => {
   if (isMockMode()) {
+    const requestBody = createPaymentIntentBody({
+      orderId,
+      amount,
+      currency,
+      userId,
+      product,
+      paymentMethod,
+    });
+
     return {
       provider: 'airwallex',
       paymentUrl: getMockPaymentUrl(orderId),
       providerReference: `mock_${orderId}`,
       metadata: {
         mock: true,
+        requestBody,
+        requestId: requestBody.request_id,
+        returnUrl: requestBody.return_url,
       },
     };
   }
@@ -177,6 +189,9 @@ const createPaymentSession = async ({
     paymentUrl,
     providerReference,
     metadata: {
+      requestBody,
+      requestId: requestBody.request_id,
+      returnUrl: requestBody.return_url,
       airwallex_response: data,
     },
   };

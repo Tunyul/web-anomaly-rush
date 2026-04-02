@@ -1,4 +1,5 @@
 const { body } = require('express-validator');
+const { getSupportedPaymentMethods } = require('../utils/catalogPolicy');
 
 const rememberMeValidation = body('rememberMe').optional().isBoolean().toBoolean();
 
@@ -45,6 +46,8 @@ const topupCreateOrderValidation = [
   body('payment_method')
     .optional()
     .trim()
+    .isIn(getSupportedPaymentMethods())
+    .withMessage('Payment method tidak didukung')
     .isLength({ max: 64 })
     .withMessage('Payment method terlalu panjang'),
 ];

@@ -5,12 +5,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentPath = window.location.pathname.replace(/\/+$/, '') || '/';
   let navFrame = null;
   let lastFocusedElement = null; // To store focus before opening menu
+  const isI18nReady = () => typeof i18next !== 'undefined' && i18next.isInitialized;
   const sharedNavConfig = [
     { href: '/', key: 'nav.home', label: 'Home' },
     { href: '/update', key: 'nav.updates', label: 'Update' },
     { href: '/topup', key: 'nav.topup', label: 'Top Up', className: 'highlight' },
     { href: '/help', key: 'nav.help', label: 'Help' },
-    { href: '/login', key: 'nav.login', label: 'Masuk', className: 'nav-auth-link' },
+    { href: '/login', key: 'nav.login', label: 'Login', className: 'nav-auth-link' },
   ];
 
   const getScrollY = () => {
@@ -30,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const link = document.createElement('a');
     link.href = href;
     link.setAttribute('data-i18n', key);
-    link.textContent = label;
+    link.textContent = typeof window.t === 'function' ? window.t(key, label) : label;
 
     if (className) {
       link.className = className;
@@ -46,7 +47,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     link.href = config.href;
     link.setAttribute('data-i18n', config.key);
-    link.textContent = config.label;
     link.className = config.className || '';
   };
 
@@ -110,11 +110,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (user) {
       authLink.href = '/dashboard';
       authLink.setAttribute('data-i18n', 'nav.dashboard');
-      authLink.textContent = 'Dashboard';
+      if (!isI18nReady()) {
+        authLink.textContent = 'Dashboard';
+      }
     } else {
       authLink.href = '/login';
       authLink.setAttribute('data-i18n', 'nav.login');
-      authLink.textContent = 'Masuk';
+      if (!isI18nReady() && !authLink.textContent.trim()) {
+        authLink.textContent = 'Login';
+      }
     }
 
     if (document.body.classList.contains('landing-page')) {
@@ -210,13 +214,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const scrollY = getScrollY();
+    const isLandingPage = document.body.classList.contains('landing-page');
+    const scrolledEnter = isLandingPage ? 88 : 24;
+    const scrolledLeave = isLandingPage ? 52 : 10;
+    const compactEnter = isLandingPage ? 240 : 92;
+    const compactLeave = isLandingPage ? 168 : 54;
     const isScrolled = resolveThresholdState(
       navbar.classList.contains('scrolled'),
       scrollY,
-      24,
-      10,
+      scrolledEnter,
+      scrolledLeave,
     );
-    const isCompact = resolveThresholdState(navbar.classList.contains('compact'), scrollY, 92, 54);
+    const isCompact = resolveThresholdState(
+      navbar.classList.contains('compact'),
+      scrollY,
+      compactEnter,
+      compactLeave,
+    );
 
     navbar.classList.toggle('scrolled', isScrolled);
     navbar.classList.toggle('compact', isCompact);

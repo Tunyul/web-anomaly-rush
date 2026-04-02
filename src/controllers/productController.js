@@ -1,5 +1,5 @@
-const products = require('../utils/products');
+const { getPublishedCatalog } = require('../utils/catalogPolicy');
 
 exports.getAllProducts = (req, res) => {
-  res.json(products);
+  res.json(getPublishedCatalog({ includeRoadmap: false }));
 };

@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Account - Anomaly Rush</title>
+    <title data-i18n="dashboard.meta.title">Akun Saya - Anomaly Rush</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <meta
+      name="description"
+      content="Akun saya Anomaly Rush untuk melihat UID, wallet, receipt, dan status order dari satu dashboard."
+      data-i18n-content="dashboard.meta.description"
+    />
     <meta name="theme-color" content="#76D629" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -80,7 +85,7 @@
           <div id="dashboardAvatar" class="dashboard-avatar">AR</div>
           <div>
             <p class="page-kicker" data-i18n="dashboard.kicker">Akun pemain</p>
-            <h1 id="welcomeName" class="page-title">Dashboard Akun</h1>
+            <h1 id="welcomeName" class="page-title" data-i18n="dashboard.title">Dashboard Akun</h1>
           </div>
         </div>
         <div class="page-header-actions">
@@ -232,40 +237,58 @@
       <section class="dashboard-quick-grid" aria-label="Portal guidance">
         <article class="panel-dark dashboard-quick-card">
           <div class="dashboard-quick-top">
-            <p class="section-label">Akun & UID</p>
-            <span class="dashboard-quick-badge">Linked</span>
+            <p class="section-label" data-i18n="dashboard.quick.account.label">Akun & UID</p>
+            <span class="dashboard-quick-badge" data-i18n="dashboard.quick.account.badge"
+              >Linked</span
+            >
           </div>
-          <h2>Akun tetap menjadi pusat order</h2>
-          <p>UID, wallet, dan history dibaca di sini.</p>
+          <h2 data-i18n="dashboard.quick.account.title">Akun menyimpan semua jejak order</h2>
+          <p data-i18n="dashboard.quick.account.body">
+            UID, wallet, receipt, dan status tetap dibaca dari sini.
+          </p>
           <ul class="dashboard-quick-list">
-            <li>Login memegang kepemilikan order</li>
-            <li>UID verified membuka checkout</li>
+            <li data-i18n="dashboard.quick.account.items.owner">
+              Login memegang kepemilikan order
+            </li>
+            <li data-i18n="dashboard.quick.account.items.uid">
+              UID terverifikasi membuka checkout
+            </li>
           </ul>
         </article>
 
         <article class="panel-dark dashboard-quick-card">
           <div class="dashboard-quick-top">
-            <p class="section-label">Status store</p>
-            <span class="dashboard-quick-badge">Live</span>
+            <p class="section-label" data-i18n="dashboard.quick.store.label">Status store</p>
+            <span class="dashboard-quick-badge" data-i18n="dashboard.quick.store.badge">Live</span>
           </div>
-          <h2>Store tetap fokus ke produk aktif</h2>
-          <p>Katalog live dan roadmap dipisah jelas.</p>
+          <h2 data-i18n="dashboard.quick.store.title">Store hanya menampilkan paket aktif</h2>
+          <p data-i18n="dashboard.quick.store.body">
+            Checkout live saat ini dibatasi ke dua paket diamond.
+          </p>
           <ul class="dashboard-quick-list">
-            <li>Diamond packs tetap jadi produk live</li>
-            <li>Pembayaran hanya lewat metode resmi</li>
+            <li data-i18n="dashboard.quick.store.items.packages">
+              100 Diamond Pack dan 550 Diamond Pack
+            </li>
+            <li data-i18n="dashboard.quick.store.items.payment">
+              Pembayaran hanya lewat metode resmi
+            </li>
           </ul>
         </article>
 
         <article class="panel-dark dashboard-quick-card">
           <div class="dashboard-quick-top">
-            <p class="section-label">Bantuan & policy</p>
-            <span class="dashboard-quick-badge">Docs</span>
+            <p class="section-label" data-i18n="dashboard.quick.help.label">Bantuan & policy</p>
+            <span class="dashboard-quick-badge" data-i18n="dashboard.quick.help.badge">Docs</span>
           </div>
-          <h2>Bantuan tetap dekat dengan order</h2>
-          <p>Help, support, dan policy dipakai saat issue muncul.</p>
+          <h2 data-i18n="dashboard.quick.help.title">Bantuan dipakai saat order tidak sesuai</h2>
+          <p data-i18n="dashboard.quick.help.body">
+            Help, support, dan policy sekarang lebih singkat dan langsung.
+          </p>
           <ul class="dashboard-quick-list">
-            <li>Receipt tetap di akun yang sama</li>
-            <li>Manual review hanya saat bukti menuntutnya</li>
+            <li data-i18n="dashboard.quick.help.items.receipt">Receipt tetap di akun yang sama</li>
+            <li data-i18n="dashboard.quick.help.items.review">
+              Manual review hanya saat bukti menuntutnya
+            </li>
           </ul>
         </article>
       </section>

@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login - Anomaly Rush</title>
+    <title data-i18n="login.meta.title">Masuk Akun - Anomaly Rush</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <meta
+      name="description"
+      content="Masuk ke akun Anomaly Rush untuk membuka store resmi, memeriksa UID, dan melihat status order."
+      data-i18n-content="login.meta.description"
+    />
     <meta name="theme-color" content="#44d9ff" />
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,17 +33,17 @@
     <style>
       .auth-page {
         background:
-          linear-gradient(180deg, rgba(4, 9, 16, 0.28), rgba(4, 9, 16, 0.76)),
-          url('assets/brand-hero-command-v1.jpg') center / cover no-repeat fixed;
+          radial-gradient(circle at top right, rgba(78, 209, 250, 0.1), transparent 24%),
+          radial-gradient(circle at bottom left, rgba(255, 214, 92, 0.08), transparent 28%),
+          linear-gradient(180deg, rgba(9, 16, 25, 0.96), rgba(7, 13, 21, 1));
       }
 
       .auth-overlay {
         position: fixed;
         inset: 0;
         background:
-          radial-gradient(circle at top right, rgba(255, 88, 205, 0.18), transparent 24%),
-          radial-gradient(circle at bottom left, rgba(74, 224, 255, 0.18), transparent 30%),
-          linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.6));
+          radial-gradient(circle at top right, rgba(255, 88, 205, 0.06), transparent 24%),
+          radial-gradient(circle at bottom left, rgba(74, 224, 255, 0.06), transparent 30%);
         pointer-events: none;
       }
 
@@ -68,24 +73,11 @@
         overflow: hidden;
         padding: clamp(20px, 2.2vw, 26px);
         border: 1px solid rgba(78, 209, 250, 0.18);
-        background:
-          radial-gradient(circle at 18% 18%, rgba(74, 224, 255, 0.12), transparent 28%),
-          linear-gradient(180deg, rgba(13, 22, 34, 0.96), rgba(8, 15, 23, 0.98)),
-          linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 66%);
+        background: linear-gradient(180deg, rgba(13, 22, 34, 0.96), rgba(8, 15, 23, 0.98));
       }
 
       .auth-panel::after {
-        content: '';
-        position: absolute;
-        right: -34px;
-        bottom: -18px;
-        width: 238px;
-        height: 340px;
-        background: url('assets/brand-runner-portrait-v1.jpg') center / cover no-repeat;
-        opacity: 0.34;
-        mix-blend-mode: screen;
-        filter: saturate(1.02) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.42));
-        pointer-events: none;
+        display: none;
       }
 
       .auth-panel-head {
@@ -381,42 +373,56 @@
       <div class="auth-layout">
         <section class="panel-dark auth-panel">
           <div class="auth-panel-head">
-            <span class="auth-panel-kicker">Akses akun</span>
-            <h1 class="auth-panel-title">Masuk ke portal resmi</h1>
-            <p class="auth-panel-copy">
-              Login membuka store, dashboard, dan jejak order. Semua pembelian tetap dikunci ke akun
-              portal dan Game UID terverifikasi.
+            <span class="auth-panel-kicker" data-i18n="login.panel.kicker">Akses akun</span>
+            <h1 class="auth-panel-title" data-i18n="login.panel.title">Masuk akun</h1>
+            <p class="auth-panel-copy" data-i18n="login.panel.copy">
+              Login membuka store, dashboard, dan riwayat order. Semua pembelian tetap dikunci ke
+              akun ini dan ke Game UID yang sudah terverifikasi.
             </p>
           </div>
           <div class="auth-panel-pills" aria-label="Ringkasan portal">
-            <span class="auth-pill"><i class="fa-solid fa-id-card"></i> UID tertaut</span>
-            <span class="auth-pill"><i class="fa-solid fa-receipt"></i> Jejak order</span>
-            <span class="auth-pill"><i class="fa-solid fa-shield-check"></i> Checkout resmi</span>
+            <span class="auth-pill"
+              ><i class="fa-solid fa-id-card"></i>
+              <span data-i18n="login.panel.pills.uid">UID tertaut</span></span
+            >
+            <span class="auth-pill"
+              ><i class="fa-solid fa-receipt"></i>
+              <span data-i18n="login.panel.pills.orders">Jejak order</span></span
+            >
+            <span class="auth-pill"
+              ><i class="fa-solid fa-shield-check"></i>
+              <span data-i18n="login.panel.pills.checkout">Checkout resmi</span></span
+            >
           </div>
           <div class="auth-panel-grid">
             <article class="auth-side-card">
-              <span>Sebelum top up</span>
-              <strong>Login dan kunci target lebih dulu</strong>
-              <p>Store resmi tidak dibuka sebagai akses anonim.</p>
+              <span data-i18n="login.panel.cards.before.label">Sebelum top up</span>
+              <strong data-i18n="login.panel.cards.before.title"
+                >Login dulu sebelum checkout</strong
+              >
+              <p data-i18n="login.panel.cards.before.body">
+                Store resmi tidak dibuka sebagai akses anonim.
+              </p>
             </article>
             <article class="auth-side-card">
-              <span>Sesudah pembayaran</span>
-              <strong>Dashboard menyimpan receipt</strong>
-              <p>Status order tetap menempel ke akun yang sama.</p>
+              <span data-i18n="login.panel.cards.after.label">Sesudah pembayaran</span>
+              <strong data-i18n="login.panel.cards.after.title">
+                Dashboard menyimpan status order
+              </strong>
+              <p data-i18n="login.panel.cards.after.body">
+                Status order tetap menempel ke akun yang sama.
+              </p>
             </article>
           </div>
-          <div class="auth-compact-note">
-            Home memegang update penting. Store dipisah agar katalog live mudah dipindai. Help dan
-            policy tetap dekat dengan alur order.
+          <div class="auth-compact-note" data-i18n="login.panel.update_note">
+            Update 2 April merapikan navigasi, memendekkan isi halaman, dan memperjelas alur order.
           </div>
         </section>
 
         <div class="card auth-box">
           <div style="text-align: center; margin-bottom: 2rem">
             <h1 class="auth-title" data-i18n="login.title">Anomaly Rush</h1>
-            <p class="auth-subtitle" data-i18n="login.subtitle">
-              Portal akun, store, dan command log
-            </p>
+            <p class="auth-subtitle" data-i18n="login.subtitle">Portal akun dan store resmi</p>
           </div>
 
           <form id="loginForm" novalidate>

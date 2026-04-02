@@ -44,8 +44,35 @@
     "battle_desc": "Face giant bosses and prove your strength."
   },
   "login": {
+    "meta": {
+      "title": "Login - Anomaly Rush",
+      "description": "Sign in to your Anomaly Rush account to open the official store, verify your UID, and review order status."
+    },
     "title": "Anomaly Rush",
-    "subtitle": "Account, store, and command portal",
+    "subtitle": "Account portal and official store",
+    "panel": {
+      "kicker": "Account access",
+      "title": "Sign in",
+      "copy": "Signing in opens the store, dashboard, and order history. Every purchase stays locked to this account and to the verified Game UID.",
+      "pills": {
+        "uid": "Linked UID",
+        "orders": "Order trail",
+        "checkout": "Official checkout"
+      },
+      "cards": {
+        "before": {
+          "label": "Before top-up",
+          "title": "Sign in before checkout",
+          "body": "The official store is not opened as anonymous access."
+        },
+        "after": {
+          "label": "After payment",
+          "title": "The dashboard keeps the order status",
+          "body": "The order status stays attached to the same account."
+        }
+      },
+      "update_note": "The April 2 update tightened navigation, shortened the page content, and clarified the order flow."
+    },
     "label_id": "Username / Email",
     "placeholder_id": "Ex: ranger01 or name@email.com",
     "label_pass": "Password",
@@ -55,15 +82,25 @@
     "btn": "Login",
     "btn_loading": "Signing in...",
     "footer": "Don't have an account?",
-    "register": "Start New Adventure",
-    "register_note": "Frontend registration is not active yet. Use the register API endpoint.",
+    "register": "Create a new account",
+    "register_note": "Web registration is not open yet.",
     "error_failed": "Login could not be completed.",
     "error_invalid_login": "The login details do not match. Check your email, username, and password.",
     "error_rate_limited": "Too many login attempts. Try again shortly.",
     "error_server": "A server error occurred."
   },
   "topup": {
+    "meta": {
+      "title": "Official Top Up - Anomaly Rush",
+      "description": "Official Anomaly Rush top-up. Choose an active pack, verify the UID, and create the order from the same account."
+    },
     "kicker": "Official store",
+    "title": "Official Store",
+    "header": {
+      "live": "2 Live Packs",
+      "uid_required": "UID Required",
+      "order_saved": "Order Saved"
+    },
     "account": {
       "label": "My account",
       "title": "Account summary",
@@ -82,28 +119,28 @@
     "overview": {
       "active": {
         "label": "Live store",
-        "title": "Official recharge catalog",
-        "body": "The official checkout currently opens diamond packs for a Game UID that has already been verified."
+        "title": "2 active packs",
+        "body": "Live checkout currently opens only the 100 Diamond Pack and 550 Diamond Pack."
       },
       "reward": {
         "label": "Account target",
-        "title": "Every order follows the player target",
-        "body": "The portal makes sure every recharge lands on the correct account and keeps the receipt easy to trace."
+        "title": "Every order stays on the active UID",
+        "body": "Sign in, verify the UID, then pay. Receipts and order status stay in the same account."
       },
-      "roadmap": {
-        "label": "Next products",
-        "title": "Portal Pass, Rift VIP, Clean Run, Portal Bundles",
-        "body": "The next products stay visible as roadmap direction, but they do not enter live checkout."
+      "update": {
+        "label": "Web update",
+        "title": "Version 1.5.0-beta.3",
+        "body": "The store UI was shortened, navigation was tightened, and active product info is clearer."
       }
     },
     "lane": {
-      "live_label": "Official store",
-      "live_title": "Official recharge checkout",
-      "live_body": "Choose a live pack, pay through official methods, and trace the order from the account dashboard.",
+      "live_label": "Checkout info",
+      "live_title": "Active-pack checkout",
+      "live_body": "The official store is currently limited to two active diamond packs. Other products are not in live checkout yet.",
       "tags": {
-        "uid": "Verified UID",
-        "diamond": "Diamond packs",
-        "global": "Global payment"
+        "uid": "UID required",
+        "diamond": "100 Diamond",
+        "global": "550 Diamond"
       }
     },
     "system": {
@@ -211,37 +248,37 @@
     },
     "catalog": {
       "diamond_100": {
-        "lane": "Scout pack",
-        "body": "A quick refill for lighter routes, early trials, and first purchases."
+        "lane": "Starter pack",
+        "body": "A short top-up for a fast refill on a verified account."
       },
       "diamond_550": {
-        "lane": "Field pack",
-        "body": "A reliable middle option for routine recharge and active events."
+        "lane": "Main pack",
+        "body": "A live pack with an active bonus for a bigger top-up."
       },
       "portal_pass": {
-        "lane": "Monthly Pass",
-        "body": "Claim daily diamonds and monthly reward track boosts."
+        "lane": "Subscription",
+        "body": "Upcoming product. Not in live checkout yet."
       },
       "rift_vip": {
-        "lane": "VIP Pass",
-        "body": "Extra daily claims, store discounts, and a special VIP badge."
+        "lane": "Premium",
+        "body": "Upcoming product. Not in live checkout yet."
       },
       "clean_run": {
-        "lane": "Permanent Utility",
-        "body": "Remove ads permanently. Play smoothly without interruptions."
+        "lane": "Utility",
+        "body": "Upcoming product. Not in live checkout yet."
       },
       "bundle_starter": {
-        "lane": "Value Bundle",
-        "body": "Diamonds + Portal Pass together for a fast start."
+        "lane": "Bundle",
+        "body": "Upcoming product. Not in live checkout yet."
       },
       "default": {
-        "lane": "Power Unlock",
-        "body": "Official access for your Anomaly Rush account progress."
+        "lane": "Official product",
+        "body": "An official product for your Anomaly Rush account."
       }
     },
     "payment": {
       "label": "Payment",
-      "title": "Choose a global payment method",
+      "title": "Choose a payment method",
       "card": "Card",
       "apple_pay": "Apple Pay",
       "google_pay": "Google Pay",
@@ -302,6 +339,11 @@
     "topup_locked": "Link and verify your Game UID before topping up."
   },
   "dashboard": {
+    "title": "Account Dashboard",
+    "meta": {
+      "title": "My Account - Anomaly Rush",
+      "description": "Use your Anomaly Rush account dashboard to view the UID, wallet, receipts, and order status in one place."
+    },
     "kicker": "Player account",
     "welcome_label": "Welcome back",
     "subtitle": "Track your Game UID, wallet, and order trail from one official account panel.",
@@ -392,6 +434,375 @@
     },
     "feedback": {
       "wallet_failed": "Failed to load wallet."
+    },
+    "quick": {
+      "account": {
+        "label": "Account & UID",
+        "badge": "Linked",
+        "title": "The account keeps the full order trail",
+        "body": "UID, wallet, receipts, and status stay visible here.",
+        "items": {
+          "owner": "The login owns the order trail",
+          "uid": "A verified UID unlocks checkout"
+        }
+      },
+      "store": {
+        "label": "Store status",
+        "badge": "Live",
+        "title": "The store shows only active packs",
+        "body": "Live checkout is currently limited to two diamond packs.",
+        "items": {
+          "packages": "100 Diamond Pack and 550 Diamond Pack",
+          "payment": "Payments run only through official methods"
+        }
+      },
+      "help": {
+        "label": "Help & policy",
+        "badge": "Docs",
+        "title": "Help is used when an order does not match",
+        "body": "Help, support, and policy pages are now shorter and more direct.",
+        "items": {
+          "receipt": "Receipts stay in the same account",
+          "review": "Manual review happens only when the evidence requires it"
+        }
+      }
+    }
+  },
+  "info_pages": {
+    "help": {
+      "meta": {
+        "title": "Help Center - Anomaly Rush",
+        "description": "Anomaly Rush help center for login, UID verification, orders, and the next step when a transaction goes wrong."
+      },
+      "hero": {
+        "kicker": "Help",
+        "title": "Help Center",
+        "copy": "Use this order: sign in, verify the UID, create an order, then check the dashboard if something is wrong.",
+        "pills": ["Login", "UID", "Order"],
+        "status": {
+          "label": "Help summary",
+          "copy": "Check the dashboard first. Contact support if the order status or top-up result does not match.",
+          "items": ["Email", "Hours"]
+        }
+      },
+      "banner": "Keep the order ID, UID, amount, and payment proof before sending a report.",
+      "cards": [
+        {
+          "eyebrow": "Main order",
+          "title": "Steps used in the portal",
+          "lead": "This order follows the flow that is actually live on the website.",
+          "items": [
+            "sign in to the web account because it owns the order, receipt, and transaction status",
+            "link and verify the Game UID before checkout is opened",
+            "create the order from the official store and check the result in the account dashboard",
+            "use the support page only when the order, payment, or grant does not match"
+          ]
+        },
+        {
+          "eyebrow": "When to contact support",
+          "title": "Cases that can be helped",
+          "lead": "Support is used for issues that can still be traced from the order.",
+          "items": [
+            "payment succeeded but the diamonds have not landed or the status did not change",
+            "the stored receipt, amount, or payment method does not match",
+            "the account cannot see its own order",
+            "the order entered manual review and needs follow-up"
+          ]
+        },
+        {
+          "eyebrow": "Data to prepare",
+          "title": "Minimum proof for a report",
+          "lead": "A report without basic data slows the check down.",
+          "items": [
+            "order ID, Game UID, amount, currency, and transaction time",
+            "a screen or payment proof that shows the issue",
+            "a short note on whether the issue is payment, receipt, grant, or account access",
+            "if the result landed only in part, write what was received and what is still missing"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Active service",
+          "items": ["Market", "Game"]
+        },
+        {
+          "title": "Contact",
+          "items": ["Email", "Hours"]
+        },
+        {
+          "title": "Related pages",
+          "links": ["Support", "Terms", "Privacy", "Refund"]
+        }
+      ]
+    },
+    "support": {
+      "meta": {
+        "title": "Order Support - Anomaly Rush",
+        "description": "Anomaly Rush order support for payment issues, grant mismatches, receipts, and account access."
+      },
+      "hero": {
+        "kicker": "Support",
+        "title": "Order Support",
+        "copy": "Support is for orders, payments, grants, and account access. Gameplay issues are not handled here.",
+        "pills": ["Payment", "Grant", "Account access"],
+        "status": {
+          "label": "Support contact",
+          "copy": "Prepare the order ID and payment proof so the check moves faster.",
+          "items": ["Email", "Hours"]
+        }
+      },
+      "banner": "Send a report only if the issue can be proven from the order, payment, or top-up result.",
+      "cards": [
+        {
+          "eyebrow": "Handled issues",
+          "title": "Cases support can help with",
+          "lead": "These cases can still be checked from order and payment data.",
+          "items": [
+            "payment succeeded but the diamonds have not landed or the order status did not change",
+            "the order shows the wrong amount, receipt, or payment method",
+            "there is a duplicate charge or a provable grant mismatch",
+            "the account cannot see an order that truly belongs to it"
+          ]
+        },
+        {
+          "eyebrow": "Out of scope",
+          "title": "Cases not handled here",
+          "lead": "This boundary keeps support focused on web transactions.",
+          "items": [
+            "gameplay bugs, balancing, events, quests, or in-game progress",
+            "bans, moderation, or community disputes",
+            "refund requests caused by changing your mind after a correctly processed order",
+            "reports without an order ID or payment proof"
+          ]
+        },
+        {
+          "eyebrow": "Required data",
+          "title": "Minimum proof for investigation",
+          "lead": "Without this data, support has no base to trace the order.",
+          "items": [
+            "order ID, Game UID, amount, currency, and transaction time",
+            "payment proof or a screenshot of the checkout state",
+            "a short explanation of which part is wrong",
+            "if the result landed in part, write what was already received"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Active service",
+          "items": ["Market", "Currency", "Payment"]
+        },
+        {
+          "title": "Service status",
+          "items": ["Channel", "Legal"]
+        },
+        {
+          "title": "Related pages",
+          "links": ["Help", "Terms", "Privacy", "Refund"]
+        }
+      ]
+    },
+    "terms": {
+      "meta": {
+        "title": "Terms of Service - Anomaly Rush",
+        "description": "Anomaly Rush terms of service for accounts, UID verification, official checkout, and support rules."
+      },
+      "hero": {
+        "kicker": "Service rules",
+        "title": "Terms of Service",
+        "copy": "This page explains the basic rules for account use, UID, checkout, and support.",
+        "pills": ["Login required", "UID required", "Official methods"],
+        "status": {
+          "label": "Current rules",
+          "copy": "Checkout is used only by valid web accounts and already verified UIDs.",
+          "items": ["UID", "Guest checkout"]
+        }
+      },
+      "banner": "Use the portal only for the official flow: sign in, verify the UID, check out, and review order status.",
+      "cards": [
+        {
+          "eyebrow": "Service scope",
+          "title": "What the portal covers",
+          "lead": "This scope must match the features that are actually live on the web.",
+          "items": [
+            "the portal is used for web-account login, Game UID verification, and official top-up orders",
+            "the service follows the game, market, currency, and payment methods that are active now",
+            "checkout can be used only for valid accounts and UIDs",
+            "features outside web orders are not covered by this page"
+          ]
+        },
+        {
+          "eyebrow": "Account rules",
+          "title": "User obligations",
+          "lead": "A valid order starts with the correct account data and target UID.",
+          "items": [
+            "protect your web account access and make sure the UID is under your control",
+            "do not use the portal for charge testing, payment abuse, or verification bypass",
+            "the portal may hold or cancel an order before settlement if the target data is unsafe",
+            "portal support handles only orders, payments, grants, and account access"
+          ]
+        },
+        {
+          "eyebrow": "Order rules",
+          "title": "Payment, grant, and review",
+          "lead": "A successful payment still depends on order validation and fulfillment results.",
+          "items": [
+            "the order follows the catalog, amount, currency, and active UID at checkout start",
+            "grants are processed only after payment and the order target pass validation",
+            "an order may enter manual review when there is a mismatch, duplicate charge, or another risk",
+            "refunds follow the Refund Policy page and are not automatic rights"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Active service",
+          "items": ["Market", "Currency", "Payment"]
+        },
+        {
+          "title": "Contact",
+          "items": ["Email", "Channel"]
+        },
+        {
+          "title": "Related pages",
+          "links": ["Privacy", "Refund", "Help", "Support"]
+        }
+      ]
+    },
+    "privacy": {
+      "meta": {
+        "title": "Privacy Policy - Anomaly Rush",
+        "description": "Anomaly Rush privacy policy for account data, UID data, orders, and payments used by the official portal."
+      },
+      "hero": {
+        "kicker": "Privacy",
+        "title": "Privacy Policy",
+        "copy": "The portal stores only the data needed for login, orders, payments, and basic checks.",
+        "pills": ["Account", "UID", "Order"],
+        "status": {
+          "label": "Privacy summary",
+          "copy": "Data is used only as needed to run the official store and trace transactions.",
+          "items": ["Market", "Support"]
+        }
+      },
+      "banner": "Order and payment data is stored so receipts, settlement, and review can be traced.",
+      "cards": [
+        {
+          "eyebrow": "Collected data",
+          "title": "Core data used by the portal",
+          "lead": "This data follows the login, checkout, and dashboard flow that is active now.",
+          "items": [
+            "email, username, role, and session data for login and access control",
+            "Game UID, verification status, and a basic player summary",
+            "order ID, amount, currency, payment method, and settlement status",
+            "error logs and request IDs for basic audit and incident handling"
+          ]
+        },
+        {
+          "eyebrow": "How data is used",
+          "title": "Purpose of data use",
+          "lead": "The portal does not use data outside the needs of the top-up service.",
+          "items": [
+            "account data is used for login, security, and session recovery",
+            "UID data is used to make sure the top-up target is correct",
+            "order and payment data is used for receipts, grants, and manual review",
+            "data may be shared with the payment provider when the checkout flow requires it"
+          ]
+        },
+        {
+          "eyebrow": "Retention and control",
+          "title": "Storage and user rights",
+          "lead": "Data is kept as long as operations and legal duties still require it.",
+          "items": [
+            "data is stored for transaction records, audit, and dispute handling",
+            "the portal uses access controls and session management to reduce leak risk",
+            "account-data correction requests can be submitted through the official support channel when available",
+            "data deletion requests may be limited by transaction records that must still be kept"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Contact",
+          "items": ["Email", "Channel", "Hours"]
+        },
+        {
+          "title": "Active service",
+          "items": ["Market", "Currency"]
+        },
+        {
+          "title": "Related pages",
+          "links": ["Terms", "Refund", "Help", "Support"]
+        }
+      ]
+    },
+    "refund": {
+      "meta": {
+        "title": "Refund Policy - Anomaly Rush",
+        "description": "Anomaly Rush refund policy for order review, payment proof, and top-up result checks."
+      },
+      "hero": {
+        "kicker": "Refund",
+        "title": "Refund Policy",
+        "copy": "A refund is not automatic. Every claim is reviewed using the order, payment proof, and grant result.",
+        "pills": ["Review", "Payment", "Grant"],
+        "status": {
+          "label": "Order review",
+          "copy": "A paid order can still be checked when the payment result and grant result do not match.",
+          "items": ["Support", "Payment"]
+        }
+      },
+      "banner": "A completed order is not automatically refundable. The result still depends on the evidence and the review outcome.",
+      "cards": [
+        {
+          "eyebrow": "Review principle",
+          "title": "Core refund rules",
+          "lead": "The main focus is grant accuracy and abuse prevention.",
+          "items": [
+            "a refund is an exception, not the default result for every paid order",
+            "every refund or reversal claim enters manual review with clear evidence",
+            "an order successfully processed to the correct UID is normally treated as final",
+            "legal duties or fulfillment errors may change the review result"
+          ]
+        },
+        {
+          "eyebrow": "Reviewable cases",
+          "title": "When a refund or correction can be considered",
+          "lead": "These cases touch money, settlement, or the grant result.",
+          "items": [
+            "payment succeeded but the grant failed, stalled, or cannot be verified",
+            "a duplicate charge that did not produce an equivalent grant",
+            "a provider error or cancellation that leaves an order mismatch",
+            "a dispute or legal duty that requires follow-up action"
+          ]
+        },
+        {
+          "eyebrow": "Required evidence",
+          "title": "Proof for the review process",
+          "lead": "Without proof, the claim cannot be prioritized.",
+          "items": [
+            "order ID, Game UID, transaction time, amount, currency, and payment proof",
+            "explain the received result: not delivered, duplicate charge, or status mismatch",
+            "the review may end as a rejection, grant correction, refund, or follow-up escalation",
+            "claims caused by changing your mind after a normal order are usually rejected"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Contact",
+          "items": ["Channel", "Hours"]
+        },
+        {
+          "title": "Active service",
+          "items": ["Market", "Game"]
+        },
+        {
+          "title": "Related pages",
+          "links": ["Terms", "Privacy", "Help", "Support"]
+        }
+      ]
     }
   },
   "error": {

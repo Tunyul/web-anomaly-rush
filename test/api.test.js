@@ -360,19 +360,16 @@ test('launch scope endpoint exposes phase 1 draft state and legal pages publish 
 
   const pageChecks = {
     '/terms': [
-      'Terms ini menjelaskan siapa yang boleh memakai portal',
-      'Aturan order, payment, dan manual review',
+      'Halaman ini menjelaskan aturan dasar penggunaan akun',
+      'Payment, grant, dan review',
     ],
-    '/privacy': [
-      'Privacy policy ini menjelaskan data akun, linked UID, transaksi, payment metadata',
-      'Tujuan penggunaan dan pihak penerima data',
+    '/privacy': ['Portal hanya menyimpan data yang dibutuhkan', 'Tujuan penggunaan data'],
+    '/refund': ['Refund bukan hasil otomatis.', 'Bukti untuk proses review'],
+    '/help': ['Pakai urutan ini: login, verifikasi UID, buat order', 'Kasus yang bisa dibantu'],
+    '/support': [
+      'Support dipakai untuk order, pembayaran, grant, dan akses akun',
+      'Kasus yang tidak ditangani di sini',
     ],
-    '/refund': [
-      'Refund policy ini menjelaskan kapan order perlu direview',
-      'Data yang harus dikirim dan kemungkinan hasil',
-    ],
-    '/help': ['Gunakan halaman ini untuk memahami jalur resmi portal', 'Kapan eskalasi dibutuhkan'],
-    '/support': ['boundary support portal', 'Issue yang berada di luar scope support portal'],
   };
 
   for (const [pathname, snippets] of Object.entries(pageChecks)) {
@@ -380,7 +377,7 @@ test('launch scope endpoint exposes phase 1 draft state and legal pages publish 
     const body = await response.text();
 
     assert.equal(response.status, 200);
-    assert.match(body, /owner/i);
+    assert.match(body, /data-launch-/i);
 
     for (const snippet of snippets) {
       assert.match(body, new RegExp(snippet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
@@ -493,6 +490,26 @@ test('user lookup and wallet endpoints return expected data and enforce auth', a
   assert.equal(wallet.body.currency, 'IDR');
 });
 
+test('products endpoint exposes the live T03 catalog only', async () => {
+  const productsResult = await request('/api/v1/products');
+
+  assert.equal(productsResult.response.status, 200);
+  assert.equal(productsResult.body.length, 2);
+  assert.deepEqual(
+    productsResult.body.map((product) => product.id),
+    ['diamond_100', 'diamond_550'],
+  );
+
+  const fieldPack = productsResult.body.find((product) => product.id === 'diamond_550');
+  assert.equal(fieldPack.live, true);
+  assert.equal(fieldPack.roadmap, false);
+  assert.equal(fieldPack.pricing.currency, 'IDR');
+  assert.equal(fieldPack.grant.live_total_amount, 600);
+  assert.equal(fieldPack.grant.first_purchase_total_amount, 1100);
+  assert.equal(fieldPack.bonus_policy.publication_state, 'published_not_active');
+  assert.equal(fieldPack.checkout_policy.order_enabled, true);
+});
+
 test('create-order requires a verified game uid and stores the target uid on new transactions', async () => {
   const registered = await registerUser();
 
@@ -523,6 +540,28 @@ test('create-order requires a verified game uid and stores the target uid on new
 
   assert.equal(invalidOrder.response.status, 400);
 
+  const unsupportedPaymentMethod = await request('/api/v1/topup/create-order', {
+    method: 'POST',
+    headers: authHeaders(registered.token),
+    body: {
+      product_id: 'diamond_100',
+      payment_method: 'cash',
+    },
+  });
+
+  assert.equal(unsupportedPaymentMethod.response.status, 400);
+
+  const roadmapOrder = await request('/api/v1/topup/create-order', {
+    method: 'POST',
+    headers: authHeaders(registered.token),
+    body: {
+      product_id: 'portal_pass',
+      payment_method: 'card',
+    },
+  });
+
+  assert.equal(roadmapOrder.response.status, 409);
+
   const validOrder = await request('/api/v1/topup/create-order', {
     method: 'POST',
     headers: authHeaders(registered.token),
@@ -536,16 +575,30 @@ test('create-order requires a verified game uid and stores the target uid on new
   assert.equal(validOrder.body.status, 'pending');
   assert.equal(validOrder.body.currency, 'IDR');
   assert.equal(validOrder.body.game_uid, 'AR-ORDER-3003');
+  assert.equal(validOrder.body.product_id, 'diamond_100');
+  assert.equal(validOrder.body.product_name, '100 Diamond Pack');
+  assert.ok(validOrder.body.catalog_version);
+  assert.equal(validOrder.body.grant.live_total_amount, 100);
+  assert.equal(validOrder.body.bonus_policy.publication_state, 'published_not_active');
 
   const walletAfter = await Wallet.findOne({ where: { user_id: registered.user.id } });
   const transaction = await TopupTransaction.findOne({
     where: { order_id: validOrder.body.order_id },
   });
+  const metadata = JSON.parse(transaction.metadata);
 
   assert.equal(Number(walletBefore.balance), Number(walletAfter.balance));
   assert.equal(walletBefore.gems, walletAfter.gems);
   assert.equal(transaction.status, 'pending');
   assert.equal(transaction.game_uid, 'AR-ORDER-3003');
+  assert.equal(metadata.catalog_version, validOrder.body.catalog_version);
+  assert.equal(metadata.category, 'currency');
+  assert.equal(metadata.checkout.payment_method, 'card');
+  assert.equal(metadata.checkout.currency, 'IDR');
+  assert.equal(metadata.checkout.product.id, 'diamond_100');
+  assert.equal(metadata.checkout.grant.live_total_amount, 100);
+  assert.equal(metadata.checkout.bonus_policy.publication_state, 'published_not_active');
+  assert.equal(metadata.checkout.checkout_policy.order_enabled, true);
 });
 
 test('webhook requires a valid signature, settles once, and transactions include stored game uid', async () => {
@@ -623,6 +676,14 @@ test('webhook requires a valid signature, settles once, and transactions include
   assert.equal(transaction.status, 'success');
   assert.equal(transaction.game_uid, verifiedStatus.game_uid);
   assert.equal(metadata.payment.state, 'paid');
+  assert.equal(metadata.payment.provider_status, 'SUCCESS');
+  assert.equal(metadata.payment.provider_event_name, null);
+  assert.equal(metadata.payment.provider_status_detail.normalized_status, 'success');
+  assert.deepEqual(metadata.payment.provider_status_detail.settlement_path, [
+    'paid',
+    'granting',
+    'success',
+  ]);
   assert.equal(metadata.grant.state, 'success');
   assert.ok(metadata.grant.grant_id);
   assert.ok(auditActions.some((entry) => entry.action === 'TOPUP_PAID'));
@@ -640,6 +701,12 @@ test('webhook requires a valid signature, settles once, and transactions include
   assert.equal(transactionsResponse.body[0].payment_method, 'google_pay');
   assert.equal(transactionsResponse.body[0].game_uid, verifiedStatus.game_uid);
   assert.equal(transactionsResponse.body[0].grant_status, 'success');
+  assert.equal(transactionsResponse.body[0].payment_provider, 'airwallex');
+  assert.equal(transactionsResponse.body[0].payment_provider_status, 'SUCCESS');
+  assert.equal(transactionsResponse.body[0].payment_status_detail.normalized_status, 'success');
+  assert.equal(transactionsResponse.body[0].catalog_version, metadata.catalog_version);
+  assert.equal(transactionsResponse.body[0].product_category, 'currency');
+  assert.equal(transactionsResponse.body[0].grant_breakdown.live_total_amount, 600);
 });
 
 test('cancelled webhook keeps the order cancelled and skips any grant', async () => {

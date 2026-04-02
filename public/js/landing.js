@@ -1,6 +1,5 @@
 const landingState = {
   heroIndex: 0,
-  heroTimer: null,
   observer: null,
   navIntentPath: '',
   navIntentUntil: 0,
@@ -269,7 +268,14 @@ const bindNavigation = () => {
 
   window.addEventListener('scroll', requestNavRefresh, { passive: true });
   window.addEventListener('app:motion-scroll', requestNavRefresh, { passive: true });
-  window.addEventListener('resize', requestNavRefresh, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      requestNavRefresh();
+      requestHeroMeasurementSync();
+    },
+    { passive: true },
+  );
   window.addEventListener('popstate', () => {
     scrollToSection(resolveLandingPath(window.location.pathname, window.location.hash), {
       pushHistory: false,
@@ -286,7 +292,7 @@ const renderLanding = () => {
   renderCtaSection();
   renderFooter();
   observeRevealItems();
-  startHeroAutoplay();
+  requestHeroMeasurementSync();
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -299,9 +305,16 @@ document.addEventListener('DOMContentLoaded', () => {
     window.history.replaceState({}, '', requestedPath);
   }
 
+  if (requestedPath !== HOME_PATH) {
+    window.requestAnimationFrame(() => {
+      scrollToSection(requestedPath, { pushHistory: false, immediate: true });
+    });
+  }
+
   window.addEventListener(
     'load',
     () => {
+      requestHeroMeasurementSync();
       if (requestedPath !== HOME_PATH) {
         scrollToSection(requestedPath, { pushHistory: false, immediate: true });
       }
@@ -325,13 +338,4 @@ document.addEventListener('app:language-changed', () => {
       });
     }, 50);
   }
-});
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    stopHeroAutoplay();
-    return;
-  }
-
-  startHeroAutoplay();
 });

@@ -21,7 +21,6 @@
     radial-gradient(circle at 84% 16%, rgba(255, 220, 116, 0.06), transparent 22%),
     linear-gradient(180deg, rgba(13, 22, 34, 0.97), rgba(8, 15, 23, 0.99)),
     linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 62%);
-  backdrop-filter: blur(14px);
 }
 
 .site-footer-shell > * {
@@ -57,17 +56,12 @@
     radial-gradient(circle at 24% 22%, rgba(78, 209, 250, 0.18), transparent 34%),
     radial-gradient(circle at 76% 26%, rgba(255, 220, 116, 0.14), transparent 34%),
     linear-gradient(180deg, rgba(19, 24, 58, 0.96), rgba(10, 18, 42, 0.96));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 12px 24px rgba(2, 6, 10, 0.24);
 }
 
 .site-footer-brand-mark img {
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  filter: drop-shadow(0 8px 14px rgba(4, 9, 14, 0.28))
-    drop-shadow(0 0 10px rgba(78, 209, 250, 0.14));
 }
 
 .site-footer-brand-copy {

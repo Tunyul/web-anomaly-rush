@@ -90,10 +90,7 @@ function renderTransactions(transactions) {
         : transaction.requested_grant_amount;
     amount.textContent =
       transaction.grant_type === 'gems'
-        ? `+${Number(displayGrantAmount || 0).toLocaleString('id-ID')} ${t(
-            'dashboard.stats.gems',
-            'Diamond',
-          )}`
+        ? `+${formatNumber(displayGrantAmount || 0)} ${t('dashboard.stats.gems', 'Diamond')}`
         : formatCurrency(displayGrantAmount || transaction.amount, transaction.currency);
 
     const status = document.createElement('span');

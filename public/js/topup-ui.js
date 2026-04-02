@@ -66,6 +66,14 @@ function renderProducts() {
     note.textContent = descriptor.body;
     note.title = descriptor.body;
 
+    const grant = document.createElement('p');
+    grant.className = 'item-grant';
+    grant.textContent = getProductGrantSummary(product);
+
+    const policy = document.createElement('p');
+    policy.className = 'item-policy';
+    policy.textContent = getProductPolicySummary(product);
+
     const price = document.createElement('div');
     price.className = 'item-price';
     price.textContent = formatCurrency(product.price);
@@ -73,6 +81,8 @@ function renderProducts() {
     contentWrap.appendChild(lane);
     contentWrap.appendChild(amount);
     contentWrap.appendChild(note);
+    contentWrap.appendChild(grant);
+    contentWrap.appendChild(policy);
     contentWrap.appendChild(price);
 
     button.appendChild(iconWrap);

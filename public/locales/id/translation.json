@@ -44,8 +44,35 @@
     "battle_desc": "Hadapi boss raksasa dan buktikan kekuatanmu."
   },
   "login": {
+    "meta": {
+      "title": "Masuk Akun - Anomaly Rush",
+      "description": "Masuk ke akun Anomaly Rush untuk membuka store resmi, memeriksa UID, dan melihat status order."
+    },
     "title": "Anomaly Rush",
-    "subtitle": "Portal akun, store, dan command log",
+    "subtitle": "Portal akun dan store resmi",
+    "panel": {
+      "kicker": "Akses akun",
+      "title": "Masuk akun",
+      "copy": "Login membuka store, dashboard, dan riwayat order. Semua pembelian tetap dikunci ke akun ini dan ke Game UID yang sudah terverifikasi.",
+      "pills": {
+        "uid": "UID tertaut",
+        "orders": "Jejak order",
+        "checkout": "Checkout resmi"
+      },
+      "cards": {
+        "before": {
+          "label": "Sebelum top up",
+          "title": "Login dulu sebelum checkout",
+          "body": "Store resmi tidak dibuka sebagai akses anonim."
+        },
+        "after": {
+          "label": "Sesudah pembayaran",
+          "title": "Dashboard menyimpan status order",
+          "body": "Status order tetap menempel ke akun yang sama."
+        }
+      },
+      "update_note": "Update 2 April merapikan navigasi, memendekkan isi halaman, dan memperjelas alur order."
+    },
     "label_id": "Username / Email",
     "placeholder_id": "Contoh: ranger01 atau nama@email.com",
     "label_pass": "Password",
@@ -55,15 +82,25 @@
     "btn": "Masuk",
     "btn_loading": "Memproses...",
     "footer": "Belum punya akun?",
-    "register": "Daftar Petualangan Baru",
-    "register_note": "Pendaftaran frontend belum aktif. Gunakan endpoint register API.",
+    "register": "Buat akun baru",
+    "register_note": "Pendaftaran web belum dibuka.",
     "error_failed": "Login tidak bisa diproses.",
     "error_invalid_login": "Data login tidak cocok. Periksa lagi email, username, dan password.",
     "error_rate_limited": "Terlalu banyak percobaan masuk. Coba lagi sebentar.",
     "error_server": "Terjadi gangguan server."
   },
   "topup": {
+    "meta": {
+      "title": "Top Up Resmi - Anomaly Rush",
+      "description": "Top up resmi Anomaly Rush. Pilih paket aktif, verifikasi UID, lalu buat order dari akun yang sama."
+    },
     "kicker": "Store resmi",
+    "title": "Store Resmi",
+    "header": {
+      "live": "2 Paket Live",
+      "uid_required": "UID Wajib",
+      "order_saved": "Order Tersimpan"
+    },
     "account": {
       "label": "Akun saya",
       "title": "Ringkasan akun",
@@ -82,28 +119,28 @@
     "overview": {
       "active": {
         "label": "Store live",
-        "title": "Katalog recharge resmi",
-        "body": "Checkout resmi saat ini membuka diamond packs untuk Game UID yang sudah verified."
+        "title": "2 paket aktif",
+        "body": "Checkout live saat ini hanya membuka 100 Diamond Pack dan 550 Diamond Pack."
       },
       "reward": {
         "label": "Target akun",
-        "title": "Setiap order mengikuti target player",
-        "body": "Portal menjaga supaya recharge masuk ke akun yang benar dan receipt mudah ditelusuri."
+        "title": "Setiap order tetap ke UID aktif",
+        "body": "Login, verifikasi UID, lalu bayar. Receipt dan status order tetap dibaca dari akun yang sama."
       },
-      "roadmap": {
-        "label": "Produk berikutnya",
-        "title": "Portal Pass, Rift VIP, Clean Run, Portal Bundles",
-        "body": "Produk berikutnya tetap terlihat sebagai roadmap, tetapi belum masuk ke checkout live."
+      "update": {
+        "label": "Update web",
+        "title": "Versi 1.5.0-beta.3",
+        "body": "Tampilan store diringkas, navigasi dipercepat, dan info produk aktif dibuat lebih jelas."
       }
     },
     "lane": {
-      "live_label": "Store resmi",
-      "live_title": "Recharge checkout resmi",
-      "live_body": "Pilih pack live, bayar lewat metode resmi, lalu telusuri status order dari dashboard akun.",
+      "live_label": "Info checkout",
+      "live_title": "Checkout paket aktif",
+      "live_body": "Store resmi saat ini dibatasi ke dua paket diamond aktif. Produk lain belum masuk checkout live.",
       "tags": {
-        "uid": "UID verified",
-        "diamond": "Diamond packs",
-        "global": "Global payment"
+        "uid": "UID wajib",
+        "diamond": "100 Diamond",
+        "global": "550 Diamond"
       }
     },
     "system": {
@@ -211,37 +248,37 @@
     },
     "catalog": {
       "diamond_100": {
-        "lane": "Scout pack",
-        "body": "Isi cepat untuk jalur ringan, trial awal, dan pembelian pertama."
+        "lane": "Paket dasar",
+        "body": "Top-up singkat untuk isi cepat ke akun yang sudah terverifikasi."
       },
       "diamond_550": {
-        "lane": "Field pack",
-        "body": "Pilihan tengah yang aman untuk recharge rutin dan event aktif."
+        "lane": "Paket utama",
+        "body": "Paket live dengan bonus aktif untuk top-up yang lebih besar."
       },
       "portal_pass": {
-        "lane": "Monthly Pass",
-        "body": "Claim diamond harian dan bonus reward track bulanan."
+        "lane": "Langganan",
+        "body": "Produk berikutnya. Belum masuk checkout live."
       },
       "rift_vip": {
-        "lane": "VIP Pass",
-        "body": "Claim tambahan, diskon store, dan badge VIP khusus."
+        "lane": "Premium",
+        "body": "Produk berikutnya. Belum masuk checkout live."
       },
       "clean_run": {
-        "lane": "Utilitas Permanen",
-        "body": "Hilangkan iklan permanen dan main tanpa gangguan."
+        "lane": "Utilitas",
+        "body": "Produk berikutnya. Belum masuk checkout live."
       },
       "bundle_starter": {
-        "lane": "Value Bundle",
-        "body": "Diamond + Portal Pass sekaligus untuk awal yang lebih cepat."
+        "lane": "Bundle",
+        "body": "Produk berikutnya. Belum masuk checkout live."
       },
       "default": {
-        "lane": "Power Unlock",
-        "body": "Akses resmi untuk progres akun Anomaly Rush Anda."
+        "lane": "Produk resmi",
+        "body": "Produk resmi untuk akun Anomaly Rush Anda."
       }
     },
     "payment": {
       "label": "Pembayaran",
-      "title": "Pilih metode pembayaran global",
+      "title": "Pilih metode pembayaran",
       "card": "Kartu",
       "apple_pay": "Apple Pay",
       "google_pay": "Google Pay",
@@ -302,6 +339,11 @@
     "topup_locked": "Link dan verifikasi Game UID dulu sebelum top-up."
   },
   "dashboard": {
+    "title": "Dashboard Akun",
+    "meta": {
+      "title": "Akun Saya - Anomaly Rush",
+      "description": "Akun saya Anomaly Rush untuk melihat UID, wallet, receipt, dan status order dari satu dashboard."
+    },
     "kicker": "Akun pemain",
     "welcome_label": "Selamat datang kembali",
     "subtitle": "Pantau Game UID, wallet, dan order trail dari satu panel akun resmi.",
@@ -392,6 +434,375 @@
     },
     "feedback": {
       "wallet_failed": "Gagal memuat wallet."
+    },
+    "quick": {
+      "account": {
+        "label": "Akun & UID",
+        "badge": "Tertaut",
+        "title": "Akun menyimpan semua jejak order",
+        "body": "UID, wallet, receipt, dan status tetap dibaca dari sini.",
+        "items": {
+          "owner": "Login memegang kepemilikan order",
+          "uid": "UID terverifikasi membuka checkout"
+        }
+      },
+      "store": {
+        "label": "Status store",
+        "badge": "Live",
+        "title": "Store hanya menampilkan paket aktif",
+        "body": "Checkout live saat ini dibatasi ke dua paket diamond.",
+        "items": {
+          "packages": "100 Diamond Pack dan 550 Diamond Pack",
+          "payment": "Pembayaran hanya lewat metode resmi"
+        }
+      },
+      "help": {
+        "label": "Bantuan & policy",
+        "badge": "Docs",
+        "title": "Bantuan dipakai saat order tidak sesuai",
+        "body": "Help, support, dan policy sekarang lebih singkat dan langsung.",
+        "items": {
+          "receipt": "Receipt tetap di akun yang sama",
+          "review": "Manual review hanya saat bukti menuntutnya"
+        }
+      }
+    }
+  },
+  "info_pages": {
+    "help": {
+      "meta": {
+        "title": "Pusat Bantuan - Anomaly Rush",
+        "description": "Pusat bantuan Anomaly Rush untuk alur login, verifikasi UID, order, dan langkah saat transaksi bermasalah."
+      },
+      "hero": {
+        "kicker": "Bantuan",
+        "title": "Pusat Bantuan",
+        "copy": "Pakai urutan ini: login, verifikasi UID, buat order, lalu cek dashboard bila ada kendala.",
+        "pills": ["Login", "UID", "Order"],
+        "status": {
+          "label": "Ringkasan bantuan",
+          "copy": "Cek dashboard dulu. Hubungi support bila status order atau hasil top-up tidak sesuai.",
+          "items": ["Email", "Jam"]
+        }
+      },
+      "banner": "Simpan order ID, UID, nominal, dan bukti pembayaran sebelum mengirim laporan.",
+      "cards": [
+        {
+          "eyebrow": "Urutan utama",
+          "title": "Langkah yang dipakai di portal",
+          "lead": "Urutan ini mengikuti alur yang benar-benar aktif di web.",
+          "items": [
+            "login ke akun web karena akun ini memegang order, receipt, dan status transaksi",
+            "tautkan lalu verifikasi Game UID sebelum checkout dibuka",
+            "buat order dari store resmi dan cek hasilnya di dashboard akun",
+            "gunakan halaman support hanya bila order, pembayaran, atau grant tidak sesuai"
+          ]
+        },
+        {
+          "eyebrow": "Kapan hubungi support",
+          "title": "Kasus yang bisa dibantu",
+          "lead": "Support dipakai untuk masalah yang masih bisa ditelusuri dari order.",
+          "items": [
+            "pembayaran sudah berhasil tetapi diamond belum masuk atau status tidak berubah",
+            "receipt, nominal, atau metode pembayaran yang tercatat tidak sesuai",
+            "akun tidak bisa melihat order miliknya sendiri",
+            "order masuk review manual dan butuh pengecekan lanjutan"
+          ]
+        },
+        {
+          "eyebrow": "Data yang disiapkan",
+          "title": "Bukti minimum untuk laporan",
+          "lead": "Laporan tanpa data dasar akan memperlambat pengecekan.",
+          "items": [
+            "order ID, Game UID, nominal, currency, dan waktu transaksi",
+            "screen atau bukti pembayaran yang menunjukkan masalah",
+            "penjelasan singkat: masalah ada di pembayaran, receipt, grant, atau akses akun",
+            "jika hasil masuk sebagian, tulis apa yang sudah diterima dan apa yang belum"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Layanan aktif",
+          "items": ["Market", "Game"]
+        },
+        {
+          "title": "Kontak",
+          "items": ["Email", "Jam"]
+        },
+        {
+          "title": "Halaman terkait",
+          "links": ["Support", "Ketentuan", "Privasi", "Refund"]
+        }
+      ]
+    },
+    "support": {
+      "meta": {
+        "title": "Dukungan Order - Anomaly Rush",
+        "description": "Dukungan order Anomaly Rush untuk masalah pembayaran, grant, receipt, dan akses akun."
+      },
+      "hero": {
+        "kicker": "Dukungan",
+        "title": "Dukungan Order",
+        "copy": "Support dipakai untuk order, pembayaran, grant, dan akses akun. Masalah gameplay tidak ditangani dari sini.",
+        "pills": ["Pembayaran", "Grant", "Akses akun"],
+        "status": {
+          "label": "Kontak support",
+          "copy": "Siapkan order ID dan bukti pembayaran agar pengecekan lebih cepat.",
+          "items": ["Email", "Jam"]
+        }
+      },
+      "banner": "Kirim laporan hanya jika masalah bisa dibuktikan dari order, pembayaran, atau hasil top-up.",
+      "cards": [
+        {
+          "eyebrow": "Masalah yang ditangani",
+          "title": "Kasus yang bisa dibantu support",
+          "lead": "Kasus ini masih bisa diperiksa dari data order dan payment.",
+          "items": [
+            "pembayaran berhasil tetapi diamond belum masuk atau status order tidak berubah",
+            "order menampilkan nominal, receipt, atau metode pembayaran yang tidak sesuai",
+            "terjadi duplicate charge atau selisih hasil grant yang bisa dibuktikan",
+            "akun tidak bisa melihat order yang memang miliknya"
+          ]
+        },
+        {
+          "eyebrow": "Di luar cakupan",
+          "title": "Kasus yang tidak ditangani di sini",
+          "lead": "Pemisahan ini menjaga support tetap fokus ke transaksi web.",
+          "items": [
+            "bug gameplay, balancing, event, quest, atau progres dalam game",
+            "ban, moderasi, atau sengketa komunitas",
+            "refund karena berubah pikiran setelah order berhasil diproses dengan benar",
+            "laporan tanpa order ID atau tanpa bukti pembayaran"
+          ]
+        },
+        {
+          "eyebrow": "Data yang wajib dikirim",
+          "title": "Bukti minimum untuk investigasi",
+          "lead": "Tanpa data ini, support tidak punya dasar untuk menelusuri order.",
+          "items": [
+            "order ID, Game UID, nominal, currency, dan waktu transaksi",
+            "bukti pembayaran atau tangkapan layar status checkout",
+            "penjelasan singkat tentang bagian yang bermasalah",
+            "jika hasil masuk sebagian, tulis detail yang sudah diterima"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Layanan aktif",
+          "items": ["Market", "Currency", "Pembayaran"]
+        },
+        {
+          "title": "Status layanan",
+          "items": ["Channel", "Legal"]
+        },
+        {
+          "title": "Halaman terkait",
+          "links": ["Bantuan", "Ketentuan", "Privasi", "Refund"]
+        }
+      ]
+    },
+    "terms": {
+      "meta": {
+        "title": "Ketentuan Layanan - Anomaly Rush",
+        "description": "Ketentuan layanan Anomaly Rush untuk akun, verifikasi UID, checkout resmi, dan aturan bantuan."
+      },
+      "hero": {
+        "kicker": "Aturan layanan",
+        "title": "Ketentuan Layanan",
+        "copy": "Halaman ini menjelaskan aturan dasar penggunaan akun, UID, checkout, dan bantuan.",
+        "pills": ["Login wajib", "UID wajib", "Metode resmi"],
+        "status": {
+          "label": "Aturan saat ini",
+          "copy": "Checkout dipakai hanya oleh akun web yang valid dan UID yang sudah lolos verifikasi.",
+          "items": ["UID", "Guest checkout"]
+        }
+      },
+      "banner": "Gunakan portal hanya untuk alur resmi: login, verifikasi UID, checkout, dan cek status order.",
+      "cards": [
+        {
+          "eyebrow": "Cakupan layanan",
+          "title": "Apa yang dicakup portal",
+          "lead": "Cakupan ini harus sama dengan fitur yang benar-benar aktif di web.",
+          "items": [
+            "portal dipakai untuk login akun web, verifikasi Game UID, dan membuat order top-up resmi",
+            "layanan mengikuti game, market, currency, dan metode pembayaran yang sedang aktif",
+            "checkout hanya boleh dipakai untuk akun dan UID yang valid",
+            "fitur di luar order web tidak termasuk dalam cakupan halaman ini"
+          ]
+        },
+        {
+          "eyebrow": "Aturan akun",
+          "title": "Kewajiban pengguna",
+          "lead": "Order yang sah dimulai dari data akun dan target UID yang benar.",
+          "items": [
+            "jaga akses akun web dan pastikan UID yang dipakai memang berada dalam kontrol Anda",
+            "jangan gunakan portal untuk tes charge, abuse payment, atau bypass verifikasi",
+            "portal dapat menahan atau membatalkan order sebelum settlement bila data target tidak aman",
+            "support portal hanya menangani order, payment, grant, dan akses akun"
+          ]
+        },
+        {
+          "eyebrow": "Aturan order",
+          "title": "Payment, grant, dan review",
+          "lead": "Pembayaran yang berhasil tetap tunduk pada validasi order dan hasil fulfillment.",
+          "items": [
+            "order mengikuti katalog, nominal, currency, dan UID yang aktif saat checkout dimulai",
+            "grant hanya diproses setelah payment dan target order lolos pengecekan",
+            "order dapat masuk review manual bila ada mismatch, duplicate charge, atau risiko lain",
+            "refund mengikuti halaman Refund Policy dan tidak menjadi hak otomatis"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Layanan aktif",
+          "items": ["Market", "Currency", "Pembayaran"]
+        },
+        {
+          "title": "Kontak",
+          "items": ["Email", "Channel"]
+        },
+        {
+          "title": "Halaman terkait",
+          "links": ["Privasi", "Refund", "Bantuan", "Support"]
+        }
+      ]
+    },
+    "privacy": {
+      "meta": {
+        "title": "Kebijakan Privasi - Anomaly Rush",
+        "description": "Kebijakan privasi Anomaly Rush untuk data akun, UID, order, dan pembayaran yang dipakai di portal resmi."
+      },
+      "hero": {
+        "kicker": "Privasi",
+        "title": "Kebijakan Privasi",
+        "copy": "Portal hanya menyimpan data yang dibutuhkan untuk login, order, pembayaran, dan pengecekan dasar.",
+        "pills": ["Akun", "UID", "Order"],
+        "status": {
+          "label": "Ringkasan privasi",
+          "copy": "Data dipakai seperlunya untuk menjalankan store resmi dan menelusuri transaksi.",
+          "items": ["Market", "Support"]
+        }
+      },
+      "banner": "Data order dan pembayaran disimpan agar receipt, settlement, dan review bisa ditelusuri.",
+      "cards": [
+        {
+          "eyebrow": "Data yang dikumpulkan",
+          "title": "Data utama yang dipakai portal",
+          "lead": "Data ini mengikuti alur login, checkout, dan dashboard yang aktif saat ini.",
+          "items": [
+            "email, username, role, dan data sesi untuk login dan kontrol akses",
+            "Game UID, status verifikasi, dan ringkasan player dasar",
+            "order ID, nominal, currency, metode pembayaran, dan status settlement",
+            "log error dan request ID untuk audit dasar dan penanganan insiden"
+          ]
+        },
+        {
+          "eyebrow": "Cara data digunakan",
+          "title": "Tujuan penggunaan data",
+          "lead": "Portal tidak memakai data di luar kebutuhan layanan top-up.",
+          "items": [
+            "data akun dipakai untuk login, keamanan, dan pemulihan sesi",
+            "data UID dipakai untuk memastikan target top-up benar",
+            "data order dan payment dipakai untuk receipt, grant, dan review manual",
+            "data dapat dibagikan ke provider pembayaran jika dibutuhkan oleh proses checkout"
+          ]
+        },
+        {
+          "eyebrow": "Retensi dan kontrol",
+          "title": "Penyimpanan dan hak pengguna",
+          "lead": "Data disimpan selama masih dibutuhkan untuk operasi dan kewajiban hukum.",
+          "items": [
+            "data disimpan untuk pencatatan transaksi, audit, dan penyelesaian dispute",
+            "portal memakai kontrol akses dan pengelolaan sesi untuk menekan risiko kebocoran",
+            "permintaan koreksi data akun bisa diajukan lewat channel support resmi saat tersedia",
+            "permintaan hapus data dapat dibatasi oleh catatan transaksi yang masih wajib disimpan"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Kontak",
+          "items": ["Email", "Channel", "Jam"]
+        },
+        {
+          "title": "Layanan aktif",
+          "items": ["Market", "Currency"]
+        },
+        {
+          "title": "Halaman terkait",
+          "links": ["Ketentuan", "Refund", "Bantuan", "Support"]
+        }
+      ]
+    },
+    "refund": {
+      "meta": {
+        "title": "Kebijakan Refund - Anomaly Rush",
+        "description": "Kebijakan refund Anomaly Rush untuk review order, bukti pembayaran, dan kecocokan hasil top-up."
+      },
+      "hero": {
+        "kicker": "Refund",
+        "title": "Kebijakan Refund",
+        "copy": "Refund bukan hasil otomatis. Setiap klaim ditinjau dari order, bukti pembayaran, dan hasil grant.",
+        "pills": ["Review", "Payment", "Grant"],
+        "status": {
+          "label": "Review order",
+          "copy": "Order yang sudah dibayar tetap bisa diperiksa bila hasil pembayaran dan grant tidak sinkron.",
+          "items": ["Support", "Pembayaran"]
+        }
+      },
+      "banner": "Order yang sudah selesai tidak otomatis refundable. Keputusan tetap mengikuti bukti dan hasil review.",
+      "cards": [
+        {
+          "eyebrow": "Prinsip review",
+          "title": "Aturan dasar refund",
+          "lead": "Fokus utamanya adalah akurasi grant dan pencegahan penyalahgunaan.",
+          "items": [
+            "refund adalah pengecualian, bukan hasil default setiap order yang sudah dibayar",
+            "semua klaim refund atau reversal masuk pengecekan manual dengan bukti yang jelas",
+            "order yang sudah berhasil diproses ke UID yang benar normalnya dianggap final",
+            "kewajiban hukum atau kesalahan fulfillment dapat mengubah hasil review"
+          ]
+        },
+        {
+          "eyebrow": "Kasus yang bisa ditinjau",
+          "title": "Kapan refund atau koreksi bisa dipertimbangkan",
+          "lead": "Kasus ini menyentuh uang, settlement, atau hasil grant.",
+          "items": [
+            "payment berhasil tetapi grant gagal, tertahan, atau tidak bisa diverifikasi",
+            "duplicate charge yang tidak menghasilkan grant yang setara",
+            "provider error atau pembatalan yang meninggalkan mismatch pada order",
+            "dispute atau kewajiban hukum yang mewajibkan tindakan lanjutan"
+          ]
+        },
+        {
+          "eyebrow": "Data yang harus dikirim",
+          "title": "Bukti untuk proses review",
+          "lead": "Tanpa bukti, klaim tidak bisa diprioritaskan.",
+          "items": [
+            "order ID, Game UID, waktu transaksi, nominal, currency, dan bukti payment",
+            "jelaskan hasil yang diterima: belum masuk, dobel charge, atau status tidak sinkron",
+            "review dapat berakhir sebagai reject, koreksi grant, refund, atau eskalasi lanjutan",
+            "klaim karena berubah pikiran setelah order berjalan normal umumnya ditolak"
+          ]
+        }
+      ],
+      "sidebar": [
+        {
+          "title": "Kontak",
+          "items": ["Channel", "Jam"]
+        },
+        {
+          "title": "Layanan aktif",
+          "items": ["Market", "Game"]
+        },
+        {
+          "title": "Halaman terkait",
+          "links": ["Ketentuan", "Privasi", "Bantuan", "Support"]
+        }
+      ]
     }
   },
   "error": {

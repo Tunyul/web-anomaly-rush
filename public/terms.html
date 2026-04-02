@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Terms - Anomaly Rush</title>
+    <title>Ketentuan Layanan - Anomaly Rush</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <meta
+      name="description"
+      content="Ketentuan layanan Anomaly Rush untuk akun, verifikasi UID, checkout resmi, dan aturan bantuan."
+    />
     <meta name="theme-color" content="#ffd45a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +33,7 @@
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
-  <body class="info-page with-portal-nav">
+  <body class="info-page with-portal-nav" data-info-page="terms">
     <div class="info-overlay"></div>
 
     <nav class="landing-nav" aria-label="Primary">
@@ -74,179 +78,142 @@
       <header class="page-header info-hero">
         <div class="info-hero-main">
           <div class="info-hero-summary">
-            <p class="page-kicker">Portal rules</p>
-            <h1 class="page-title">Terms of Service</h1>
+            <p class="page-kicker">Aturan layanan</p>
+            <h1 class="page-title">Ketentuan Layanan</h1>
             <p class="info-hero-copy">
-              Terms ini menjelaskan siapa yang boleh memakai portal, bagaimana linked UID dipakai
-              sebagai target order, kapan manual review diterapkan, dan batas tanggung jawab store.
+              Halaman ini menjelaskan aturan dasar penggunaan akun, UID, checkout, dan bantuan.
             </p>
           </div>
           <div class="info-pill-row" aria-label="Terms coverage">
-            <span class="info-pill"><i class="fa-solid fa-user-lock"></i> Login required</span>
-            <span class="info-pill"><i class="fa-solid fa-id-card"></i> UID verified</span>
-            <span class="info-pill"><i class="fa-solid fa-ban"></i> Guest checkout off</span>
+            <span class="info-pill"><i class="fa-solid fa-user-lock"></i> Login wajib</span>
+            <span class="info-pill"><i class="fa-solid fa-id-card"></i> UID wajib</span>
+            <span class="info-pill"><i class="fa-solid fa-credit-card"></i> Metode resmi</span>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Status publik</span>
-          <strong data-launch-decision-status>Public draft active</strong>
+          <span class="section-label">Aturan saat ini</span>
+          <strong data-launch-decision-status>Info saat ini</strong>
           <p>
-            Struktur aturan ini sudah cukup untuk draft publik saat ini. Entitas legal, market
-            final, dan kontak publik final menunggu owner sign-off sebelum ditampilkan.
+            Checkout dipakai hanya oleh akun web yang valid dan UID yang sudah lolos verifikasi.
           </p>
           <div class="info-status-grid">
             <div class="info-status-item">
-              <span>UID rule</span>
-              <strong data-launch-uid-verification>Required</strong>
+              <span>UID</span>
+              <strong data-launch-uid-verification>Wajib</strong>
             </div>
             <div class="info-status-item">
               <span>Guest checkout</span>
-              <strong data-launch-guest-checkout>Disabled</strong>
+              <strong data-launch-guest-checkout>Login wajib</strong>
             </div>
           </div>
         </aside>
       </header>
 
       <div class="status-banner status-warning">
-        Halaman ini menjadi baseline aturan publik untuk penggunaan portal dan checkout resmi.
+        Gunakan portal hanya untuk alur resmi: login, verifikasi UID, checkout, dan cek status
+        order.
       </div>
 
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Service scope</span>
+              <span class="info-card-eyebrow">Cakupan layanan</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-layer-group"></i></span>
-                <h2>Cakupan layanan Phase 1</h2>
+                <h2>Apa yang dicakup portal</h2>
               </div>
               <p class="info-card-lead">
-                Portal ini menutup alur web top-up resmi dan batasnya harus konsisten dengan
-                implementasi backend yang sudah ada.
+                Cakupan ini harus sama dengan fitur yang benar-benar aktif di web.
               </p>
             </div>
             <ul class="info-bullet-list">
               <li>
-                portal dipakai untuk login akun web, link atau verify Game UID, dan membuat order
-                top-up resmi
+                portal dipakai untuk login akun web, verifikasi Game UID, dan membuat order top-up
+                resmi
               </li>
               <li>
-                layanan hanya berlaku untuk game yang ada di launch scope aktif dan saat ini
-                ditujukan ke Anomaly Rush
+                layanan mengikuti game, market, currency, dan metode pembayaran yang sedang aktif
               </li>
-              <li>
-                scope market, currency, dan payment method mengikuti launch scope aktif dan tidak
-                otomatis global
-              </li>
-              <li>
-                flow checkout hanya boleh dipakai untuk akun web dan Game UID yang sudah lolos
-                aturan portal
-              </li>
+              <li>checkout hanya boleh dipakai untuk akun dan UID yang valid</li>
+              <li>fitur di luar order web tidak termasuk dalam cakupan halaman ini</li>
             </ul>
           </section>
 
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">User rules</span>
+              <span class="info-card-eyebrow">Aturan akun</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-scale-balanced"></i></span>
-                <h2>Syarat akun dan penggunaan</h2>
+                <h2>Kewajiban pengguna</h2>
               </div>
               <p class="info-card-lead">
-                Validitas order dimulai dari akurasi akun, UID, dan kepatuhan user pada aturan
-                portal.
+                Order yang sah dimulai dari data akun dan target UID yang benar.
               </p>
-            </div>
-            <div class="info-inline-grid">
-              <article class="info-inline-card">
-                <span>UID rule</span>
-                <strong data-launch-uid-verification>Required</strong>
-              </article>
-              <article class="info-inline-card">
-                <span>Guest checkout</span>
-                <strong data-launch-guest-checkout>Disabled</strong>
-              </article>
             </div>
             <ul class="info-bullet-list">
               <li>
-                user wajib menjaga akses akun web dan memastikan Game UID yang linked memang
-                miliknya atau berada dalam kontrolnya
+                jaga akses akun web dan pastikan UID yang dipakai memang berada dalam kontrol Anda
               </li>
+              <li>jangan gunakan portal untuk tes charge, abuse payment, atau bypass verifikasi</li>
               <li>
-                portal berhak menolak, menahan, atau membatalkan order sebelum settlement bila
-                terdeteksi anomali, fraud, atau data target tidak aman
+                portal dapat menahan atau membatalkan order sebelum settlement bila data target
+                tidak aman
               </li>
-              <li>
-                user tidak boleh memakai portal untuk tes charge, abuse payment, bypass
-                verification, atau aktivitas yang memicu double grant
-              </li>
-              <li>
-                support portal hanya menangani issue akun web, order, payment, dan grant; issue
-                gameplay atau moderation berada di luar scope halaman ini
-              </li>
+              <li>support portal hanya menangani order, payment, grant, dan akses akun</li>
             </ul>
           </section>
 
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Order and settlement</span>
+              <span class="info-card-eyebrow">Aturan order</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-receipt"></i></span>
-                <h2>Aturan order, payment, dan manual review</h2>
+                <h2>Payment, grant, dan review</h2>
               </div>
               <p class="info-card-lead">
-                Payment yang settle tidak otomatis menutup risk control. Fulfillment tetap harus
-                aman dan dapat diverifikasi.
+                Pembayaran yang berhasil tetap tunduk pada validasi order dan hasil fulfillment.
               </p>
             </div>
             <ul class="info-bullet-list">
               <li>
-                order dibuat terhadap katalog, amount, currency, dan target UID yang aktif saat
-                checkout dimulai
+                order mengikuti katalog, nominal, currency, dan UID yang aktif saat checkout dimulai
               </li>
+              <li>grant hanya diproses setelah payment dan target order lolos pengecekan</li>
               <li>
-                payment provider mengonfirmasi pembayaran, tetapi grant tetap mengikuti validasi
-                order dan status fulfillment internal
+                order dapat masuk review manual bila ada mismatch, duplicate charge, atau risiko
+                lain
               </li>
-              <li>
-                order berbayar dapat masuk manual review bila grant gagal, data target meragukan,
-                duplicate payment terdeteksi, atau ada mismatch antara payment dan fulfillment
-              </li>
-              <li>
-                refund bukan hak otomatis hanya karena payment berhasil; aturan refund mengikuti
-                halaman Refund Policy dan kewajiban hukum yang berlaku
-              </li>
+              <li>refund mengikuti halaman Refund Policy dan tidak menjadi hak otomatis</li>
             </ul>
           </section>
         </main>
 
         <aside class="info-sidebar">
           <section class="panel-dark info-side-card">
-            <span class="section-label">Launch scope</span>
+            <span class="section-label">Layanan aktif</span>
             <div class="scope-chip-list" data-launch-chip-list></div>
             <div class="scope-summary">
               <div class="scope-summary-item">
-                <span>Primary market</span
-                ><strong data-launch-primary-market>To be published</strong>
+                <span>Market</span><strong data-launch-primary-market>Belum tersedia</strong>
               </div>
               <div class="scope-summary-item">
-                <span>Currencies</span><strong data-launch-currencies>To be published</strong>
+                <span>Currency</span><strong data-launch-currencies>Belum tersedia</strong>
               </div>
               <div class="scope-summary-item">
-                <span>Payment methods</span
-                ><strong data-launch-payment-methods>To be published</strong>
+                <span>Pembayaran</span><strong data-launch-payment-methods>Belum tersedia</strong>
               </div>
             </div>
           </section>
 
           <section class="panel-dark info-side-card">
-            <span class="section-label">Support snapshot</span>
+            <span class="section-label">Kontak</span>
             <div class="scope-summary">
               <div class="scope-summary-item">
-                <span>Email</span><a data-launch-support-email>To be published</a>
+                <span>Email</span><a data-launch-support-email>Belum tersedia</a>
               </div>
               <div class="scope-summary-item">
-                <span>Channel</span><strong data-launch-support-channel>To be published</strong>
+                <span>Channel</span><strong data-launch-support-channel>Belum tersedia</strong>
               </div>
             </div>
           </section>

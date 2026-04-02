@@ -76,7 +76,7 @@ Top-up page:
 
 - account summary
 - status `game UID`
-- product selection
+- product selection untuk katalog live aktif
 - global payment method selection
 - payment link result
 - development simulator hanya untuk mode mock
@@ -86,5 +86,8 @@ Top-up page:
 - provider lama dummy `airwallet` sudah diganti ke `airwallex`
 - signature verification webhook memakai raw request body
 - selected payment method di frontend sekarang diarahkan ke metode global
+- katalog live Phase 1 saat ini dibatasi ke `diamond_100` dan `diamond_550`
+- SKU roadmap seperti `portal_pass`, `rift_vip`, `clean_run`, dan `bundle_starter` tetap terlihat
+  di surface publik tetapi ditolak dari checkout live
 - source of truth top-up tetap di backend, bukan di frontend
 - Airwallex hanya mengonfirmasi pembayaran, bukan memvalidasi target akun game

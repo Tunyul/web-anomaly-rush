@@ -3,8 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Store Resmi - Anomaly Rush</title>
+    <title data-i18n="topup.meta.title">Top Up Resmi - Anomaly Rush</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <meta
+      name="description"
+      content="Top up resmi Anomaly Rush. Pilih paket aktif, verifikasi UID, lalu buat order dari akun yang sama."
+      data-i18n-content="topup.meta.description"
+    />
     <meta name="theme-color" content="#42A5F5" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -97,43 +102,37 @@
           >
           <div>
             <p class="page-kicker" data-i18n="topup.kicker">Store resmi</p>
-            <h1 class="page-title">Store Resmi</h1>
+            <h1 class="page-title" data-i18n="topup.title">Store Resmi</h1>
           </div>
         </div>
         <div class="page-header-actions store-header-actions">
-          <span class="header-chip">Katalog Live</span>
-          <span class="header-chip">UID Tertaut</span>
-          <span class="header-chip">Jejak Receipt</span>
-          <span class="header-chip">Pembayaran Resmi</span>
+          <span class="header-chip" data-i18n="topup.header.live">2 Paket Live</span>
+          <span class="header-chip" data-i18n="topup.header.uid_required">UID Wajib</span>
+          <span class="header-chip" data-i18n="topup.header.order_saved">Order Tersimpan</span>
         </div>
       </header>
 
       <section class="store-overview">
         <article class="panel-dark store-overview-card">
           <span class="section-label" data-i18n="topup.overview.active.label">Store live</span>
-          <strong data-i18n="topup.overview.active.title">Katalog recharge resmi</strong>
+          <strong data-i18n="topup.overview.active.title">2 paket aktif</strong>
           <p data-i18n="topup.overview.active.body">
-            Checkout resmi saat ini membuka diamond packs untuk Game UID yang sudah verified.
+            Checkout live saat ini hanya membuka 100 Diamond Pack dan 550 Diamond Pack.
           </p>
         </article>
         <article class="panel-dark store-overview-card">
           <span class="section-label" data-i18n="topup.overview.reward.label">Target akun</span>
-          <strong data-i18n="topup.overview.reward.title"
-            >Setiap order mengikuti target player</strong
-          >
+          <strong data-i18n="topup.overview.reward.title">Setiap order tetap ke UID aktif</strong>
           <p data-i18n="topup.overview.reward.body">
-            Portal menjaga supaya recharge masuk ke akun yang benar dan receipt mudah ditelusuri.
+            Login, verifikasi UID, lalu bayar. Receipt dan status order tetap dibaca dari akun yang
+            sama.
           </p>
         </article>
         <article class="panel-dark store-overview-card">
-          <span class="section-label" data-i18n="topup.overview.roadmap.label"
-            >Produk berikutnya</span
-          >
-          <strong data-i18n="topup.overview.roadmap.title"
-            >Portal Pass, Rift VIP, Clean Run, Portal Bundles</strong
-          >
-          <p data-i18n="topup.overview.roadmap.body">
-            Produk berikutnya tetap terlihat sebagai roadmap, tetapi belum masuk ke checkout live.
+          <span class="section-label" data-i18n="topup.overview.update.label">Update web</span>
+          <strong data-i18n="topup.overview.update.title">Versi 1.5.0-beta.3</strong>
+          <p data-i18n="topup.overview.update.body">
+            Tampilan store diringkas, navigasi dipercepat, dan info produk aktif dibuat lebih jelas.
           </p>
         </article>
       </section>
@@ -152,16 +151,19 @@
             </div>
             <div class="store-lane-banner">
               <div class="store-lane-copy">
-                <span class="section-label" data-i18n="topup.lane.live_label">Store resmi</span>
-                <strong>Checkout live untuk paket aktif</strong>
+                <span class="section-label" data-i18n="topup.lane.live_label">Info checkout</span>
+                <strong data-i18n="topup.lane.live_title">
+                  Bayar untuk paket aktif lalu cek status di dashboard
+                </strong>
                 <p data-i18n="topup.lane.live_body">
-                  Pilih pack live, bayar lewat metode resmi, lalu lacak status order di dashboard.
+                  Store resmi saat ini dibatasi ke dua paket diamond aktif. Produk lain belum masuk
+                  checkout live.
                 </p>
               </div>
               <div class="store-lane-tags">
-                <span data-i18n="topup.lane.tags.uid">UID verified</span>
-                <span data-i18n="topup.lane.tags.diamond">Diamond packs</span>
-                <span data-i18n="topup.lane.tags.global">Global payment</span>
+                <span data-i18n="topup.lane.tags.uid">UID wajib</span>
+                <span data-i18n="topup.lane.tags.diamond">100 Diamond</span>
+                <span data-i18n="topup.lane.tags.global">550 Diamond</span>
               </div>
             </div>
             <div
@@ -307,38 +309,6 @@
               <a href="/dashboard" class="btn btn-primary" data-i18n="topup.order.dashboard">
                 Ke dashboard
               </a>
-            </div>
-          </section>
-
-          <section class="store-roadmap store-roadmap--compact" aria-label="Store roadmap">
-            <div class="store-roadmap-header">
-              <div>
-                <span class="section-label" data-i18n="topup.roadmap.label">Roadmap</span>
-                <h3>Produk berikutnya tetap terlihat, tapi tidak mengganggu checkout</h3>
-              </div>
-              <p>Ringkasan ini cukup untuk arah tanpa menambah beban baca.</p>
-            </div>
-            <div class="store-roadmap-grid store-roadmap-grid--compact">
-              <article class="roadmap-card">
-                <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                <strong data-i18n="topup.roadmap.monthly.title">Portal Pass</strong>
-                <p>Pass bulanan untuk claim harian dan progress track.</p>
-              </article>
-              <article class="roadmap-card">
-                <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                <strong data-i18n="topup.roadmap.vip.title">Rift VIP</strong>
-                <p>Tier premium untuk benefit store dan claim tambahan.</p>
-              </article>
-              <article class="roadmap-card">
-                <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                <strong data-i18n="topup.roadmap.no_ads.title">Clean Run</strong>
-                <p>Fitur utilitas untuk sesi lebih ringan dan alur lebih cepat.</p>
-              </article>
-              <article class="roadmap-card">
-                <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                <strong data-i18n="topup.roadmap.bundle.title">Portal Bundles</strong>
-                <p>Bundle resmi untuk menggabungkan beberapa produk dalam satu paket.</p>
-              </article>
             </div>
           </section>
         </section>

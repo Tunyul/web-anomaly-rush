@@ -7,6 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('app:language-changed', () => {
+  if (!window.authSession?.getUser?.()) {
+    return;
+  }
+
   hydrateProfile();
   renderTransactions(latestTransactions);
   renderGameUidState();

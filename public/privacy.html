@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Privacy - Anomaly Rush</title>
+    <title>Kebijakan Privasi - Anomaly Rush</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <meta
+      name="description"
+      content="Kebijakan privasi Anomaly Rush untuk data akun, UID, order, dan pembayaran yang dipakai di portal resmi."
+    />
     <meta name="theme-color" content="#4ed1fa" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +33,7 @@
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
-  <body class="info-page with-portal-nav">
+  <body class="info-page with-portal-nav" data-info-page="privacy">
     <div class="info-overlay"></div>
     <nav class="landing-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
@@ -71,170 +75,128 @@
       <header class="page-header info-hero">
         <div class="info-hero-main">
           <div class="info-hero-summary">
-            <p class="page-kicker">Data use</p>
-            <h1 class="page-title">Privacy Policy</h1>
+            <p class="page-kicker">Privasi</p>
+            <h1 class="page-title">Kebijakan Privasi</h1>
             <p class="info-hero-copy">
-              Privacy policy ini menjelaskan data akun, linked UID, transaksi, payment metadata, dan
-              log operasional yang memang dipakai portal.
+              Portal hanya menyimpan data yang dibutuhkan untuk login, order, pembayaran, dan
+              pengecekan dasar.
             </p>
           </div>
           <div class="info-pill-row" aria-label="Privacy coverage">
-            <span class="info-pill"><i class="fa-solid fa-user"></i> Account data</span>
-            <span class="info-pill"><i class="fa-solid fa-fingerprint"></i> UID data</span>
-            <span class="info-pill"><i class="fa-solid fa-chart-line"></i> Ops logs</span>
+            <span class="info-pill"><i class="fa-solid fa-user"></i> Akun</span>
+            <span class="info-pill"><i class="fa-solid fa-id-badge"></i> UID</span>
+            <span class="info-pill"><i class="fa-solid fa-receipt"></i> Order</span>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Status publik</span>
-          <strong data-launch-legal-status>Public draft</strong>
-          <p>
-            Struktur data dan tujuan penggunaan sudah siap dipublikasikan. Entitas legal dan kontak
-            publik final menunggu owner sign-off sebelum ditampilkan.
-          </p>
+          <span class="section-label">Ringkasan privasi</span>
+          <strong data-launch-legal-status>Info saat ini</strong>
+          <p>Data dipakai seperlunya untuk menjalankan store resmi dan menelusuri transaksi.</p>
           <div class="info-status-grid">
             <div class="info-status-item">
-              <span>Primary market</span>
-              <strong data-launch-primary-market>To be published</strong>
+              <span>Market</span>
+              <strong data-launch-primary-market>Belum tersedia</strong>
             </div>
             <div class="info-status-item">
-              <span>Support channel</span>
-              <strong data-launch-support-channel>To be published</strong>
+              <span>Support</span>
+              <strong data-launch-support-channel>Belum tersedia</strong>
             </div>
           </div>
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Halaman ini menjelaskan data minimum yang memang dibutuhkan untuk login, fulfillment,
-        support, dan audit dasar.
+        Data order dan pembayaran disimpan agar receipt, settlement, dan review bisa ditelusuri.
       </div>
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Collected data</span>
+              <span class="info-card-eyebrow">Data yang dikumpulkan</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-database"></i></span>
-                <h2>Data yang memang dipakai portal</h2>
+                <h2>Data utama yang dipakai portal</h2>
               </div>
               <p class="info-card-lead">
-                Kategori ini mengikuti flow backend dan front-end yang sekarang ada di repo.
+                Data ini mengikuti alur login, checkout, dan dashboard yang aktif saat ini.
               </p>
             </div>
             <ul class="info-bullet-list">
-              <li>
-                akun web menyimpan email, username, role, hash password, token sesi, dan metadata
-                login yang relevan
-              </li>
-              <li>
-                portal menyimpan Game UID terhubung, status verifikasi, player summary dasar, serta
-                histori order dan transaksi
-              </li>
-              <li>
-                metadata payment, order ID, currency, amount, dan status settlement dipakai untuk
-                fulfillment, receipt, dan manual review
-              </li>
-              <li>
-                request ID, log error, dan data observability dipakai untuk operasi, audit dasar,
-                dan penanganan insiden
-              </li>
+              <li>email, username, role, dan data sesi untuk login dan kontrol akses</li>
+              <li>Game UID, status verifikasi, dan ringkasan player dasar</li>
+              <li>order ID, nominal, currency, metode pembayaran, dan status settlement</li>
+              <li>log error dan request ID untuk audit dasar dan penanganan insiden</li>
             </ul>
           </section>
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Use and sharing</span>
+              <span class="info-card-eyebrow">Cara data digunakan</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-file-shield"></i></span>
-                <h2>Tujuan penggunaan dan pihak penerima data</h2>
+                <h2>Tujuan penggunaan data</h2>
               </div>
               <p class="info-card-lead">
-                Data dipakai hanya sejauh diperlukan untuk menjalankan layanan top-up dan
-                mengendalikan risikonya.
+                Portal tidak memakai data di luar kebutuhan layanan top-up.
               </p>
             </div>
-            <div class="info-inline-grid">
-              <article class="info-inline-card">
-                <span>Payment provider</span><strong>Airwallex</strong>
-              </article>
-              <article class="info-inline-card">
-                <span>Portal ops</span><strong>Auth, support, fulfillment</strong>
-              </article>
-            </div>
             <ul class="info-bullet-list">
+              <li>data akun dipakai untuk login, keamanan, dan pemulihan sesi</li>
+              <li>data UID dipakai untuk memastikan target top-up benar</li>
+              <li>data order dan payment dipakai untuk receipt, grant, dan review manual</li>
               <li>
-                data akun dipakai untuk login, kontrol akses, pemulihan sesi, dan pengamanan portal
-              </li>
-              <li>
-                data UID dan player summary dipakai untuk memverifikasi target fulfillment sebelum
-                order diproses
-              </li>
-              <li>
-                data order dan payment dipakai untuk membuat receipt, settlement, grant, fraud
-                check, dan manual review
-              </li>
-              <li>
-                data dapat diakses oleh operator internal yang menangani support, fulfillment, atau
-                investigasi insiden, dan dibagikan ke provider payment bila dibutuhkan oleh flow
-                checkout
+                data dapat dibagikan ke provider pembayaran jika dibutuhkan oleh proses checkout
               </li>
             </ul>
           </section>
-
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Retention and control</span>
+              <span class="info-card-eyebrow">Retensi dan kontrol</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-lock"></i></span>
-                <h2>Retensi, keamanan, dan kendali user</h2>
+                <h2>Penyimpanan dan hak pengguna</h2>
               </div>
               <p class="info-card-lead">
-                Bagian ini menjadi baseline kebijakan publik portal sampai wording final diputuskan.
+                Data disimpan selama masih dibutuhkan untuk operasi dan kewajiban hukum.
               </p>
             </div>
             <ul class="info-bullet-list">
+              <li>data disimpan untuk pencatatan transaksi, audit, dan penyelesaian dispute</li>
               <li>
-                data disimpan selama diperlukan untuk operasi layanan, audit dasar, pencatatan
-                transaksi, penanganan dispute, atau kewajiban hukum
+                portal memakai kontrol akses dan pengelolaan sesi untuk menekan risiko kebocoran
               </li>
               <li>
-                portal menerapkan kontrol akses, session handling, logging yang direduksi, dan
-                pemisahan env secret untuk menekan kebocoran data
+                permintaan koreksi data akun bisa diajukan lewat channel support resmi saat tersedia
               </li>
               <li>
-                user dapat meminta koreksi data akun atau meminta penjelasan data yang dipakai
-                melalui channel support resmi setelah channel itu dipublikasikan
-              </li>
-              <li>
-                permintaan hapus data dapat dibatasi oleh kebutuhan pencatatan transaksi,
-                penyelesaian dispute, atau kewajiban hukum yang masih berjalan
+                permintaan hapus data dapat dibatasi oleh catatan transaksi yang masih wajib
+                disimpan
               </li>
             </ul>
           </section>
         </main>
         <aside class="info-sidebar">
           <section class="panel-dark info-side-card">
-            <span class="section-label">Support snapshot</span>
+            <span class="section-label">Kontak</span>
             <div class="scope-summary">
               <div class="scope-summary-item">
-                <span>Email</span><a data-launch-support-email>To be published</a>
+                <span>Email</span><a data-launch-support-email>Belum tersedia</a>
               </div>
               <div class="scope-summary-item">
-                <span>Channel</span><strong data-launch-support-channel>To be published</strong>
+                <span>Channel</span><strong data-launch-support-channel>Belum tersedia</strong>
               </div>
               <div class="scope-summary-item">
-                <span>Hours</span><strong data-launch-support-hours>To be published</strong>
+                <span>Jam</span><strong data-launch-support-hours>Belum tersedia</strong>
               </div>
             </div>
           </section>
           <section class="panel-dark info-side-card">
-            <span class="section-label">Scope snapshot</span>
+            <span class="section-label">Layanan aktif</span>
             <div class="scope-chip-list" data-launch-chip-list></div>
             <div class="scope-summary">
               <div class="scope-summary-item">
-                <span>Primary market</span
-                ><strong data-launch-primary-market>To be published</strong>
+                <span>Market</span><strong data-launch-primary-market>Belum tersedia</strong>
               </div>
               <div class="scope-summary-item">
-                <span>Currencies</span><strong data-launch-currencies>To be published</strong>
+                <span>Currency</span><strong data-launch-currencies>Belum tersedia</strong>
               </div>
             </div>
           </section>

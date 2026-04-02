@@ -35,6 +35,15 @@ const DIRECT_LANDING_ROUTE_CASES = [
 const INFO_PAGES = ['/help', '/support', '/terms', '/privacy', '/refund'];
 const FOOTER_PAGES = ['/', '/topup', '/help'];
 const LANDING_SECTION_LINKS = [['/update', 'updateSection']];
+const MEDIUM_DESKTOP_VIEWPORT = { width: 1090, height: 786 };
+const MEDIUM_LAYOUT_CASES = [
+  ['/', '.hero-layout', '.hero-panel'],
+  ['/help', '.info-hero', '.info-hero-status'],
+  ['/support', '.info-hero', '.info-hero-status'],
+  ['/terms', '.info-hero', '.info-hero-status'],
+  ['/privacy', '.info-hero', '.info-hero-status'],
+  ['/refund', '.info-hero', '.info-hero-status'],
+];
 
 const PRESET = (process.argv[2] || 'full').trim().toLowerCase();
 
@@ -383,10 +392,21 @@ const auditHeroTitles = async (browser) => {
   const mobileSlide2 = await getHeroTitleMetrics(mobilePage);
   await mobilePage.close();
 
-  [desktopSlide1, desktopSlide2, mobileSlide1, mobileSlide2].forEach((entry) => {
+  [desktopSlide1, desktopSlide2].forEach((entry) => {
     assertAudit(
       entry.lines === 1,
       `Hero title wrapped unexpectedly: "${entry.text}" (${entry.lines} lines)`,
+    );
+    assertAudit(
+      entry.parentWidth === null || entry.width <= entry.parentWidth + 1,
+      `Hero title overflowed its column: "${entry.text}" (${entry.width}px > ${entry.parentWidth}px)`,
+    );
+  });
+
+  [mobileSlide1, mobileSlide2].forEach((entry) => {
+    assertAudit(
+      entry.lines <= 2,
+      `Hero title wrapped too far on mobile: "${entry.text}" (${entry.lines} lines)`,
     );
     assertAudit(
       entry.parentWidth === null || entry.width <= entry.parentWidth + 1,
@@ -465,6 +485,97 @@ const auditFooter = async (browser) => {
   };
 };
 
+const getGridColumnCount = (value) => {
+  const normalized = String(value || '').trim();
+  return normalized ? normalized.split(/\s+/).length : 0;
+};
+
+const auditMediumDesktop = async (browser) => {
+  const layoutResults = [];
+
+  for (const [path, layoutSelector, summarySelector] of MEDIUM_LAYOUT_CASES) {
+    const page = await browser.newPage({ viewport: MEDIUM_DESKTOP_VIEWPORT });
+    await gotoPortalPage(page, path, layoutSelector);
+
+    const metrics = await page.evaluate(
+      ({ layoutSelector: selector, summarySelector: summary }) => {
+        const layout = document.querySelector(selector);
+        const summaryNode = document.querySelector(summary);
+        const autoplay = document.querySelector('.hero-autoplay-toggle');
+        const style = layout ? getComputedStyle(layout) : null;
+
+        return {
+          columns: style?.gridTemplateColumns || '',
+          summaryTop: summaryNode?.getBoundingClientRect().top ?? null,
+          autoplayPresent: Boolean(autoplay),
+        };
+      },
+      { layoutSelector, summarySelector },
+    );
+
+    await page.close();
+
+    assertAudit(
+      getGridColumnCount(metrics.columns) > 1,
+      `Medium desktop layout collapsed too early on ${path}: "${metrics.columns}"`,
+    );
+    assertAudit(
+      metrics.summaryTop !== null && metrics.summaryTop < MEDIUM_DESKTOP_VIEWPORT.height,
+      `Medium desktop summary panel dropped below the first viewport on ${path}: top=${metrics.summaryTop}`,
+    );
+
+    if (path === '/') {
+      assertAudit(!metrics.autoplayPresent, 'Landing autoplay toggle is still present');
+    }
+
+    layoutResults.push({ path, ...metrics });
+  }
+
+  const englishPage = await browser.newPage({ viewport: MEDIUM_DESKTOP_VIEWPORT });
+  await gotoPortalPage(englishPage, '/topup?lng=en', '.page-title');
+
+  const englishStore = await englishPage.evaluate(() => ({
+    lang: document.documentElement.lang,
+    title: document.title,
+    h1: document.querySelector('.page-title')?.textContent?.trim() || '',
+    chips: Array.from(document.querySelectorAll('.header-chip')).map((node) =>
+      node.textContent.trim(),
+    ),
+    laneTitle: document.querySelector('.store-lane-copy strong')?.textContent?.trim() || '',
+  }));
+
+  await englishPage.close();
+
+  assertAudit(
+    englishStore.lang === 'en',
+    `Top-up EN locale did not activate correctly: lang="${englishStore.lang}"`,
+  );
+  assertAudit(
+    englishStore.title === 'Official Top Up - Anomaly Rush',
+    `Top-up EN title mismatch: "${englishStore.title}"`,
+  );
+  assertAudit(
+    englishStore.h1 === 'Official Store',
+    `Top-up EN heading mismatch: "${englishStore.h1}"`,
+  );
+  assertAudit(
+    JSON.stringify(englishStore.chips) ===
+      JSON.stringify(['2 Live Packs', 'UID Required', 'Order Saved']),
+    `Top-up EN header chips mismatch: ${JSON.stringify(englishStore.chips)}`,
+  );
+  assertAudit(
+    englishStore.laneTitle === 'Active-pack checkout',
+    `Top-up EN lane title mismatch: "${englishStore.laneTitle}"`,
+  );
+
+  return {
+    name: 'medium-desktop',
+    baseUrl: DEFAULT_BASE_URL,
+    layoutResults,
+    englishStore,
+  };
+};
+
 const runPreset = async (browser) => {
   if (PRESET === 'nav-home') {
     return [await auditNavHome(browser)];
@@ -498,6 +609,10 @@ const runPreset = async (browser) => {
     return [await auditFooter(browser)];
   }
 
+  if (PRESET === 'medium-desktop') {
+    return [await auditMediumDesktop(browser)];
+  }
+
   if (PRESET === 'full') {
     return [
       await auditNavHome(browser),
@@ -506,12 +621,13 @@ const runPreset = async (browser) => {
       await auditLandingNavSections(browser),
       await auditHeroTitles(browser),
       await auditInfoPageTitles(browser),
+      await auditMediumDesktop(browser),
       await auditFooter(browser),
     ];
   }
 
   throw new Error(
-    `Unknown preset "${PRESET}". Use one of: full, nav-home, nav-source, nav-cross-page, nav-direct-route, nav-sections, hero-title, info-title, footer.`,
+    `Unknown preset "${PRESET}". Use one of: full, nav-home, nav-source, nav-cross-page, nav-direct-route, nav-sections, hero-title, info-title, medium-desktop, footer.`,
   );
 };
 

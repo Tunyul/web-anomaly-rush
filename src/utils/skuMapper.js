@@ -68,6 +68,8 @@ const getEngineSkuMapping = (productId, isFirstTime = false) => {
   return {
     engineSku: mapping.engineSku,
     baseAmount: mapping.baseAmount,
+    baseBonus: mapping.baseBonus,
+    firstTimeBonus: mapping.firstTimeBonus,
     bonusAmount: activeBonus,
     totalAmount,
     type: mapping.type,

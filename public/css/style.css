@@ -19,7 +19,7 @@
   --text-muted: #d7f0ff;
   --text-dark: #10220a;
   --outline: #0b1520;
-  --shadow-strong: 0 8px 0 rgba(11, 21, 32, 0.92);
+  --shadow-strong: none;
   --radius-pill: 999px;
   --radius-card: 28px;
   --radius-small: 18px;
@@ -46,11 +46,9 @@ body {
   line-height: 1.6;
   color: var(--text-main);
   background:
-    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.32), transparent 16%),
-    radial-gradient(circle at 76% 12%, rgba(255, 255, 255, 0.2), transparent 14%),
-    radial-gradient(circle at 18% 92%, rgba(95, 184, 85, 0.4), transparent 26%),
-    radial-gradient(circle at 82% 94%, rgba(67, 139, 48, 0.3), transparent 24%),
-    linear-gradient(180deg, #86eaff 0%, #7ed8fb 28%, #91df7c 64%, #61b04d 82%, #3c742d 100%);
+    radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.2), transparent 18%),
+    radial-gradient(circle at 82% 92%, rgba(95, 184, 85, 0.18), transparent 24%),
+    linear-gradient(180deg, #84d9f0 0%, #7dc2e7 32%, #7cbfaa 68%, #4f8d55 100%);
 }
 
 body.is-route-changing {
@@ -74,7 +72,6 @@ body.is-route-changing {
   width: var(--route-progress-width, 0%);
   height: 100%;
   background: linear-gradient(90deg, #ffe47e 0%, #4ed1fa 55%, #96f13e 100%);
-  box-shadow: 0 0 16px rgba(78, 209, 250, 0.34);
   transition:
     width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.18s ease;
@@ -99,16 +96,14 @@ body::after {
 
 body::before {
   background:
-    radial-gradient(circle at 25% 18%, rgba(255, 255, 255, 0.18), transparent 10%),
-    radial-gradient(circle at 60% 16%, rgba(255, 255, 255, 0.16), transparent 9%),
-    radial-gradient(circle at 82% 22%, rgba(255, 255, 255, 0.16), transparent 8%);
+    radial-gradient(circle at 25% 18%, rgba(255, 255, 255, 0.12), transparent 10%),
+    radial-gradient(circle at 60% 16%, rgba(255, 255, 255, 0.1), transparent 9%);
 }
 
 body::after {
   background:
-    radial-gradient(circle at 18% 108%, rgba(120, 207, 101, 0.46), transparent 28%),
-    radial-gradient(circle at 50% 108%, rgba(99, 187, 77, 0.52), transparent 32%),
-    radial-gradient(circle at 84% 108%, rgba(67, 139, 48, 0.42), transparent 28%);
+    radial-gradient(circle at 18% 108%, rgba(120, 207, 101, 0.2), transparent 28%),
+    radial-gradient(circle at 50% 108%, rgba(99, 187, 77, 0.18), transparent 32%);
 }
 
 a {
@@ -218,6 +213,19 @@ button {
   display: none !important;
 }
 
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -235,28 +243,25 @@ button {
   cursor: pointer;
   position: relative;
   color: #fff;
-  box-shadow: var(--shadow-strong);
   transition:
     transform 0.15s ease,
-    box-shadow 0.15s ease,
     filter 0.15s ease;
 }
 
 .btn:hover {
-  transform: translateY(-2px);
+  transform: translateY(-1px);
   filter: brightness(1.02);
 }
 
 .btn:active {
-  transform: translateY(4px);
-  box-shadow: 0 4px 0 rgba(7, 15, 7, 0.9);
+  transform: translateY(0);
+  filter: brightness(0.98);
 }
 
 .btn:disabled {
   opacity: 0.58;
   cursor: not-allowed;
   transform: none;
-  box-shadow: 0 4px 0 rgba(7, 15, 7, 0.6);
 }
 
 .btn-primary {
@@ -279,8 +284,7 @@ button {
 .card,
 .panel-dark {
   border-radius: var(--radius-card);
-  border: 4px solid rgba(11, 21, 32, 0.92);
-  backdrop-filter: blur(10px);
+  border: 2px solid rgba(11, 21, 32, 0.82);
 }
 
 .card {
@@ -365,7 +369,6 @@ input:focus {
   font-size: 1.8rem;
   letter-spacing: 0.03em;
   color: #ffe082;
-  text-shadow: 2px 2px 0 rgba(7, 15, 7, 0.9);
 }
 
 .language-selector {
@@ -502,7 +505,6 @@ input:focus {
   font-kerning: normal;
   font-variant-ligatures: none;
   color: #ffd257;
-  text-shadow: 0 10px 20px rgba(6, 12, 18, 0.24);
 }
 
 .section-heading {
@@ -540,7 +542,6 @@ input:focus {
   color: #261700;
   font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  box-shadow: 0 6px 0 rgba(7, 15, 7, 0.8);
 }
 
 .account-grid {

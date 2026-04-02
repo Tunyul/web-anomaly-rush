@@ -1,6 +1,7 @@
 const { TopupTransaction, GrantLedger, Wallet, AuditLog, sequelize } = require('../models');
 const { getEngineSkuMapping } = require('../utils/skuMapper');
 const { submitGrant } = require('./gameBackendService');
+const { getProviderStatusDetails } = require('../utils/catalogPolicy');
 
 const SUCCESS_STATUSES = new Set(['PAID', 'SUCCESS']);
 const FAILED_STATUSES = new Set(['FAILED']);
@@ -62,6 +63,7 @@ const buildPaymentMetadata = ({
   providerStatus,
   providerAmount,
   providerReference,
+  providerEventName,
   timestampKey,
   timestampValue,
 }) => ({
@@ -70,6 +72,8 @@ const buildPaymentMetadata = ({
     ...(metadata.payment || {}),
     state,
     provider_status: String(providerStatus || '').toUpperCase(),
+    provider_event_name: providerEventName || null,
+    provider_status_detail: getProviderStatusDetails(providerStatus),
     provider_amount: Number(providerAmount || 0),
     provider_reference: providerReference || null,
     [timestampKey]: timestampValue,
@@ -149,6 +153,7 @@ const serializeTransaction = (transaction) => {
   const ledgerEntry = transaction.ledger_entry || null;
   const grantMetadata = metadata.grant || {};
   const paymentMetadata = metadata.payment || {};
+  const checkoutMetadata = metadata.checkout || {};
   const inferredGrantType = metadata.product_id ? 'gems' : 'balance';
   const requestedGrantAmount = metadata.product_id
     ? Number(metadata.gems_amount || 0)
@@ -170,6 +175,14 @@ const serializeTransaction = (transaction) => {
     grant_status: grantMetadata.state || null,
     grant_reference: grantMetadata.grant_id || null,
     payment_state: paymentMetadata.state || null,
+    payment_provider: checkoutMetadata.provider || metadata.provider || null,
+    payment_provider_status: paymentMetadata.provider_status || null,
+    payment_provider_event: paymentMetadata.provider_event_name || null,
+    payment_status_detail: paymentMetadata.provider_status_detail || null,
+    catalog_version: metadata.catalog_version || checkoutMetadata.version || null,
+    product_category: metadata.category || checkoutMetadata.product?.category || null,
+    bonus_policy: metadata.bonus_policy || checkoutMetadata.bonus_policy || null,
+    grant_breakdown: metadata.grant || checkoutMetadata.grant || null,
     created_at: transaction.createdAt,
     updated_at: transaction.updatedAt,
     settled_at: grantMetadata.acknowledged_at || (ledgerEntry ? ledgerEntry.createdAt : null),
@@ -212,6 +225,7 @@ const markTransactionPaid = async ({
   providerStatus,
   providerAmount,
   providerReference,
+  providerEventName,
   occurredAt,
   ipAddress,
   userAgent,
@@ -222,6 +236,7 @@ const markTransactionPaid = async ({
     providerStatus,
     providerAmount,
     providerReference,
+    providerEventName,
     timestampKey: 'paid_at',
     timestampValue: occurredAt,
   });
@@ -262,7 +277,7 @@ const markTransactionGranting = async ({
     state: 'granting',
     details: {
       requested_at: occurredAt,
-      requested_amount: grantAmount,
+      requested_grant_amount: grantAmount,
       grant_type: grantType,
     },
   });
@@ -283,7 +298,7 @@ const markTransactionGranting = async ({
       status: 'granting',
       game_uid: transaction.game_uid,
       grant_type: grantType,
-      requested_amount: grantAmount,
+      requested_grant_amount: grantAmount,
     },
     ipAddress,
     userAgent,
@@ -412,6 +427,7 @@ const handleSuccessfulSettlement = async ({
   providerStatus,
   providerAmount,
   providerReference,
+  providerEventName,
   referenceId,
   ipAddress,
   userAgent,
@@ -432,6 +448,7 @@ const handleSuccessfulSettlement = async ({
     providerStatus,
     providerAmount,
     providerReference,
+    providerEventName,
     occurredAt,
     ipAddress,
     userAgent,
@@ -509,6 +526,7 @@ const handleNonSuccessSettlement = async ({
   providerStatus,
   providerAmount,
   providerReference,
+  providerEventName,
   referenceId,
   ipAddress,
   userAgent,
@@ -519,6 +537,7 @@ const handleNonSuccessSettlement = async ({
     providerStatus,
     providerAmount,
     providerReference,
+    providerEventName,
     timestampKey: 'updated_at',
     timestampValue: new Date().toISOString(),
   });
@@ -567,7 +586,15 @@ const withTransaction = async (callback) => {
 };
 
 const _settleTopupInTransaction = async (
-  { referenceId, providerStatus, providerAmount, externalRef, ipAddress, userAgent },
+  {
+    referenceId,
+    providerStatus,
+    providerAmount,
+    externalRef,
+    providerEventName,
+    ipAddress,
+    userAgent,
+  },
   transactionContext,
 ) => {
   const transaction = await findTransactionOrThrow({
@@ -592,6 +619,7 @@ const _settleTopupInTransaction = async (
       providerStatus,
       providerAmount,
       providerReference,
+      providerEventName,
       referenceId,
       ipAddress,
       userAgent,
@@ -605,6 +633,7 @@ const _settleTopupInTransaction = async (
     providerStatus,
     providerAmount,
     providerReference,
+    providerEventName,
     referenceId,
     ipAddress,
     userAgent,

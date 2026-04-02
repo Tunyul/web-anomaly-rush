@@ -63,6 +63,11 @@ document.addEventListener('DOMContentLoaded', () => {
           if (err) return console.error('i18next init error:', err);
           updateContent();
           updateActiveLanguage(i18next.language);
+          document.dispatchEvent(
+            new CustomEvent('app:language-changed', {
+              detail: { language: i18next.language.split('-')[0] },
+            }),
+          );
         },
       );
 
@@ -93,7 +98,30 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Special handling for placeholders
+      document.querySelectorAll('[data-i18n-content]').forEach((element) => {
+        const key = element.getAttribute('data-i18n-content');
+        const translation = i18next.t(key);
+        if (translation !== key) {
+          element.setAttribute('content', translation);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-title]').forEach((element) => {
+        const key = element.getAttribute('data-i18n-title');
+        const translation = i18next.t(key);
+        if (translation !== key) {
+          element.setAttribute('title', translation);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+        const key = element.getAttribute('data-i18n-aria-label');
+        const translation = i18next.t(key);
+        if (translation !== key) {
+          element.setAttribute('aria-label', translation);
+        }
+      });
+
       document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
         const key = element.getAttribute('data-i18n-placeholder');
         const translation = i18next.t(key);

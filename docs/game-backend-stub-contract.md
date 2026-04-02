@@ -100,9 +100,10 @@ Respons sukses minimum:
   "receipt": {
     "order_id": "TOPUP-1710000000000-1",
     "game_uid": "AR123456",
-    "product_id": "gem_550",
+    "product_id": "diamond_550",
+    "engine_sku": "engine_pack_field",
     "grant_type": "gems",
-    "grant_amount": 550,
+    "grant_amount": 600,
     "currency": "IDR",
     "payment_provider": "airwallex",
     "provider_reference": "awx_ref_123"

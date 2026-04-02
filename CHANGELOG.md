@@ -20,6 +20,9 @@ admin and public content with the current product catalog.
   `hero-slider`, `topup-ui`, and `topup-utils` runtime files as active pieces of the app.
 - **Dashboard UID Copy Action**: Added the missing challenge copy control to the dashboard UID
   verification panel so the challenge flow works consistently outside top-up.
+- **T03 Catalog Policy Runtime**: Added a centralized catalog policy layer that exposes live
+  catalog boundaries, pricing and currency rules, bonus publication state, and Airwallex provider
+  status mapping from one source of truth.
 
 ### Changed
 
@@ -32,8 +35,20 @@ admin and public content with the current product catalog.
   - Reduced duplicate auth refresh calls and improved route prefetch coverage to make page
     switches feel more stable.
   - Let the modular dashboard renderer own account, UID, and transaction presentation again.
+- **T03 Catalog Closure**:
+  - Limited live checkout to `diamond_100` and `diamond_550`, while keeping `portal_pass`,
+    `rift_vip`, `clean_run`, and `bundle_starter` as roadmap-only SKUs outside the active catalog.
+  - Published explicit Phase 1 pricing, IDR-only currency rules, live bonus totals, and
+    first-purchase bonus visibility in product API responses and order metadata.
+  - Extended transaction serialization and OpenAPI so payment provider status detail,
+    catalog version, bonus policy, and grant breakdown are visible in user and admin flows.
+- **Top-up Surface Clarity**: Added live grant summaries and bonus-policy notes to the top-up
+  product cards so the checkout UI shows what is granted now versus what remains published-only.
 - **Admin Surface**: Restored backward-compatible overview payload fields and removed timing issues
   that could leave transaction panels in a stale loading state.
+- **Content and Locale Cleanup**: Simplified top-up, login, dashboard, help, support, privacy,
+  terms, and refund copy so the portal is easier to scan in one pass, then connected page titles,
+  meta descriptions, and quick-guidance cards to locale-aware runtime text.
 
 ### Fixed
 
@@ -44,6 +59,19 @@ admin and public content with the current product catalog.
 - **Runtime Errors**: Removed `getCurrentUser is not defined` failures on authenticated pages.
 - **Test Contract Drift**: Restored admin overview compatibility and kept draft legal/support
   content aligned with API expectations.
+- **Roadmap Checkout Leakage**: Blocked non-live roadmap products from entering the active
+  checkout path and rejected unsupported payment methods before order creation.
+- **Settlement Metadata Gaps**: Closed missing checkout snapshot fields so payment-state mapping,
+  provider event detail, and grant breakdown survive from order creation through settlement.
+- **Medium Desktop Collapse**: Stopped landing and info pages from dropping to a single-column
+  tablet layout around `1090px`, removed the leftover hero autoplay control, and added browser
+  audit coverage for the `1090x786` desktop viewport plus the English top-up surface.
+- **Landing Navbar Drift**: Fixed the landing navbar so pointer-based slide changes no longer
+  trigger browser scroll jumps that shrink the nav into its compact state.
+- **Hidden Hero Announcer**: Added a real `visually-hidden` utility so the hero live announcer
+  stays available to assistive tech without changing the hero layout after slide changes.
+- **Unused Hero Ambient Cleanup**: Removed the unused `hero-portal-signal` ambient element and
+  its dead CSS so the landing hero keeps only visible, intentional decoration.
 
 ## [1.5.0-beta.2] - 2026-03-30
 

@@ -5,11 +5,9 @@
     linear-gradient(180deg, rgba(15, 24, 37, 0.95), rgba(9, 16, 26, 0.98)),
     linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 62%);
   background:
-    radial-gradient(circle at 14% 10%, rgba(255, 92, 214, 0.14), transparent 18%),
-    radial-gradient(circle at 84% 10%, rgba(78, 209, 250, 0.14), transparent 18%),
-    linear-gradient(180deg, rgba(5, 10, 18, 0.48), rgba(5, 10, 18, 0.74)),
-    linear-gradient(180deg, rgba(17, 29, 43, 0.82), rgba(8, 15, 23, 0.9)),
-    url('../assets/brand-hero-portal-v1.jpg') center / cover no-repeat fixed;
+    radial-gradient(circle at 14% 10%, rgba(255, 92, 214, 0.08), transparent 18%),
+    radial-gradient(circle at 84% 10%, rgba(78, 209, 250, 0.08), transparent 18%),
+    linear-gradient(180deg, rgba(13, 24, 38, 0.98), rgba(8, 15, 23, 1));
 }
 
 .info-page::before {
@@ -22,9 +20,8 @@
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at bottom left, rgba(74, 224, 255, 0.16), transparent 30%),
-    radial-gradient(circle at top right, rgba(255, 88, 205, 0.12), transparent 22%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.4));
+    radial-gradient(circle at bottom left, rgba(74, 224, 255, 0.08), transparent 30%),
+    radial-gradient(circle at top right, rgba(255, 88, 205, 0.06), transparent 22%);
   pointer-events: none;
 }
 
@@ -45,7 +42,6 @@
 .info-page .panel-dark {
   border-width: 1px;
   border-color: var(--info-outline);
-  backdrop-filter: blur(14px);
 }
 
 .info-page .page-kicker,
@@ -63,7 +59,8 @@
   letter-spacing: -0.035em;
   font-kerning: normal;
   font-variant-ligatures: none;
-  white-space: nowrap;
+  white-space: normal;
+  text-wrap: balance;
   text-shadow: none;
 }
 
@@ -347,7 +344,6 @@
   height: 6px;
   border-radius: 999px;
   background: #8fe8ff;
-  box-shadow: 0 0 0 4px rgba(78, 209, 250, 0.14);
 }
 
 .info-inline-grid {
@@ -479,7 +475,7 @@
   transform: translateX(2px);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1024px) {
   .info-hero,
   .info-layout {
     grid-template-columns: 1fr;

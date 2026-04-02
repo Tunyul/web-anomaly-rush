@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Help - Anomaly Rush</title>
+    <title>Pusat Bantuan - Anomaly Rush</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <meta
+      name="description"
+      content="Pusat bantuan Anomaly Rush untuk alur login, verifikasi UID, order, dan langkah saat transaksi bermasalah."
+    />
     <meta name="theme-color" content="#96f13e" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +33,7 @@
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
-  <body class="info-page with-portal-nav">
+  <body class="info-page with-portal-nav" data-info-page="help">
     <div class="info-overlay"></div>
     <nav class="landing-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
@@ -71,173 +75,128 @@
       <header class="page-header info-hero">
         <div class="info-hero-main">
           <div class="info-hero-summary">
-            <p class="page-kicker">Portal help</p>
-            <h1 class="page-title">Help Center</h1>
+            <p class="page-kicker">Bantuan</p>
+            <h1 class="page-title">Pusat Bantuan</h1>
             <p class="info-hero-copy">
-              Gunakan halaman ini untuk memahami jalur resmi portal: login, tautkan UID, buat order,
-              baca receipt, lalu tentukan kapan eskalasi memang dibutuhkan.
+              Pakai urutan ini: login, verifikasi UID, buat order, lalu cek dashboard bila ada
+              kendala.
             </p>
           </div>
           <div class="info-pill-row" aria-label="Help coverage">
-            <span class="info-pill"
-              ><i class="fa-solid fa-right-to-bracket"></i> Account access</span
-            >
-            <span class="info-pill"><i class="fa-solid fa-shield-check"></i> Linked UID</span>
-            <span class="info-pill"><i class="fa-solid fa-receipt"></i> Order trace</span>
+            <span class="info-pill"><i class="fa-solid fa-right-to-bracket"></i> Login</span>
+            <span class="info-pill"><i class="fa-solid fa-id-card"></i> UID</span>
+            <span class="info-pill"><i class="fa-solid fa-receipt"></i> Order</span>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Status publik</span>
-          <strong data-launch-decision-status>Public draft active</strong>
+          <span class="section-label">Ringkasan bantuan</span>
+          <strong data-launch-decision-status>Info saat ini</strong>
           <p>
-            Draft publik ini sudah menjelaskan alur bantuan inti. Kontak final dan SLA menunggu
-            owner sign-off sebelum dipublikasikan.
+            Cek dashboard dulu. Hubungi support bila status order atau hasil top-up tidak sesuai.
           </p>
           <div class="info-status-grid">
             <div class="info-status-item">
-              <span>Channel</span>
-              <strong data-launch-support-channel>To be published</strong>
+              <span>Email</span>
+              <a data-launch-support-email>Belum tersedia</a>
             </div>
             <div class="info-status-item">
-              <span>Hours</span>
-              <strong data-launch-support-hours>To be published</strong>
+              <span>Jam</span>
+              <strong data-launch-support-hours>Belum tersedia</strong>
             </div>
           </div>
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Mulai dari login, pastikan Game UID linked, lalu cek dashboard sebelum membuka eskalasi
-        manual.
+        Simpan order ID, UID, nominal, dan bukti pembayaran sebelum mengirim laporan.
       </div>
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Core route</span>
+              <span class="info-card-eyebrow">Urutan utama</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-compass"></i></span>
-                <h2>Urutan yang harus diikuti</h2>
+                <h2>Langkah yang dipakai di portal</h2>
               </div>
-              <p class="info-card-lead">
-                Urutan ini mengikuti halaman yang memang tersedia di portal.
-              </p>
+              <p class="info-card-lead">Urutan ini mengikuti alur yang benar-benar aktif di web.</p>
             </div>
             <ul class="info-bullet-list">
               <li>
-                login ke akun web terlebih dulu karena akun portal menjadi pemilik resmi wallet,
-                order, dan riwayat receipt
+                login ke akun web karena akun ini memegang order, receipt, dan status transaksi
               </li>
-              <li>
-                link dan verifikasi Game UID sebelum membuka top-up karena fulfillment hanya boleh
-                mengarah ke target player yang jelas
-              </li>
-              <li>
-                buat order dari store resmi, lalu gunakan dashboard untuk membaca status payment,
-                receipt, atau kebutuhan review lanjutan
-              </li>
-              <li>
-                simpan order ID, nominal, currency, dan bukti payment bila hasil grant tidak sinkron
-                dengan transaksi
-              </li>
+              <li>tautkan lalu verifikasi Game UID sebelum checkout dibuka</li>
+              <li>buat order dari store resmi dan cek hasilnya di dashboard akun</li>
+              <li>gunakan halaman support hanya bila order, pembayaran, atau grant tidak sesuai</li>
             </ul>
           </section>
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Escalation route</span>
+              <span class="info-card-eyebrow">Kapan hubungi support</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-headset"></i></span>
-                <h2>Kapan eskalasi dibutuhkan</h2>
+                <h2>Kasus yang bisa dibantu</h2>
               </div>
               <p class="info-card-lead">
-                Support portal dipakai hanya untuk issue yang memang bisa dilacak dari order,
-                payment, grant, atau akses akun web.
+                Support dipakai untuk masalah yang masih bisa ditelusuri dari order.
               </p>
-            </div>
-            <div class="info-inline-grid">
-              <article class="info-inline-card">
-                <span>Support email</span>
-                <p><a data-launch-support-email>To be published</a></p>
-              </article>
-              <article class="info-inline-card">
-                <span>Support hours</span><strong data-launch-support-hours>To be published</strong>
-              </article>
             </div>
             <ul class="info-bullet-list">
               <li>
-                eskalasi jika payment settle tetapi grant tidak masuk, order macet, atau ada
-                duplicate charge yang bisa dibuktikan
+                pembayaran sudah berhasil tetapi diamond belum masuk atau status tidak berubah
               </li>
-              <li>
-                eskalasi jika akun web tidak bisa melihat history order sendiri atau status UID
-                tidak sinkron dengan target player
-              </li>
-              <li>
-                jangan gunakan support portal untuk bug gameplay, balancing, ban, atau progres game
-                yang tidak menyentuh order web
-              </li>
+              <li>receipt, nominal, atau metode pembayaran yang tercatat tidak sesuai</li>
+              <li>akun tidak bisa melihat order miliknya sendiri</li>
+              <li>order masuk review manual dan butuh pengecekan lanjutan</li>
             </ul>
           </section>
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Evidence pack</span>
+              <span class="info-card-eyebrow">Data yang disiapkan</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-file-lines"></i></span>
-                <h2>Bukti yang mempercepat review</h2>
+                <h2>Bukti minimum untuk laporan</h2>
               </div>
-              <p class="info-card-lead">
-                Review order menjadi lambat bila laporan datang tanpa data dasar yang bisa
-                diverifikasi.
-              </p>
+              <p class="info-card-lead">Laporan tanpa data dasar akan memperlambat pengecekan.</p>
             </div>
             <ul class="info-bullet-list">
+              <li>order ID, Game UID, nominal, currency, dan waktu transaksi</li>
+              <li>screen atau bukti pembayaran yang menunjukkan masalah</li>
               <li>
-                sertakan order ID, Game UID yang linked, waktu transaksi, nominal, dan currency yang
-                relevan
+                penjelasan singkat: masalah ada di pembayaran, receipt, grant, atau akses akun
               </li>
-              <li>
-                lampirkan screenshot payment, receipt, atau status dashboard yang menunjukkan
-                mismatch
-              </li>
-              <li>
-                jelaskan secara ringkas apakah masalah terjadi pada payment, receipt, grant, atau
-                akses akun web
-              </li>
-              <li>
-                jika item atau currency masuk sebagian, tulis dengan jelas apa yang diterima dan apa
-                yang hilang
-              </li>
+              <li>jika hasil masuk sebagian, tulis apa yang sudah diterima dan apa yang belum</li>
             </ul>
           </section>
         </main>
         <aside class="info-sidebar">
           <section class="panel-dark info-side-card">
-            <span class="section-label">Current scope</span>
+            <span class="section-label">Layanan aktif</span>
             <div class="scope-chip-list" data-launch-chip-list></div>
             <div class="scope-summary">
               <div class="scope-summary-item">
-                <span>Markets</span><strong data-launch-markets>To be published</strong>
+                <span>Market</span><strong data-launch-markets>Belum tersedia</strong>
               </div>
               <div class="scope-summary-item">
-                <span>Games</span><strong data-launch-games>To be published</strong>
+                <span>Game</span><strong data-launch-games>Belum tersedia</strong>
               </div>
             </div>
           </section>
           <section class="panel-dark info-side-card">
-            <span class="section-label">Support snapshot</span>
+            <span class="section-label">Kontak</span>
             <div class="scope-summary">
               <div class="scope-summary-item">
-                <span>Email</span><a data-launch-support-email>To be published</a>
+                <span>Email</span><a data-launch-support-email>Belum tersedia</a>
               </div>
               <div class="scope-summary-item">
-                <span>Hours</span><strong data-launch-support-hours>To be published</strong>
+                <span>Jam</span><strong data-launch-support-hours>Belum tersedia</strong>
               </div>
             </div>
           </section>
           <section class="panel-dark info-side-card">
             <span class="section-label">Halaman terkait</span>
             <div class="info-link-list">
-              <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a
-              ><a href="/support">Support</a>
+              <a href="/support">Support</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a
+              ><a href="/refund">Refund</a>
             </div>
           </section>
         </aside>

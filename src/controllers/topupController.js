@@ -1,5 +1,4 @@
 const { TopupTransaction, AuditLog, User, sequelize } = require('../models');
-const products = require('../utils/products');
 const logger = require('../config/logger');
 const config = require('../config/env');
 const { settleTopup } = require('../services/topupSettlementService');
@@ -11,6 +10,12 @@ const {
   isAirwallexConfigured,
   isAirwallexMockMode,
 } = require('../services/airwallexService');
+const {
+  getPublishedProductById,
+  isSupportedPaymentMethod,
+  buildCheckoutMetadata,
+  PAYMENT_PROVIDER,
+} = require('../utils/catalogPolicy');
 
 // --- 1. Create Top-up Order ---
 exports.createOrder = async (req, res, next) => {
@@ -23,9 +28,13 @@ exports.createOrder = async (req, res, next) => {
   const userId = req.user.id; // From JWT
 
   // Validate Product
-  const product = products.find((p) => p.id === product_id);
+  const product = getPublishedProductById(product_id);
   if (!product) {
     return res.status(400).json({ error: 'Invalid Product ID' });
+  }
+
+  if (!product.live) {
+    return res.status(409).json({ error: 'Product is not available for live checkout yet.' });
   }
 
   try {
@@ -44,10 +53,15 @@ exports.createOrder = async (req, res, next) => {
     // Generate Unique Order ID
     const orderId = `TOPUP-${Date.now()}-${userId}`;
     const selectedPaymentMethod = payment_method || 'card';
+
+    if (!isSupportedPaymentMethod(selectedPaymentMethod)) {
+      return res.status(400).json({ error: 'Unsupported payment method' });
+    }
+
     const paymentSession = await createPaymentSession({
       orderId,
-      amount: product.price,
-      currency: product.currency,
+      amount: product.pricing.amount,
+      currency: product.pricing.currency,
       userId,
       product,
       paymentMethod: selectedPaymentMethod,
@@ -79,19 +93,28 @@ exports.createOrder = async (req, res, next) => {
           .json({ error: 'Account UID state changed during checkout. Please try again.' });
       }
 
+      const checkoutMetadata = buildCheckoutMetadata({
+        orderId,
+        userId,
+        paymentMethod: selectedPaymentMethod,
+        publishedProduct: product,
+        paymentSession,
+        gameUid: lockedUser.game_uid,
+      });
+
       // Create Pending Transaction
       await TopupTransaction.create(
         {
           user_id: userId,
           order_id: orderId,
-          amount: product.price,
-          currency: product.currency,
+          amount: product.pricing.amount,
+          currency: product.pricing.currency,
           status: 'pending',
           payment_method: selectedPaymentMethod,
           external_ref: paymentSession.providerReference || null,
           game_uid: lockedUser.game_uid,
           metadata: JSON.stringify({
-            provider: 'airwallex',
+            provider: PAYMENT_PROVIDER,
             product_id: product.id,
             product_name: product.name,
             gems_amount: product.amount,
@@ -99,6 +122,12 @@ exports.createOrder = async (req, res, next) => {
             payment_url: paymentSession.paymentUrl,
             provider_reference: paymentSession.providerReference,
             provider_mock: Boolean(paymentSession.metadata?.mock),
+            category: product.category,
+            catalog_version: product.catalog_version,
+            pricing: product.pricing,
+            grant: product.grant,
+            bonus_policy: product.bonus_policy,
+            checkout: checkoutMetadata,
           }),
         },
         { transaction: t },
@@ -111,7 +140,12 @@ exports.createOrder = async (req, res, next) => {
           action: 'TOPUP_INIT',
           entity_type: 'TopupTransaction',
           entity_id: orderId,
-          changes: JSON.stringify({ product_id, amount: product.price }),
+          changes: JSON.stringify({
+            product_id,
+            amount: product.pricing.amount,
+            currency: product.pricing.currency,
+            payment_method: selectedPaymentMethod,
+          }),
           ip_address: req.ip,
         },
         { transaction: t },
@@ -123,13 +157,18 @@ exports.createOrder = async (req, res, next) => {
 
       res.status(201).json({
         order_id: orderId,
-        amount: product.price,
-        currency: product.currency,
+        amount: product.pricing.amount,
+        currency: product.pricing.currency,
         payment_url: paymentSession.paymentUrl,
         status: 'pending',
-        provider: 'airwallex',
+        provider: PAYMENT_PROVIDER,
         game_uid: lockedUser.game_uid,
         mock_mode: Boolean(paymentSession.metadata?.mock),
+        product_id: product.id,
+        product_name: product.name,
+        catalog_version: product.catalog_version,
+        bonus_policy: product.bonus_policy,
+        grant: product.grant,
       });
     } catch (innerError) {
       await t.rollback();
@@ -155,7 +194,8 @@ exports.handleWebhook = async (req, res, next) => {
     return res.status(403).json({ error: 'Invalid signature' });
   }
 
-  const { referenceId, providerStatus, providerAmount, externalRef } = extractWebhookData(payload);
+  const { referenceId, providerStatus, providerAmount, externalRef, eventName } =
+    extractWebhookData(payload);
 
   if (!referenceId || !providerStatus) {
     return res.status(400).json({ error: 'Unsupported webhook payload' });
@@ -169,6 +209,7 @@ exports.handleWebhook = async (req, res, next) => {
       providerStatus,
       providerAmount,
       externalRef: externalRef || 'airwallex-ref',
+      providerEventName: eventName || null,
       ipAddress: req.ip,
       userAgent: req.headers['user-agent'],
     });
@@ -212,6 +253,7 @@ exports.simulateSuccess = async (req, res, next) => {
       providerStatus: 'SUCCESS',
       providerAmount: Number(transaction.amount),
       externalRef: `DEV-${Date.now()}`,
+      providerEventName: 'manual.simulate.success',
       ipAddress: req.ip,
       userAgent: req.headers['user-agent'],
     });

@@ -85,8 +85,8 @@ const getHeroNextStepCopy = () => {
   return {
     eyebrow: localize({ id: 'Langkah berikutnya', en: 'Next step' }),
     title: localize({
-      id: 'Update portal, bantuan singkat, dan alur top-up ada tepat di bawah hero.',
-      en: 'Portal updates, quick help, and the top-up flow sit directly below the hero.',
+      id: 'Update web, cara pakai, dan akses store ada tepat di bawah hero.',
+      en: 'Web updates, quick guidance, and store access sit right below the hero.',
     }),
     cta: localize({ id: 'Lihat update', en: 'View updates' }),
   };
@@ -184,6 +184,30 @@ const renderUpdateActions = (items) =>
     )
     .join('');
 
+const renderUpdateSpotlightMetrics = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <div class="update-spotlight-metric">
+            <span>${localize(item.label)}</span>
+            <strong>${localize(item.value)}</strong>
+        </div>
+    `,
+    )
+    .join('');
+
+const renderUpdateSpotlightPoints = (items) =>
+  (items || [])
+    .map(
+      (item) => `
+        <li class="update-spotlight-point">
+            <i class="fa-solid fa-check"></i>
+            <span>${localize(item)}</span>
+        </li>
+    `,
+    )
+    .join('');
+
 const renderHeroSocialLinks = () =>
   getLandingSocials()
     .map(
@@ -233,7 +257,6 @@ const renderHeroSection = () => {
                   .join('')}
             </div>
             <div class="hero-stage-ambient" aria-hidden="true">
-                <div class="hero-portal-signal"></div>
                 <div class="hero-ambient-orb hero-ambient-orb--left"></div>
                 <div class="hero-ambient-orb hero-ambient-orb--right"></div>
                 <div class="hero-ground-haze"></div>
@@ -334,43 +357,82 @@ const renderHeroSection = () => {
                 <button type="button" class="hero-arrow" data-hero-direction="1" aria-label="Next slide">
                     <i class="fa-solid fa-chevron-right"></i>
                 </button>
-                <button type="button" class="hero-autoplay-toggle" aria-label="Pause slideshow" aria-pressed="false">
-                    <i class="fa-solid fa-pause" aria-hidden="true"></i>
-                </button>
             </div>
         </div>
     `;
 
-  section.querySelectorAll('[data-hero-index]').forEach((button) => {
-    button.addEventListener('click', () => {
-      setHeroIndex(Number(button.dataset.heroIndex), true);
+  const getViewportScrollY = () => {
+    const lenis = window.__appLenis;
+
+    if (lenis && Number.isFinite(lenis.animatedScroll)) {
+      return lenis.animatedScroll;
+    }
+
+    return window.scrollY || window.pageYOffset || 0;
+  };
+
+  const restoreViewportScroll = (scrollY) => {
+    const lenis = window.__appLenis;
+
+    if (lenis && typeof lenis.scrollTo === 'function') {
+      lenis.scrollTo(scrollY, { immediate: true, force: true });
+      return;
+    }
+
+    window.scrollTo({ top: scrollY, behavior: 'auto' });
+  };
+
+  const bindHeroControl = (button, getNextIndex) => {
+    let pointerInteraction = false;
+
+    button.addEventListener('mousedown', (event) => {
+      pointerInteraction = true;
+      event.preventDefault();
     });
+
+    button.addEventListener('pointerdown', (event) => {
+      if (event.pointerType && event.pointerType !== 'mouse') {
+        pointerInteraction = true;
+      }
+    });
+
+    button.addEventListener('click', () => {
+      const scrollBeforeInteraction = getViewportScrollY();
+      const shouldRestoreViewport = pointerInteraction;
+
+      pointerInteraction = false;
+      setHeroIndex(getNextIndex());
+
+      if (!shouldRestoreViewport) {
+        return;
+      }
+
+      window.requestAnimationFrame(() => {
+        restoreViewportScroll(scrollBeforeInteraction);
+        button.blur();
+      });
+    });
+
+    button.addEventListener('blur', () => {
+      pointerInteraction = false;
+    });
+  };
+
+  section.querySelectorAll('[data-hero-index]').forEach((button) => {
+    bindHeroControl(button, () => Number(button.dataset.heroIndex));
   });
 
   section.querySelectorAll('[data-hero-direction]').forEach((button) => {
-    button.addEventListener('click', () => {
-      setHeroIndex(landingState.heroIndex + Number(button.dataset.heroDirection), true);
-    });
+    bindHeroControl(button, () => landingState.heroIndex + Number(button.dataset.heroDirection));
   });
 
-  const autoplayToggle = section.querySelector('.hero-autoplay-toggle');
-  if (autoplayToggle) {
-    autoplayToggle.addEventListener('click', () => {
-      if (landingState.heroTimer) {
-        stopHeroAutoplay(true);
-      } else {
-        startHeroAutoplay();
-      }
-    });
-  }
-
-  section.onmouseenter = () => stopHeroAutoplay(false);
-  section.onmouseleave = startHeroAutoplay;
+  requestHeroMeasurementSync();
 };
 
 const renderHubSection = () => {
   const section = document.getElementById('hubSection');
   const signalBoard = window.landingData.signalBoard;
+  const spotlight = window.landingData.updateSpotlight;
   const updates = (window.landingData.updates || []).slice(0, 3);
   const updateActions = getLandingUpdateActions().slice(0, 3);
 
@@ -398,9 +460,15 @@ const renderHubSection = () => {
                             </div>
                             <h3>${localize(lane.title)}</h3>
                             <p>${localize(lane.body)}</p>
+                            ${
+                              Array.isArray(lane.metrics) && lane.metrics.length
+                                ? `
                             <div class="signal-metric-grid">
                                 ${renderSignalMetrics(lane.metrics)}
                             </div>
+                            `
+                                : ''
+                            }
                             ${
                               lane.progress
                                 ? `
@@ -428,10 +496,26 @@ const renderHubSection = () => {
 
             <section id="updateSection" class="hub-panel update-panel reveal">
                 <div class="panel-header">
-                    <span class="section-kicker">${localize(window.landingData.updateSpotlight.badge)}</span>
-                    <h2>${localize(window.landingData.updateSpotlight.title)}</h2>
+                    <span class="section-kicker">${localize(spotlight.badge)}</span>
+                    <h2>${localize({ id: 'Ringkasan update terbaru', en: 'Latest update summary' })}</h2>
                 </div>
                 <div class="update-board update-board--compact">
+                    <article class="update-spotlight">
+                        <div class="update-spotlight-top">
+                            <div class="update-spotlight-head">
+                                <span class="update-spotlight-badge">${spotlight.version}</span>
+                                <span>${spotlight.date}</span>
+                            </div>
+                        </div>
+                        <h3>${localize(spotlight.title)}</h3>
+                        <p>${localize(spotlight.body)}</p>
+                        <div class="update-spotlight-metrics">
+                            ${renderUpdateSpotlightMetrics(spotlight.metrics)}
+                        </div>
+                        <ul class="update-spotlight-points">
+                            ${renderUpdateSpotlightPoints(spotlight.points)}
+                        </ul>
+                    </article>
                     <div class="update-feed update-feed--compact">
                         ${renderUpdateFeed(updates)}
                     </div>

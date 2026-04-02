@@ -3,8 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Support - Anomaly Rush</title>
+    <title>Dukungan Order - Anomaly Rush</title>
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <meta
+      name="description"
+      content="Dukungan order Anomaly Rush untuk masalah pembayaran, grant, receipt, dan akses akun."
+    />
     <meta name="theme-color" content="#8e59ef" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +33,7 @@
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
-  <body class="info-page with-portal-nav">
+  <body class="info-page with-portal-nav" data-info-page="support">
     <div class="info-overlay"></div>
     <nav class="landing-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
@@ -71,172 +75,129 @@
       <header class="page-header info-hero">
         <div class="info-hero-main">
           <div class="info-hero-summary">
-            <p class="page-kicker">Support desk</p>
-            <h1 class="page-title">Portal Support</h1>
+            <p class="page-kicker">Dukungan</p>
+            <h1 class="page-title">Dukungan Order</h1>
             <p class="info-hero-copy">
-              Halaman ini menjelaskan boundary support portal, data minimum untuk investigasi, dan
-              issue mana yang memang bisa diselesaikan dari order, payment, grant, atau akses akun.
+              Support dipakai untuk order, pembayaran, grant, dan akses akun. Masalah gameplay tidak
+              ditangani dari sini.
             </p>
           </div>
           <div class="info-pill-row" aria-label="Support routes">
-            <span class="info-pill"><i class="fa-solid fa-credit-card"></i> Payment issue</span>
-            <span class="info-pill"><i class="fa-solid fa-gift"></i> Grant issue</span>
-            <span class="info-pill"
-              ><i class="fa-solid fa-triangle-exclamation"></i> Manual review</span
-            >
+            <span class="info-pill"><i class="fa-solid fa-credit-card"></i> Pembayaran</span>
+            <span class="info-pill"><i class="fa-solid fa-gift"></i> Grant</span>
+            <span class="info-pill"><i class="fa-solid fa-user-lock"></i> Akses akun</span>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
-          <span class="section-label">Status publik</span>
-          <strong data-launch-decision-status>Public draft active</strong>
-          <p>
-            Ruang lingkup support sudah jelas. Kontak publik final menunggu owner sign-off sebelum
-            dipublikasikan.
-          </p>
+          <span class="section-label">Kontak support</span>
+          <strong data-launch-decision-status>Info saat ini</strong>
+          <p>Siapkan order ID dan bukti pembayaran agar pengecekan lebih cepat.</p>
           <div class="info-status-grid">
             <div class="info-status-item">
               <span>Email</span>
-              <a data-launch-support-email>To be published</a>
+              <a data-launch-support-email>Belum tersedia</a>
             </div>
             <div class="info-status-item">
-              <span>Hours</span>
-              <strong data-launch-support-hours>To be published</strong>
+              <span>Jam</span>
+              <strong data-launch-support-hours>Belum tersedia</strong>
             </div>
           </div>
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Kirim order ID, linked Game UID, nominal, currency, dan bukti payment bila issue menyentuh
-        riwayat order web.
+        Kirim laporan hanya jika masalah bisa dibuktikan dari order, pembayaran, atau hasil top-up.
       </div>
       <div class="info-layout">
         <main class="info-content">
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Handled issues</span>
+              <span class="info-card-eyebrow">Masalah yang ditangani</span>
               <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-address-book"></i></span>
-                <h2>Issue yang memang ditangani support portal</h2>
+                <span class="info-card-icon"><i class="fa-solid fa-life-ring"></i></span>
+                <h2>Kasus yang bisa dibantu support</h2>
               </div>
               <p class="info-card-lead">
-                Support portal dipakai untuk masalah yang bisa ditelusuri dari order, payment, dan
-                fulfillment.
-              </p>
-            </div>
-            <div class="info-inline-grid">
-              <article class="info-inline-card">
-                <span>Order issue</span>
-                <p>Pending, paid, failed, receipt mismatch</p>
-              </article>
-              <article class="info-inline-card">
-                <span>Grant issue</span><strong>Item atau currency belum masuk</strong>
-              </article>
-              <article class="info-inline-card">
-                <span>Manual review</span><strong>Fraud check atau fulfillment check</strong>
-              </article>
-              <article class="info-inline-card">
-                <span>Contact state</span><strong data-launch-legal-status>Public draft</strong>
-              </article>
-            </div>
-            <ul class="info-bullet-list">
-              <li>payment settle tetapi grant belum masuk atau hasil order tidak sesuai receipt</li>
-              <li>
-                duplicate payment, mismatch status antara checkout dan dashboard, atau issue grant
-                correction
-              </li>
-              <li>
-                akun web tidak bisa melihat order sendiri atau kehilangan akses ke riwayat order
-                yang sah
-              </li>
-            </ul>
-          </section>
-          <section class="panel-dark info-card">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Outside scope</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-clipboard-check"></i></span>
-                <h2>Issue yang berada di luar scope support portal</h2>
-              </div>
-              <p class="info-card-lead">
-                Pemisahan scope mencegah support portal berubah menjadi inbox umum untuk semua issue
-                game.
+                Kasus ini masih bisa diperiksa dari data order dan payment.
               </p>
             </div>
             <ul class="info-bullet-list">
               <li>
-                bug gameplay, balancing, quest, drop rate, atau progres game yang tidak menyentuh
-                order web
+                pembayaran berhasil tetapi diamond belum masuk atau status order tidak berubah
               </li>
-              <li>ban, moderation, atau sengketa komunitas</li>
-              <li>
-                permintaan refund karena berubah pikiran setelah grant berhasil dan tidak ada
-                kesalahan fulfillment
-              </li>
-              <li>
-                klaim tanpa order ID, tanpa bukti payment, atau tanpa indikasi mismatch yang bisa
-                diverifikasi
-              </li>
+              <li>order menampilkan nominal, receipt, atau metode pembayaran yang tidak sesuai</li>
+              <li>terjadi duplicate charge atau selisih hasil grant yang bisa dibuktikan</li>
+              <li>akun tidak bisa melihat order yang memang miliknya</li>
             </ul>
           </section>
-
           <section class="panel-dark info-card">
             <div class="info-card-head">
-              <span class="info-card-eyebrow">Submission data</span>
+              <span class="info-card-eyebrow">Di luar cakupan</span>
+              <div class="info-card-title-row">
+                <span class="info-card-icon"><i class="fa-solid fa-ban"></i></span>
+                <h2>Kasus yang tidak ditangani di sini</h2>
+              </div>
+              <p class="info-card-lead">
+                Pemisahan ini menjaga support tetap fokus ke transaksi web.
+              </p>
+            </div>
+            <ul class="info-bullet-list">
+              <li>bug gameplay, balancing, event, quest, atau progres dalam game</li>
+              <li>ban, moderasi, atau sengketa komunitas</li>
+              <li>refund karena berubah pikiran setelah order berhasil diproses dengan benar</li>
+              <li>laporan tanpa order ID atau tanpa bukti pembayaran</li>
+            </ul>
+          </section>
+          <section class="panel-dark info-card">
+            <div class="info-card-head">
+              <span class="info-card-eyebrow">Data yang wajib dikirim</span>
               <div class="info-card-title-row">
                 <span class="info-card-icon"><i class="fa-solid fa-file-lines"></i></span>
-                <h2>Bukti minimum untuk investigasi cepat</h2>
+                <h2>Bukti minimum untuk investigasi</h2>
               </div>
               <p class="info-card-lead">
-                Investigasi tanpa data dasar hanya akan memperlambat review.
+                Tanpa data ini, support tidak punya dasar untuk menelusuri order.
               </p>
             </div>
             <ul class="info-bullet-list">
-              <li>order ID, Game UID yang linked, nominal, currency, dan waktu transaksi</li>
-              <li>bukti payment atau screenshot status checkout yang menunjukkan masalah</li>
-              <li>
-                penjelasan singkat apakah issue terjadi pada payment, receipt, grant, atau akses
-                akun web
-              </li>
-              <li>
-                jika grant masuk sebagian atau dobel, sertakan detail item atau currency yang
-                diterima
-              </li>
+              <li>order ID, Game UID, nominal, currency, dan waktu transaksi</li>
+              <li>bukti pembayaran atau tangkapan layar status checkout</li>
+              <li>penjelasan singkat tentang bagian yang bermasalah</li>
+              <li>jika hasil masuk sebagian, tulis detail yang sudah diterima</li>
             </ul>
           </section>
         </main>
         <aside class="info-sidebar">
           <section class="panel-dark info-side-card">
-            <span class="section-label">Launch scope</span>
+            <span class="section-label">Layanan aktif</span>
             <div class="scope-chip-list" data-launch-chip-list></div>
             <div class="scope-summary">
               <div class="scope-summary-item">
-                <span>Primary market</span
-                ><strong data-launch-primary-market>To be published</strong>
+                <span>Market</span><strong data-launch-primary-market>Belum tersedia</strong>
               </div>
               <div class="scope-summary-item">
-                <span>Currencies</span><strong data-launch-currencies>To be published</strong>
+                <span>Currency</span><strong data-launch-currencies>Belum tersedia</strong>
               </div>
               <div class="scope-summary-item">
-                <span>Payments</span><strong data-launch-payment-methods>To be published</strong>
+                <span>Pembayaran</span><strong data-launch-payment-methods>Belum tersedia</strong>
               </div>
             </div>
           </section>
           <section class="panel-dark info-side-card">
-            <span class="section-label">Support snapshot</span>
+            <span class="section-label">Status layanan</span>
             <div class="scope-summary">
               <div class="scope-summary-item">
-                <span>Channel</span><strong data-launch-support-channel>To be published</strong>
+                <span>Channel</span><strong data-launch-support-channel>Belum tersedia</strong>
               </div>
               <div class="scope-summary-item">
-                <span>Legal status</span><strong data-launch-legal-status>Public draft</strong>
+                <span>Legal</span><strong data-launch-legal-status>Info saat ini</strong>
               </div>
             </div>
           </section>
           <section class="panel-dark info-side-card">
             <span class="section-label">Halaman terkait</span>
             <div class="info-link-list">
-              <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a
-              ><a href="/help">Help</a>
+              <a href="/help">Help</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a
+              ><a href="/refund">Refund</a>
             </div>
           </section>
         </aside>
