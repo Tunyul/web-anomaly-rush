@@ -21,17 +21,19 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"
-    />
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/site-footer.css" />
-    <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
-    <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
-    <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
+    <script defer src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
+    <script
+      defer
+      src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"
+    ></script>
+    <script
+      defer
+      src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"
+    ></script>
   </head>
   <body class="dashboard-page with-portal-nav">
     <div class="dashboard-overlay"></div>
@@ -54,15 +56,17 @@
 
           <div class="language-selector">
             <button class="lang-btn" type="button">
-              <span class="fi fi-id" id="currentLangFlag"></span>
+              <span class="lang-flag" id="currentLangFlag" aria-hidden="true">ID</span>
               <span id="currentLangText">ID</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="lang-dropdown">
               <div class="lang-option" data-lang="id">
-                <span class="fi fi-id"></span> Bahasa Indonesia
+                <span class="lang-flag" aria-hidden="true">ID</span> Bahasa Indonesia
               </div>
-              <div class="lang-option" data-lang="en"><span class="fi fi-us"></span> English</div>
+              <div class="lang-option" data-lang="en">
+                <span class="lang-flag" aria-hidden="true">EN</span> English
+              </div>
             </div>
           </div>
         </div>
@@ -233,78 +237,19 @@
           </ul>
         </section>
       </div>
-
-      <section class="dashboard-quick-grid" aria-label="Portal guidance">
-        <article class="panel-dark dashboard-quick-card">
-          <div class="dashboard-quick-top">
-            <p class="section-label" data-i18n="dashboard.quick.account.label">Akun & UID</p>
-            <span class="dashboard-quick-badge" data-i18n="dashboard.quick.account.badge"
-              >Linked</span
-            >
-          </div>
-          <h2 data-i18n="dashboard.quick.account.title">Akun menyimpan semua jejak order</h2>
-          <p data-i18n="dashboard.quick.account.body">
-            UID, wallet, receipt, dan status tetap dibaca dari sini.
-          </p>
-          <ul class="dashboard-quick-list">
-            <li data-i18n="dashboard.quick.account.items.owner">
-              Login memegang kepemilikan order
-            </li>
-            <li data-i18n="dashboard.quick.account.items.uid">
-              UID terverifikasi membuka checkout
-            </li>
-          </ul>
-        </article>
-
-        <article class="panel-dark dashboard-quick-card">
-          <div class="dashboard-quick-top">
-            <p class="section-label" data-i18n="dashboard.quick.store.label">Status store</p>
-            <span class="dashboard-quick-badge" data-i18n="dashboard.quick.store.badge">Live</span>
-          </div>
-          <h2 data-i18n="dashboard.quick.store.title">Store hanya menampilkan paket aktif</h2>
-          <p data-i18n="dashboard.quick.store.body">
-            Checkout live saat ini dibatasi ke dua paket diamond.
-          </p>
-          <ul class="dashboard-quick-list">
-            <li data-i18n="dashboard.quick.store.items.packages">
-              100 Diamond Pack dan 550 Diamond Pack
-            </li>
-            <li data-i18n="dashboard.quick.store.items.payment">
-              Pembayaran hanya lewat metode resmi
-            </li>
-          </ul>
-        </article>
-
-        <article class="panel-dark dashboard-quick-card">
-          <div class="dashboard-quick-top">
-            <p class="section-label" data-i18n="dashboard.quick.help.label">Bantuan & policy</p>
-            <span class="dashboard-quick-badge" data-i18n="dashboard.quick.help.badge">Docs</span>
-          </div>
-          <h2 data-i18n="dashboard.quick.help.title">Bantuan dipakai saat order tidak sesuai</h2>
-          <p data-i18n="dashboard.quick.help.body">
-            Help, support, dan policy sekarang lebih singkat dan langsung.
-          </p>
-          <ul class="dashboard-quick-list">
-            <li data-i18n="dashboard.quick.help.items.receipt">Receipt tetap di akun yang sama</li>
-            <li data-i18n="dashboard.quick.help.items.review">
-              Manual review hanya saat bukti menuntutnya
-            </li>
-          </ul>
-        </article>
-      </section>
     </div>
 
     <footer class="landing-footer" data-shared-footer></footer>
 
-    <script src="js/landing-data.js"></script>
-    <script src="vendor/lenis/lenis.min.js"></script>
-    <script src="js/app-motion.js"></script>
-    <script src="js/auth-session.js"></script>
-    <script src="js/language.js"></script>
-    <script src="js/portal-nav.js"></script>
-    <script src="js/site-footer.js"></script>
-    <script src="js/game-uid.js"></script>
-    <script src="js/dashboard-ui.js"></script>
-    <script src="js/dashboard.js"></script>
+    <script defer src="js/landing-data.js"></script>
+    <script defer src="vendor/lenis/lenis.min.js"></script>
+    <script defer src="js/app-motion.js"></script>
+    <script defer src="js/auth-session.js"></script>
+    <script defer src="js/language.js"></script>
+    <script defer src="js/portal-nav.js"></script>
+    <script defer src="js/site-footer.js"></script>
+    <script defer src="js/game-uid.js"></script>
+    <script defer src="js/dashboard-ui.js"></script>
+    <script defer src="js/dashboard.js"></script>
   </body>
 </html>

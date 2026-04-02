@@ -305,6 +305,17 @@
     document.addEventListener('pointerenter', warmLink, true);
     document.addEventListener('focusin', warmLink, true);
     document.addEventListener('touchstart', warmLink, { passive: true, capture: true });
+  };
+
+  const bootLenisWhenReady = () => {
+    window.requestAnimationFrame(() => {
+      scheduleIdleTask(() => {
+        initLenis();
+      }, 900);
+    });
+  };
+
+  const warmRoutesWhenReady = () => {
     scheduleIdleTask(primeCriticalRoutes);
   };
 
@@ -350,7 +361,15 @@
     motionState.lenis.start();
   });
 
-  initLenis();
-  bindRoutePrefetch();
   bindRouteTransitions();
+  bindRoutePrefetch();
+
+  if (document.readyState === 'complete') {
+    bootLenisWhenReady();
+    warmRoutesWhenReady();
+    return;
+  }
+
+  window.addEventListener('load', bootLenisWhenReady, { once: true });
+  window.addEventListener('load', warmRoutesWhenReady, { once: true });
 })();

@@ -20,18 +20,20 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"
-    />
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/info-page.css" />
     <link rel="stylesheet" href="css/site-footer.css" />
-    <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
-    <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
-    <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
+    <script defer src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
+    <script
+      defer
+      src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"
+    ></script>
+    <script
+      defer
+      src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"
+    ></script>
   </head>
   <body class="info-page with-portal-nav" data-info-page="support">
     <div class="info-overlay"></div>
@@ -49,14 +51,16 @@
           ><a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
           <div class="language-selector">
             <button class="lang-btn" type="button">
-              <span class="fi fi-id" id="currentLangFlag"></span><span id="currentLangText">ID</span
-              ><i class="fa-solid fa-chevron-down"></i>
+              <span class="lang-flag" id="currentLangFlag" aria-hidden="true">ID</span
+              ><span id="currentLangText">ID</span><i class="fa-solid fa-chevron-down"></i>
             </button>
             <div class="lang-dropdown">
               <div class="lang-option" data-lang="id">
-                <span class="fi fi-id"></span> Bahasa Indonesia
+                <span class="lang-flag" aria-hidden="true">ID</span> Bahasa Indonesia
               </div>
-              <div class="lang-option" data-lang="en"><span class="fi fi-us"></span> English</div>
+              <div class="lang-option" data-lang="en">
+                <span class="lang-flag" aria-hidden="true">EN</span> English
+              </div>
             </div>
           </div>
         </div>
@@ -82,11 +86,6 @@
               ditangani dari sini.
             </p>
           </div>
-          <div class="info-pill-row" aria-label="Support routes">
-            <span class="info-pill"><i class="fa-solid fa-credit-card"></i> Pembayaran</span>
-            <span class="info-pill"><i class="fa-solid fa-gift"></i> Grant</span>
-            <span class="info-pill"><i class="fa-solid fa-user-lock"></i> Akses akun</span>
-          </div>
         </div>
         <aside class="panel-dark info-hero-status">
           <span class="section-label">Kontak support</span>
@@ -95,7 +94,7 @@
           <div class="info-status-grid">
             <div class="info-status-item">
               <span>Email</span>
-              <a data-launch-support-email>Belum tersedia</a>
+              <span data-launch-support-email>Belum tersedia</span>
             </div>
             <div class="info-status-item">
               <span>Jam</span>
@@ -107,7 +106,7 @@
       <div class="status-banner status-warning">
         Kirim laporan hanya jika masalah bisa dibuktikan dari order, pembayaran, atau hasil top-up.
       </div>
-      <div class="info-layout">
+      <div class="info-layout info-layout--single">
         <main class="info-content">
           <section class="panel-dark info-card">
             <div class="info-card-head">
@@ -166,51 +165,16 @@
             </ul>
           </section>
         </main>
-        <aside class="info-sidebar">
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Layanan aktif</span>
-            <div class="scope-chip-list" data-launch-chip-list></div>
-            <div class="scope-summary">
-              <div class="scope-summary-item">
-                <span>Market</span><strong data-launch-primary-market>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Currency</span><strong data-launch-currencies>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Pembayaran</span><strong data-launch-payment-methods>Belum tersedia</strong>
-              </div>
-            </div>
-          </section>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Status layanan</span>
-            <div class="scope-summary">
-              <div class="scope-summary-item">
-                <span>Channel</span><strong data-launch-support-channel>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Legal</span><strong data-launch-legal-status>Info saat ini</strong>
-              </div>
-            </div>
-          </section>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Halaman terkait</span>
-            <div class="info-link-list">
-              <a href="/help">Help</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a
-              ><a href="/refund">Refund</a>
-            </div>
-          </section>
-        </aside>
       </div>
     </div>
     <footer class="landing-footer" data-shared-footer></footer>
-    <script src="js/landing-data.js"></script>
-    <script src="vendor/lenis/lenis.min.js"></script>
-    <script src="js/app-motion.js"></script>
-    <script src="js/auth-session.js"></script>
-    <script src="js/language.js"></script>
-    <script src="js/portal-nav.js"></script>
-    <script src="js/site-footer.js"></script>
-    <script src="js/info-page.js"></script>
+    <script defer src="js/landing-data.js"></script>
+    <script defer src="vendor/lenis/lenis.min.js"></script>
+    <script defer src="js/app-motion.js"></script>
+    <script defer src="js/auth-session.js"></script>
+    <script defer src="js/language.js"></script>
+    <script defer src="js/portal-nav.js"></script>
+    <script defer src="js/site-footer.js"></script>
+    <script defer src="js/info-page.js"></script>
   </body>
 </html>

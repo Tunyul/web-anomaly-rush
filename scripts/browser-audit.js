@@ -538,9 +538,9 @@ const auditMediumDesktop = async (browser) => {
     lang: document.documentElement.lang,
     title: document.title,
     h1: document.querySelector('.page-title')?.textContent?.trim() || '',
-    chips: Array.from(document.querySelectorAll('.header-chip')).map((node) =>
-      node.textContent.trim(),
-    ),
+    headerChipCount: document.querySelectorAll('.header-chip').length,
+    overviewCardCount: document.querySelectorAll('.store-overview-card').length,
+    laneTagCount: document.querySelectorAll('.store-lane-tags span').length,
     laneTitle: document.querySelector('.store-lane-copy strong')?.textContent?.trim() || '',
   }));
 
@@ -559,9 +559,16 @@ const auditMediumDesktop = async (browser) => {
     `Top-up EN heading mismatch: "${englishStore.h1}"`,
   );
   assertAudit(
-    JSON.stringify(englishStore.chips) ===
-      JSON.stringify(['2 Live Packs', 'UID Required', 'Order Saved']),
-    `Top-up EN header chips mismatch: ${JSON.stringify(englishStore.chips)}`,
+    englishStore.headerChipCount === 0,
+    `Top-up still renders redundant header chips: ${englishStore.headerChipCount}`,
+  );
+  assertAudit(
+    englishStore.overviewCardCount === 0,
+    `Top-up still renders redundant overview cards: ${englishStore.overviewCardCount}`,
+  );
+  assertAudit(
+    englishStore.laneTagCount === 0,
+    `Top-up still renders redundant lane tags: ${englishStore.laneTagCount}`,
   );
   assertAudit(
     englishStore.laneTitle === 'Active-pack checkout',

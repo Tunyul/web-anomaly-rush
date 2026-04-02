@@ -15,52 +15,7 @@
 }
 
 .store-header {
-  align-items: center;
-}
-
-.store-overview {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 20px;
-}
-
-.store-overview-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 100%;
-}
-
-.store-overview-card strong {
-  color: #fff5cb;
-  font-family: var(--font-display);
-  font-size: 1.16rem;
-  line-height: 1.16;
-  letter-spacing: -0.02em;
-}
-
-.store-overview-card p {
-  color: rgba(215, 240, 255, 0.8);
-}
-
-.store-header-actions {
-  flex-wrap: wrap;
-}
-
-.header-chip {
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 18px;
-  border: 3px solid rgba(11, 21, 32, 0.82);
-  background: linear-gradient(180deg, #4ed1fa 0%, #1f95de 100%);
-  color: #ffffff;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.82rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  align-items: flex-start;
 }
 
 .topup-layout {
@@ -92,9 +47,9 @@
 
 .store-lane-banner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 18px;
-  padding: 16px;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 14px 16px;
   border-radius: 24px;
   border: 3px solid rgba(240, 180, 27, 0.24);
   background:
@@ -642,10 +597,6 @@
 }
 
 @media (max-width: 960px) {
-  .store-overview {
-    grid-template-columns: 1fr;
-  }
-
   .store-header {
     align-items: stretch;
   }
@@ -675,10 +626,6 @@
 }
 
 @media (max-width: 640px) {
-  .header-chip:nth-child(n + 3) {
-    display: none;
-  }
-
   .player-banner {
     flex-direction: column;
     align-items: flex-start;

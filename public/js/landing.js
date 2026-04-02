@@ -286,7 +286,10 @@ const bindNavigation = () => {
 };
 
 const renderLanding = () => {
-  renderFloatingSocialRail();
+  const floatingRail = document.getElementById('landingFloatRail');
+  if (floatingRail) {
+    floatingRail.remove();
+  }
   renderHeroSection();
   renderHubSection();
   renderCtaSection();

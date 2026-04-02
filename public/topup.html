@@ -21,18 +21,20 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"
-    />
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/topup.css" />
     <link rel="stylesheet" href="css/site-footer.css" />
-    <script src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
-    <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
-    <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
+    <script defer src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
+    <script
+      defer
+      src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"
+    ></script>
+    <script
+      defer
+      src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"
+    ></script>
   </head>
   <body class="store-page with-portal-nav">
     <div class="store-pattern"></div>
@@ -55,7 +57,7 @@
 
           <div class="language-selector">
             <button class="lang-btn" type="button">
-              <span class="fi fi-id" id="currentLangFlag"></span>
+              <span class="lang-flag" id="currentLangFlag" aria-hidden="true">ID</span>
               <span id="currentLangText">ID</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
@@ -67,7 +69,7 @@
                 tabindex="0"
                 aria-selected="false"
               >
-                <span class="fi fi-id"></span> Bahasa Indonesia
+                <span class="lang-flag" aria-hidden="true">ID</span> Bahasa Indonesia
               </div>
               <div
                 class="lang-option"
@@ -76,7 +78,7 @@
                 tabindex="0"
                 aria-selected="false"
               >
-                <span class="fi fi-us"></span> English
+                <span class="lang-flag" aria-hidden="true">EN</span> English
               </div>
             </div>
           </div>
@@ -105,37 +107,7 @@
             <h1 class="page-title" data-i18n="topup.title">Store Resmi</h1>
           </div>
         </div>
-        <div class="page-header-actions store-header-actions">
-          <span class="header-chip" data-i18n="topup.header.live">2 Paket Live</span>
-          <span class="header-chip" data-i18n="topup.header.uid_required">UID Wajib</span>
-          <span class="header-chip" data-i18n="topup.header.order_saved">Order Tersimpan</span>
-        </div>
       </header>
-
-      <section class="store-overview">
-        <article class="panel-dark store-overview-card">
-          <span class="section-label" data-i18n="topup.overview.active.label">Store live</span>
-          <strong data-i18n="topup.overview.active.title">2 paket aktif</strong>
-          <p data-i18n="topup.overview.active.body">
-            Checkout live saat ini hanya membuka 100 Diamond Pack dan 550 Diamond Pack.
-          </p>
-        </article>
-        <article class="panel-dark store-overview-card">
-          <span class="section-label" data-i18n="topup.overview.reward.label">Target akun</span>
-          <strong data-i18n="topup.overview.reward.title">Setiap order tetap ke UID aktif</strong>
-          <p data-i18n="topup.overview.reward.body">
-            Login, verifikasi UID, lalu bayar. Receipt dan status order tetap dibaca dari akun yang
-            sama.
-          </p>
-        </article>
-        <article class="panel-dark store-overview-card">
-          <span class="section-label" data-i18n="topup.overview.update.label">Update web</span>
-          <strong data-i18n="topup.overview.update.title">Versi 1.5.0-beta.3</strong>
-          <p data-i18n="topup.overview.update.body">
-            Tampilan store diringkas, navigasi dipercepat, dan info produk aktif dibuat lebih jelas.
-          </p>
-        </article>
-      </section>
 
       <div id="pageFeedback" class="status-banner hidden" role="status"></div>
 
@@ -159,11 +131,6 @@
                   Store resmi saat ini dibatasi ke dua paket diamond aktif. Produk lain belum masuk
                   checkout live.
                 </p>
-              </div>
-              <div class="store-lane-tags">
-                <span data-i18n="topup.lane.tags.uid">UID wajib</span>
-                <span data-i18n="topup.lane.tags.diamond">100 Diamond</span>
-                <span data-i18n="topup.lane.tags.global">550 Diamond</span>
               </div>
             </div>
             <div
@@ -445,16 +412,16 @@
 
     <footer class="landing-footer" data-shared-footer></footer>
 
-    <script src="js/landing-data.js"></script>
-    <script src="vendor/lenis/lenis.min.js"></script>
-    <script src="js/app-motion.js"></script>
-    <script src="js/auth-session.js"></script>
-    <script src="js/language.js"></script>
-    <script src="js/portal-nav.js"></script>
-    <script src="js/site-footer.js"></script>
-    <script src="js/game-uid.js"></script>
-    <script src="js/topup-utils.js"></script>
-    <script src="js/topup-ui.js"></script>
-    <script src="js/topup.js"></script>
+    <script defer src="js/landing-data.js"></script>
+    <script defer src="vendor/lenis/lenis.min.js"></script>
+    <script defer src="js/app-motion.js"></script>
+    <script defer src="js/auth-session.js"></script>
+    <script defer src="js/language.js"></script>
+    <script defer src="js/portal-nav.js"></script>
+    <script defer src="js/site-footer.js"></script>
+    <script defer src="js/game-uid.js"></script>
+    <script defer src="js/topup-utils.js"></script>
+    <script defer src="js/topup-ui.js"></script>
+    <script defer src="js/topup.js"></script>
   </body>
 </html>

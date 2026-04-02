@@ -23,6 +23,10 @@ window.t = function (key, fallback) {
   return fallback;
 };
 
+const resolveLanguageBadge = (language) => {
+  return String(language || '').split('-')[0] === 'en' ? 'EN' : 'ID';
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   // 1. Initialize UI Elements
   const langBtn = document.querySelector('.lang-btn');
@@ -142,7 +146,11 @@ document.addEventListener('DOMContentLoaded', () => {
       document.documentElement.lang = shortLng;
       if (currentLangText) currentLangText.textContent = shortLng.toUpperCase();
       if (currentLangFlag) {
-        currentLangFlag.className = `fi fi-${shortLng === 'en' ? 'us' : shortLng}`;
+        currentLangFlag.textContent = resolveLanguageBadge(shortLng);
+        currentLangFlag.setAttribute(
+          'aria-label',
+          shortLng === 'en' ? 'English' : 'Bahasa Indonesia',
+        );
       }
 
       // Highlight active option

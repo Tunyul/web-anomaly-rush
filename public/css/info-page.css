@@ -227,6 +227,14 @@
   align-items: start;
 }
 
+.info-layout--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.info-layout--single .info-content {
+  max-width: 880px;
+}
+
 .info-content {
   display: grid;
   gap: 16px;

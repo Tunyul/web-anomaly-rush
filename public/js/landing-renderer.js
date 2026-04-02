@@ -16,12 +16,6 @@ const localize = (value) => {
   return value[language] || value.id || value.en || '';
 };
 
-const getLandingPlatforms = () =>
-  window.landingData.platforms || window.landingData.footer?.platformLinks || [];
-
-const getLandingSocials = () =>
-  window.landingData.socials || window.landingData.footer?.socialLinks || [];
-
 const getLandingUpdateActions = () => {
   if (Array.isArray(window.landingData.updateActions) && window.landingData.updateActions.length) {
     return window.landingData.updateActions;
@@ -40,25 +34,8 @@ const getLandingUpdateActions = () => {
       tone: 'secondary',
       label: { id: 'Buka Dashboard', en: 'Open dashboard' },
     },
-    {
-      href: '/help',
-      icon: 'fa-solid fa-circle-info',
-      tone: 'accent',
-      label: { id: 'Buka Bantuan', en: 'Open help' },
-    },
   ];
 };
-
-const renderPlatformButtons = () =>
-  getLandingPlatforms()
-    .map(
-      (platform) => `
-        <a href="${platform.href}" class="platform-chip platform-chip--${platform.key}" target="_blank" rel="noopener noreferrer" aria-label="${localize(platform.label)}">
-            <img src="${platform.badge}" alt="${localize(platform.label)}" class="platform-badge platform-badge--${platform.key}">
-        </a>
-    `,
-    )
-    .join('');
 
 const renderHeroChips = (items, className) =>
   (items || [])
@@ -77,55 +54,6 @@ const renderHeroBriefItems = (brief) =>
             <span>${localize(item.label)}</span>
             <strong>${localize(item.value)}</strong>
         </div>
-    `,
-    )
-    .join('');
-
-const getHeroNextStepCopy = () => {
-  return {
-    eyebrow: localize({ id: 'Langkah berikutnya', en: 'Next step' }),
-    title: localize({
-      id: 'Update web, cara pakai, dan akses store ada tepat di bawah hero.',
-      en: 'Web updates, quick guidance, and store access sit right below the hero.',
-    }),
-    cta: localize({ id: 'Lihat update', en: 'View updates' }),
-  };
-};
-
-const renderSignalPills = (items) =>
-  (items || [])
-    .map(
-      (item) => `
-        <span class="signal-board-pill">${localize(item)}</span>
-    `,
-    )
-    .join('');
-
-const renderSignalMetrics = (items) =>
-  (items || [])
-    .map(
-      (item) => `
-        <div class="signal-metric-card">
-            <span>${localize(item.label)}</span>
-            <strong>${localize(item.value)}</strong>
-        </div>
-    `,
-    )
-    .join('');
-
-const renderSignalItems = (items) =>
-  (items || [])
-    .map(
-      (item) => `
-        <li class="signal-list-item">
-            <div class="signal-list-icon">
-                <i class="${item.icon}"></i>
-            </div>
-            <div class="signal-list-copy">
-                <span>${localize(item.label)}</span>
-                <strong>${localize(item.value)}</strong>
-            </div>
-        </li>
     `,
     )
     .join('');
@@ -208,41 +136,10 @@ const renderUpdateSpotlightPoints = (items) =>
     )
     .join('');
 
-const renderHeroSocialLinks = () =>
-  getLandingSocials()
-    .map(
-      (link) => `
-        <a href="${link.href}" class="hero-social-link" data-social-platform="${link.key || ''}" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
-            <i class="${link.icon}"></i>
-            <span>${localize(link.label)}</span>
-        </a>
-    `,
-    )
-    .join('');
-
-const renderFloatingSocialRail = () => {
-  let rail = document.getElementById('landingFloatRail');
-
-  if (!rail) {
-    rail = document.createElement('aside');
-    rail.id = 'landingFloatRail';
-    rail.className = 'landing-float-rail';
-    document.body.appendChild(rail);
-  }
-
-  rail.setAttribute('aria-label', localize({ id: 'Channel resmi', en: 'Official channels' }));
-  rail.innerHTML = `
-        <div class="landing-float-rail-inner">
-            ${renderHeroSocialLinks()}
-        </div>
-    `;
-};
-
 const renderHeroSection = () => {
   const section = document.getElementById('heroSection');
   const slides = window.landingData.heroSlides;
   const slide = slides[landingState.heroIndex];
-  const nextStep = getHeroNextStepCopy();
 
   section.innerHTML = `
         <div class="hero-stage" role="region" aria-roledescription="carousel" aria-label="Featured Content">
@@ -291,28 +188,6 @@ const renderHeroSection = () => {
                         <a href="/topup" class="btn btn-primary" data-hero-cta="topup">${getLanguage() === 'en' ? 'Open Store' : 'Buka Store'}</a>
                         <a href="/update" class="btn btn-accent" data-hero-cta="updates">${getLanguage() === 'en' ? 'View Updates' : 'Lihat Update'}</a>
                     </div>
-                    <div class="hero-next-step">
-                        <div class="hero-next-copy">
-                            <span>${nextStep.eyebrow}</span>
-                            <strong>${nextStep.title}</strong>
-                        </div>
-                        <a href="/update" class="hero-next-link">
-                            <span>${nextStep.cta}</span>
-                            <i class="fa-solid fa-arrow-down"></i>
-                        </a>
-                    </div>
-                    ${
-                      getLandingPlatforms().length
-                        ? `
-                    <div class="hero-platform-stack">
-                        <span class="hero-platform-label">${localize(window.landingData.footer?.platformLabel || { id: 'Download Game', en: 'Download game' })}</span>
-                        <div class="platform-row">
-                            ${renderPlatformButtons()}
-                        </div>
-                    </div>
-                    `
-                        : ''
-                    }
                 </div>
                 ${
                   slide.panelLabel
@@ -433,65 +308,32 @@ const renderHubSection = () => {
   const section = document.getElementById('hubSection');
   const signalBoard = window.landingData.signalBoard;
   const spotlight = window.landingData.updateSpotlight;
-  const updates = (window.landingData.updates || []).slice(0, 3);
-  const updateActions = getLandingUpdateActions().slice(0, 3);
+  const updates = (window.landingData.updates || []).slice(0, 2);
+  const updateActions = getLandingUpdateActions().slice(0, 2);
 
   section.innerHTML = `
         <div class="container hub-shell">
             <section id="signalSection" class="signal-board reveal">
-                <div class="signal-board-head">
-                    <div class="signal-board-copy">
-                        <span class="section-kicker">${localize(signalBoard.kicker)}</span>
-                        <h2>${localize(signalBoard.title)}</h2>
-                        <p>${localize(signalBoard.body)}</p>
-                    </div>
-                    <div class="signal-board-pills">
-                        ${renderSignalPills(signalBoard.pills)}
-                    </div>
+                <div class="signal-board-copy">
+                    <span class="section-kicker">${localize(signalBoard.kicker)}</span>
+                    <h2>${localize(signalBoard.title)}</h2>
+                    <p>${localize(signalBoard.body)}</p>
                 </div>
-                <div class="signal-board-grid">
+                <ol class="signal-step-list">
                     ${signalBoard.lanes
                       .map(
                         (lane) => `
-                        <article class="signal-lane signal-lane--${lane.tone}">
-                            <div class="signal-lane-top">
-                                <span class="signal-lane-kicker">${localize(lane.kicker)}</span>
-                                <span class="signal-lane-state">${localize(lane.state)}</span>
+                        <li class="signal-step-item signal-step-item--${lane.tone}">
+                            <span class="signal-step-kicker">${localize(lane.kicker)}</span>
+                            <div class="signal-step-copy">
+                                <strong>${localize(lane.state)}</strong>
+                                <p>${localize(lane.body)}</p>
                             </div>
-                            <h3>${localize(lane.title)}</h3>
-                            <p>${localize(lane.body)}</p>
-                            ${
-                              Array.isArray(lane.metrics) && lane.metrics.length
-                                ? `
-                            <div class="signal-metric-grid">
-                                ${renderSignalMetrics(lane.metrics)}
-                            </div>
-                            `
-                                : ''
-                            }
-                            ${
-                              lane.progress
-                                ? `
-                            <div class="signal-progress-card">
-                                <div class="signal-progress-top">
-                                    <span>${localize(lane.progress.label)}</span>
-                                    <strong>${localize(lane.progress.value)}</strong>
-                                </div>
-                                <div class="signal-progress-track">
-                                    <span class="signal-progress-fill" style="width: ${lane.progress.percent}%"></span>
-                                </div>
-                            </div>
-                            `
-                                : ''
-                            }
-                            <ul class="signal-list">
-                                ${renderSignalItems(lane.items)}
-                            </ul>
-                        </article>
+                        </li>
                     `,
                       )
                       .join('')}
-                </div>
+                </ol>
             </section>
 
             <section id="updateSection" class="hub-panel update-panel reveal">
@@ -544,10 +386,6 @@ const renderCtaSection = () => {
                     <a href="${cta.primary.href}" class="btn btn-primary">
                         <i class="${cta.primary.icon}"></i>
                         <span>${localize(cta.primary.label)}</span>
-                    </a>
-                    <a href="${cta.secondary.href}" class="btn btn-accent">
-                        <i class="${cta.secondary.icon}"></i>
-                        <span>${localize(cta.secondary.label)}</span>
                     </a>
                 </div>
             </section>

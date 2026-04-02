@@ -817,6 +817,60 @@
   color: rgba(232, 244, 255, 0.76);
 }
 
+.signal-step-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.signal-step-item {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 16px 18px;
+  border-radius: 22px;
+  border: 2px solid rgba(74, 201, 244, 0.2);
+  background: linear-gradient(180deg, rgba(16, 29, 44, 0.96), rgba(10, 18, 28, 0.94));
+}
+
+.signal-step-item--lime {
+  border-color: rgba(164, 245, 86, 0.28);
+}
+
+.signal-step-item--cyan {
+  border-color: rgba(91, 217, 255, 0.28);
+}
+
+.signal-step-item--gold {
+  border-color: rgba(241, 184, 39, 0.3);
+}
+
+.signal-step-kicker {
+  color: #ffe082;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.signal-step-copy {
+  display: grid;
+  gap: 6px;
+}
+
+.signal-step-copy strong {
+  color: #fff3cb;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.signal-step-copy p {
+  color: rgba(232, 244, 255, 0.76);
+}
+
 .signal-board-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1902,6 +1956,11 @@
 
   .signal-board-pills {
     justify-content: flex-start;
+  }
+
+  .signal-step-item {
+    grid-template-columns: 1fr;
+    gap: 10px;
   }
 }
 

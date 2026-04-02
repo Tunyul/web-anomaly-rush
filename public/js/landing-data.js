@@ -1,7 +1,7 @@
 window.landingData = {
   heroSlides: [
     {
-      image: 'assets/brand-hero-portal-v1.jpg',
+      image: 'assets/brand-hero-portal-v1.webp',
       badge: { id: 'Store resmi', en: 'Official store' },
       title: { id: 'ANOMALY RUSH', en: 'ANOMALY RUSH' },
       body: {
@@ -36,7 +36,7 @@ window.landingData = {
       },
     },
     {
-      image: 'assets/brand-hero-command-v1.jpg',
+      image: 'assets/brand-hero-command-v1.webp',
       badge: { id: 'Akun dan order', en: 'Account and orders' },
       title: { id: 'AKUN DAN ORDER', en: 'ACCOUNT AND ORDERS' },
       body: {
@@ -435,5 +435,4 @@ window.landingData.updateActions = [
   },
 ];
 
-window.landingData.platforms = window.landingData.footer.platformLinks;
 window.landingData.socials = window.landingData.footer.socialLinks;

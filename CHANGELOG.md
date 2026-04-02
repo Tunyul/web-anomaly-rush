@@ -12,7 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This release stabilizes the post-beta.2 portal batches. It closes the gap between the
 refactored modules and the live browser behavior by restoring missing UI pieces,
 reconnecting broken route changes, tightening auth refresh behavior, and aligning
-admin and public content with the current product catalog.
+admin and public content with the current product catalog. It also closes the
+remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
 
 ### Added
 
@@ -49,6 +50,26 @@ admin and public content with the current product catalog.
 - **Content and Locale Cleanup**: Simplified top-up, login, dashboard, help, support, privacy,
   terms, and refund copy so the portal is easier to scan in one pass, then connected page titles,
   meta descriptions, and quick-guidance cards to locale-aware runtime text.
+- **Public Bootstrap Weight Reduction**:
+  - Deferred shared i18n and public runtime scripts across landing, top-up, login, dashboard,
+    and help or legal pages so first paint is less blocked by head scripts.
+  - Replaced the heavy `flag-icons` dependency with lightweight built-in `ID/EN` language badges
+    to remove unnecessary CSS from every public page.
+- **Landing Performance Pass**:
+  - Converted the landing hero backgrounds to WebP, preloaded the first hero asset, and removed
+    the download-badge strip from the hero so the first screen is lighter and easier to scan.
+  - Delayed Lenis boot and route warming until after initial load so motion and prefetch behavior
+    no longer compete with first-render work.
+- **Public Surface Simplification**:
+  - Reduced landing clutter by removing the floating social rail, the extra hero guidance block,
+    one of the secondary CTA buttons, and the oversized three-card "how it works" treatment in
+    favor of a short step list.
+  - Removed repetitive top-up header chips, overview cards, and checkout tags so the store focuses
+    on account, package selection, payment, and order status only.
+  - Removed dashboard guidance cards and extra login explainer blocks so those pages focus on the
+    primary actions instead of repeating the same portal rules.
+  - Collapsed help, support, terms, privacy, and refund pages into a simpler single-column reading
+    flow by removing hero pills and redundant sidebars.
 
 ### Fixed
 
@@ -72,6 +93,15 @@ admin and public content with the current product catalog.
   stays available to assistive tech without changing the hero layout after slide changes.
 - **Unused Hero Ambient Cleanup**: Removed the unused `hero-portal-signal` ambient element and
   its dead CSS so the landing hero keeps only visible, intentional decoration.
+- **Public SEO Drift**: Replaced non-functional support email anchors with plain text placeholders
+  so help and legal pages no longer ship uncrawlable links.
+- **Asset Noise in Production**: Removed the stale Lenis source-map tail that triggered avoidable
+  `404` requests during browser audits.
+- **Lighthouse Deploy Gaps**: Closed the landing-page render-blocking and oversized-image issues
+  that were holding back the deploy-like desktop audit.
+- **Public UI Redundancy**: Removed repeated chips, cards, and low-value helper blocks across
+  landing, top-up, login, dashboard, and legal/help pages to reduce noise without changing the
+  active checkout and account flows.
 
 ## [1.5.0-beta.2] - 2026-03-30
 
