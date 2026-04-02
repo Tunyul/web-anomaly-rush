@@ -7,11 +7,21 @@ document.addEventListener('DOMContentLoaded', () => {
   let lastFocusedElement = null; // To store focus before opening menu
   const isI18nReady = () => typeof i18next !== 'undefined' && i18next.isInitialized;
   const sharedNavConfig = [
-    { href: '/', key: 'nav.home', label: 'Home' },
-    { href: '/update', key: 'nav.updates', label: 'Update' },
-    { href: '/topup', key: 'nav.topup', label: 'Top Up', className: 'highlight' },
-    { href: '/help', key: 'nav.help', label: 'Help' },
-    { href: '/login', key: 'nav.login', label: 'Login', className: 'nav-auth-link' },
+    { href: '/', key: 'nav.home', label: { id: 'Home', en: 'Home' } },
+    { href: '/update', key: 'nav.updates', label: { id: 'Update', en: 'Updates' } },
+    {
+      href: '/topup',
+      key: 'nav.topup',
+      label: { id: 'Top Up', en: 'Top Up' },
+      className: 'highlight',
+    },
+    { href: '/help', key: 'nav.help', label: { id: 'Help', en: 'Help' } },
+    {
+      href: '/login',
+      key: 'nav.login',
+      label: { id: 'Masuk', en: 'Login' },
+      className: 'nav-auth-link',
+    },
   ];
 
   const getScrollY = () => {
@@ -27,11 +37,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const resolveThresholdState = (isActive, value, enterAt, leaveAt) =>
     isActive ? value >= leaveAt : value >= enterAt;
 
+  const resolveBootstrapLabel = (key, fallback) => {
+    if (typeof window.getBootstrapTranslation === 'function') {
+      return window.getBootstrapTranslation(key, fallback);
+    }
+
+    if (fallback && typeof fallback === 'object') {
+      const language =
+        typeof window.resolvePreferredLanguage === 'function'
+          ? window.resolvePreferredLanguage()
+          : 'en';
+      return fallback[language] || fallback.en || fallback.id || '';
+    }
+
+    return fallback || '';
+  };
+
   const createNavAnchor = ({ href, key, label, className = '' }) => {
     const link = document.createElement('a');
     link.href = href;
     link.setAttribute('data-i18n', key);
-    link.textContent = typeof window.t === 'function' ? window.t(key, label) : label;
+    link.textContent = resolveBootstrapLabel(key, label);
 
     if (className) {
       link.className = className;
@@ -48,6 +74,7 @@ document.addEventListener('DOMContentLoaded', () => {
     link.href = config.href;
     link.setAttribute('data-i18n', config.key);
     link.className = config.className || '';
+    link.textContent = resolveBootstrapLabel(config.key, config.label);
   };
 
   const hydrateSharedNav = () => {
@@ -111,13 +138,19 @@ document.addEventListener('DOMContentLoaded', () => {
       authLink.href = '/dashboard';
       authLink.setAttribute('data-i18n', 'nav.dashboard');
       if (!isI18nReady()) {
-        authLink.textContent = 'Dashboard';
+        authLink.textContent = resolveBootstrapLabel('nav.dashboard', {
+          id: 'Dashboard',
+          en: 'Dashboard',
+        });
       }
     } else {
       authLink.href = '/login';
       authLink.setAttribute('data-i18n', 'nav.login');
-      if (!isI18nReady() && !authLink.textContent.trim()) {
-        authLink.textContent = 'Login';
+      if (!isI18nReady()) {
+        authLink.textContent = resolveBootstrapLabel('nav.login', {
+          id: 'Masuk',
+          en: 'Login',
+        });
       }
     }
 
@@ -247,11 +280,16 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   };
 
+  syncAuthLink();
   window.authSession.restoreSession().finally(syncAuthLink);
   updateNavState();
   window.addEventListener('scroll', requestNavRefresh, { passive: true });
   window.addEventListener('app:motion-scroll', requestNavRefresh, { passive: true });
   window.addEventListener('resize', requestNavRefresh, { passive: true });
+  window.addEventListener('pageshow', () => {
+    requestNavRefresh();
+    syncAuthLink();
+  });
   window.addEventListener('auth:changed', syncAuthLink);
 
   if (mobileButton && navLinks && navbar) {

@@ -50,6 +50,13 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
 - **Content and Locale Cleanup**: Simplified top-up, login, dashboard, help, support, privacy,
   terms, and refund copy so the portal is easier to scan in one pass, then connected page titles,
   meta descriptions, and quick-guidance cards to locale-aware runtime text.
+- **Navigation Shell Cleanup**:
+  - Flattened the shared navbar into one primary shell by removing the nested card treatment on
+    the brand block and nav-link group, while keeping a lighter language control and a single clear
+    accent action.
+  - Standardized navbar shell, link, and language-control metrics across landing, top-up, login,
+    dashboard, and help or legal pages so page changes no longer shift nav height, padding, or
+    corner radius.
 - **Public Bootstrap Weight Reduction**:
   - Deferred shared i18n and public runtime scripts across landing, top-up, login, dashboard,
     and help or legal pages so first paint is less blocked by head scripts.
@@ -61,15 +68,17 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
   - Delayed Lenis boot and route warming until after initial load so motion and prefetch behavior
     no longer compete with first-render work.
 - **Public Surface Simplification**:
-  - Reduced landing clutter by removing the floating social rail, the extra hero guidance block,
-    one of the secondary CTA buttons, and the oversized three-card "how it works" treatment in
-    favor of a short step list.
+  - Reduced landing clutter by removing the extra hero guidance block, one of the secondary CTA
+    buttons, and the oversized three-card "how it works" treatment in favor of a short step list,
+    while keeping the social rail as a compact desktop-only control.
   - Removed repetitive top-up header chips, overview cards, and checkout tags so the store focuses
     on account, package selection, payment, and order status only.
   - Removed dashboard guidance cards and extra login explainer blocks so those pages focus on the
     primary actions instead of repeating the same portal rules.
   - Collapsed help, support, terms, privacy, and refund pages into a simpler single-column reading
     flow by removing hero pills and redundant sidebars.
+- **Scrollbar Theme Alignment**: Applied a shared dark-gold scrollbar theme across public pages so
+  the browser chrome matches the portal palette instead of falling back to default system styles.
 
 ### Fixed
 
@@ -89,10 +98,16 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
   audit coverage for the `1090x786` desktop viewport plus the English top-up surface.
 - **Landing Navbar Drift**: Fixed the landing navbar so pointer-based slide changes no longer
   trigger browser scroll jumps that shrink the nav into its compact state.
+- **Floating Social Rail Behavior**: Restored the landing social rail, kept it visible from the
+  top of the page on desktop, allowed it to compact during scroll, and hid it when the footer
+  enters the viewport.
 - **Hidden Hero Announcer**: Added a real `visually-hidden` utility so the hero live announcer
   stays available to assistive tech without changing the hero layout after slide changes.
 - **Unused Hero Ambient Cleanup**: Removed the unused `hero-portal-signal` ambient element and
   its dead CSS so the landing hero keeps only visible, intentional decoration.
+- **Navbar Bootstrap Drift**: Stopped delayed nav mutations by bootstrapping the preferred
+  language and nav labels before i18n hydration, syncing the auth link immediately before and
+  after session restore, and preventing the navbar from morphing through page view transitions.
 - **Public SEO Drift**: Replaced non-functional support email anchors with plain text placeholders
   so help and legal pages no longer ship uncrawlable links.
 - **Asset Noise in Production**: Removed the stale Lenis source-map tail that triggered avoidable

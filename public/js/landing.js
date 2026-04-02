@@ -3,7 +3,7 @@ const landingState = {
   observer: null,
   navIntentPath: '',
   navIntentUntil: 0,
-  railHiddenForCta: false,
+  railHiddenForFooter: false,
   pendingRouteSyncCount: 0,
 };
 
@@ -47,9 +47,6 @@ const getScrollY = () => {
 
 const resolveThresholdState = (isActive, value, enterAt, leaveAt) =>
   isActive ? value >= leaveAt : value >= enterAt;
-
-const resolveCeilingState = (isActive, value, enterAt, leaveAt) =>
-  isActive ? value <= leaveAt : value <= enterAt;
 
 const resolveKnownLandingPath = (value) => {
   const rawValue = String(value || '').trim() || HOME_PATH;
@@ -166,7 +163,7 @@ const bindNavigation = () => {
     const heroSection = document.getElementById('heroSection');
     const hubSection = document.getElementById('hubSection');
     const updateSection = document.getElementById('updateSection');
-    const ctaSection = document.getElementById('ctaSection');
+    const footer = document.getElementById('landingFooter');
     const floatingRail = document.getElementById('landingFloatRail');
     const scrollY = getScrollY();
     const compactThreshold = heroSection
@@ -175,18 +172,11 @@ const bindNavigation = () => {
     const compactEnter = compactThreshold + 16;
     const compactLeave = Math.max(compactThreshold - 24, 56);
 
-    if (floatingRail && ctaSection) {
-      landingState.railHiddenForCta = resolveCeilingState(
-        landingState.railHiddenForCta,
-        ctaSection.getBoundingClientRect().top,
-        window.innerHeight * 0.76,
-        window.innerHeight * 0.88,
-      );
+    if (floatingRail) {
+      const footerTop = footer?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
+      landingState.railHiddenForFooter = footerTop <= window.innerHeight - 72;
 
-      const shouldShowRail =
-        window.innerWidth > 980 &&
-        resolveThresholdState(floatingRail.classList.contains('is-active'), scrollY, 72, 28) &&
-        !landingState.railHiddenForCta;
+      const shouldShowRail = window.innerWidth > 980 && !landingState.railHiddenForFooter;
 
       floatingRail.classList.toggle('is-active', shouldShowRail);
       floatingRail.classList.toggle(
@@ -286,14 +276,11 @@ const bindNavigation = () => {
 };
 
 const renderLanding = () => {
-  const floatingRail = document.getElementById('landingFloatRail');
-  if (floatingRail) {
-    floatingRail.remove();
-  }
   renderHeroSection();
   renderHubSection();
   renderCtaSection();
   renderFooter();
+  renderFloatingSocialRail();
   observeRevealItems();
   requestHeroMeasurementSync();
 };

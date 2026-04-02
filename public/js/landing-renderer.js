@@ -16,6 +16,9 @@ const localize = (value) => {
   return value[language] || value.id || value.en || '';
 };
 
+const getLandingSocials = () =>
+  window.landingData.socials || window.landingData.footer?.socialLinks || [];
+
 const getLandingUpdateActions = () => {
   if (Array.isArray(window.landingData.updateActions) && window.landingData.updateActions.length) {
     return window.landingData.updateActions;
@@ -135,6 +138,44 @@ const renderUpdateSpotlightPoints = (items) =>
     `,
     )
     .join('');
+
+const renderHeroSocialLinks = () =>
+  getLandingSocials()
+    .map(
+      (link) => `
+        <a href="${link.href}" class="hero-social-link" data-social-platform="${link.key || ''}" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}">
+            <i class="${link.icon}" aria-hidden="true"></i>
+            <span>${localize(link.label)}</span>
+        </a>
+    `,
+    )
+    .join('');
+
+const renderFloatingSocialRail = () => {
+  const socials = getLandingSocials();
+  let rail = document.getElementById('landingFloatRail');
+
+  if (!socials.length) {
+    if (rail) {
+      rail.remove();
+    }
+    return;
+  }
+
+  if (!rail) {
+    rail = document.createElement('aside');
+    rail.id = 'landingFloatRail';
+    rail.className = 'landing-float-rail';
+    document.body.appendChild(rail);
+  }
+
+  rail.setAttribute('aria-label', localize({ id: 'Channel resmi', en: 'Official channels' }));
+  rail.innerHTML = `
+        <div class="landing-float-rail-inner">
+            ${renderHeroSocialLinks()}
+        </div>
+    `;
+};
 
 const renderHeroSection = () => {
   const section = document.getElementById('heroSection');

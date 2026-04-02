@@ -1,3 +1,64 @@
+const normalizeLanguageCode = (value) =>
+  String(value || '')
+    .trim()
+    .toLowerCase()
+    .split('-')[0] === 'id'
+    ? 'id'
+    : 'en';
+
+const readCookieValue = (key) => {
+  const pattern = new RegExp(`(?:^|; )${key}=([^;]*)`);
+  const match = document.cookie.match(pattern);
+  return match ? decodeURIComponent(match[1]) : '';
+};
+
+const readPersistedLanguage = () => {
+  try {
+    return (
+      new URLSearchParams(window.location.search).get('lng') ||
+      window.localStorage.getItem('i18nextLng') ||
+      window.localStorage.getItem('i18next') ||
+      readCookieValue('i18next') ||
+      document.documentElement.lang ||
+      navigator.language ||
+      'en'
+    );
+  } catch {
+    return document.documentElement.lang || navigator.language || 'en';
+  }
+};
+
+const bootstrapTranslations = {
+  'nav.home': { id: 'Home', en: 'Home' },
+  'nav.updates': { id: 'Update', en: 'Updates' },
+  'nav.topup': { id: 'Top Up', en: 'Top Up' },
+  'nav.help': { id: 'Help', en: 'Help' },
+  'nav.login': { id: 'Masuk', en: 'Login' },
+  'nav.dashboard': { id: 'Dashboard', en: 'Dashboard' },
+};
+
+window.resolvePreferredLanguage = function () {
+  return normalizeLanguageCode(window.__preferredLanguage || readPersistedLanguage());
+};
+
+window.getBootstrapTranslation = function (key, fallback) {
+  const language = window.resolvePreferredLanguage();
+  const entry = bootstrapTranslations[key];
+
+  if (entry) {
+    return entry[language] || entry.en;
+  }
+
+  if (fallback && typeof fallback === 'object') {
+    return fallback[language] || fallback.en || fallback.id || '';
+  }
+
+  return fallback || '';
+};
+
+window.__preferredLanguage = window.resolvePreferredLanguage();
+document.documentElement.lang = window.__preferredLanguage;
+
 window.formatCurrency = function (value, currency = 'IDR') {
   const locale = currency === 'IDR' ? 'id-ID' : 'en-US';
   return new Intl.NumberFormat(locale, {
@@ -39,6 +100,38 @@ document.addEventListener('DOMContentLoaded', () => {
     langBtn.setAttribute('aria-haspopup', 'listbox');
     langBtn.setAttribute('aria-expanded', 'false');
   }
+
+  const setLanguageUiState = (lng) => {
+    const shortLng = normalizeLanguageCode(lng);
+    window.__preferredLanguage = shortLng;
+    document.documentElement.lang = shortLng;
+
+    if (currentLangText) currentLangText.textContent = shortLng.toUpperCase();
+    if (currentLangFlag) {
+      currentLangFlag.textContent = resolveLanguageBadge(shortLng);
+      currentLangFlag.setAttribute(
+        'aria-label',
+        shortLng === 'en' ? 'English' : 'Bahasa Indonesia',
+      );
+    }
+
+    langOptions.forEach((opt) => {
+      const optLang = normalizeLanguageCode(opt.getAttribute('data-lang'));
+      const isSelected = optLang === shortLng;
+
+      if (isSelected) {
+        opt.style.backgroundColor = 'rgba(255, 204, 0, 0.2)';
+        opt.style.color = '#FFCC00';
+        opt.setAttribute('aria-selected', 'true');
+      } else {
+        opt.style.backgroundColor = '';
+        opt.style.color = '';
+        opt.setAttribute('aria-selected', 'false');
+      }
+    });
+  };
+
+  setLanguageUiState(window.resolvePreferredLanguage());
 
   // 2. Initialize i18next
   if (typeof i18next !== 'undefined') {
@@ -141,33 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 5. Update UI State
     function updateActiveLanguage(lng) {
-      // Clean up language code (e.g. en-US -> en)
-      const shortLng = lng.split('-')[0];
-      document.documentElement.lang = shortLng;
-      if (currentLangText) currentLangText.textContent = shortLng.toUpperCase();
-      if (currentLangFlag) {
-        currentLangFlag.textContent = resolveLanguageBadge(shortLng);
-        currentLangFlag.setAttribute(
-          'aria-label',
-          shortLng === 'en' ? 'English' : 'Bahasa Indonesia',
-        );
-      }
-
-      // Highlight active option
-      langOptions.forEach((opt) => {
-        const optLang = opt.getAttribute('data-lang');
-        const isSelected = optLang === shortLng;
-
-        if (isSelected) {
-          opt.style.backgroundColor = 'rgba(255, 204, 0, 0.2)';
-          opt.style.color = '#FFCC00';
-          opt.setAttribute('aria-selected', 'true');
-        } else {
-          opt.style.backgroundColor = '';
-          opt.style.color = '';
-          opt.setAttribute('aria-selected', 'false');
-        }
-      });
+      setLanguageUiState(lng);
     }
 
     // 6. Bind Click Events
