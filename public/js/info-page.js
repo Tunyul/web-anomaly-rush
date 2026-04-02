@@ -3,10 +3,11 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
-  const textFallback = 'Current draft publication';
+  const textFallback = 'To be published';
 
   const humanizeToken = (value) => {
     const normalized = String(value || '').trim();
+    const normalizedLookup = normalized.toLowerCase();
 
     if (!normalized) {
       return textFallback;
@@ -18,13 +19,16 @@ document.addEventListener('DOMContentLoaded', () => {
       google_pay: 'Google Pay',
       bank_transfer: 'Bank transfer',
       'anomaly-rush': 'Anomaly Rush',
-      owner_review_pending: 'Owner review in progress',
-      draft_pending_owner_review: 'Draft pending owner review',
-      phase_1_draft_ready_for_owner_review: 'Phase 1 public draft',
+      owner_review_pending: 'Review pending',
+      draft_pending_owner_review: 'Public draft',
+      phase_1_draft_ready_for_owner_review: 'Public draft',
+      'contact pending publication': 'Contact will be published here',
+      'hours published after owner approval': 'Hours will be published here',
     };
 
     return (
       dictionary[normalized] ||
+      dictionary[normalizedLookup] ||
       normalized
         .split(/[-_]/g)
         .filter(Boolean)
@@ -73,8 +77,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const chips = [
       humanizeToken(scope.status),
-      scope.uidVerificationRequired ? 'UID verified required' : 'UID verified optional',
-      scope.guestCheckoutEnabled ? 'Guest checkout enabled' : 'Guest checkout off',
+      scope.uidVerificationRequired ? 'UID verification required' : 'UID verification optional',
+      scope.guestCheckoutEnabled ? 'Guest checkout enabled' : 'Login required',
       formatList(scope.currencies),
     ];
 
@@ -172,7 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setText('[data-launch-legal-status]', humanizeToken(scope.legalStatus));
       setText(
         '[data-launch-decision-status]',
-        scope.ownerDecisionPending ? 'Waiting for owner decision' : 'Ready for use',
+        scope.ownerDecisionPending ? 'Public draft active' : 'Ready for use',
       );
       setText('[data-launch-support-channel]', scope.supportChannel || textFallback);
       setText('[data-launch-support-hours]', scope.supportHours || textFallback);

@@ -11,7 +11,12 @@
     progressBarElement: null,
   };
 
-  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotionQuery =
+    typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : { matches: false, addEventListener: () => {} };
+  const prefersReducedMotion = () => Boolean(reducedMotionQuery.matches);
+  window.prefersReducedMotion = window.prefersReducedMotion || prefersReducedMotion;
   const supportsDocumentPrefetch = (() => {
     const link = document.createElement('link');
     return typeof link.relList?.supports === 'function' && link.relList.supports('prefetch');
@@ -273,12 +278,13 @@
   const primeCriticalRoutes = () => {
     const selector = [
       '.landing-brand[href]',
+      '.site-footer-brand[href]',
       '.nav-links > a[href]',
       '.hero-panel-link[href]',
       '.cta-actions a[href]',
       '.header-back[href]',
       '[data-hero-cta][href]',
-      '.footer-links a[href]',
+      '.site-footer-links a[href]',
     ].join(', ');
 
     document.querySelectorAll(selector).forEach((anchor) => {

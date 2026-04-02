@@ -75,34 +75,15 @@
     </nav>
 
     <div class="container page-shell">
-      <header class="page-header dashboard-topbar">
+      <header class="page-header dashboard-header">
         <div class="page-header-main">
-          <div>
-            <p class="page-kicker" data-i18n="dashboard.kicker">Akun pemain</p>
-            <h1 class="page-title">Dashboard Akun</h1>
-          </div>
-        </div>
-      </header>
-
-      <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
-
-      <section class="panel-dark dashboard-hero">
-        <div class="dashboard-hero-main">
           <div id="dashboardAvatar" class="dashboard-avatar">AR</div>
           <div>
-            <p class="section-label" data-i18n="dashboard.welcome_label">Selamat datang kembali</p>
-            <h2 id="welcomeName" class="dashboard-hero-name">Player</h2>
-            <p class="dashboard-hero-copy" data-i18n="dashboard.subtitle">
-              Pantau Game UID, wallet, dan order trail dari satu panel akun resmi.
-            </p>
-            <div class="dashboard-lane-strip">
-              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.run">UID verified</span>
-              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.store">Order trail</span>
-              <span class="dashboard-lane-chip" data-i18n="dashboard.lanes.uid">Help docs</span>
-            </div>
+            <p class="page-kicker" data-i18n="dashboard.kicker">Akun pemain</p>
+            <h1 id="welcomeName" class="page-title">Dashboard Akun</h1>
           </div>
         </div>
-        <div class="dashboard-hero-actions">
+        <div class="page-header-actions">
           <a
             id="adminPanelLink"
             href="/admin"
@@ -120,22 +101,9 @@
             Logout
           </button>
         </div>
-      </section>
+      </header>
 
-      <section class="dashboard-hero-stats">
-        <article class="metric-card">
-          <span data-i18n="dashboard.account.user_id">User ID</span>
-          <strong id="heroUserId">-</strong>
-        </article>
-        <article class="metric-card">
-          <span data-i18n="uid.label">Game UID</span>
-          <strong id="heroUidValue">-</strong>
-        </article>
-        <article class="metric-card">
-          <span data-i18n="uid.status_label">Status</span>
-          <strong id="heroUidStatus">-</strong>
-        </article>
-      </section>
+      <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
 
       <div class="dashboard-grid">
         <aside class="panel-dark account-summary-card">
@@ -191,10 +159,29 @@
               </button>
             </form>
 
-            <div id="uidChallengeCard" class="uid-challenge hidden">
-              <span class="section-label" data-i18n="uid.challenge_label">Challenge</span>
-              <strong id="uidChallengeCode" class="uid-code">-</strong>
-              <p id="uidChallengeInstructions" class="uid-summary"></p>
+            <div
+              id="uidChallengeCard"
+              class="uid-challenge hidden"
+              role="region"
+              aria-labelledby="uidChallengeTitle"
+            >
+              <h3 id="uidChallengeTitle" class="section-label" data-i18n="uid.challenge_label">
+                Challenge
+              </h3>
+              <div class="uid-code-wrapper">
+                <strong id="uidChallengeCode" class="uid-code">-</strong>
+                <button
+                  type="button"
+                  id="copyChallengeButton"
+                  class="admin-inline-btn admin-inline-btn--secondary"
+                  aria-label="Copy challenge code"
+                >
+                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                </button>
+              </div>
+              <p id="uidChallengeInstructions" class="uid-summary" data-i18n="uid.challenge_help">
+                Gunakan kode challenge ini lalu konfirmasi verifikasi.
+              </p>
               <button
                 id="verifyUidButton"
                 class="btn btn-primary"
@@ -245,13 +232,13 @@
       <section class="dashboard-quick-grid" aria-label="Portal guidance">
         <article class="panel-dark dashboard-quick-card">
           <div class="dashboard-quick-top">
-            <p class="section-label">Jalur akun</p>
+            <p class="section-label">Akun & UID</p>
             <span class="dashboard-quick-badge">Linked</span>
           </div>
-          <h2>Akun tetap menjadi owner order</h2>
+          <h2>Akun tetap menjadi pusat order</h2>
           <p>UID, wallet, dan history dibaca di sini.</p>
           <ul class="dashboard-quick-list">
-            <li>Login memegang owner order</li>
+            <li>Login memegang kepemilikan order</li>
             <li>UID verified membuka checkout</li>
           </ul>
         </article>
@@ -261,23 +248,23 @@
             <p class="section-label">Status store</p>
             <span class="dashboard-quick-badge">Live</span>
           </div>
-          <h2>Store tetap fokus ke lane aktif</h2>
+          <h2>Store tetap fokus ke produk aktif</h2>
           <p>Katalog live dan roadmap dipisah jelas.</p>
           <ul class="dashboard-quick-list">
-            <li>Diamond packs tetap lane live</li>
+            <li>Diamond packs tetap jadi produk live</li>
             <li>Pembayaran hanya lewat metode resmi</li>
           </ul>
         </article>
 
         <article class="panel-dark dashboard-quick-card">
           <div class="dashboard-quick-top">
-            <p class="section-label">Jalur bantuan</p>
+            <p class="section-label">Bantuan & policy</p>
             <span class="dashboard-quick-badge">Docs</span>
           </div>
           <h2>Bantuan tetap dekat dengan order</h2>
           <p>Help, support, dan policy dipakai saat issue muncul.</p>
           <ul class="dashboard-quick-list">
-            <li>Receipt tetap satu jalur dengan akun</li>
+            <li>Receipt tetap di akun yang sama</li>
             <li>Manual review hanya saat bukti menuntutnya</li>
           </ul>
         </article>
@@ -290,10 +277,11 @@
     <script src="vendor/lenis/lenis.min.js"></script>
     <script src="js/app-motion.js"></script>
     <script src="js/auth-session.js"></script>
+    <script src="js/language.js"></script>
     <script src="js/portal-nav.js"></script>
     <script src="js/site-footer.js"></script>
-    <script src="js/language.js"></script>
     <script src="js/game-uid.js"></script>
+    <script src="js/dashboard-ui.js"></script>
     <script src="js/dashboard.js"></script>
   </body>
 </html>

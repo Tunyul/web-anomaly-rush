@@ -20,7 +20,7 @@
   },
   "hero": {
     "title": "ANOMALY RUSH",
-    "subtitle": "Survive in a World Full of Anomalies!",
+    "subtitle": "Official game portal and top-up center for Anomaly Rush",
     "cta": "TOP UP NOW"
   },
   "news": {
@@ -92,8 +92,8 @@
       },
       "roadmap": {
         "label": "Next products",
-        "title": "Expedition Pass, Command Access, Sweep Permit, Sector Bundle",
-        "body": "The next lanes stay visible as roadmap direction, but they do not enter live checkout."
+        "title": "Portal Pass, Rift VIP, Clean Run, Portal Bundles",
+        "body": "The next products stay visible as roadmap direction, but they do not enter live checkout."
       }
     },
     "lane": {
@@ -108,8 +108,8 @@
     },
     "system": {
       "label": "Product map",
-      "title": "Official store lane lineup",
-      "note": "The live catalog and the next lanes stay separated so the official store scans quickly.",
+      "title": "Official store product lineup",
+      "note": "The live catalog and the next products stay separated so the official store scans quickly.",
       "state": {
         "live": "Live",
         "next": "Next"
@@ -131,16 +131,16 @@
         }
       },
       "monthly": {
-        "title": "Expedition Pass",
+        "title": "Portal Pass",
         "body": "A recurring pass for daily claims and portal event progress.",
         "points": {
           "daily_claim": "Daily claim",
           "reward_track": "Event track",
-          "monthly_lane": "Recurring lane"
+          "monthly_lane": "Monthly pass"
         }
       },
       "vip": {
-        "title": "Command Access",
+        "title": "Rift VIP",
         "body": "A premium tier with stronger claims, a badge, and priority store benefits.",
         "points": {
           "extra_claim": "Extra claim",
@@ -149,17 +149,17 @@
         }
       },
       "no_ads": {
-        "title": "Sweep Permit",
-        "body": "A utility lane for cleaner sessions and interruption-free benefits.",
+        "title": "Clean Run",
+        "body": "A utility feature for cleaner sessions and interruption-free benefits.",
         "points": {
           "permanent_unlock": "Utility unlock",
-          "vip_benefit": "Priority lane",
+          "vip_benefit": "Priority access",
           "smooth_run": "Fast route"
         }
       },
       "bundle": {
-        "title": "Sector Bundles",
-        "body": "Official bundles merge diamonds, passes, and utility into one lane.",
+        "title": "Portal Bundles",
+        "body": "Official bundles merge diamonds, passes, and utility into one package.",
         "points": {
           "pass_stack": "Diamond + pass",
           "clean_route": "Diamond + utility",
@@ -173,7 +173,7 @@
       "note": "These products are official direction now, but they are not in the live catalog yet.",
       "next": "Next",
       "monthly": {
-        "title": "Expedition Pass",
+        "title": "Portal Pass",
         "body": "Daily claims and progress track benefits for players who stay active each day.",
         "points": {
           "daily_diamonds": "Daily diamonds",
@@ -182,17 +182,17 @@
         }
       },
       "vip": {
-        "title": "Command Access",
+        "title": "Rift VIP",
         "body": "The highest tier for core players who want stronger claims and additional store benefits.",
         "points": {
-          "portal_pass": "Expedition Pass included",
+          "portal_pass": "Portal Pass included",
           "extra_claim": "Extra claim",
           "discount": "Store benefits"
         }
       },
       "no_ads": {
-        "title": "Sweep Permit",
-        "body": "A utility lane for lighter sessions and faster routes.",
+        "title": "Clean Run",
+        "body": "A utility feature for lighter sessions and faster routes.",
         "points": {
           "permanent": "Utility unlock",
           "vip": "Priority route",
@@ -200,8 +200,8 @@
         }
       },
       "bundle": {
-        "title": "Sector Bundles",
-        "body": "Official bundles will combine diamonds, pass lanes, and utility into one package.",
+        "title": "Portal Bundles",
+        "body": "Official bundles will combine diamonds, passes, and utility into one package.",
         "points": {
           "starter": "Scout Bundle",
           "clean_route": "Sweep Bundle",
@@ -210,25 +210,33 @@
       }
     },
     "catalog": {
-      "gem_100": {
+      "diamond_100": {
         "lane": "Scout pack",
         "body": "A quick refill for lighter routes, early trials, and first purchases."
       },
-      "gem_550": {
+      "diamond_550": {
         "lane": "Field pack",
         "body": "A reliable middle option for routine recharge and active events."
       },
-      "gem_1200": {
-        "lane": "Breach pack",
-        "body": "A larger amount for players who need a thicker diamond reserve."
+      "portal_pass": {
+        "lane": "Monthly Pass",
+        "body": "Claim daily diamonds and monthly reward track boosts."
       },
-      "gem_6500": {
-        "lane": "Archive pack",
-        "body": "The highest value for long sessions, heavy events, and large diamond reserves."
+      "rift_vip": {
+        "lane": "VIP Pass",
+        "body": "Extra daily claims, store discounts, and a special VIP badge."
+      },
+      "clean_run": {
+        "lane": "Permanent Utility",
+        "body": "Remove ads permanently. Play smoothly without interruptions."
+      },
+      "bundle_starter": {
+        "lane": "Value Bundle",
+        "body": "Diamonds + Portal Pass together for a fast start."
       },
       "default": {
-        "lane": "Diamond pack",
-        "body": "The official package for recharging diamonds into your Anomaly Rush account."
+        "lane": "Power Unlock",
+        "body": "Official access for your Anomaly Rush account progress."
       }
     },
     "payment": {
@@ -289,10 +297,12 @@
     "verify_success": "Game UID verified successfully.",
     "verify_failed": "Game UID verification failed.",
     "challenge_missing": "Start by linking a Game UID before verifying it.",
-    "topup_locked": "Link and verify your Game UID before top-up."
+    "copy_success": "Challenge code copied.",
+    "copy_failed": "Failed to copy challenge code.",
+    "topup_locked": "Link and verify your Game UID before topping up."
   },
   "dashboard": {
-    "kicker": "My account",
+    "kicker": "Player account",
     "welcome_label": "Welcome back",
     "subtitle": "Track your Game UID, wallet, and order trail from one official account panel.",
     "lanes": {

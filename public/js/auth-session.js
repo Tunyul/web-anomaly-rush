@@ -7,6 +7,7 @@ const authStorageBackends = [
   { storage: window.localStorage, remember: true },
   { storage: window.sessionStorage, remember: false },
 ];
+let refreshInFlight = null;
 
 function parseStoredJson(value) {
   if (!value) {
@@ -127,7 +128,14 @@ function decodeBase64Url(value) {
 function decodeJwtPayload(token) {
   try {
     const parts = String(token || '').split('.');
-    return parts.length === 3 ? JSON.parse(decodeBase64Url(parts[1])) : null;
+    if (parts.length !== 3) {
+      return null;
+    }
+    const payload = decodeBase64Url(parts[1]);
+    if (!payload) {
+      return null;
+    }
+    return JSON.parse(payload);
   } catch {
     return null;
   }
@@ -227,25 +235,37 @@ window.authSession = {
   },
 
   async refresh() {
-    const session = readSession();
-    const response = await requestRefresh();
-    const raw = await response.text();
-    const payload = raw ? JSON.parse(raw) : null;
-
-    if (!response.ok) {
-      clearPersistedSession();
-      const error = new Error(payload?.error || 'Session refresh failed');
-      error.status = response.status;
-      throw error;
+    if (refreshInFlight) {
+      return refreshInFlight;
     }
 
-    return persistSession(
-      {
-        accessToken: payload.accessToken,
-        user: payload.user,
-      },
-      Boolean(payload?.session?.remembered ?? session?.remember),
-    );
+    const session = readSession();
+    refreshInFlight = (async () => {
+      const response = await requestRefresh();
+      const raw = await response.text();
+      const payload = raw ? JSON.parse(raw) : null;
+
+      if (!response.ok) {
+        clearPersistedSession();
+        const error = new Error(payload?.error || 'Session refresh failed');
+        error.status = response.status;
+        throw error;
+      }
+
+      return persistSession(
+        {
+          accessToken: payload.accessToken,
+          user: payload.user,
+        },
+        Boolean(payload?.session?.remembered ?? session?.remember),
+      );
+    })();
+
+    try {
+      return await refreshInFlight;
+    } finally {
+      refreshInFlight = null;
+    }
   },
 
   async restoreSession() {

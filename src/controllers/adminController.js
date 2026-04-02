@@ -142,6 +142,69 @@ exports.getOverview = async (_req, res, next) => {
   }
 };
 
+exports.getTransactions = async (req, res, next) => {
+  try {
+    const page = parseInt(req.query.page || '1', 10);
+    const limit = parseInt(req.query.limit || ADMIN_OVERVIEW_LIMITS.transactions, 10);
+    const statusFilter = req.query.status || 'all';
+
+    const offset = (page - 1) * limit;
+
+    const where = {};
+    if (statusFilter !== 'all') {
+      where.status = statusFilter;
+    }
+
+    const { count, rows } = await TopupTransaction.findAndCountAll({
+      where,
+      include: [
+        { model: User, as: 'user', required: false, attributes: ['id', 'username', 'email'] },
+        { model: GrantLedger, as: 'ledger_entry', required: false },
+      ],
+      order: [['createdAt', 'DESC']],
+      limit,
+      offset,
+    });
+
+    res.json({
+      transactions: rows.map(serializeAdminTransaction),
+      pagination: {
+        totalItems: count,
+        totalPages: Math.ceil(count / limit),
+        currentPage: page,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.getAuditLogs = async (req, res, next) => {
+  try {
+    const page = parseInt(req.query.page || '1', 10);
+    const limit = parseInt(req.query.limit || ADMIN_OVERVIEW_LIMITS.auditLogs, 10);
+    const offset = (page - 1) * limit;
+
+    const { count, rows } = await AuditLog.findAndCountAll({
+      include: [{ model: User, as: 'user', required: false, attributes: ['id', 'username'] }],
+      order: [['createdAt', 'DESC']],
+      limit,
+      offset,
+    });
+
+    res.json({
+      audit_logs: rows.map(serializeAuditLog),
+      pagination: {
+        totalItems: count,
+        totalPages: Math.ceil(count / limit),
+        currentPage: page,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 exports.toggleUserActive = async (req, res, next) => {
   const transaction = await sequelize.transaction();
 

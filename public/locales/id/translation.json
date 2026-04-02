@@ -92,8 +92,8 @@
       },
       "roadmap": {
         "label": "Produk berikutnya",
-        "title": "Expedition Pass, Command Access, Sweep Permit, Sector Bundle",
-        "body": "Lane berikutnya tetap terlihat sebagai roadmap, tetapi tidak masuk ke checkout live."
+        "title": "Portal Pass, Rift VIP, Clean Run, Portal Bundles",
+        "body": "Produk berikutnya tetap terlihat sebagai roadmap, tetapi belum masuk ke checkout live."
       }
     },
     "lane": {
@@ -108,8 +108,8 @@
     },
     "system": {
       "label": "Peta produk",
-      "title": "Susunan lane store resmi",
-      "note": "Katalog live dan lane berikutnya dipisah supaya store resmi tetap cepat dipindai.",
+      "title": "Susunan produk store resmi",
+      "note": "Katalog live dan produk berikutnya dipisah supaya store resmi tetap cepat dipindai.",
       "state": {
         "live": "Live",
         "next": "Next"
@@ -131,16 +131,16 @@
         }
       },
       "monthly": {
-        "title": "Expedition Pass",
+        "title": "Portal Pass",
         "body": "Pass berkala untuk claim harian dan progress event portal.",
         "points": {
           "daily_claim": "Daily claim",
           "reward_track": "Event track",
-          "monthly_lane": "Lane berkala"
+          "monthly_lane": "Pass bulanan"
         }
       },
       "vip": {
-        "title": "Command Access",
+        "title": "Rift VIP",
         "body": "Tier premium dengan claim tambahan, badge, dan prioritas benefit store.",
         "points": {
           "extra_claim": "Extra claim",
@@ -149,17 +149,17 @@
         }
       },
       "no_ads": {
-        "title": "Sweep Permit",
-        "body": "Utility lane untuk sesi yang lebih bersih dan benefit tanpa gangguan.",
+        "title": "Clean Run",
+        "body": "Fitur utilitas untuk sesi yang lebih bersih dan benefit tanpa gangguan.",
         "points": {
           "permanent_unlock": "Utility unlock",
-          "vip_benefit": "Priority lane",
+          "vip_benefit": "Prioritas akses",
           "smooth_run": "Fast route"
         }
       },
       "bundle": {
-        "title": "Sector Bundles",
-        "body": "Bundle resmi yang menggabungkan diamond, pass, dan utility ke satu lane.",
+        "title": "Portal Bundles",
+        "body": "Bundle resmi yang menggabungkan diamond, pass, dan utilitas dalam satu paket.",
         "points": {
           "pass_stack": "Diamond + pass",
           "clean_route": "Diamond + utility",
@@ -173,7 +173,7 @@
       "note": "Produk ini sudah menjadi arah resmi, tetapi belum masuk ke katalog live.",
       "next": "Next",
       "monthly": {
-        "title": "Expedition Pass",
+        "title": "Portal Pass",
         "body": "Claim harian dan progress track untuk player yang aktif setiap hari.",
         "points": {
           "daily_diamonds": "Diamond harian",
@@ -182,17 +182,17 @@
         }
       },
       "vip": {
-        "title": "Command Access",
+        "title": "Rift VIP",
         "body": "Tier tertinggi untuk player inti yang ingin claim lebih besar dan benefit store tambahan.",
         "points": {
-          "portal_pass": "Expedition Pass included",
+          "portal_pass": "Portal Pass included",
           "extra_claim": "Extra claim",
           "discount": "Store benefit"
         }
       },
       "no_ads": {
-        "title": "Sweep Permit",
-        "body": "Utility lane untuk sesi yang lebih ringan dan route yang lebih cepat.",
+        "title": "Clean Run",
+        "body": "Fitur utilitas untuk sesi yang lebih ringan dan alur yang lebih cepat.",
         "points": {
           "permanent": "Utility unlock",
           "vip": "Priority route",
@@ -200,8 +200,8 @@
         }
       },
       "bundle": {
-        "title": "Sector Bundles",
-        "body": "Bundle resmi akan menggabungkan diamond, pass, dan utility lane dalam satu paket.",
+        "title": "Portal Bundles",
+        "body": "Bundle resmi akan menggabungkan diamond, pass, dan utilitas dalam satu paket.",
         "points": {
           "starter": "Scout Bundle",
           "clean_route": "Sweep Bundle",
@@ -210,25 +210,33 @@
       }
     },
     "catalog": {
-      "gem_100": {
+      "diamond_100": {
         "lane": "Scout pack",
         "body": "Isi cepat untuk jalur ringan, trial awal, dan pembelian pertama."
       },
-      "gem_550": {
+      "diamond_550": {
         "lane": "Field pack",
         "body": "Pilihan tengah yang aman untuk recharge rutin dan event aktif."
       },
-      "gem_1200": {
-        "lane": "Breach pack",
-        "body": "Nominal lebih besar untuk player yang butuh stok diamond lebih tebal."
+      "portal_pass": {
+        "lane": "Monthly Pass",
+        "body": "Claim diamond harian dan bonus reward track bulanan."
       },
-      "gem_6500": {
-        "lane": "Archive pack",
-        "body": "Nilai tertinggi untuk sesi panjang, event berat, dan cadangan diamond besar."
+      "rift_vip": {
+        "lane": "VIP Pass",
+        "body": "Claim tambahan, diskon store, dan badge VIP khusus."
+      },
+      "clean_run": {
+        "lane": "Utilitas Permanen",
+        "body": "Hilangkan iklan permanen dan main tanpa gangguan."
+      },
+      "bundle_starter": {
+        "lane": "Value Bundle",
+        "body": "Diamond + Portal Pass sekaligus untuk awal yang lebih cepat."
       },
       "default": {
-        "lane": "Diamond pack",
-        "body": "Paket resmi untuk pengisian diamond ke akun Anomaly Rush Anda."
+        "lane": "Power Unlock",
+        "body": "Akses resmi untuk progres akun Anomaly Rush Anda."
       }
     },
     "payment": {
@@ -289,6 +297,8 @@
     "verify_success": "Game UID berhasil diverifikasi.",
     "verify_failed": "Verifikasi Game UID gagal.",
     "challenge_missing": "Mulai link Game UID dulu sebelum verifikasi.",
+    "copy_success": "Kode challenge disalin.",
+    "copy_failed": "Gagal menyalin kode challenge.",
     "topup_locked": "Link dan verifikasi Game UID dulu sebelum top-up."
   },
   "dashboard": {

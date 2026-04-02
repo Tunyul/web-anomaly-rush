@@ -54,11 +54,25 @@
               <span id="currentLangText">ID</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
-            <div class="lang-dropdown">
-              <div class="lang-option" data-lang="id">
+            <div class="lang-dropdown" role="listbox" aria-label="Select language">
+              <div
+                class="lang-option"
+                data-lang="id"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
                 <span class="fi fi-id"></span> Bahasa Indonesia
               </div>
-              <div class="lang-option" data-lang="en"><span class="fi fi-us"></span> English</div>
+              <div
+                class="lang-option"
+                data-lang="en"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
+                <span class="fi fi-us"></span> English
+              </div>
             </div>
           </div>
         </div>
@@ -116,10 +130,10 @@
             >Produk berikutnya</span
           >
           <strong data-i18n="topup.overview.roadmap.title"
-            >Expedition Pass, Command Access, Sweep Permit, Sector Bundle</strong
+            >Portal Pass, Rift VIP, Clean Run, Portal Bundles</strong
           >
           <p data-i18n="topup.overview.roadmap.body">
-            Lane berikutnya tetap terlihat sebagai roadmap, tetapi tidak masuk ke checkout live.
+            Produk berikutnya tetap terlihat sebagai roadmap, tetapi belum masuk ke checkout live.
           </p>
         </article>
       </section>
@@ -133,7 +147,7 @@
               <div class="step-badge">2</div>
               <div>
                 <p class="section-label" data-i18n="topup.products.label">Paket</p>
-                <h2 data-i18n="topup.products.title">Pilih item top-up</h2>
+                <h2 data-i18n="topup.products.title" id="productsTitle">Pilih item top-up</h2>
               </div>
             </div>
             <div class="store-lane-banner">
@@ -150,7 +164,12 @@
                 <span data-i18n="topup.lane.tags.global">Global payment</span>
               </div>
             </div>
-            <div class="topup-container" id="productsGrid">
+            <div
+              class="topup-container"
+              id="productsGrid"
+              role="radiogroup"
+              aria-labelledby="productsTitle"
+            >
               <div class="grid-loading">
                 <i class="fa-solid fa-spinner fa-spin"></i>
               </div>
@@ -162,24 +181,52 @@
               <div class="step-badge">3</div>
               <div>
                 <p class="section-label" data-i18n="topup.payment.label">Pembayaran</p>
-                <h2 data-i18n="topup.payment.title">Pilih metode pembayaran</h2>
+                <h2 data-i18n="topup.payment.title" id="paymentTitle">Pilih metode pembayaran</h2>
               </div>
             </div>
 
-            <div class="payment-methods">
-              <button class="payment-option selected" data-payment="card" type="button">
+            <div class="payment-methods" role="radiogroup" aria-labelledby="paymentTitle">
+              <button
+                class="payment-option selected"
+                data-payment="card"
+                type="button"
+                role="radio"
+                aria-checked="true"
+                tabindex="0"
+              >
                 <i class="fa-regular fa-credit-card"></i>
                 <span data-i18n="topup.payment.card">Card</span>
               </button>
-              <button class="payment-option" data-payment="apple_pay" type="button">
+              <button
+                class="payment-option"
+                data-payment="apple_pay"
+                type="button"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+              >
                 <i class="fa-brands fa-apple-pay"></i>
                 <span data-i18n="topup.payment.apple_pay">Apple Pay</span>
               </button>
-              <button class="payment-option" data-payment="google_pay" type="button">
+              <button
+                class="payment-option"
+                data-payment="google_pay"
+                type="button"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+              >
                 <i class="fa-brands fa-google-pay"></i>
                 <span data-i18n="topup.payment.google_pay">Google Pay</span>
               </button>
-              <button class="payment-option" data-payment="bank_transfer" type="button">
+              <button
+                class="payment-option"
+                data-payment="bank_transfer"
+                type="button"
+                role="radio"
+                aria-checked="false"
+                tabindex="-1"
+              >
                 <i class="fa-solid fa-building-columns"></i>
                 <span data-i18n="topup.payment.bank_transfer">Bank Transfer</span>
               </button>
@@ -267,30 +314,30 @@
             <div class="store-roadmap-header">
               <div>
                 <span class="section-label" data-i18n="topup.roadmap.label">Roadmap</span>
-                <h3>Lane berikutnya tetap terlihat, tapi tidak mengganggu checkout</h3>
+                <h3>Produk berikutnya tetap terlihat, tapi tidak mengganggu checkout</h3>
               </div>
               <p>Ringkasan ini cukup untuk arah tanpa menambah beban baca.</p>
             </div>
             <div class="store-roadmap-grid store-roadmap-grid--compact">
               <article class="roadmap-card">
                 <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                <strong data-i18n="topup.roadmap.monthly.title">Expedition Pass</strong>
-                <p>Recurring lane untuk claim harian dan progress track.</p>
+                <strong data-i18n="topup.roadmap.monthly.title">Portal Pass</strong>
+                <p>Pass bulanan untuk claim harian dan progress track.</p>
               </article>
               <article class="roadmap-card">
                 <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                <strong data-i18n="topup.roadmap.vip.title">Command Access</strong>
-                <p>Premium lane untuk benefit store dan claim tambahan.</p>
+                <strong data-i18n="topup.roadmap.vip.title">Rift VIP</strong>
+                <p>Tier premium untuk benefit store dan claim tambahan.</p>
               </article>
               <article class="roadmap-card">
                 <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                <strong data-i18n="topup.roadmap.no_ads.title">Sweep Permit</strong>
-                <p>Utility lane untuk sesi lebih ringan dan route lebih cepat.</p>
+                <strong data-i18n="topup.roadmap.no_ads.title">Clean Run</strong>
+                <p>Fitur utilitas untuk sesi lebih ringan dan alur lebih cepat.</p>
               </article>
               <article class="roadmap-card">
                 <span class="roadmap-chip" data-i18n="topup.roadmap.next">Next</span>
-                <strong data-i18n="topup.roadmap.bundle.title">Sector Bundles</strong>
-                <p>Bundle resmi untuk menggabungkan beberapa lane dalam satu paket.</p>
+                <strong data-i18n="topup.roadmap.bundle.title">Portal Bundles</strong>
+                <p>Bundle resmi untuk menggabungkan beberapa produk dalam satu paket.</p>
               </article>
             </div>
           </section>
@@ -369,10 +416,29 @@
                 </button>
               </form>
 
-              <div id="uidChallengeCard" class="uid-challenge hidden">
-                <span class="section-label" data-i18n="uid.challenge_label">Challenge</span>
-                <strong id="uidChallengeCode" class="uid-code">-</strong>
-                <p id="uidChallengeInstructions" class="uid-summary"></p>
+              <div
+                id="uidChallengeCard"
+                class="uid-challenge hidden"
+                role="region"
+                aria-labelledby="uidChallengeTitle"
+              >
+                <h3 id="uidChallengeTitle" class="section-label" data-i18n="uid.challenge_label">
+                  Challenge
+                </h3>
+                <div class="uid-code-wrapper">
+                  <strong id="uidChallengeCode" class="uid-code">-</strong>
+                  <button
+                    type="button"
+                    id="copyChallengeButton"
+                    class="admin-inline-btn admin-inline-btn--secondary"
+                    aria-label="Copy challenge code"
+                  >
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p id="uidChallengeInstructions" class="uid-summary" data-i18n="uid.challenge_help">
+                  Gunakan kode challenge ini lalu konfirmasi verifikasi.
+                </p>
                 <button
                   id="verifyUidButton"
                   class="btn btn-primary"
@@ -413,10 +479,12 @@
     <script src="vendor/lenis/lenis.min.js"></script>
     <script src="js/app-motion.js"></script>
     <script src="js/auth-session.js"></script>
+    <script src="js/language.js"></script>
     <script src="js/portal-nav.js"></script>
     <script src="js/site-footer.js"></script>
-    <script src="js/language.js"></script>
     <script src="js/game-uid.js"></script>
+    <script src="js/topup-utils.js"></script>
+    <script src="js/topup-ui.js"></script>
     <script src="js/topup.js"></script>
   </body>
 </html>

@@ -2,24 +2,16 @@ const ADMIN_API_URL = '/api/v1/admin';
 
 const adminState = {
   overview: null,
+  transactions: [],
+  transactionPagination: { currentPage: 1, totalPages: 1, totalItems: 0 },
   transactionFilter: 'all',
+  auditLogs: [],
+  auditPagination: { currentPage: 1, totalPages: 1, totalItems: 0 },
   canSimulateSuccess: false,
 };
 
-const formatCurrency = (value, currency = 'IDR') =>
-  new Intl.NumberFormat('id-ID', {
-    style: 'currency',
-    currency,
-    maximumFractionDigits: 0,
-  }).format(Number(value || 0));
-
 const formatDateTime = (value) => {
-  if (!value) {
-    return '-';
-  }
-
   const date = new Date(value);
-
   if (Number.isNaN(date.getTime())) {
     return '-';
   }
@@ -74,7 +66,8 @@ const getStatusBadgeClass = (status) => {
 };
 
 const getStatusLabel = (status) => {
-  const mapping = {
+  const key = `dashboard.history.status.${status}`;
+  const fallbackMap = {
     pending: 'Pending',
     paid: 'Paid',
     granting: 'Granting',
@@ -84,48 +77,37 @@ const getStatusLabel = (status) => {
     expired: 'Expired',
     needs_manual_review: 'Manual review',
   };
-
-  return mapping[status] || status || '-';
-};
-
-const getFilteredTransactions = () => {
-  const transactions = adminState.overview?.recent_transactions || [];
-
-  if (adminState.transactionFilter === 'all') {
-    return transactions;
-  }
-
-  return transactions.filter((transaction) => transaction.status === adminState.transactionFilter);
+  return t(key, fallbackMap[status] || status || '-');
 };
 
 const renderStats = (stats = {}) => {
-  document.getElementById('adminStatUsers').textContent = Number(
-    stats.total_users || 0,
-  ).toLocaleString('id-ID');
-  document.getElementById('adminStatActiveUsers').textContent = Number(
-    stats.active_users || 0,
-  ).toLocaleString('id-ID');
-  document.getElementById('adminStatVerifiedUsers').textContent = Number(
-    stats.uid_verified_users || 0,
-  ).toLocaleString('id-ID');
-  document.getElementById('adminStatPendingOrders').textContent = Number(
-    stats.pending_orders || 0,
-  ).toLocaleString('id-ID');
-  document.getElementById('adminStatManualReviewOrders').textContent = Number(
-    stats.manual_review_orders || 0,
-  ).toLocaleString('id-ID');
-  document.getElementById('adminStatPaidVolume').textContent = formatCurrency(
-    stats.paid_volume || 0,
-  );
+  const setStat = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
+  setStat('adminStatUsers', formatNumber(stats.total_users || 0));
+  setStat('adminStatActiveUsers', formatNumber(stats.active_users || 0));
+  setStat('adminStatVerifiedUsers', formatNumber(stats.uid_verified_users || 0));
+  setStat('adminStatPendingOrders', formatNumber(stats.pending_orders || 0));
+  setStat('adminStatManualReviewOrders', formatNumber(stats.manual_review_orders || 0));
+  setStat('adminStatPaidVolume', formatCurrency(stats.paid_volume || 0));
 };
 
 const renderTransactions = () => {
   const body = document.getElementById('adminTransactionsBody');
-  const transactions = getFilteredTransactions();
+
+  if (!body) {
+    return;
+  }
+
+  const transactions = adminState.transactions;
 
   if (!transactions.length) {
-    body.innerHTML =
-      '<tr><td colspan="6" class="admin-empty">Tidak ada order pada filter ini.</td></tr>';
+    body.innerHTML = `<tr><td colspan="6" class="admin-empty">${t(
+      'admin.transactions.empty',
+      'Tidak ada order pada filter ini.',
+    )}</td></tr>`;
     return;
   }
 
@@ -211,10 +193,23 @@ const renderTransactions = () => {
 
 const renderUsers = (currentUserId) => {
   const body = document.getElementById('adminUsersBody');
+
+  if (!body) {
+    return;
+  }
+
+  if (!adminState.overview) {
+    body.innerHTML = `<tr><td colspan="6" class="admin-empty">Memuat data...</td></tr>`;
+    return;
+  }
+
   const users = adminState.overview?.recent_users || [];
 
   if (!users.length) {
-    body.innerHTML = '<tr><td colspan="6" class="admin-empty">Belum ada user.</td></tr>';
+    body.innerHTML = `<tr><td colspan="6" class="admin-empty">${t(
+      'admin.users.empty',
+      'Belum ada user.',
+    )}</td></tr>`;
     return;
   }
 
@@ -249,7 +244,9 @@ const renderUsers = (currentUserId) => {
           <td>
             <div class="admin-user-title">
               <strong>${escapeHtml(formatCurrency(user.wallet_balance, user.wallet_currency))}</strong>
-              <span>${escapeHtml(`${Number(user.wallet_gems || 0).toLocaleString('id-ID')} diamond`)}</span>
+              <span>${escapeHtml(
+                `${formatNumber(user.wallet_gems || 0)} ${t('dashboard.stats.gems', 'diamond')}`,
+              )}</span>
             </div>
           </td>
           <td>
@@ -290,10 +287,18 @@ const renderUsers = (currentUserId) => {
 
 const renderAuditLogs = () => {
   const list = document.getElementById('adminAuditList');
-  const logs = adminState.overview?.recent_audit_logs || [];
+
+  if (!list) {
+    return;
+  }
+
+  const logs = adminState.auditLogs;
 
   if (!logs.length) {
-    list.innerHTML = '<div class="admin-empty admin-empty--card">Belum ada audit log.</div>';
+    list.innerHTML = `<div class="admin-empty admin-empty--card">${t(
+      'admin.audit.empty',
+      'Belum ada audit log.',
+    )}</div>`;
     return;
   }
 
@@ -319,26 +324,85 @@ const renderAuditLogs = () => {
       `;
     })
     .join('');
+
+  const { currentPage, totalPages } = adminState.auditPagination;
+  if (currentPage < totalPages) {
+    const loadMoreBtn = document.createElement('button');
+    loadMoreBtn.className = 'admin-inline-btn admin-inline-btn--secondary';
+    loadMoreBtn.style.width = '100%';
+    loadMoreBtn.style.marginTop = '1rem';
+    loadMoreBtn.style.justifyContent = 'center';
+    loadMoreBtn.textContent = 'Load More';
+    loadMoreBtn.addEventListener('click', () => {
+      loadMoreBtn.disabled = true;
+      loadMoreBtn.textContent = 'Memuat...';
+      void fetchAuditLogs(currentPage + 1);
+    });
+    list.appendChild(loadMoreBtn);
+  }
 };
 
 const syncFilterButtons = () => {
   document.querySelectorAll('[data-admin-filter]').forEach((button) => {
-    button.classList.toggle('active', button.dataset.adminFilter === adminState.transactionFilter);
+    const isActive = button.dataset.adminFilter === adminState.transactionFilter;
+    button.classList.toggle('active', isActive);
+    button.setAttribute('aria-pressed', String(isActive));
   });
+};
+
+const renderTransactionPagination = () => {
+  const container = document.getElementById('adminTransactionsPagination');
+  if (!container) return;
+
+  const { currentPage, totalPages, totalItems } = adminState.transactionPagination;
+
+  if (totalPages <= 1) {
+    container.innerHTML = '';
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="admin-pagination">
+      <button id="adminTxPrev" class="admin-inline-btn" ${currentPage === 1 ? 'disabled' : ''}>
+        Previous
+      </button>
+      <span class="admin-pagination-text">
+        Page ${currentPage} of ${totalPages} (${totalItems} items)
+      </span>
+      <button id="adminTxNext" class="admin-inline-btn" ${currentPage >= totalPages ? 'disabled' : ''}>
+        Next
+      </button>
+    </div>
+  `;
+
+  const prevBtn = document.getElementById('adminTxPrev');
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => fetchTransactions(currentPage - 1));
+  }
+
+  const nextBtn = document.getElementById('adminTxNext');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => fetchTransactions(currentPage + 1));
+  }
 };
 
 const renderOverview = (currentUserId) => {
   renderStats(adminState.overview?.stats || {});
-  renderTransactions();
   renderUsers(currentUserId);
-  renderAuditLogs();
+};
+
+const renderTransactionView = () => {
+  renderTransactions();
+  renderTransactionPagination();
   syncFilterButtons();
 };
 
 const fetchOverview = async (currentUserId, withNotice = false) => {
   const refreshButton = document.getElementById('adminRefreshButton');
 
-  refreshButton.disabled = true;
+  if (refreshButton) {
+    refreshButton.disabled = true;
+  }
 
   if (withNotice) {
     setFeedback('warning', 'Memuat ulang panel admin...');
@@ -359,12 +423,77 @@ const fetchOverview = async (currentUserId, withNotice = false) => {
     adminState.overview = await response.json();
     adminState.canSimulateSuccess = Boolean(adminState.overview?.actions?.can_simulate_success);
     renderOverview(currentUserId);
+    renderTransactionView();
     setFeedback('success', 'Panel admin aktif.');
   } catch (error) {
     console.error(error);
     setFeedback('danger', 'Panel admin gagal dimuat.');
   } finally {
-    refreshButton.disabled = false;
+    if (refreshButton) {
+      refreshButton.disabled = false;
+    }
+  }
+};
+
+const fetchTransactions = async (page = 1) => {
+  const body = document.getElementById('adminTransactionsBody');
+  const paginationContainer = document.getElementById('adminTransactionsPagination');
+
+  if (body) {
+    body.innerHTML = `<tr><td colspan="6" class="admin-empty">Memuat transaksi...</td></tr>`;
+  }
+  if (paginationContainer) {
+    paginationContainer.innerHTML = '';
+  }
+
+  try {
+    const url = new URL(`${ADMIN_API_URL}/transactions`, window.location.origin);
+    url.searchParams.set('page', page);
+    if (adminState.transactionFilter !== 'all') {
+      url.searchParams.set('status', adminState.transactionFilter);
+    }
+
+    const response = await window.authSession.fetchWithAuth(url.toString());
+
+    if (!response.ok) {
+      throw new Error('Failed to load transactions');
+    }
+
+    const data = await response.json();
+    adminState.transactions = data.transactions;
+    adminState.transactionPagination = data.pagination;
+    renderTransactionView();
+  } catch (error) {
+    setFeedback('danger', 'Gagal memuat daftar transaksi.');
+  }
+};
+
+const fetchAuditLogs = async (page = 1) => {
+  const list = document.getElementById('adminAuditList');
+
+  if (page === 1 && list) {
+    list.innerHTML = `<div class="admin-empty admin-empty--card">Memuat data...</div>`;
+  }
+
+  try {
+    const url = new URL(`${ADMIN_API_URL}/audit-logs`, window.location.origin);
+    url.searchParams.set('page', page);
+
+    const response = await window.authSession.fetchWithAuth(url.toString());
+
+    if (!response.ok) {
+      throw new Error('Failed to load audit logs');
+    }
+
+    const data = await response.json();
+
+    adminState.auditLogs =
+      page === 1 ? data.audit_logs : [...adminState.auditLogs, ...data.audit_logs];
+    adminState.auditPagination = data.pagination;
+
+    renderAuditLogs();
+  } catch (error) {
+    setFeedback('danger', 'Gagal memuat audit log.');
   }
 };
 
@@ -400,7 +529,9 @@ const handleTransactionAction = async (event, currentUserId) => {
   }
 
   if (transactionAction === 'simulate-success' && orderId) {
+    const originalText = button.textContent;
     button.disabled = true;
+    button.textContent = 'Memproses...';
 
     try {
       const response = await window.authSession.fetchWithAuth(
@@ -417,12 +548,13 @@ const handleTransactionAction = async (event, currentUserId) => {
       }
 
       setFeedback('success', `Order ${orderId} diproses ke ${payload.status}.`);
-      await fetchOverview(currentUserId);
+      await fetchTransactions(adminState.transactionPagination.currentPage);
     } catch (error) {
       console.error(error);
       setFeedback('danger', error.message || 'Simulasi gagal.');
     } finally {
       button.disabled = false;
+      button.textContent = originalText;
     }
   }
 };
@@ -442,7 +574,9 @@ const handleUserAction = async (event, currentUserId) => {
   }
 
   if (userAction === 'toggle-active' && userId) {
+    const originalText = button.textContent;
     button.disabled = true;
+    button.textContent = 'Memproses...';
 
     try {
       const response = await window.authSession.fetchWithAuth(
@@ -459,40 +593,52 @@ const handleUserAction = async (event, currentUserId) => {
       }
 
       setFeedback('success', payload.message || 'User diperbarui.');
-      await fetchOverview(currentUserId);
+      await fetchOverview(currentUserId); // Refreshing users is correct here
     } catch (error) {
       console.error(error);
       setFeedback('danger', error.message || 'User gagal diubah.');
     } finally {
       button.disabled = false;
+      button.textContent = originalText;
     }
   }
 };
 
 const bindEvents = (currentUserId) => {
-  document.getElementById('adminRefreshButton').addEventListener('click', () => {
-    void fetchOverview(currentUserId, true);
-  });
+  const refreshBtn = document.getElementById('adminRefreshButton');
+  if (refreshBtn) {
+    refreshBtn.addEventListener('click', () => {
+      void fetchOverview(currentUserId, true);
+    });
+  }
 
-  document.getElementById('adminLogoutButton').addEventListener('click', () => {
-    window.authSession.logout('/login?redirect=/admin');
-  });
+  const logoutBtn = document.getElementById('adminLogoutButton');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      window.authSession.logout('/login?redirect=/admin');
+    });
+  }
 
   document.querySelectorAll('[data-admin-filter]').forEach((button) => {
     button.addEventListener('click', () => {
       adminState.transactionFilter = button.dataset.adminFilter || 'all';
-      renderTransactions();
-      syncFilterButtons();
+      void fetchTransactions(1);
     });
   });
 
-  document.getElementById('adminTransactionsBody').addEventListener('click', (event) => {
-    void handleTransactionAction(event, currentUserId);
-  });
+  const txBody = document.getElementById('adminTransactionsBody');
+  if (txBody) {
+    txBody.addEventListener('click', (event) => {
+      void handleTransactionAction(event, currentUserId);
+    });
+  }
 
-  document.getElementById('adminUsersBody').addEventListener('click', (event) => {
-    void handleUserAction(event, currentUserId);
-  });
+  const usersBody = document.getElementById('adminUsersBody');
+  if (usersBody) {
+    usersBody.addEventListener('click', (event) => {
+      void handleUserAction(event, currentUserId);
+    });
+  }
 };
 
 const initAdmin = async () => {
@@ -502,11 +648,19 @@ const initAdmin = async () => {
     return;
   }
 
-  document.getElementById('adminIdentityChip').textContent =
-    `${session.user.username} · ${session.user.role || 'user'}`;
+  if (session.user.role !== 'admin') {
+    window.location.href = '/dashboard';
+    return;
+  }
+
+  const identityChip = document.getElementById('adminIdentityChip');
+  if (identityChip) {
+    identityChip.textContent = `${session.user.username} · ${session.user.role || 'user'}`;
+  }
 
   bindEvents(session.user.id);
-  await fetchOverview(session.user.id);
+  renderOverview(session.user.id); // Renders loading states for non-transaction parts
+  await Promise.all([fetchOverview(session.user.id), fetchTransactions(1), fetchAuditLogs(1)]);
 };
 
 document.addEventListener('DOMContentLoaded', () => {

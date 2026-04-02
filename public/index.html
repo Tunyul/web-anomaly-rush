@@ -7,20 +7,20 @@
     <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
     <meta
       name="description"
-      content="Anomaly Rush official portal. Read release signals, open the official store, and manage account-linked orders."
+      content="Anomaly Rush official portal. Read portal updates, open the official store, and manage account-linked orders."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Anomaly Rush" />
     <meta
       property="og:description"
-      content="Official portal for live signals, official store access, and account-linked order tracking in Anomaly Rush."
+      content="Official portal for updates, official store access, and account-linked order tracking in Anomaly Rush."
     />
     <meta property="og:image" content="/assets/brand-social-card-v1.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Anomaly Rush" />
     <meta
       name="twitter:description"
-      content="Official portal for live signals, official store access, and account-linked order tracking in Anomaly Rush."
+      content="Official portal for updates, official store access, and account-linked order tracking in Anomaly Rush."
     />
     <meta name="twitter:image" content="/assets/brand-social-card-v1.jpg" />
     <meta name="theme-color" content="#44d9ff" />
@@ -47,7 +47,7 @@
     <script src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"></script>
     <script src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
-  <body class="landing-page">
+  <body class="landing-page with-portal-nav">
     <div class="landing-backdrop"></div>
 
     <nav class="navbar landing-nav" aria-label="Primary">
@@ -72,11 +72,25 @@
               <span id="currentLangText">ID</span>
               <i class="fa-solid fa-chevron-down"></i>
             </button>
-            <div class="lang-dropdown">
-              <div class="lang-option" data-lang="id">
+            <div class="lang-dropdown" role="listbox" aria-label="Select language">
+              <div
+                class="lang-option"
+                data-lang="id"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
                 <span class="fi fi-id"></span> Bahasa Indonesia
               </div>
-              <div class="lang-option" data-lang="en"><span class="fi fi-us"></span> English</div>
+              <div
+                class="lang-option"
+                data-lang="en"
+                role="option"
+                tabindex="0"
+                aria-selected="false"
+              >
+                <span class="fi fi-us"></span> English
+              </div>
             </div>
           </div>
         </div>
@@ -93,37 +107,6 @@
       </div>
     </nav>
 
-    <script>
-      (() => {
-        const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
-        const activeHref =
-          pathname === '/update' ||
-          pathname === '/jalur' ||
-          pathname === '/anomali' ||
-          pathname === '/sorotan' ||
-          window.location.hash === '#signalSection' ||
-          window.location.hash === '#anomalySection' ||
-          window.location.hash === '#spotlightSection' ||
-          window.location.hash === '#featureSection' ||
-          window.location.hash === '#updateSection'
-            ? '/update'
-            : '/';
-
-        document.querySelectorAll('.nav-links > a[href]').forEach((link) => {
-          const href = link.getAttribute('href');
-          const isHomeLink = href === '/';
-          const isActive = activeHref === '/' ? isHomeLink : href === activeHref;
-          link.classList.toggle('active', isActive);
-          if (isActive) {
-            link.setAttribute('aria-current', 'page');
-            return;
-          }
-
-          link.removeAttribute('aria-current');
-        });
-      })();
-    </script>
-
     <main class="landing-main">
       <section id="heroSection" class="landing-section landing-hero-shell"></section>
       <section id="hubSection" class="landing-section"></section>
@@ -133,11 +116,14 @@
     <footer id="landingFooter" class="landing-footer" data-shared-footer></footer>
 
     <script src="js/landing-data.js"></script>
-    <script src="js/site-footer.js"></script>
     <script src="vendor/lenis/lenis.min.js"></script>
     <script src="js/app-motion.js"></script>
     <script src="js/auth-session.js"></script>
-    <script src="js/landing.js"></script>
     <script src="js/language.js"></script>
+    <script src="js/portal-nav.js"></script>
+    <script src="js/site-footer.js"></script>
+    <script src="js/landing-renderer.js"></script>
+    <script src="js/hero-slider.js"></script>
+    <script src="js/landing.js"></script>
   </body>
 </html>
