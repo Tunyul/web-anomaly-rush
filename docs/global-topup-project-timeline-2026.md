@@ -240,30 +240,34 @@ Pekerjaan yang tercatat selesai pada histori repo:
 
 - Commit repo **`c319c9c`**: `fix(2026-04-02): restore cross-page UI routing and browser flows`.
 - Commit repo **`f13464d`**: `chore(release): cut 1.5.0-beta.3`.
+- Commit repo **`ff8be9e`**: `fix(portal): stabilize navbar bootstrap and shared chrome`.
+- Commit repo **`24f4bff`**: `fix(portal): self-host fonts and stabilize navbar render`.
 - Landing page diperbaiki agar route nyata tidak lagi tertahan oleh logic section-scroll, floating social kembali muncul, update actions dan platform badges kembali terhubung ke data aktif, dan carousel kembali sinkron per slide.
 - Dashboard dan admin dibersihkan dari runtime error (`getCurrentUser`, race render, overview compatibility), challenge copy button dipulihkan, dan copy publik dibersihkan dari istilah kabur yang tersisa.
 - Release marker dinaikkan ke **`1.5.0-beta.3`** di `package.json`, `package-lock.json`, OpenAPI, landing release card, dan `CHANGELOG.md`.
 - Tag **`v1.5.0-beta.2`** dan **`v1.5.0-beta.3`** dipush ke Git Rakhasa bersamaan dengan sinkronisasi branch `develop`.
+- Shared navbar dirapikan menjadi satu shell utama tanpa nested card, floating social rail dipulihkan dengan perilaku tampil dari atas lalu hide saat footer, dan scrollbar global diselaraskan ke tema portal.
+- Bootstrap navbar ditutup dari drift bahasa atau auth yang telat, lalu sumber drift 1-2 detik terakhir dibersihkan dengan self-host `Fredoka` dan `Nunito`, preload font lokal, dan penghapusan dependensi Google Fonts pada halaman publik dan admin.
 
 ## Sinkronisasi Commit, Tag, dan Push 29 Mar - 2 Apr 2026
 
 - **29 Mar 2026**: commit `f885c96`
 - **30 Mar 2026**: commit `1e676b0`, `f1b0e84`, `3da29bd`, `4212308`
 - **1 Apr 2026**: commit `82ca855`
-- **2 Apr 2026**: commit `c319c9c`, `f13464d`
+- **2 Apr 2026**: commit `c319c9c`, `f13464d`, `ff8be9e`, `24f4bff`
 - **Push bertahap ke `origin/develop` pada 2 Apr 2026**:
-  `f885c96 -> 4212308 -> 82ca855 -> c319c9c -> f13464d`
+  `f885c96 -> 4212308 -> 82ca855 -> c319c9c -> f13464d -> ff8be9e -> 24f4bff`
 - **Tag yang dipush pada 2 Apr 2026**:
   `v1.5.0-beta.2`, `v1.5.0-beta.3`
 
 ## Ringkasan realisasi 28 Mar - 2 Apr 2026
 
-| Tanggal    | Fokus utama                                                                                                               | Output disetujui catat                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| **28 Mar** | T02 draft tanpa owner; portal refocus; admin monitor; auth/OpenAPI cleanup; UI polish & aset; changelog **v1.5.0-beta.2** | Halaman legal/help, launch-scope jujur, `/admin`, scrypt path, aset merek, changelog       |
-| **29 Mar** | MCP analysis dan simulator backend game                                                                                   | `docs/notes_mcp_analysis.md`, `scripts/mcp-game-backend.js`, commit `f885c96`              |
-| **30 Mar** | Compliance docs batch, T03 struktur katalog awal, MCP editor follow-up, release **v1.5.0-beta.2**                         | `t02` risk boundary docs, `t03-catalog-source-of-truth.md`, `catalogIntegrity`, tag beta.2 |
-| **1 Apr**  | Auth hardening, top-up modularization, admin shell alignment                                                              | `topup-ui`, `topup-utils`, hardening auth/backend, worklog/refinement docs, `82ca855`      |
-| **2 Apr**  | Browser stabilization lintas halaman, release **v1.5.0-beta.3**, push branch/tag                                          | fix landing/dashboard/admin, bump beta.3, push `develop`, tag `v1.5.0-beta.2/.3`           |
+| Tanggal    | Fokus utama                                                                                                                 | Output disetujui catat                                                                                                         |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| **28 Mar** | T02 draft tanpa owner; portal refocus; admin monitor; auth/OpenAPI cleanup; UI polish & aset; changelog **v1.5.0-beta.2**   | Halaman legal/help, launch-scope jujur, `/admin`, scrypt path, aset merek, changelog                                           |
+| **29 Mar** | MCP analysis dan simulator backend game                                                                                     | `docs/notes_mcp_analysis.md`, `scripts/mcp-game-backend.js`, commit `f885c96`                                                  |
+| **30 Mar** | Compliance docs batch, T03 struktur katalog awal, MCP editor follow-up, release **v1.5.0-beta.2**                           | `t02` risk boundary docs, `t03-catalog-source-of-truth.md`, `catalogIntegrity`, tag beta.2                                     |
+| **1 Apr**  | Auth hardening, top-up modularization, admin shell alignment                                                                | `topup-ui`, `topup-utils`, hardening auth/backend, worklog/refinement docs, `82ca855`                                          |
+| **2 Apr**  | Browser stabilization lintas halaman, release **v1.5.0-beta.3**, navbar shell/bootstrap/font stabilization, push branch/tag | fix landing/dashboard/admin, bump beta.3, stabilkan navbar shared shell dan font lokal, push `develop`, tag `v1.5.0-beta.2/.3` |
 
 **Versi:** pembaruan **28–30 Mar 2026** tetap berada di release **`1.5.0-beta.2`**. Marker baru **`1.5.0-beta.3`** dipotong pada **2 Apr 2026** dan dipush bersama sinkronisasi branch/tag.
