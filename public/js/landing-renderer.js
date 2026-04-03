@@ -317,7 +317,13 @@ const renderHeroSection = () => {
       const shouldRestoreViewport = pointerInteraction;
 
       pointerInteraction = false;
+      if (typeof stopHeroAutoplay === 'function') {
+        stopHeroAutoplay();
+      }
       setHeroIndex(getNextIndex());
+      if (typeof scheduleHeroAutoplayResume === 'function') {
+        scheduleHeroAutoplayResume();
+      }
 
       if (!shouldRestoreViewport) {
         return;
@@ -341,6 +347,18 @@ const renderHeroSection = () => {
   section.querySelectorAll('[data-hero-direction]').forEach((button) => {
     bindHeroControl(button, () => landingState.heroIndex + Number(button.dataset.heroDirection));
   });
+
+  if (typeof bindHeroStageInteractions === 'function') {
+    bindHeroStageInteractions(section);
+  }
+
+  if (typeof bindHeroVisibilityListener === 'function') {
+    bindHeroVisibilityListener();
+  }
+
+  if (typeof startHeroAutoplay === 'function') {
+    startHeroAutoplay();
+  }
 
   requestHeroMeasurementSync();
 };

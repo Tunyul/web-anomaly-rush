@@ -84,6 +84,68 @@ const hydrateHeroNodes = (root, slide) => {
   }
 };
 
+const HERO_AUTOPLAY_INTERVAL_MS = 6000;
+const HERO_RESUME_DELAY_MS = 2400;
+
+let heroAutoplayTimer = null;
+let heroResumeTimer = null;
+let visibilityListenerBound = false;
+let boundHeroStage = null;
+
+const clearHeroAutoplayTimer = () => {
+  if (heroAutoplayTimer) {
+    window.clearInterval(heroAutoplayTimer);
+    heroAutoplayTimer = null;
+  }
+};
+
+const clearHeroResumeTimer = () => {
+  if (heroResumeTimer) {
+    window.clearTimeout(heroResumeTimer);
+    heroResumeTimer = null;
+  }
+};
+
+const stopHeroAutoplay = () => {
+  clearHeroAutoplayTimer();
+  clearHeroResumeTimer();
+};
+
+const shouldRunHeroAutoplay = () => {
+  const slides = window.landingData?.heroSlides || [];
+
+  if (slides.length < 2 || document.hidden) {
+    return false;
+  }
+
+  return !(typeof window.prefersReducedMotion === 'function' && window.prefersReducedMotion());
+};
+
+const startHeroAutoplay = () => {
+  if (!shouldRunHeroAutoplay()) {
+    stopHeroAutoplay();
+    return;
+  }
+
+  clearHeroResumeTimer();
+  clearHeroAutoplayTimer();
+  heroAutoplayTimer = window.setInterval(() => {
+    setHeroIndex(landingState.heroIndex + 1);
+  }, HERO_AUTOPLAY_INTERVAL_MS);
+};
+
+const scheduleHeroAutoplayResume = (delay = HERO_RESUME_DELAY_MS) => {
+  clearHeroResumeTimer();
+  if (!shouldRunHeroAutoplay()) {
+    clearHeroAutoplayTimer();
+    return;
+  }
+
+  heroResumeTimer = window.setTimeout(() => {
+    startHeroAutoplay();
+  }, delay);
+};
+
 const clearHeroMeasurements = (section) => {
   if (!section) {
     return;
@@ -195,5 +257,95 @@ const setHeroIndex = (nextIndex) => {
   updateHeroSection();
 };
 
+const bindHeroStageInteractions = (section) => {
+  const stage = section?.querySelector('.hero-stage');
+
+  if (!stage || boundHeroStage === stage) {
+    return;
+  }
+
+  boundHeroStage = stage;
+
+  stage.addEventListener('mouseenter', () => {
+    stopHeroAutoplay();
+  });
+
+  stage.addEventListener('mouseleave', () => {
+    scheduleHeroAutoplayResume(300);
+  });
+
+  stage.addEventListener('focusin', () => {
+    stopHeroAutoplay();
+  });
+
+  stage.addEventListener('focusout', () => {
+    scheduleHeroAutoplayResume(300);
+  });
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let trackingTouch = false;
+
+  stage.addEventListener(
+    'touchstart',
+    (event) => {
+      if (!event.touches?.length) {
+        return;
+      }
+
+      const touch = event.touches[0];
+      touchStartX = touch.clientX;
+      touchStartY = touch.clientY;
+      trackingTouch = true;
+      stopHeroAutoplay();
+    },
+    { passive: true },
+  );
+
+  stage.addEventListener(
+    'touchend',
+    (event) => {
+      if (!trackingTouch || !event.changedTouches?.length) {
+        scheduleHeroAutoplayResume();
+        return;
+      }
+
+      const touch = event.changedTouches[0];
+      const deltaX = touch.clientX - touchStartX;
+      const deltaY = touch.clientY - touchStartY;
+
+      trackingTouch = false;
+
+      if (Math.abs(deltaX) > 36 && Math.abs(deltaX) > Math.abs(deltaY)) {
+        setHeroIndex(landingState.heroIndex + (deltaX < 0 ? 1 : -1));
+      }
+
+      scheduleHeroAutoplayResume();
+    },
+    { passive: true },
+  );
+};
+
+const bindHeroVisibilityListener = () => {
+  if (visibilityListenerBound) {
+    return;
+  }
+
+  visibilityListenerBound = true;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopHeroAutoplay();
+      return;
+    }
+
+    scheduleHeroAutoplayResume(0);
+  });
+};
+
 window.requestHeroMeasurementSync = requestHeroMeasurementSync;
 window.setHeroIndex = setHeroIndex;
+window.startHeroAutoplay = startHeroAutoplay;
+window.stopHeroAutoplay = stopHeroAutoplay;
+window.scheduleHeroAutoplayResume = scheduleHeroAutoplayResume;
+window.bindHeroStageInteractions = bindHeroStageInteractions;
+window.bindHeroVisibilityListener = bindHeroVisibilityListener;

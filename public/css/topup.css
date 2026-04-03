@@ -275,18 +275,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 14px;
-}
-
-.grid-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 180px;
-  border-radius: 22px;
-  border: 3px solid rgba(78, 209, 250, 0.2);
-  background: linear-gradient(180deg, rgba(18, 31, 48, 0.94), rgba(11, 21, 33, 0.9));
-  color: var(--text-muted);
-  font-weight: 700;
+  min-height: 286px;
 }
 
 .item-card {

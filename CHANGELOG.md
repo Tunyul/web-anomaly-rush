@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added Playwright smoke coverage for dashboard session restore after a full page reload and aligned the suite with the current shared-nav routes plus `auth_session_v1` browser state.
 - Suppressed the `DEP0169` `url.parse()` deprecation noise emitted by `swagger-jsdoc` dependencies when `/api-docs` is rendered for the first time.
+- Added landing-hero autoplay with pause and resume handling for hover, focus, touch, and tab visibility changes, then covered the carousel plus `/update` nav state in Playwright smoke.
+- Changed dashboard and top-up refresh states to keep prior content visible while data reloads, and forced shared nav or button labels to stay on one line to reduce layout jitter.
 
 ## [1.5.0-beta.3] - 2026-04-02
 

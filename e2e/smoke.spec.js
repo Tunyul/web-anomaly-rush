@@ -39,6 +39,27 @@ test.describe('public smoke flows', () => {
     await expect(page.locator('.nav-links > a[href="/update"]')).toBeVisible();
   });
 
+  test('landing hero carousel auto-rotates and responds to controls', async ({ page }) => {
+    await page.goto('/');
+
+    const activeMedia = page.locator('.hero-media.is-active');
+    const nextArrow = page.locator('.hero-arrow[data-hero-direction="1"]');
+    const firstDot = page.locator('.hero-dot[data-hero-index="0"]');
+    const secondDot = page.locator('.hero-dot[data-hero-index="1"]');
+
+    await expect(activeMedia).toHaveCount(1);
+    await expect(firstDot).toHaveAttribute('aria-selected', 'true');
+
+    await page.waitForTimeout(6500);
+
+    await expect(secondDot).toHaveAttribute('aria-selected', 'true');
+
+    await nextArrow.click();
+
+    await expect(page.locator('.hero-dot.is-active')).toHaveCount(1);
+    await expect(secondDot).not.toHaveAttribute('aria-selected', 'true');
+  });
+
   test('login page loads auth form', async ({ page }) => {
     await page.goto('/login');
 
@@ -83,6 +104,25 @@ test.describe('public smoke flows', () => {
     await page.goto('/login');
     await page.locator('.nav-links > a[href="/"]').click();
     await expect(page).toHaveURL(/\/$/);
+  });
+
+  test('feature and update nav links keep the correct active state after cross-page navigation', async ({
+    page,
+  }) => {
+    await page.goto('/login');
+    await page.locator('.nav-links > a[href="/update"]').click();
+
+    const homeLink = page.locator('.nav-links > a[href="/"]');
+    const updateLink = page.locator('.nav-links > a[href="/update"]');
+
+    await expect(page).toHaveURL(/\/update$/);
+    await expect(homeLink).not.toHaveClass(/active/);
+    await expect(updateLink).toHaveClass(/active/);
+
+    await homeLink.click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(homeLink).toHaveClass(/active/);
+    await expect(updateLink).not.toHaveClass(/active/);
   });
 
   test('shared portal navbar keeps feature link on dashboard after login', async ({

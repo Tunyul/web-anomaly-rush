@@ -104,14 +104,23 @@ async function fetchTransactions() {
     return;
   }
 
-  list.innerHTML = '';
+  // Jika kita sudah punya data sebelumnya, kita bisa langsung render atau biarkan background loading
+  // Untuk feedback UX yang lebih smooth, jika list sudah ada isinya, kita beri opacity sedikit saja
+  // alih-alih mengosongkannya sepenuhnya.
+  const hasExistingData = latestTransactions && latestTransactions.length > 0;
+
+  if (!hasExistingData) {
+    list.innerHTML = '';
+    const loading = document.createElement('li');
+    loading.className = 'transaction-empty loading';
+    loading.textContent = t('dashboard.history.loading', 'Memuat transaksi...');
+    list.appendChild(loading);
+  } else {
+    list.style.opacity = '0.6';
+  }
+
   list.setAttribute('aria-live', 'polite');
   list.setAttribute('aria-busy', 'true');
-
-  const loading = document.createElement('li');
-  loading.className = 'transaction-empty';
-  loading.textContent = t('dashboard.history.loading', 'Memuat transaksi...');
-  list.appendChild(loading);
 
   try {
     const response = await window.authSession.fetchWithAuth(`${API_URL}/users/transactions`);
@@ -126,8 +135,10 @@ async function fetchTransactions() {
     }
 
     latestTransactions = await response.json();
+    list.style.opacity = '1';
     renderTransactions(latestTransactions);
   } catch (error) {
+    list.style.opacity = '1';
     list.removeAttribute('aria-busy');
     console.error(error);
     latestTransactions = [];

@@ -257,6 +257,9 @@ Pekerjaan yang tercatat selesai pada working tree:
 - Jalur browser `login -> dashboard -> reload -> logout` diverifikasi hijau dalam satu pass smoke, sehingga gap Wave 3 auth hardening tentang restore session lintas reload sekarang tertutup.
 - Build OpenAPI di [src/config/openapi.js](../src/config/openapi.js) dibungkus agar warning dependency `DEP0169` dari `swagger-jsdoc` tidak lagi keluar saat `/api-docs` pertama kali dirender, tanpa menyapu warning runtime lain.
 - Catatan eksekusi auth di [docs/solo-dev-maturity-execution-plan-2026-03-26.md](./solo-dev-maturity-execution-plan-2026-03-26.md) diselaraskan agar TODO reload-session tidak lagi tertulis terbuka.
+- Landing hero sekarang autoplay tiap 6 detik dengan pause atau resume yang aman untuk hover, focus, touch swipe, pointer control, dan perubahan visibilitas tab.
+- Smoke browser ditambah untuk memastikan carousel benar-benar berputar otomatis dan active state nav `/update` tetap benar setelah pindah halaman.
+- Refresh state di dashboard dan top-up dihaluskan agar data lama tidak langsung hilang saat fetch ulang, lalu label tombol dan auth link dijaga tetap satu baris untuk menekan jitter layout.
 
 ## Sinkronisasi Commit, Tag, dan Push 29 Mar - 2 Apr 2026
 

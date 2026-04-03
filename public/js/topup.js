@@ -171,8 +171,13 @@ async function fetchGameUidStatus() {
 async function fetchProducts() {
   const grid = document.getElementById('productsGrid');
 
-  if (grid) {
-    grid.innerHTML = '<div class="grid-loading"><i class="fa-solid fa-spinner fa-spin"></i></div>';
+  const hasExistingData = state.products && state.products.length > 0;
+
+  if (grid && !hasExistingData) {
+    grid.innerHTML =
+      '<div class="grid-loading"><i class="fa-solid fa-spinner fa-spin" style="margin-right: 10px;"></i> Memuat Paket...</div>';
+  } else if (grid) {
+    grid.style.opacity = '0.6';
   }
 
   try {
@@ -183,16 +188,24 @@ async function fetchProducts() {
     }
 
     state.products = await response.json();
+
+    if (grid) {
+      grid.style.opacity = '1';
+    }
+
     renderProducts();
     updateSelectionSummary();
   } catch (error) {
     console.error(error);
-    grid.innerHTML = '';
 
-    const emptyState = document.createElement('div');
-    emptyState.className = 'grid-loading';
-    emptyState.textContent = t('topup.products.error', 'Paket top-up gagal dimuat.');
-    grid.appendChild(emptyState);
+    if (grid) {
+      grid.style.opacity = '1';
+      grid.innerHTML = '';
+      const emptyState = document.createElement('div');
+      emptyState.className = 'grid-loading';
+      emptyState.textContent = t('topup.products.error', 'Paket top-up gagal dimuat.');
+      grid.appendChild(emptyState);
+    }
 
     setFeedback('error', t('topup.products.error', 'Paket top-up gagal dimuat.'));
   }

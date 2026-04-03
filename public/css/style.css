@@ -282,6 +282,7 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: nowrap;
   gap: 10px;
   min-height: 54px;
   padding: 12px 24px;
@@ -292,6 +293,11 @@ button {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
   position: relative;
   color: #fff;
@@ -1103,6 +1109,10 @@ input:focus {
   border: 3px solid rgba(78, 209, 250, 0.18);
 }
 
+.transaction-empty.loading {
+  animation: pulse-opacity 1.5s infinite ease-in-out;
+}
+
 .status-chip {
   display: inline-flex;
   align-items: center;
@@ -1138,6 +1148,30 @@ input:focus {
 .status-chip-cancelled {
   background: rgba(239, 83, 80, 0.18);
   color: #ffd1d0;
+}
+
+.grid-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  border-radius: 22px;
+  border: 3px solid rgba(78, 209, 250, 0.2);
+  background: linear-gradient(180deg, rgba(18, 31, 48, 0.94), rgba(11, 21, 33, 0.9));
+  color: var(--text-muted);
+  font-weight: 700;
+  grid-column: 1 / -1;
+  animation: pulse-opacity 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-opacity {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.9;
+  }
 }
 
 @media (max-width: 960px) {

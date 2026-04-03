@@ -111,6 +111,8 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const authLink = hydrateSharedNav();
+  const helpPaths = ['/help', '/support', '/terms', '/privacy', '/refund'];
+  const updatePaths = ['/update', '/jalur', '/anomali', '/sorotan'];
 
   const setActiveLink = (link, active) => {
     if (!link) {
@@ -154,27 +156,25 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    if (document.body.classList.contains('landing-page')) {
-      if (window.updateTranslations) {
-        window.updateTranslations();
-      }
-      return;
-    }
-
     const homeLink = navLinks.querySelector('a[href="/"]');
     const updatesLink = navLinks.querySelector('a[href="/update"]');
     const topupLink = navLinks.querySelector('a[href="/topup"]');
     const helpLink = navLinks.querySelector('a[href="/help"]');
     const authIsActive =
       (currentPath === '/dashboard' && user) || (currentPath === '/login' && !user);
-    const helpPaths = ['/help', '/support', '/terms', '/privacy', '/refund'];
-    const updatePaths = ['/update', '/jalur', '/anomali', '/sorotan'];
 
     setActiveLink(homeLink, currentPath === '/');
     setActiveLink(updatesLink, updatePaths.includes(currentPath));
     setActiveLink(topupLink, currentPath === '/topup');
     setActiveLink(helpLink, helpPaths.includes(currentPath));
     setActiveLink(authLink, authIsActive);
+
+    if (document.body.classList.contains('landing-page')) {
+      if (window.updateTranslations) {
+        window.updateTranslations();
+      }
+      return;
+    }
 
     if (window.updateTranslations) {
       window.updateTranslations();
