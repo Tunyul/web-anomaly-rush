@@ -5,8 +5,8 @@ window.landingData = {
       badge: { id: 'Store resmi', en: 'Official store' },
       title: { id: 'ANOMALY RUSH', en: 'ANOMALY RUSH' },
       body: {
-        id: 'Update web, store resmi, dan bantuan ada di satu tempat.',
-        en: 'Web updates, the official store, and help are now in one place.',
+        id: 'Store, update, dan bantuan resmi ada di satu tempat.',
+        en: 'The store, updates, and official help now live in one place.',
       },
       sceneLabel: { id: 'Yang tersedia', en: 'Available now' },
       sceneTags: [
@@ -29,10 +29,10 @@ window.landingData = {
         },
       ],
       alertLabel: { id: 'Update 2 April', en: 'April 2 update' },
-      alertTitle: { id: 'Halaman dibuat lebih singkat', en: 'Pages are now shorter' },
+      alertTitle: { id: 'Halaman dibuat lebih ringkas', en: 'Pages are now more compact' },
       alertBody: {
-        id: 'Landing, store, dashboard, dan bantuan dirapikan agar langkah utama langsung terlihat.',
-        en: 'Landing, store, dashboard, and help were tightened so the main steps show up immediately.',
+        id: 'Langkah utama sekarang lebih cepat terlihat dari layar pertama.',
+        en: 'The main steps now show up faster from the first screen.',
       },
     },
     {
@@ -40,8 +40,8 @@ window.landingData = {
       badge: { id: 'Akun dan order', en: 'Account and orders' },
       title: { id: 'AKUN DAN ORDER', en: 'ACCOUNT AND ORDERS' },
       body: {
-        id: 'Login untuk melihat UID, wallet, receipt, dan status order tanpa pindah alur.',
-        en: 'Login to view UID, wallet, receipts, and order status without jumping across flows.',
+        id: 'Login untuk melihat UID, status order, dan riwayat pembayaran.',
+        en: 'Sign in to view UID, order status, and payment history.',
       },
       sceneLabel: { id: 'Yang dipantau', en: 'What you track' },
       sceneTags: [
@@ -69,12 +69,12 @@ window.landingData = {
       ],
       alertLabel: { id: 'Catatan', en: 'Note' },
       alertTitle: {
-        id: 'Order, pembayaran, dan review tetap satu jalur',
-        en: 'Orders, payments, and review stay in one path',
+        id: 'Order dan review tetap satu jalur',
+        en: 'Orders and review stay in one path',
       },
       alertBody: {
-        id: 'Status order dan kebutuhan review tetap menempel ke akun yang sama.',
-        en: 'Order status and review needs stay attached to the same account.',
+        id: 'Status order tetap menempel ke akun yang sama.',
+        en: 'Order status stays tied to the same account.',
       },
     },
   ],
@@ -83,12 +83,12 @@ window.landingData = {
     version: '1.5.0-beta.3',
     date: '2026.04.02',
     title: {
-      id: 'Perubahan utama versi 1.5.0-beta.3',
-      en: 'Main changes in version 1.5.0-beta.3',
+      id: 'Ringkasan versi 1.5.0-beta.3',
+      en: 'Version 1.5.0-beta.3 summary',
     },
     body: {
-      id: 'Versi ini merapikan halaman publik, memperhalus perpindahan halaman, dan membatasi checkout ke paket yang aktif.',
-      en: 'This version tightens public pages, smooths page changes, and limits checkout to active packs.',
+      id: 'Versi ini merapikan halaman publik, memperhalus perpindahan, dan menjaga checkout tetap ke paket aktif.',
+      en: 'This version tightens public pages, smooths transitions, and keeps checkout on active packs only.',
     },
     metrics: [
       {
@@ -110,20 +110,20 @@ window.landingData = {
         en: 'the landing page now focuses on updates, the official store, and help',
       },
       {
-        id: 'checkout live dibatasi ke 100 Diamond Pack dan 550 Diamond Pack',
-        en: 'live checkout is limited to the 100 Diamond Pack and 550 Diamond Pack',
+        id: 'checkout live dibatasi ke dua paket aktif',
+        en: 'live checkout is limited to the two active packs',
       },
       {
-        id: 'dashboard dan help memakai bahasa yang lebih langsung',
-        en: 'the dashboard and help pages now use more direct language',
+        id: 'dashboard dan help memakai copy yang lebih langsung',
+        en: 'the dashboard and help pages now use more direct copy',
       },
     ],
   },
   signalBoard: {
     kicker: { id: 'Cara pakai', en: 'How it works' },
     title: {
-      id: 'Tiga langkah utama',
-      en: 'Three main steps',
+      id: 'Alur utama portal',
+      en: 'Core portal flow',
     },
     body: {
       id: 'Masuk akun, verifikasi UID, lalu buat order dari store resmi.',
@@ -144,7 +144,7 @@ window.landingData = {
           en: 'The web account stores orders and receipts.',
         },
         body: {
-          id: 'Login dipakai untuk membuka store, dashboard, dan riwayat pembayaran.',
+          id: 'Login membuka store, dashboard, dan riwayat pembayaran.',
           en: 'Login opens the store, dashboard, and payment history.',
         },
         items: [
@@ -174,8 +174,8 @@ window.landingData = {
           en: 'Top-up only routes to the correct UID.',
         },
         body: {
-          id: 'Portal meminta UID terhubung dan terverifikasi sebelum checkout dibuka.',
-          en: 'The portal requires a linked and verified UID before checkout opens.',
+          id: 'UID harus terhubung dan terverifikasi sebelum checkout dibuka.',
+          en: 'UID must be linked and verified before checkout opens.',
         },
         items: [
           {
@@ -200,12 +200,12 @@ window.landingData = {
         kicker: { id: 'Langkah 3', en: 'Step 3' },
         state: { id: 'Cek status', en: 'Check status' },
         title: {
-          id: 'Order terbaru bisa dilihat lagi di dashboard.',
-          en: 'The latest order can be viewed again in the dashboard.',
+          id: 'Order terbaru bisa dicek lagi di dashboard.',
+          en: 'The latest order can be checked again in the dashboard.',
         },
         body: {
-          id: 'Status pembayaran, receipt, dan review manual tetap dibaca dari akun yang sama.',
-          en: 'Payment status, receipts, and manual review stay readable from the same account.',
+          id: 'Status pembayaran dan review manual tetap dibaca dari akun yang sama.',
+          en: 'Payment status and manual review stay readable from the same account.',
         },
         items: [
           {
@@ -236,8 +236,8 @@ window.landingData = {
         en: 'The landing page and public pages were shortened.',
       },
       body: {
-        id: 'Halaman depan sekarang fokus ke update, store, dan bantuan tanpa istilah tambahan.',
-        en: 'The front page now focuses on updates, the store, and help without extra jargon.',
+        id: 'Halaman depan sekarang fokus ke update, store, dan bantuan.',
+        en: 'The front page now focuses on updates, the store, and help.',
       },
       date: '2026.04.02',
       href: '/update',
@@ -251,8 +251,8 @@ window.landingData = {
         en: 'Live checkout now shows only active packs.',
       },
       body: {
-        id: 'Store resmi saat ini dibatasi ke 100 Diamond Pack dan 550 Diamond Pack.',
-        en: 'The official store is currently limited to the 100 Diamond Pack and 550 Diamond Pack.',
+        id: 'Store resmi saat ini dibatasi ke dua paket yang aktif.',
+        en: 'The official store is currently limited to the two active packs.',
       },
       date: '2026.04.02',
       href: '/topup',
@@ -266,8 +266,8 @@ window.landingData = {
         en: 'The dashboard and help pages are clearer now.',
       },
       body: {
-        id: 'Akun, UID, wallet, riwayat order, dan jalur bantuan sekarang lebih mudah dipindai.',
-        en: 'Account, UID, wallet, order history, and help paths are now easier to scan.',
+        id: 'Akun, UID, wallet, dan riwayat order sekarang lebih mudah dipindai.',
+        en: 'Account, UID, wallet, and order history are now easier to scan.',
       },
       date: '2026.04.02',
       href: '/dashboard',
@@ -277,11 +277,11 @@ window.landingData = {
   cta: {
     kicker: { id: 'Akses utama', en: 'Main access' },
     title: {
-      id: 'Lanjut ke store atau dashboard.',
-      en: 'Continue to the store or dashboard.',
+      id: 'Buka store atau dashboard.',
+      en: 'Open the store or dashboard.',
     },
     body: {
-      id: 'Gunakan store untuk membuat order dan dashboard untuk melihat statusnya.',
+      id: 'Store dipakai untuk membuat order, dashboard dipakai untuk mengecek statusnya.',
       en: 'Use the store to create an order and the dashboard to check its status.',
     },
     primary: {

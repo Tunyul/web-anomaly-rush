@@ -260,6 +260,7 @@ Pekerjaan yang tercatat selesai pada working tree:
 - Landing hero sekarang autoplay tiap 6 detik dengan pause atau resume yang aman untuk hover, focus, touch swipe, pointer control, dan perubahan visibilitas tab.
 - Smoke browser ditambah untuk memastikan carousel benar-benar berputar otomatis dan active state nav `/update` tetap benar setelah pindah halaman.
 - Refresh state di dashboard dan top-up dihaluskan agar data lama tidak langsung hilang saat fetch ulang, lalu label tombol dan auth link dijaga tetap satu baris untuk menekan jitter layout.
+- Landing diaudit ulang pada viewport desktop `1090x768` per section, lalu hero, signal, update, dan CTA dipadatkan agar tinggi panel turun, ruang kosong berkurang, dan copy publik terasa lebih generik.
 
 ## Sinkronisasi Commit, Tag, dan Push 29 Mar - 2 Apr 2026
 
