@@ -36,7 +36,7 @@ test.describe('public smoke flows', () => {
     await expect(page).toHaveTitle(/Anomaly Rush/i);
     await expect(page.locator('.hero-title')).toContainText('ANOMALY');
     await expect(page.locator('[data-hero-cta="topup"]')).toBeVisible();
-    await expect(page.locator('.nav-links > a[href="#featureSection"]')).toBeVisible();
+    await expect(page.locator('.nav-links > a[href="/update"]')).toBeVisible();
   });
 
   test('login page loads auth form', async ({ page }) => {
@@ -81,30 +81,8 @@ test.describe('public smoke flows', () => {
     await expect(page).toHaveURL(/\/topup$/);
 
     await page.goto('/login');
-    await page.locator('.nav-links > a[href="/#heroSection"]').click();
-    await expect(page).toHaveURL(/\/#heroSection$/);
-  });
-
-  test('feature and update nav links keep the correct active state after cross-page navigation', async ({
-    page,
-  }) => {
-    await page.goto('/login');
-    await page.locator('.nav-links > a[href="/#updateSection"]').click();
-
-    const homeLink = page.locator('.nav-links > a[href="#heroSection"]');
-    const updateLink = page.locator('.nav-links > a[href="#updateSection"]');
-    const featureLink = page.locator('.nav-links > a[href="#featureSection"]');
-
-    await expect(page).toHaveURL(/\/#updateSection$/);
-    await expect(homeLink).not.toHaveClass(/active/);
-    await expect(updateLink).toHaveClass(/active/);
-    await expect(featureLink).not.toHaveClass(/active/);
-
-    await featureLink.click();
-    await expect(page).toHaveURL(/\/#featureSection$/);
-    await expect(homeLink).not.toHaveClass(/active/);
-    await expect(featureLink).toHaveClass(/active/);
-    await expect(updateLink).not.toHaveClass(/active/);
+    await page.locator('.nav-links > a[href="/"]').click();
+    await expect(page).toHaveURL(/\/$/);
   });
 
   test('shared portal navbar keeps feature link on dashboard after login', async ({
@@ -118,14 +96,14 @@ test.describe('public smoke flows', () => {
     await page.locator('#password').fill(user.password);
     await page.locator('#loginForm button[type="submit"]').click();
 
+    await expect(page.locator('#errorMsgText')).toHaveText('', { timeout: 1000 });
     await expect(page).toHaveURL(/\/dashboard$/);
 
     const primaryNav = page.locator('nav[aria-label="Primary"]');
     await expect(primaryNav).toBeVisible();
-    await expect(primaryNav.locator('a[href="/#heroSection"]')).toBeVisible();
-    await expect(primaryNav.locator('a[href="/#featureSection"]')).toBeVisible();
-    await expect(primaryNav.locator('a[href="/#updateSection"]')).toBeVisible();
-    await expect(primaryNav.locator('a[href="/topup"]')).toBeVisible();
+    await expect(primaryNav.locator('.nav-links > a[href="/"]')).toBeVisible();
+    await expect(primaryNav.locator('.nav-links > a[href="/update"]')).toBeVisible();
+    await expect(primaryNav.locator('.nav-links > a[href="/topup"]')).toBeVisible();
     await expect(primaryNav.locator('a[href="/dashboard"]')).toContainText(/dashboard/i);
   });
 });
@@ -140,6 +118,27 @@ test.describe('auth browser flows', () => {
     await page.locator('#identifier').fill(user.email);
     await page.locator('#password').fill(user.password);
     await page.locator('#loginForm button[type="submit"]').click();
+
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page.locator('#logoutButton')).toBeVisible();
+    await expect(page.locator('#welcomeName')).toContainText(user.username);
+  });
+
+  test('session restore keeps the dashboard active after a full page reload', async ({
+    page,
+    request,
+  }) => {
+    const user = await createTestUser(request);
+
+    await page.goto('/login');
+    await page.locator('#identifier').fill(user.email);
+    await page.locator('#password').fill(user.password);
+    await page.locator('#loginForm button[type="submit"]').click();
+
+    await expect(page).toHaveURL(/\/dashboard$/);
+    await expect(page.locator('#welcomeName')).toContainText(user.username);
+
+    await page.reload();
 
     await expect(page).toHaveURL(/\/dashboard$/);
     await expect(page.locator('#logoutButton')).toBeVisible();
@@ -161,12 +160,10 @@ test.describe('auth browser flows', () => {
     await expect(page.locator('#loginForm')).toBeVisible();
 
     const authState = await page.evaluate(() => ({
-      token: localStorage.getItem('token'),
-      user: localStorage.getItem('user'),
+      session: localStorage.getItem('auth_session_v1'),
     }));
 
-    expect(authState.token).toBeNull();
-    expect(authState.user).toBeNull();
+    expect(authState.session).toBeNull();
   });
 });
 

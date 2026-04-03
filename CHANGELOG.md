@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Added Playwright smoke coverage for dashboard session restore after a full page reload and aligned the suite with the current shared-nav routes plus `auth_session_v1` browser state.
+- Suppressed the `DEP0169` `url.parse()` deprecation noise emitted by `swagger-jsdoc` dependencies when `/api-docs` is rendered for the first time.
+
 ## [1.5.0-beta.3] - 2026-04-02
 
 This release stabilizes the post-beta.2 portal batches. It closes the gap between the

@@ -249,6 +249,15 @@ Pekerjaan yang tercatat selesai pada histori repo:
 - Shared navbar dirapikan menjadi satu shell utama tanpa nested card, floating social rail dipulihkan dengan perilaku tampil dari atas lalu hide saat footer, dan scrollbar global diselaraskan ke tema portal.
 - Bootstrap navbar ditutup dari drift bahasa atau auth yang telat, lalu sumber drift 1-2 detik terakhir dibersihkan dengan self-host `Fredoka` dan `Nunito`, preload font lokal, dan penghapusan dependensi Google Fonts pada halaman publik dan admin.
 
+## Sinkronisasi Realisasi 3 Apr 2026
+
+Pekerjaan yang tercatat selesai pada working tree:
+
+- Sinkronkan [e2e/smoke.spec.js](../e2e/smoke.spec.js) ke shared-nav route publik yang aktif sekarang dan browser state `auth_session_v1`, lalu tambah coverage untuk memastikan session dashboard tetap pulih setelah reload penuh.
+- Jalur browser `login -> dashboard -> reload -> logout` diverifikasi hijau dalam satu pass smoke, sehingga gap Wave 3 auth hardening tentang restore session lintas reload sekarang tertutup.
+- Build OpenAPI di [src/config/openapi.js](../src/config/openapi.js) dibungkus agar warning dependency `DEP0169` dari `swagger-jsdoc` tidak lagi keluar saat `/api-docs` pertama kali dirender, tanpa menyapu warning runtime lain.
+- Catatan eksekusi auth di [docs/solo-dev-maturity-execution-plan-2026-03-26.md](./solo-dev-maturity-execution-plan-2026-03-26.md) diselaraskan agar TODO reload-session tidak lagi tertulis terbuka.
+
 ## Sinkronisasi Commit, Tag, dan Push 29 Mar - 2 Apr 2026
 
 - **29 Mar 2026**: commit `f885c96`
@@ -262,12 +271,13 @@ Pekerjaan yang tercatat selesai pada histori repo:
 
 ## Ringkasan realisasi 28 Mar - 2 Apr 2026
 
-| Tanggal    | Fokus utama                                                                                                                 | Output disetujui catat                                                                                                         |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **28 Mar** | T02 draft tanpa owner; portal refocus; admin monitor; auth/OpenAPI cleanup; UI polish & aset; changelog **v1.5.0-beta.2**   | Halaman legal/help, launch-scope jujur, `/admin`, scrypt path, aset merek, changelog                                           |
-| **29 Mar** | MCP analysis dan simulator backend game                                                                                     | `docs/notes_mcp_analysis.md`, `scripts/mcp-game-backend.js`, commit `f885c96`                                                  |
-| **30 Mar** | Compliance docs batch, T03 struktur katalog awal, MCP editor follow-up, release **v1.5.0-beta.2**                           | `t02` risk boundary docs, `t03-catalog-source-of-truth.md`, `catalogIntegrity`, tag beta.2                                     |
-| **1 Apr**  | Auth hardening, top-up modularization, admin shell alignment                                                                | `topup-ui`, `topup-utils`, hardening auth/backend, worklog/refinement docs, `82ca855`                                          |
-| **2 Apr**  | Browser stabilization lintas halaman, release **v1.5.0-beta.3**, navbar shell/bootstrap/font stabilization, push branch/tag | fix landing/dashboard/admin, bump beta.3, stabilkan navbar shared shell dan font lokal, push `develop`, tag `v1.5.0-beta.2/.3` |
+| Tanggal    | Fokus utama                                                                                                                 | Output disetujui catat                                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| **28 Mar** | T02 draft tanpa owner; portal refocus; admin monitor; auth/OpenAPI cleanup; UI polish & aset; changelog **v1.5.0-beta.2**   | Halaman legal/help, launch-scope jujur, `/admin`, scrypt path, aset merek, changelog                                                |
+| **29 Mar** | MCP analysis dan simulator backend game                                                                                     | `docs/notes_mcp_analysis.md`, `scripts/mcp-game-backend.js`, commit `f885c96`                                                       |
+| **30 Mar** | Compliance docs batch, T03 struktur katalog awal, MCP editor follow-up, release **v1.5.0-beta.2**                           | `t02` risk boundary docs, `t03-catalog-source-of-truth.md`, `catalogIntegrity`, tag beta.2                                          |
+| **1 Apr**  | Auth hardening, top-up modularization, admin shell alignment                                                                | `topup-ui`, `topup-utils`, hardening auth/backend, worklog/refinement docs, `82ca855`                                               |
+| **2 Apr**  | Browser stabilization lintas halaman, release **v1.5.0-beta.3**, navbar shell/bootstrap/font stabilization, push branch/tag | fix landing/dashboard/admin, bump beta.3, stabilkan navbar shared shell dan font lokal, push `develop`, tag `v1.5.0-beta.2/.3`      |
+| **3 Apr**  | Verifikasi reload-session browser untuk auth hardening dan peredaman warning OpenAPI                                        | smoke Playwright `login -> dashboard -> reload -> logout`, penutupan gap restore session lintas reload, `/api-docs` tanpa `DEP0169` |
 
 **Versi:** pembaruan **28–30 Mar 2026** tetap berada di release **`1.5.0-beta.2`**. Marker baru **`1.5.0-beta.3`** dipotong pada **2 Apr 2026** dan dipush bersama sinkronisasi branch/tag.

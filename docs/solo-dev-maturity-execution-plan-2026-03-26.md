@@ -167,7 +167,7 @@ Tujuan wave ini:
 - `[Done]` refresh token sudah dipindahkan ke cookie `HttpOnly`
 - `[Done]` endpoint refresh sudah membaca cookie dan menerbitkan cookie baru
 - `[Done]` logout server-side sudah membersihkan refresh cookie
-- `[Next]` butuh 1 verifikasi browser penuh di luar sandbox untuk memastikan restore session lintas reload tetap mulus di runner nyata
+- `[Done]` verifikasi browser penuh untuk memastikan restore session lintas reload tetap mulus di runner nyata sudah ditutup pada `3 Apr 2026`
 
 ### TODO
 
@@ -179,13 +179,13 @@ Tujuan wave ini:
 - `[x]` sesuaikan frontend session layer agar tidak lagi mengandalkan refresh token di storage
 - `[x]` review logout agar cookie ikut dihapus
 - `[x]` tambah test API untuk cookie-based refresh flow
-- `[ ]` tambah smoke test browser untuk restore session sesudah reload
+- `[x]` tambah smoke test browser untuk restore session sesudah reload
 
 ### Definisi Selesai
 
 - `[Done]` refresh token tidak lagi terekspos ke JavaScript biasa
 - `[Done]` login tetap enak dipakai
-- `[Next]` session restore tetap berjalan sesudah reload browser
+- `[Done]` session restore tetap berjalan sesudah reload browser
 
 ## Wave 4 - Observability
 

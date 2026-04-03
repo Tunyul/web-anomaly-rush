@@ -517,9 +517,44 @@ const options = {
 
 let openApiSpec;
 
+const isUrlParseDeprecationWarning = (warning, type, code) => {
+  const warningCode =
+    code ||
+    (warning && typeof warning === 'object' && 'code' in warning ? warning.code : undefined);
+  const message =
+    typeof warning === 'string'
+      ? warning
+      : warning && typeof warning === 'object' && 'message' in warning
+        ? warning.message
+        : '';
+
+  return (
+    warningCode === 'DEP0169' ||
+    (type === 'DeprecationWarning' && String(message).includes('`url.parse()` behavior'))
+  );
+};
+
+const buildOpenApiSpec = () => {
+  const originalEmitWarning = process.emitWarning;
+
+  process.emitWarning = function patchedEmitWarning(warning, type, code, ...rest) {
+    if (isUrlParseDeprecationWarning(warning, type, code)) {
+      return;
+    }
+
+    return originalEmitWarning.call(this, warning, type, code, ...rest);
+  };
+
+  try {
+    return swaggerJsdoc(options);
+  } finally {
+    process.emitWarning = originalEmitWarning;
+  }
+};
+
 const getOpenApiSpec = () => {
   if (!openApiSpec) {
-    openApiSpec = swaggerJsdoc(options);
+    openApiSpec = buildOpenApiSpec();
   }
 
   return openApiSpec;
