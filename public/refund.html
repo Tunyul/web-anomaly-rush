@@ -90,9 +90,13 @@
             <p class="page-kicker">Refund</p>
             <h1 class="page-title">Kebijakan Refund</h1>
             <p class="info-hero-copy">
-              Refund bukan hasil otomatis. Setiap klaim ditinjau dari order, bukti pembayaran, dan
-              hasil grant.
+              Refund tidak otomatis. Klaim diputuskan dari bukti dan hasil review.
             </p>
+            <div class="info-pill-row" aria-label="Fokus review refund">
+              <span class="info-pill"><i class="fa-solid fa-clipboard-check"></i>Review</span>
+              <span class="info-pill"><i class="fa-solid fa-credit-card"></i>Payment</span>
+              <span class="info-pill"><i class="fa-solid fa-gift"></i>Grant</span>
+            </div>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
@@ -115,12 +119,29 @@
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Order yang sudah selesai tidak otomatis refundable. Keputusan tetap mengikuti bukti dan
-        hasil review.
+        Refund bisa dipertimbangkan jika ada mismatch, error, atau kewajiban hukum.
       </div>
-      <div class="info-layout info-layout--single">
+      <div class="info-layout">
         <main class="info-content">
-          <section class="panel-dark info-card">
+          <nav class="info-quick-nav" data-info-quick-nav aria-label="Navigasi bagian">
+            <a href="#review-principles" class="info-quick-nav-link">Prinsip</a>
+            <a href="#reviewable-cases" class="info-quick-nav-link">Kasus</a>
+            <a href="#claim-evidence" class="info-quick-nav-link">Bukti</a>
+            <a href="#decision-matrix" class="info-quick-nav-link">Matriks</a>
+            <a href="#faq" class="info-quick-nav-link">FAQ</a>
+          </nav>
+          <section class="info-action-grid" data-info-action-grid>
+            <div class="info-action-head">
+              <strong>Aksi cepat refund</strong>
+              <p>Pilih jalur review sesuai jenis masalahnya.</p>
+            </div>
+            <div class="info-action-links">
+              <a class="info-action-link is-primary" href="/support"><span>Buka Support</span></a>
+              <a class="info-action-link" href="/terms"><span>Baca Ketentuan</span></a>
+              <a class="info-action-link is-warning" href="/help"><span>Buka Help</span></a>
+            </div>
+          </section>
+          <section class="panel-dark info-card" id="review-principles">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Prinsip review</span>
               <div class="info-card-title-row">
@@ -142,7 +163,7 @@
               <li>kewajiban hukum atau kesalahan fulfillment dapat mengubah hasil review</li>
             </ul>
           </section>
-          <section class="panel-dark info-card">
+          <section class="panel-dark info-card" id="reviewable-cases">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Kasus yang bisa ditinjau</span>
               <div class="info-card-title-row">
@@ -158,7 +179,7 @@
               <li>dispute atau kewajiban hukum yang mewajibkan tindakan lanjutan</li>
             </ul>
           </section>
-          <section class="panel-dark info-card">
+          <section class="panel-dark info-card" id="claim-evidence">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Data yang harus dikirim</span>
               <div class="info-card-title-row">
@@ -178,7 +199,51 @@
               <li>klaim karena berubah pikiran setelah order berjalan normal umumnya ditolak</li>
             </ul>
           </section>
+          <section
+            class="panel-dark info-card"
+            id="decision-matrix"
+            data-info-decision-matrix
+            hidden
+          ></section>
+          <section class="panel-dark info-card" id="faq" data-info-faq hidden></section>
         </main>
+        <aside class="info-sidebar">
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Kontak</span>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Channel</span>
+                <strong data-launch-support-channel>Belum tersedia</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Jam</span>
+                <strong data-launch-support-hours>Belum tersedia</strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Layanan aktif</span>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Market</span>
+                <strong data-launch-primary-market>Belum tersedia</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Game</span>
+                <strong data-launch-games>Belum tersedia</strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Halaman terkait</span>
+            <div class="info-link-list">
+              <a href="/terms">Ketentuan</a>
+              <a href="/privacy">Privasi</a>
+              <a href="/help">Bantuan</a>
+              <a href="/support">Support</a>
+            </div>
+          </section>
+        </aside>
       </div>
     </div>
     <footer class="landing-footer" data-shared-footer></footer>

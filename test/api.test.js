@@ -360,15 +360,24 @@ test('launch scope endpoint exposes phase 1 draft state and legal pages publish 
 
   const pageChecks = {
     '/terms': [
-      'Halaman ini menjelaskan aturan dasar penggunaan akun',
+      'Aturan singkat untuk akun, UID, checkout, dan bantuan.',
       'Payment, grant, dan review',
     ],
-    '/privacy': ['Portal hanya menyimpan data yang dibutuhkan', 'Tujuan penggunaan data'],
-    '/refund': ['Refund bukan hasil otomatis.', 'Bukti untuk proses review'],
-    '/help': ['Pakai urutan ini: login, verifikasi UID, buat order', 'Kasus yang bisa dibantu'],
+    '/privacy': [
+      'Kami menyimpan data yang diperlukan untuk login, order, dan audit transaksi.',
+      'Tujuan penggunaan data',
+    ],
+    '/refund': [
+      'Refund tidak otomatis. Klaim diputuskan dari bukti dan hasil review.',
+      'Bukti untuk proses review',
+    ],
+    '/help': [
+      'Ikuti urutan ini: masuk akun, verifikasi UID, buat order, lalu cek dashboard.',
+      'Kapan Anda perlu menghubungi kami?',
+    ],
     '/support': [
-      'Support dipakai untuk order, pembayaran, grant, dan akses akun',
-      'Kasus yang tidak ditangani di sini',
+      'Gunakan halaman ini untuk masalah order, pembayaran, grant, atau akses akun.',
+      'Hal yang tidak dapat kami tangani',
     ],
   };
 
@@ -378,6 +387,10 @@ test('launch scope endpoint exposes phase 1 draft state and legal pages publish 
 
     assert.equal(response.status, 200);
     assert.match(body, /data-launch-/i);
+    assert.match(body, /data-info-quick-nav/i);
+    assert.match(body, /data-info-action-grid/i);
+    assert.match(body, /data-info-decision-matrix/i);
+    assert.match(body, /data-info-faq/i);
 
     for (const snippet of snippets) {
       assert.match(body, new RegExp(snippet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));

@@ -5,14 +5,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const pageKey = document.body.dataset.infoPage || '';
   const isEnglish = () => document.documentElement.lang?.startsWith('en');
-  const textFallback = isEnglish() ? 'Not available yet' : 'Belum tersedia';
+  const getUiText = () =>
+    isEnglish()
+      ? {
+          genericFallback: 'Not available yet',
+          supportEmailFallback: 'Contact will appear here',
+          supportHoursFallback: 'Hours will appear here',
+          serviceUnavailable: 'Service info unavailable',
+          quickNavLabel: 'Section navigation',
+          matrixTitle: 'Troubleshooting matrix',
+          matrixLead: 'Pick the closest symptom, run the quick check, then follow the next step.',
+          matrixHeaders: ['Symptom', 'Quick check', 'Required evidence', 'Next action'],
+          faqTitle: 'FAQ',
+          faqLead: 'Short answers for common issues.',
+          actionsTitle: 'Quick actions',
+          actionsLead: 'Use the direct path for the current issue.',
+        }
+      : {
+          genericFallback: 'Belum tersedia',
+          supportEmailFallback: 'Kontak akan tampil di sini',
+          supportHoursFallback: 'Jam layanan akan tampil di sini',
+          serviceUnavailable: 'Info layanan tidak tersedia',
+          quickNavLabel: 'Navigasi bagian',
+          matrixTitle: 'Matriks troubleshooting',
+          matrixLead:
+            'Pilih gejala yang paling dekat, jalankan cek cepat, lalu lanjut ke aksi berikutnya.',
+          matrixHeaders: ['Gejala', 'Cek cepat', 'Bukti wajib', 'Aksi berikutnya'],
+          faqTitle: 'FAQ',
+          faqLead: 'Jawaban singkat untuk masalah yang paling sering terjadi.',
+          actionsTitle: 'Aksi cepat',
+          actionsLead: 'Pakai jalur langsung sesuai masalah saat ini.',
+        };
+
+  const textFallback = () => getUiText().genericFallback;
 
   const humanizeToken = (value) => {
     const normalized = String(value || '').trim();
     const normalizedLookup = normalized.toLowerCase();
 
     if (!normalized) {
-      return textFallback;
+      return textFallback();
     }
 
     const dictionary = {
@@ -45,7 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const formatList = (items) => {
     if (!Array.isArray(items) || !items.length) {
-      return textFallback;
+      return textFallback();
     }
 
     return items.map((item) => humanizeToken(item)).join(', ');
@@ -59,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const setSupportEmail = (value) => {
     const nodes = document.querySelectorAll('[data-launch-support-email]');
-    const label = value || textFallback;
+    const label = value || getUiText().supportEmailFallback;
 
     nodes.forEach((element) => {
       element.textContent = label;
@@ -71,6 +103,14 @@ document.addEventListener('DOMContentLoaded', () => {
           element.removeAttribute('href');
         }
       }
+    });
+  };
+
+  const setSupportHours = (value) => {
+    const nodes = document.querySelectorAll('[data-launch-support-hours]');
+    const label = value || getUiText().supportHoursFallback;
+    nodes.forEach((element) => {
+      element.textContent = label;
     });
   };
 
@@ -108,7 +148,12 @@ document.addEventListener('DOMContentLoaded', () => {
       ? { open: 'Open details', close: 'Hide details' }
       : { open: 'Buka detail', close: 'Sembunyikan' };
 
+  const accordionMediaQuery = window.matchMedia('(max-width: 720px)');
+  let accordionMediaQueryBound = false;
   let syncAccordion = () => {};
+  const handleAccordionViewportChange = () => {
+    syncAccordion();
+  };
 
   const setupInfoCardAccordions = () => {
     const cards = Array.from(document.querySelectorAll('.info-card'));
@@ -117,7 +162,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const mediaQuery = window.matchMedia('(max-width: 720px)');
     let labels = getAccordionLabels();
 
     const setCardState = (card, collapsed) => {
@@ -165,17 +209,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
     syncAccordion = () => {
       labels = getAccordionLabels();
-      const mobile = mediaQuery.matches;
+      const mobile = accordionMediaQuery.matches;
 
       cards.forEach((card, index) => {
         setCardState(card, mobile ? index !== 0 : false);
       });
     };
 
-    if (typeof mediaQuery.addEventListener === 'function') {
-      mediaQuery.addEventListener('change', syncAccordion);
-    } else if (typeof mediaQuery.addListener === 'function') {
-      mediaQuery.addListener(syncAccordion);
+    if (!accordionMediaQueryBound) {
+      if (typeof accordionMediaQuery.addEventListener === 'function') {
+        accordionMediaQuery.addEventListener('change', handleAccordionViewportChange);
+      } else if (typeof accordionMediaQuery.addListener === 'function') {
+        accordionMediaQuery.addListener(handleAccordionViewportChange);
+      }
+
+      accordionMediaQueryBound = true;
     }
 
     syncAccordion();
@@ -212,6 +260,225 @@ document.addEventListener('DOMContentLoaded', () => {
         element.textContent = values[index];
       }
     });
+  };
+
+  const renderQuickNav = (content) => {
+    const container = document.querySelector('[data-info-quick-nav]');
+    if (!container) {
+      return;
+    }
+
+    const links = Array.isArray(content.quickNav) ? content.quickNav : [];
+    if (!links.length) {
+      container.hidden = true;
+      container.innerHTML = '';
+      return;
+    }
+
+    container.hidden = false;
+    container.setAttribute('aria-label', getUiText().quickNavLabel);
+    container.innerHTML = links
+      .map(
+        (item) =>
+          `<a href="${item.target || '#'}" class="info-quick-nav-link">${item.label || ''}</a>`,
+      )
+      .join('');
+  };
+
+  const bindQuickNavSmoothScroll = () => {
+    document.querySelectorAll('[data-info-quick-nav] .info-quick-nav-link').forEach((link) => {
+      if (link.dataset.boundSmoothScroll === 'true') {
+        return;
+      }
+
+      link.dataset.boundSmoothScroll = 'true';
+      link.addEventListener('click', (event) => {
+        const targetSelector = link.getAttribute('href');
+        if (!targetSelector || !targetSelector.startsWith('#')) {
+          return;
+        }
+
+        const target = document.querySelector(targetSelector);
+        if (!target) {
+          return;
+        }
+
+        event.preventDefault();
+        const navHeight = document.querySelector('.landing-nav')?.offsetHeight || 0;
+        const offsetTop = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
+        window.scrollTo({
+          top: Math.max(0, offsetTop),
+          behavior: 'smooth',
+        });
+      });
+    });
+  };
+
+  const renderActionGrid = (content) => {
+    const container = document.querySelector('[data-info-action-grid]');
+    if (!container) {
+      return;
+    }
+
+    const actions = Array.isArray(content.actions) ? content.actions : [];
+    if (!actions.length) {
+      container.hidden = true;
+      container.innerHTML = '';
+      return;
+    }
+
+    const ui = getUiText();
+    container.hidden = false;
+    const title = content.actionsTitle || ui.actionsTitle;
+    const lead = content.actionsLead || ui.actionsLead;
+
+    container.innerHTML = `
+      <div class="info-action-head">
+        <strong>${title}</strong>
+        <p>${lead}</p>
+      </div>
+      <div class="info-action-links">
+        ${actions
+          .map(
+            (action) => `
+              <a class="info-action-link ${action.tone ? `is-${action.tone}` : ''}" href="${action.href || '#'}">
+                <span>${action.label || ''}</span>
+              </a>
+            `,
+          )
+          .join('')}
+      </div>
+    `;
+  };
+
+  const renderDecisionMatrix = (content) => {
+    const container = document.querySelector('[data-info-decision-matrix]');
+    if (!container) {
+      return;
+    }
+
+    const matrix = content.decisionMatrix;
+    const rows = Array.isArray(matrix?.rows) ? matrix.rows : [];
+    if (!rows.length) {
+      container.hidden = true;
+      container.innerHTML = '';
+      return;
+    }
+
+    const ui = getUiText();
+    const headers =
+      Array.isArray(matrix.headers) && matrix.headers.length === 4
+        ? matrix.headers
+        : ui.matrixHeaders;
+    container.hidden = false;
+    container.innerHTML = `
+      <div class="info-card-head">
+        <span class="info-card-eyebrow">${matrix.eyebrow || 'Decision'}</span>
+        <div class="info-card-title-row">
+          <span class="info-card-icon"><i class="fa-solid fa-diagram-project"></i></span>
+          <h2>${matrix.title || ui.matrixTitle}</h2>
+        </div>
+        <p class="info-card-lead">${matrix.lead || ui.matrixLead}</p>
+      </div>
+      <div class="info-matrix-table">
+        <div class="info-matrix-row is-head">
+          <span>${headers[0]}</span>
+          <span>${headers[1]}</span>
+          <span>${headers[2]}</span>
+          <span>${headers[3]}</span>
+        </div>
+        ${rows
+          .map(
+            (row) => `
+              <div class="info-matrix-row">
+                <span>${row.symptom || ''}</span>
+                <span>${row.check || ''}</span>
+                <span>${row.evidence || ''}</span>
+                <span>${row.next || ''}</span>
+              </div>
+            `,
+          )
+          .join('')}
+      </div>
+    `;
+  };
+
+  const upsertFaqSchema = (items) => {
+    const id = 'infoFaqSchema';
+    const existing = document.getElementById(id);
+
+    if (!Array.isArray(items) || !items.length) {
+      if (existing) {
+        existing.remove();
+      }
+      return;
+    }
+
+    const schema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: items.map((item) => ({
+        '@type': 'Question',
+        name: item.q || '',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a || '',
+        },
+      })),
+    };
+
+    const script = existing || document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = id;
+    script.textContent = JSON.stringify(schema);
+
+    if (!existing) {
+      document.head.appendChild(script);
+    }
+  };
+
+  const renderFaq = (content) => {
+    const container = document.querySelector('[data-info-faq]');
+    const items = Array.isArray(content.faq) ? content.faq : [];
+
+    if (!container) {
+      upsertFaqSchema(items);
+      return;
+    }
+
+    if (!items.length) {
+      container.hidden = true;
+      container.innerHTML = '';
+      upsertFaqSchema([]);
+      return;
+    }
+
+    const ui = getUiText();
+    container.hidden = false;
+    container.innerHTML = `
+      <div class="info-card-head">
+        <span class="info-card-eyebrow">${content.faqEyebrow || ui.faqTitle}</span>
+        <div class="info-card-title-row">
+          <span class="info-card-icon"><i class="fa-solid fa-circle-question"></i></span>
+          <h2>${content.faqTitle || ui.faqTitle}</h2>
+        </div>
+        <p class="info-card-lead">${content.faqLead || ui.faqLead}</p>
+      </div>
+      <div class="info-faq-list">
+        ${items
+          .map(
+            (item) => `
+              <details class="info-faq-item">
+                <summary>${item.q || ''}</summary>
+                <p>${item.a || ''}</p>
+              </details>
+            `,
+          )
+          .join('')}
+      </div>
+    `;
+
+    upsertFaqSchema(items);
   };
 
   const setPillLabel = (pill, label) => {
@@ -257,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (heroStatus) {
       setTextContent('.section-label', content.hero?.status?.label, heroStatus);
       setTextContent('p', content.hero?.status?.copy, heroStatus);
-      setTextList('.info-status-item > span', content.hero?.status?.items, heroStatus);
+      setTextList('.info-status-item > :first-child', content.hero?.status?.items, heroStatus);
     }
 
     const banner = document.querySelector('.status-banner.status-warning');
@@ -290,11 +557,16 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       setTextContent('.section-label', section.title, card);
-      setTextList('.scope-summary-item > span', section.items, card);
+      setTextList('.scope-summary-item > :first-child', section.items, card);
       setTextList('.info-link-list a', section.links, card);
     });
 
-    syncAccordion();
+    renderQuickNav(content);
+    bindQuickNavSmoothScroll();
+    renderActionGrid(content);
+    renderDecisionMatrix(content);
+    renderFaq(content);
+    setupInfoCardAccordions();
   };
 
   const updateScope = async () => {
@@ -340,24 +612,21 @@ document.addEventListener('DOMContentLoaded', () => {
             : 'Siap digunakan',
       );
       setText('[data-launch-support-channel]', humanizeToken(scope.supportChannel));
-      setText('[data-launch-support-hours]', humanizeToken(scope.supportHours));
+      setSupportHours(scope.supportHours ? humanizeToken(scope.supportHours) : '');
       setSupportEmail(scope.supportEmail || '');
       updateScopeChips(scope);
     } catch {
-      setText('[data-launch-primary-market]', textFallback);
-      setText('[data-launch-markets]', textFallback);
-      setText('[data-launch-currencies]', textFallback);
-      setText('[data-launch-payment-methods]', textFallback);
-      setText('[data-launch-games]', textFallback);
-      setText('[data-launch-guest-checkout]', textFallback);
-      setText('[data-launch-uid-verification]', textFallback);
-      setText('[data-launch-legal-status]', textFallback);
-      setText(
-        '[data-launch-decision-status]',
-        isEnglish() ? 'Service info unavailable' : 'Info layanan tidak tersedia',
-      );
-      setText('[data-launch-support-channel]', textFallback);
-      setText('[data-launch-support-hours]', textFallback);
+      setText('[data-launch-primary-market]', textFallback());
+      setText('[data-launch-markets]', textFallback());
+      setText('[data-launch-currencies]', textFallback());
+      setText('[data-launch-payment-methods]', textFallback());
+      setText('[data-launch-games]', textFallback());
+      setText('[data-launch-guest-checkout]', textFallback());
+      setText('[data-launch-uid-verification]', textFallback());
+      setText('[data-launch-legal-status]', textFallback());
+      setText('[data-launch-decision-status]', getUiText().serviceUnavailable);
+      setText('[data-launch-support-channel]', textFallback());
+      setSupportHours('');
       setSupportEmail('');
     }
   };

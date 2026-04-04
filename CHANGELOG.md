@@ -7,22 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-- Added Playwright smoke coverage for dashboard session restore after a full page reload and aligned the suite with the current shared-nav routes plus `auth_session_v1` browser state.
-- Suppressed the `DEP0169` `url.parse()` deprecation noise emitted by `swagger-jsdoc` dependencies when `/api-docs` is rendered for the first time.
-- Added landing-hero autoplay with pause and resume handling for hover, focus, touch, and tab visibility changes, then covered the carousel plus `/update` nav state in Playwright smoke.
-- Changed dashboard and top-up refresh states to keep prior content visible while data reloads, and forced shared nav or button labels to stay on one line to reduce layout jitter.
-- Changed the landing page at desktop `1090x768` so hero, signal, update, and CTA sections are more compact, less decorative, and use more generic copy without oversized cards or empty gaps.
-
-## [1.5.0-beta.3] - 2026-04-02
+## [1.5.0-beta.3] - 2026-04-04
 
 This release stabilizes the post-beta.2 portal batches. It closes the gap between the
 refactored modules and the live browser behavior by restoring missing UI pieces,
 reconnecting broken route changes, tightening auth refresh behavior, and aligning
 admin and public content with the current product catalog. It also closes the
-remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
+remaining desktop Lighthouse and deploy-readiness gaps on the public portal, then
+finishes the current help/legal guidance surface without cutting a new version marker.
 
 ### Added
 
+- **Auth Browser Preflight Closure**: Added Playwright smoke coverage for dashboard session restore
+  after a full page reload and aligned the suite with the current shared-nav routes plus
+  `auth_session_v1` browser state.
+- **Hero Motion Polish**: Added landing-hero autoplay with pause and resume handling for hover,
+  focus, touch, and tab visibility changes, then covered the carousel plus `/update` nav state in
+  Playwright smoke.
 - **Dedicated UI Modules Activated**: Enabled the split `dashboard-ui`, `landing-renderer`,
   `hero-slider`, `topup-ui`, and `topup-utils` runtime files as active pieces of the app.
 - **Dashboard UID Copy Action**: Added the missing challenge copy control to the dashboard UID
@@ -33,6 +34,19 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
 
 ### Changed
 
+- **Landing Desktop Compaction**: Simplified the `1090x768` landing layout so the hero, signal,
+  update, and CTA sections are more compact, smoother, and more generic without oversized cards or
+  empty gaps.
+- **Help Page Guidance Refresh**: Rebuilt the help page into a tighter desktop-first guidance
+  surface with a shorter hero, compact flow pills, a numbered portal-order block, and simpler
+  escalation or proof cards that are easier to scan in one pass.
+- **Info Page Completion Pass**:
+  - Restored the missing quick-nav, quick-action, troubleshooting-matrix, FAQ, and summary-sidebar
+    sections on `Help`, `Support`, `Terms`, `Privacy`, and `Refund` so the locale content already
+    prepared in runtime actually appears to users.
+  - Reworked the static fallback HTML and the live locale copy so the hero text, support guidance,
+    and policy summaries read more directly in both Indonesian and English without changing the
+    release marker from `1.5.0-beta.3`.
 - **Landing Flow Stabilization**:
   - Restored floating social links, update action rows, platform badges, and slide-specific hero
     content by reconnecting the renderer to current landing data.
@@ -42,6 +56,8 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
   - Reduced duplicate auth refresh calls and improved route prefetch coverage to make page
     switches feel more stable.
   - Let the modular dashboard renderer own account, UID, and transaction presentation again.
+  - Kept dashboard and top-up refresh states visible during reloads, and forced shared nav plus
+    button labels to stay on one line to reduce layout jitter.
 - **T03 Catalog Closure**:
   - Limited live checkout to `diamond_100` and `diamond_550`, while keeping `portal_pass`,
     `rift_vip`, `clean_run`, and `bundle_starter` as roadmap-only SKUs outside the active catalog.
@@ -90,6 +106,8 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
 
 ### Fixed
 
+- **OpenAPI Warning Noise**: Suppressed the `DEP0169` `url.parse()` deprecation noise emitted by
+  `swagger-jsdoc` dependencies when `/api-docs` is rendered for the first time.
 - **Broken Page Navigation**: Fixed landing route interception so clicks to `/topup` and other
   real pages no longer get trapped by section-scroll logic.
 - **Carousel Drift**: Fixed hero slides so scene tags, reward tags, and alert cards update with
@@ -128,6 +146,9 @@ remaining desktop Lighthouse and deploy-readiness gaps on the public portal.
 - **Public UI Redundancy**: Removed repeated chips, cards, and low-value helper blocks across
   landing, top-up, login, dashboard, and legal/help pages to reduce noise without changing the
   active checkout and account flows.
+- **Info-Page Label Drift**: Fixed the info-page runtime so hero-status labels no longer overwrite
+  support values such as contact placeholders or service hours while locale text and launch-scope
+  data are being rendered.
 
 ## [1.5.0-beta.2] - 2026-03-30
 

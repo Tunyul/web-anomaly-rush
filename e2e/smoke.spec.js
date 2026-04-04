@@ -74,6 +74,18 @@ test.describe('public smoke flows', () => {
     await expect(page.locator('#btnPay')).toBeVisible();
   });
 
+  test('help page renders compact guidance blocks', async ({ page }) => {
+    await page.goto('/help');
+
+    await expect(page.locator('.info-pill')).toHaveCount(3);
+    await expect(page.locator('[data-info-quick-nav] .info-quick-nav-link')).toHaveCount(5);
+    await expect(page.locator('[data-info-action-grid] .info-action-link')).toHaveCount(3);
+    await expect(page.locator('.info-card--flow .info-bullet-list li')).toHaveCount(4);
+    await expect(page.locator('.info-card--support h2')).toContainText(/support/i);
+    await expect(page.locator('[data-info-faq] .info-faq-item')).toHaveCount(3);
+    await expect(page.locator('.status-banner.status-warning')).toContainText('order ID');
+  });
+
   test('dashboard keeps auth gate and redirects to login', async ({ page }) => {
     await page.goto('/dashboard');
 

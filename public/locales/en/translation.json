@@ -477,47 +477,104 @@
       "hero": {
         "kicker": "Help",
         "title": "Help Center",
-        "copy": "Use this order: sign in, verify the UID, create an order, then check the dashboard if something is wrong.",
-        "pills": ["Login", "UID", "Order"],
+        "copy": "Follow this order: sign in, verify UID, create the order, then check the dashboard.",
+        "pills": ["Sign in", "Verify UID", "Create order"],
         "status": {
           "label": "Help summary",
-          "copy": "Check the dashboard first. Contact support if the order status or top-up result does not match.",
+          "copy": "The dashboard holds the latest status. Use support when the result does not match.",
           "items": ["Email", "Hours"]
         }
       },
-      "banner": "Keep the order ID, UID, amount, and payment proof before sending a report.",
+      "banner": "Keep the order ID and payment proof before asking for help.",
+      "quickNav": [
+        { "label": "Flow", "target": "#main-flow" },
+        { "label": "Escalation", "target": "#escalation" },
+        { "label": "Evidence", "target": "#evidence" },
+        { "label": "Matrix", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
+      ],
+      "actionsTitle": "Help quick actions",
+      "actionsLead": "Pick the fastest path for your current situation.",
+      "actions": [
+        { "label": "Sign in", "href": "/login?redirect=%2Fdashboard", "tone": "primary" },
+        { "label": "Open Top Up", "href": "/topup", "tone": "warning" },
+        { "label": "Open Support", "href": "/support", "tone": "" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Fast decisions",
+        "title": "Issue handling matrix",
+        "lead": "Match the issue, prepare the evidence, then take the next step.",
+        "headers": ["Symptom", "Quick check", "Required evidence", "Next action"],
+        "rows": [
+          {
+            "symptom": "Payment is done but status still unchanged",
+            "check": "Refresh and confirm the latest status in dashboard",
+            "evidence": "Order ID + transaction time",
+            "next": "Wait a short sync window, then escalate to support if unchanged"
+          },
+          {
+            "symptom": "Amount or payment method mismatch",
+            "check": "Compare checkout amount with receipt",
+            "evidence": "Checkout screenshot + receipt",
+            "next": "Report the mismatch to support"
+          },
+          {
+            "symptom": "Diamonds are partial or missing",
+            "check": "Compare purchased package with received result",
+            "evidence": "Order ID + in-game proof",
+            "next": "Submit a grant investigation request"
+          }
+        ]
+      },
+      "faqEyebrow": "Common questions",
+      "faqTitle": "Help FAQ",
+      "faqLead": "Short answers for common cases.",
+      "faq": [
+        {
+          "q": "When should I go to support?",
+          "a": "Use support when order results do not match and you already prepared order ID plus payment proof."
+        },
+        {
+          "q": "Why is sign-in required?",
+          "a": "Dashboard and order history are tied to a valid web account so transaction tracing stays accurate."
+        },
+        {
+          "q": "Can a case be checked without order ID?",
+          "a": "No. Order ID is the transaction key required for investigation."
+        }
+      ],
       "cards": [
         {
-          "eyebrow": "Main order",
-          "title": "Steps used in the portal",
-          "lead": "This order follows the flow that is actually live on the website.",
+          "eyebrow": "Main flow",
+          "title": "Portal order",
+          "lead": "Start here, then confirm the result in the dashboard.",
           "items": [
-            "sign in to the web account because it owns the order, receipt, and transaction status",
-            "link and verify the Game UID before checkout is opened",
-            "create the order from the official store and check the result in the account dashboard",
-            "use the support page only when the order, payment, or grant does not match"
+            "sign in to the web account",
+            "link and verify the Game UID",
+            "create the order from the official store",
+            "check the dashboard or support if the result does not match"
           ]
         },
         {
-          "eyebrow": "When to contact support",
-          "title": "Cases that can be helped",
-          "lead": "Support is used for issues that can still be traced from the order.",
+          "eyebrow": "Escalation",
+          "title": "Use support if",
+          "lead": "Use support for these cases.",
           "items": [
-            "payment succeeded but the diamonds have not landed or the status did not change",
-            "the stored receipt, amount, or payment method does not match",
-            "the account cannot see its own order",
-            "the order entered manual review and needs follow-up"
+            "payment succeeded but the top-up result or status is still missing",
+            "the amount, receipt, or payment method does not match",
+            "the order entered manual review",
+            "the account cannot see its own order"
           ]
         },
         {
-          "eyebrow": "Data to prepare",
-          "title": "Minimum proof for a report",
-          "lead": "A report without basic data slows the check down.",
+          "eyebrow": "Minimum data",
+          "title": "Prepare this data",
+          "lead": "This data is required for a quick check.",
           "items": [
             "order ID, Game UID, amount, currency, and transaction time",
-            "a screen or payment proof that shows the issue",
-            "a short note on whether the issue is payment, receipt, grant, or account access",
-            "if the result landed only in part, write what was received and what is still missing"
+            "payment proof or a relevant screen",
+            "a short summary of the issue",
+            "details of what already landed if the result is partial"
           ]
         }
       ],
@@ -544,7 +601,7 @@
       "hero": {
         "kicker": "Support",
         "title": "Order Support",
-        "copy": "Support is for orders, payments, grants, and account access. Gameplay issues are not handled here.",
+        "copy": "Use this page for order, payment, grant, or account-access issues.",
         "pills": ["Payment", "Grant", "Account access"],
         "status": {
           "label": "Support contact",
@@ -552,12 +609,69 @@
           "items": ["Email", "Hours"]
         }
       },
-      "banner": "Send a report only if the issue can be proven from the order, payment, or top-up result.",
+      "banner": "Send a report only when you have the order ID and matching evidence.",
+      "quickNav": [
+        { "label": "Handled", "target": "#handled-cases" },
+        { "label": "Out of scope", "target": "#out-of-scope" },
+        { "label": "Evidence", "target": "#evidence" },
+        { "label": "Matrix", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
+      ],
+      "actionsTitle": "Support quick actions",
+      "actionsLead": "Pick the fastest path for this case.",
+      "actions": [
+        { "label": "Open Dashboard", "href": "/dashboard", "tone": "primary" },
+        { "label": "Open Top Up", "href": "/topup", "tone": "warning" },
+        { "label": "Open Help", "href": "/help", "tone": "" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Support triage",
+        "title": "Transaction issue matrix",
+        "lead": "Use this table to classify the case.",
+        "headers": ["Symptom", "Quick check", "Required evidence", "Next action"],
+        "rows": [
+          {
+            "symptom": "Paid order is still not fulfilled",
+            "check": "Confirm the latest dashboard status",
+            "evidence": "Order ID + receipt",
+            "next": "Escalate to transaction support"
+          },
+          {
+            "symptom": "Duplicate charge happened",
+            "check": "Match charge count vs grant count",
+            "evidence": "Two charge proofs + grant status",
+            "next": "Request settlement investigation"
+          },
+          {
+            "symptom": "Account cannot see its own order",
+            "check": "Verify the same account was used at checkout",
+            "evidence": "Account email + order ID",
+            "next": "Submit account-access report"
+          }
+        ]
+      },
+      "faqEyebrow": "Support FAQ",
+      "faqTitle": "Support FAQ",
+      "faqLead": "Short answers for order and payment escalations.",
+      "faq": [
+        {
+          "q": "Does support handle gameplay bugs?",
+          "a": "No. Portal support handles only orders, payments, grants, and account access."
+        },
+        {
+          "q": "How fast is support response?",
+          "a": "Response speed depends on active support hours and evidence completeness."
+        },
+        {
+          "q": "Will every claim become a refund?",
+          "a": "No. Claims are decided from evidence review and fulfillment status."
+        }
+      ],
       "cards": [
         {
           "eyebrow": "Handled issues",
           "title": "Cases support can help with",
-          "lead": "These cases can still be checked from order and payment data.",
+          "lead": "These cases can still be checked from order data.",
           "items": [
             "payment succeeded but the diamonds have not landed or the order status did not change",
             "the order shows the wrong amount, receipt, or payment method",
@@ -568,7 +682,7 @@
         {
           "eyebrow": "Out of scope",
           "title": "Cases not handled here",
-          "lead": "This boundary keeps support focused on web transactions.",
+          "lead": "These cases should go to a different support channel.",
           "items": [
             "gameplay bugs, balancing, events, quests, or in-game progress",
             "bans, moderation, or community disputes",
@@ -579,7 +693,7 @@
         {
           "eyebrow": "Required data",
           "title": "Minimum proof for investigation",
-          "lead": "Without this data, support has no base to trace the order.",
+          "lead": "This data helps support investigate faster.",
           "items": [
             "order ID, Game UID, amount, currency, and transaction time",
             "payment proof or a screenshot of the checkout state",
@@ -611,7 +725,7 @@
       "hero": {
         "kicker": "Service rules",
         "title": "Terms of Service",
-        "copy": "This page explains the basic rules for account use, UID, checkout, and support.",
+        "copy": "Short rules for account, UID, checkout, and support.",
         "pills": ["Login required", "UID required", "Official methods"],
         "status": {
           "label": "Current rules",
@@ -619,12 +733,67 @@
           "items": ["UID", "Guest checkout"]
         }
       },
-      "banner": "Use the portal only for the official flow: sign in, verify the UID, check out, and review order status.",
+      "banner": "Before paying, make sure you are signed in and the UID is verified.",
+      "quickNav": [
+        { "label": "Scope", "target": "#service-scope" },
+        { "label": "Obligations", "target": "#user-obligations" },
+        { "label": "Order review", "target": "#order-review" }
+      ],
+      "actionsTitle": "Terms quick actions",
+      "actionsLead": "Open the related policy page for a faster rule check.",
+      "actions": [
+        { "label": "Read Privacy", "href": "/privacy", "tone": "" },
+        { "label": "Read Refund", "href": "/refund", "tone": "warning" },
+        { "label": "Open Help", "href": "/help", "tone": "primary" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Policy validation",
+        "title": "Terms decision matrix",
+        "lead": "Verify order readiness before checkout.",
+        "headers": ["Scenario", "Quick check", "Reference", "Action"],
+        "rows": [
+          {
+            "symptom": "Not signed in to a web account",
+            "check": "Check session state in the header",
+            "evidence": "Active account + user role",
+            "next": "Sign in first before placing an order"
+          },
+          {
+            "symptom": "UID is not verified yet",
+            "check": "Check UID state in dashboard/top-up page",
+            "evidence": "Valid UID + verification passed",
+            "next": "Complete UID verification"
+          },
+          {
+            "symptom": "Checkout data does not match live catalog",
+            "check": "Compare SKU, amount, and currency",
+            "evidence": "Live catalog + order payload",
+            "next": "Correct the mismatch before payment"
+          }
+        ]
+      },
+      "faqEyebrow": "Terms FAQ",
+      "faqTitle": "Terms FAQ",
+      "faqLead": "Short answers to avoid policy confusion.",
+      "faq": [
+        {
+          "q": "Can checkout run without login?",
+          "a": "No. The official flow requires a valid signed-in web account."
+        },
+        {
+          "q": "Why is UID verification mandatory?",
+          "a": "It ensures grant delivery targets the correct in-game account."
+        },
+        {
+          "q": "Are all paid orders refundable?",
+          "a": "No. Refund outcomes follow review rules and transaction evidence."
+        }
+      ],
       "cards": [
         {
           "eyebrow": "Service scope",
           "title": "What the portal covers",
-          "lead": "This scope must match the features that are actually live on the web.",
+          "lead": "This is the active service scope.",
           "items": [
             "the portal is used for web-account login, Game UID verification, and official top-up orders",
             "the service follows the game, market, currency, and payment methods that are active now",
@@ -635,7 +804,7 @@
         {
           "eyebrow": "Account rules",
           "title": "User obligations",
-          "lead": "A valid order starts with the correct account data and target UID.",
+          "lead": "Use the correct account and UID before ordering.",
           "items": [
             "protect your web account access and make sure the UID is under your control",
             "do not use the portal for charge testing, payment abuse, or verification bypass",
@@ -646,7 +815,7 @@
         {
           "eyebrow": "Order rules",
           "title": "Payment, grant, and review",
-          "lead": "A successful payment still depends on order validation and fulfillment results.",
+          "lead": "Orders are still validated after payment.",
           "items": [
             "the order follows the catalog, amount, currency, and active UID at checkout start",
             "grants are processed only after payment and the order target pass validation",
@@ -678,7 +847,7 @@
       "hero": {
         "kicker": "Privacy",
         "title": "Privacy Policy",
-        "copy": "The portal stores only the data needed for login, orders, payments, and basic checks.",
+        "copy": "We store the data needed for sign-in, orders, and transaction audit.",
         "pills": ["Account", "UID", "Order"],
         "status": {
           "label": "Privacy summary",
@@ -686,12 +855,67 @@
           "items": ["Market", "Support"]
         }
       },
-      "banner": "Order and payment data is stored so receipts, settlement, and review can be traced.",
+      "banner": "Transaction data is stored so receipts, grants, and reviews can be traced.",
+      "quickNav": [
+        { "label": "Collected data", "target": "#collected-data" },
+        { "label": "Data use", "target": "#data-usage" },
+        { "label": "Retention", "target": "#retention-control" }
+      ],
+      "actionsTitle": "Privacy quick actions",
+      "actionsLead": "Pick the page that best matches your data question.",
+      "actions": [
+        { "label": "Read Terms", "href": "/terms", "tone": "" },
+        { "label": "Read Refund", "href": "/refund", "tone": "warning" },
+        { "label": "Contact Support", "href": "/support", "tone": "primary" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Data control",
+        "title": "Data usage matrix",
+        "lead": "Map what data is used and why.",
+        "headers": ["Question", "Quick check", "Related data", "Action"],
+        "rows": [
+          {
+            "symptom": "Need to confirm account data usage",
+            "check": "Review account fields in collected-data section",
+            "evidence": "Email, username, role, session",
+            "next": "Use only official account access paths"
+          },
+          {
+            "symptom": "Unsure about third-party data sharing",
+            "check": "Review payment-provider sharing conditions",
+            "evidence": "Checkout context and provider flow",
+            "next": "Proceed only through official checkout"
+          },
+          {
+            "symptom": "Need to request account-data correction",
+            "check": "Confirm mismatch is account-related",
+            "evidence": "Account detail + mismatch proof",
+            "next": "Submit correction request via support"
+          }
+        ]
+      },
+      "faqEyebrow": "Privacy FAQ",
+      "faqTitle": "Privacy FAQ",
+      "faqLead": "Quick clarification on retention and user control.",
+      "faq": [
+        {
+          "q": "What data is essential for operations?",
+          "a": "Account, UID, order, payment, and basic audit logs needed to trace transactions."
+        },
+        {
+          "q": "Can I request account-data correction?",
+          "a": "Yes, through the official support channel with relevant evidence."
+        },
+        {
+          "q": "Can all data be deleted immediately?",
+          "a": "Not always, because some records must be retained for audit and legal duties."
+        }
+      ],
       "cards": [
         {
           "eyebrow": "Collected data",
           "title": "Core data used by the portal",
-          "lead": "This data follows the login, checkout, and dashboard flow that is active now.",
+          "lead": "This data is used in login and checkout flow.",
           "items": [
             "email, username, role, and session data for login and access control",
             "Game UID, verification status, and a basic player summary",
@@ -702,7 +926,7 @@
         {
           "eyebrow": "How data is used",
           "title": "Purpose of data use",
-          "lead": "The portal does not use data outside the needs of the top-up service.",
+          "lead": "Data is used only for top-up service operations.",
           "items": [
             "account data is used for login, security, and session recovery",
             "UID data is used to make sure the top-up target is correct",
@@ -713,7 +937,7 @@
         {
           "eyebrow": "Retention and control",
           "title": "Storage and user rights",
-          "lead": "Data is kept as long as operations and legal duties still require it.",
+          "lead": "Data is retained for operations and legal requirements.",
           "items": [
             "data is stored for transaction records, audit, and dispute handling",
             "the portal uses access controls and session management to reduce leak risk",
@@ -745,7 +969,7 @@
       "hero": {
         "kicker": "Refund",
         "title": "Refund Policy",
-        "copy": "A refund is not automatic. Every claim is reviewed using the order, payment proof, and grant result.",
+        "copy": "Refund is not automatic. Claims are decided from evidence and review results.",
         "pills": ["Review", "Payment", "Grant"],
         "status": {
           "label": "Order review",
@@ -753,12 +977,67 @@
           "items": ["Support", "Payment"]
         }
       },
-      "banner": "A completed order is not automatically refundable. The result still depends on the evidence and the review outcome.",
+      "banner": "A refund can be considered when there is a mismatch, an error, or a legal duty.",
+      "quickNav": [
+        { "label": "Principles", "target": "#review-principles" },
+        { "label": "Reviewable cases", "target": "#reviewable-cases" },
+        { "label": "Evidence", "target": "#claim-evidence" }
+      ],
+      "actionsTitle": "Refund quick actions",
+      "actionsLead": "Pick the review path that matches the issue.",
+      "actions": [
+        { "label": "Open Support", "href": "/support", "tone": "primary" },
+        { "label": "Read Terms", "href": "/terms", "tone": "" },
+        { "label": "Open Help", "href": "/help", "tone": "warning" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Refund review",
+        "title": "Claim evaluation matrix",
+        "lead": "Classify claim type first.",
+        "headers": ["Scenario", "Quick check", "Required evidence", "Action"],
+        "rows": [
+          {
+            "symptom": "Payment succeeded but grant failed",
+            "check": "Confirm settlement status and grant outcome",
+            "evidence": "Order ID + receipt + outcome proof",
+            "next": "Submit support investigation request"
+          },
+          {
+            "symptom": "Duplicate charge is detected",
+            "check": "Compare charge count and grant count",
+            "evidence": "Dual charge proof + order status",
+            "next": "Request correction/refund review"
+          },
+          {
+            "symptom": "Refund request due to changed mind",
+            "check": "Review final order status and policy",
+            "evidence": "Normal order with no mismatch",
+            "next": "Claim is usually rejected by policy"
+          }
+        ]
+      },
+      "faqEyebrow": "Refund FAQ",
+      "faqTitle": "Refund FAQ",
+      "faqLead": "Short expectations for refund outcomes.",
+      "faq": [
+        {
+          "q": "Is refund automatic after payment?",
+          "a": "No. Every claim is reviewed against evidence and fulfillment status."
+        },
+        {
+          "q": "Can I refund if grant already landed correctly?",
+          "a": "Usually no. Orders are treated as final when grant reaches the correct UID."
+        },
+        {
+          "q": "What is the minimum evidence for a claim?",
+          "a": "Order ID, UID, transaction time, amount, currency, and payment proof."
+        }
+      ],
       "cards": [
         {
           "eyebrow": "Review principle",
           "title": "Core refund rules",
-          "lead": "The main focus is grant accuracy and abuse prevention.",
+          "lead": "Review focus: grant accuracy and abuse prevention.",
           "items": [
             "a refund is an exception, not the default result for every paid order",
             "every refund or reversal claim enters manual review with clear evidence",
@@ -769,7 +1048,7 @@
         {
           "eyebrow": "Reviewable cases",
           "title": "When a refund or correction can be considered",
-          "lead": "These cases touch money, settlement, or the grant result.",
+          "lead": "These cases involve money, settlement, or grants.",
           "items": [
             "payment succeeded but the grant failed, stalled, or cannot be verified",
             "a duplicate charge that did not produce an equivalent grant",
@@ -780,7 +1059,7 @@
         {
           "eyebrow": "Required evidence",
           "title": "Proof for the review process",
-          "lead": "Without proof, the claim cannot be prioritized.",
+          "lead": "Without proof, claims are not prioritized.",
           "items": [
             "order ID, Game UID, transaction time, amount, currency, and payment proof",
             "explain the received result: not delivered, duplicate charge, or status mismatch",

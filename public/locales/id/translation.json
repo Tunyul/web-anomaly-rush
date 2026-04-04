@@ -477,47 +477,104 @@
       "hero": {
         "kicker": "Bantuan",
         "title": "Pusat Bantuan",
-        "copy": "Pakai urutan ini: login, verifikasi UID, buat order, lalu cek dashboard bila ada kendala.",
-        "pills": ["Login", "UID", "Order"],
+        "copy": "Ikuti urutan ini: masuk akun, verifikasi UID, buat order, lalu cek dashboard.",
+        "pills": ["Masuk", "Verifikasi UID", "Buat order"],
         "status": {
           "label": "Ringkasan bantuan",
-          "copy": "Cek dashboard dulu. Hubungi support bila status order atau hasil top-up tidak sesuai.",
+          "copy": "Dashboard memegang status terbaru. Support dipakai bila hasilnya tidak sesuai.",
           "items": ["Email", "Jam"]
         }
       },
-      "banner": "Simpan order ID, UID, nominal, dan bukti pembayaran sebelum mengirim laporan.",
+      "banner": "Simpan order ID dan bukti pembayaran sebelum minta bantuan.",
+      "quickNav": [
+        { "label": "Alur", "target": "#main-flow" },
+        { "label": "Eskalasi", "target": "#escalation" },
+        { "label": "Bukti", "target": "#evidence" },
+        { "label": "Matriks", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
+      ],
+      "actionsTitle": "Aksi cepat bantuan",
+      "actionsLead": "Pilih jalur tercepat sesuai kondisi Anda.",
+      "actions": [
+        { "label": "Masuk akun", "href": "/login?redirect=%2Fdashboard", "tone": "primary" },
+        { "label": "Buka Top Up", "href": "/topup", "tone": "warning" },
+        { "label": "Buka Support", "href": "/support", "tone": "" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Keputusan cepat",
+        "title": "Matriks penanganan masalah",
+        "lead": "Cocokkan masalah Anda, siapkan bukti, lalu lanjut ke langkah berikutnya.",
+        "headers": ["Gejala", "Cek cepat", "Bukti wajib", "Aksi berikutnya"],
+        "rows": [
+          {
+            "symptom": "Sudah bayar tapi status belum berubah",
+            "check": "Lihat status order di dashboard setelah refresh",
+            "evidence": "Order ID + waktu transaksi",
+            "next": "Tunggu sinkronisasi singkat, lalu kirim ke support jika tetap sama"
+          },
+          {
+            "symptom": "Nominal atau metode pembayaran tidak sesuai",
+            "check": "Bandingkan nominal checkout dengan receipt",
+            "evidence": "Screenshot checkout + receipt",
+            "next": "Laporkan mismatch ke support"
+          },
+          {
+            "symptom": "Diamond masuk sebagian atau tidak masuk",
+            "check": "Bandingkan paket yang dibeli vs hasil masuk",
+            "evidence": "Order ID + bukti hasil in-game",
+            "next": "Ajukan investigasi grant ke support"
+          }
+        ]
+      },
+      "faqEyebrow": "Pertanyaan umum",
+      "faqTitle": "FAQ bantuan",
+      "faqLead": "Jawaban singkat untuk kasus paling umum.",
+      "faq": [
+        {
+          "q": "Kapan saya harus ke support?",
+          "a": "Saat hasil order tidak sesuai dan Anda sudah menyiapkan order ID serta bukti pembayaran."
+        },
+        {
+          "q": "Kenapa harus login dulu?",
+          "a": "Dashboard dan riwayat order terikat ke akun web yang valid agar pelacakan transaksi akurat."
+        },
+        {
+          "q": "Bisa diproses tanpa order ID?",
+          "a": "Tidak. Tanpa order ID, tim tidak punya kunci transaksi untuk investigasi."
+        }
+      ],
       "cards": [
         {
-          "eyebrow": "Urutan utama",
-          "title": "Langkah yang dipakai di portal",
-          "lead": "Urutan ini mengikuti alur yang benar-benar aktif di web.",
+          "eyebrow": "Alur utama",
+          "title": "Urutan pakai portal",
+          "lead": "Mulai dari sini lalu cek hasilnya di dashboard.",
           "items": [
-            "login ke akun web karena akun ini memegang order, receipt, dan status transaksi",
-            "tautkan lalu verifikasi Game UID sebelum checkout dibuka",
-            "buat order dari store resmi dan cek hasilnya di dashboard akun",
-            "gunakan halaman support hanya bila order, pembayaran, atau grant tidak sesuai"
+            "masuk ke akun web",
+            "tautkan dan verifikasi Game UID",
+            "buat order dari store resmi",
+            "cek dashboard atau support bila hasil tidak sesuai"
           ]
         },
         {
-          "eyebrow": "Kapan hubungi support",
-          "title": "Kasus yang bisa dibantu",
-          "lead": "Support dipakai untuk masalah yang masih bisa ditelusuri dari order.",
+          "eyebrow": "Eskalasi",
+          "title": "Hubungi support jika",
+          "lead": "Gunakan support untuk kasus ini.",
           "items": [
-            "pembayaran sudah berhasil tetapi diamond belum masuk atau status tidak berubah",
-            "receipt, nominal, atau metode pembayaran yang tercatat tidak sesuai",
-            "akun tidak bisa melihat order miliknya sendiri",
-            "order masuk review manual dan butuh pengecekan lanjutan"
+            "pembayaran berhasil tetapi status atau hasil top-up belum masuk",
+            "nominal, receipt, atau metode pembayaran tidak sesuai",
+            "order masuk review manual",
+            "akun tidak bisa melihat order miliknya"
           ]
         },
         {
-          "eyebrow": "Data yang disiapkan",
-          "title": "Bukti minimum untuk laporan",
-          "lead": "Laporan tanpa data dasar akan memperlambat pengecekan.",
+          "eyebrow": "Data minimum",
+          "title": "Siapkan data ini",
+          "lead": "Data ini wajib untuk cek cepat.",
           "items": [
             "order ID, Game UID, nominal, currency, dan waktu transaksi",
-            "screen atau bukti pembayaran yang menunjukkan masalah",
-            "penjelasan singkat: masalah ada di pembayaran, receipt, grant, atau akses akun",
-            "jika hasil masuk sebagian, tulis apa yang sudah diterima dan apa yang belum"
+            "bukti pembayaran atau screen yang relevan",
+            "ringkasan singkat masalah",
+            "detail bagian yang sudah masuk bila hasilnya parsial"
           ]
         }
       ],
@@ -538,13 +595,13 @@
     },
     "support": {
       "meta": {
-        "title": "Dukungan Order - Anomaly Rush",
+        "title": "Bantuan Transaksi - Anomaly Rush",
         "description": "Dukungan order Anomaly Rush untuk masalah pembayaran, grant, receipt, dan akses akun."
       },
       "hero": {
         "kicker": "Dukungan",
-        "title": "Dukungan Order",
-        "copy": "Support dipakai untuk order, pembayaran, grant, dan akses akun. Masalah gameplay tidak ditangani dari sini.",
+        "title": "Bantuan Transaksi",
+        "copy": "Gunakan halaman ini untuk masalah order, pembayaran, grant, atau akses akun.",
         "pills": ["Pembayaran", "Grant", "Akses akun"],
         "status": {
           "label": "Kontak support",
@@ -552,12 +609,69 @@
           "items": ["Email", "Jam"]
         }
       },
-      "banner": "Kirim laporan hanya jika masalah bisa dibuktikan dari order, pembayaran, atau hasil top-up.",
+      "banner": "Kirim laporan bila Anda punya order ID dan bukti yang sesuai.",
+      "quickNav": [
+        { "label": "Ditangani", "target": "#handled-cases" },
+        { "label": "Di luar cakupan", "target": "#out-of-scope" },
+        { "label": "Bukti", "target": "#evidence" },
+        { "label": "Matriks", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
+      ],
+      "actionsTitle": "Aksi cepat support",
+      "actionsLead": "Pilih jalur tercepat untuk kasus Anda.",
+      "actions": [
+        { "label": "Buka Dashboard", "href": "/dashboard", "tone": "primary" },
+        { "label": "Buka Top Up", "href": "/topup", "tone": "warning" },
+        { "label": "Buka Help", "href": "/help", "tone": "" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Triage support",
+        "title": "Matriks masalah transaksi",
+        "lead": "Gunakan tabel ini untuk memilah kasus.",
+        "headers": ["Gejala", "Cek cepat", "Bukti wajib", "Aksi berikutnya"],
+        "rows": [
+          {
+            "symptom": "Order terbayar tetapi belum fulfilled",
+            "check": "Pastikan status terakhir di dashboard",
+            "evidence": "Order ID + receipt",
+            "next": "Eskalasi ke support transaksi"
+          },
+          {
+            "symptom": "Terjadi duplicate charge",
+            "check": "Cocokkan jumlah charge vs jumlah grant",
+            "evidence": "Dua bukti charge + status grant",
+            "next": "Minta investigasi settlement"
+          },
+          {
+            "symptom": "Akun tidak melihat order miliknya",
+            "check": "Verifikasi login akun yang sama saat checkout",
+            "evidence": "Email akun + order ID",
+            "next": "Kirim laporan akses order"
+          }
+        ]
+      },
+      "faqEyebrow": "FAQ support",
+      "faqTitle": "Pertanyaan umum support",
+      "faqLead": "Jawaban singkat untuk eskalasi order dan pembayaran.",
+      "faq": [
+        {
+          "q": "Apakah support menangani bug gameplay?",
+          "a": "Tidak. Support portal hanya untuk order, payment, grant, dan akses akun."
+        },
+        {
+          "q": "Berapa cepat respon support?",
+          "a": "Kecepatan respon mengikuti jam layanan aktif dan kelengkapan bukti transaksi."
+        },
+        {
+          "q": "Apakah semua klaim pasti refund?",
+          "a": "Tidak. Klaim ditentukan dari hasil review bukti dan status fulfillment."
+        }
+      ],
       "cards": [
         {
           "eyebrow": "Masalah yang ditangani",
           "title": "Kasus yang bisa dibantu support",
-          "lead": "Kasus ini masih bisa diperiksa dari data order dan payment.",
+          "lead": "Kasus ini masih bisa dicek dari data order.",
           "items": [
             "pembayaran berhasil tetapi diamond belum masuk atau status order tidak berubah",
             "order menampilkan nominal, receipt, atau metode pembayaran yang tidak sesuai",
@@ -568,7 +682,7 @@
         {
           "eyebrow": "Di luar cakupan",
           "title": "Kasus yang tidak ditangani di sini",
-          "lead": "Pemisahan ini menjaga support tetap fokus ke transaksi web.",
+          "lead": "Kasus berikut perlu ditangani di channel lain.",
           "items": [
             "bug gameplay, balancing, event, quest, atau progres dalam game",
             "ban, moderasi, atau sengketa komunitas",
@@ -579,7 +693,7 @@
         {
           "eyebrow": "Data yang wajib dikirim",
           "title": "Bukti minimum untuk investigasi",
-          "lead": "Tanpa data ini, support tidak punya dasar untuk menelusuri order.",
+          "lead": "Data ini membantu tim support mengecek lebih cepat.",
           "items": [
             "order ID, Game UID, nominal, currency, dan waktu transaksi",
             "bukti pembayaran atau tangkapan layar status checkout",
@@ -591,7 +705,7 @@
       "sidebar": [
         {
           "title": "Layanan aktif",
-          "items": ["Market", "Currency", "Pembayaran"]
+          "items": ["Market", "Mata uang", "Pembayaran"]
         },
         {
           "title": "Status layanan",
@@ -611,7 +725,7 @@
       "hero": {
         "kicker": "Aturan layanan",
         "title": "Ketentuan Layanan",
-        "copy": "Halaman ini menjelaskan aturan dasar penggunaan akun, UID, checkout, dan bantuan.",
+        "copy": "Aturan singkat untuk akun, UID, checkout, dan bantuan.",
         "pills": ["Login wajib", "UID wajib", "Metode resmi"],
         "status": {
           "label": "Aturan saat ini",
@@ -619,12 +733,67 @@
           "items": ["UID", "Guest checkout"]
         }
       },
-      "banner": "Gunakan portal hanya untuk alur resmi: login, verifikasi UID, checkout, dan cek status order.",
+      "banner": "Sebelum bayar, pastikan Anda login dan UID sudah terverifikasi.",
+      "quickNav": [
+        { "label": "Cakupan", "target": "#service-scope" },
+        { "label": "Kewajiban", "target": "#user-obligations" },
+        { "label": "Aturan order", "target": "#order-review" }
+      ],
+      "actionsTitle": "Aksi cepat ketentuan",
+      "actionsLead": "Buka kebijakan terkait untuk cek aturan lebih cepat.",
+      "actions": [
+        { "label": "Baca Privasi", "href": "/privacy", "tone": "" },
+        { "label": "Baca Refund", "href": "/refund", "tone": "warning" },
+        { "label": "Buka Help", "href": "/help", "tone": "primary" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Validasi kebijakan",
+        "title": "Matriks keputusan ketentuan",
+        "lead": "Pastikan order sudah sesuai aturan sebelum checkout.",
+        "headers": ["Skenario", "Cek cepat", "Patokan", "Aksi"],
+        "rows": [
+          {
+            "symptom": "Belum login akun web",
+            "check": "Lihat status sesi di header",
+            "evidence": "Akun aktif + role user",
+            "next": "Login dulu sebelum lanjut order"
+          },
+          {
+            "symptom": "UID belum diverifikasi",
+            "check": "Lihat status UID di dashboard/topup",
+            "evidence": "UID valid + verification passed",
+            "next": "Selesaikan verifikasi UID"
+          },
+          {
+            "symptom": "Data checkout tidak sesuai katalog",
+            "check": "Bandingkan SKU, nominal, currency",
+            "evidence": "Katalog live + data order",
+            "next": "Perbaiki sebelum submit pembayaran"
+          }
+        ]
+      },
+      "faqEyebrow": "FAQ ketentuan",
+      "faqTitle": "Pertanyaan umum ketentuan",
+      "faqLead": "Ringkasan aturan utama agar tidak salah alur.",
+      "faq": [
+        {
+          "q": "Bolehkah checkout tanpa login?",
+          "a": "Tidak. Alur resmi meminta login akun web yang valid."
+        },
+        {
+          "q": "Kenapa UID harus diverifikasi?",
+          "a": "Agar target grant benar dan risiko salah kirim bisa ditekan."
+        },
+        {
+          "q": "Apakah semua order bisa direfund?",
+          "a": "Tidak. Refund mengikuti kebijakan review dan bukti transaksi."
+        }
+      ],
       "cards": [
         {
           "eyebrow": "Cakupan layanan",
           "title": "Apa yang dicakup portal",
-          "lead": "Cakupan ini harus sama dengan fitur yang benar-benar aktif di web.",
+          "lead": "Ini cakupan layanan yang aktif.",
           "items": [
             "portal dipakai untuk login akun web, verifikasi Game UID, dan membuat order top-up resmi",
             "layanan mengikuti game, market, currency, dan metode pembayaran yang sedang aktif",
@@ -635,7 +804,7 @@
         {
           "eyebrow": "Aturan akun",
           "title": "Kewajiban pengguna",
-          "lead": "Order yang sah dimulai dari data akun dan target UID yang benar.",
+          "lead": "Pastikan akun dan UID benar sebelum order.",
           "items": [
             "jaga akses akun web dan pastikan UID yang dipakai memang berada dalam kontrol Anda",
             "jangan gunakan portal untuk tes charge, abuse payment, atau bypass verifikasi",
@@ -646,7 +815,7 @@
         {
           "eyebrow": "Aturan order",
           "title": "Payment, grant, dan review",
-          "lead": "Pembayaran yang berhasil tetap tunduk pada validasi order dan hasil fulfillment.",
+          "lead": "Order tetap diverifikasi walau payment berhasil.",
           "items": [
             "order mengikuti katalog, nominal, currency, dan UID yang aktif saat checkout dimulai",
             "grant hanya diproses setelah payment dan target order lolos pengecekan",
@@ -658,7 +827,7 @@
       "sidebar": [
         {
           "title": "Layanan aktif",
-          "items": ["Market", "Currency", "Pembayaran"]
+          "items": ["Market", "Mata uang", "Pembayaran"]
         },
         {
           "title": "Kontak",
@@ -678,7 +847,7 @@
       "hero": {
         "kicker": "Privasi",
         "title": "Kebijakan Privasi",
-        "copy": "Portal hanya menyimpan data yang dibutuhkan untuk login, order, pembayaran, dan pengecekan dasar.",
+        "copy": "Kami menyimpan data yang diperlukan untuk login, order, dan audit transaksi.",
         "pills": ["Akun", "UID", "Order"],
         "status": {
           "label": "Ringkasan privasi",
@@ -686,12 +855,67 @@
           "items": ["Market", "Support"]
         }
       },
-      "banner": "Data order dan pembayaran disimpan agar receipt, settlement, dan review bisa ditelusuri.",
+      "banner": "Data transaksi disimpan agar receipt, grant, dan review bisa ditelusuri.",
+      "quickNav": [
+        { "label": "Data dikumpulkan", "target": "#collected-data" },
+        { "label": "Penggunaan data", "target": "#data-usage" },
+        { "label": "Retensi", "target": "#retention-control" }
+      ],
+      "actionsTitle": "Aksi cepat privasi",
+      "actionsLead": "Pilih halaman yang paling relevan dengan pertanyaan data Anda.",
+      "actions": [
+        { "label": "Baca Ketentuan", "href": "/terms", "tone": "" },
+        { "label": "Baca Refund", "href": "/refund", "tone": "warning" },
+        { "label": "Hubungi Support", "href": "/support", "tone": "primary" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Kontrol data",
+        "title": "Matriks penggunaan data",
+        "lead": "Pahami data yang dipakai dan tujuannya.",
+        "headers": ["Pertanyaan", "Cek cepat", "Data terkait", "Aksi"],
+        "rows": [
+          {
+            "symptom": "Ingin tahu data akun yang dipakai",
+            "check": "Lihat daftar data akun pada kartu pertama",
+            "evidence": "Email, username, role, sesi",
+            "next": "Gunakan akun resmi saat login dan order"
+          },
+          {
+            "symptom": "Ragu data dibagikan ke pihak lain",
+            "check": "Lihat bagian tujuan penggunaan data",
+            "evidence": "Konteks checkout provider pembayaran",
+            "next": "Lanjut checkout hanya lewat jalur resmi"
+          },
+          {
+            "symptom": "Butuh koreksi data akun",
+            "check": "Pastikan masalahnya terkait akun web",
+            "evidence": "Detail akun + bukti mismatch",
+            "next": "Ajukan permintaan lewat support resmi"
+          }
+        ]
+      },
+      "faqEyebrow": "FAQ privasi",
+      "faqTitle": "Pertanyaan umum privasi",
+      "faqLead": "Ringkasan cepat tentang data dan kontrol.",
+      "faq": [
+        {
+          "q": "Data apa yang paling penting disimpan?",
+          "a": "Data akun, UID, order, payment, serta log audit dasar untuk pelacakan transaksi."
+        },
+        {
+          "q": "Apakah bisa minta perbaikan data?",
+          "a": "Bisa melalui channel support resmi dengan bukti yang relevan."
+        },
+        {
+          "q": "Apakah semua data bisa langsung dihapus?",
+          "a": "Tidak selalu, karena sebagian data wajib disimpan untuk audit dan kewajiban hukum."
+        }
+      ],
       "cards": [
         {
           "eyebrow": "Data yang dikumpulkan",
           "title": "Data utama yang dipakai portal",
-          "lead": "Data ini mengikuti alur login, checkout, dan dashboard yang aktif saat ini.",
+          "lead": "Data berikut dipakai di alur login dan checkout.",
           "items": [
             "email, username, role, dan data sesi untuk login dan kontrol akses",
             "Game UID, status verifikasi, dan ringkasan player dasar",
@@ -702,7 +926,7 @@
         {
           "eyebrow": "Cara data digunakan",
           "title": "Tujuan penggunaan data",
-          "lead": "Portal tidak memakai data di luar kebutuhan layanan top-up.",
+          "lead": "Data dipakai hanya untuk layanan top-up.",
           "items": [
             "data akun dipakai untuk login, keamanan, dan pemulihan sesi",
             "data UID dipakai untuk memastikan target top-up benar",
@@ -713,7 +937,7 @@
         {
           "eyebrow": "Retensi dan kontrol",
           "title": "Penyimpanan dan hak pengguna",
-          "lead": "Data disimpan selama masih dibutuhkan untuk operasi dan kewajiban hukum.",
+          "lead": "Data disimpan sesuai kebutuhan operasional dan hukum.",
           "items": [
             "data disimpan untuk pencatatan transaksi, audit, dan penyelesaian dispute",
             "portal memakai kontrol akses dan pengelolaan sesi untuk menekan risiko kebocoran",
@@ -729,7 +953,7 @@
         },
         {
           "title": "Layanan aktif",
-          "items": ["Market", "Currency"]
+          "items": ["Market", "Mata uang"]
         },
         {
           "title": "Halaman terkait",
@@ -745,7 +969,7 @@
       "hero": {
         "kicker": "Refund",
         "title": "Kebijakan Refund",
-        "copy": "Refund bukan hasil otomatis. Setiap klaim ditinjau dari order, bukti pembayaran, dan hasil grant.",
+        "copy": "Refund tidak otomatis. Klaim diputuskan dari bukti dan hasil review.",
         "pills": ["Review", "Payment", "Grant"],
         "status": {
           "label": "Review order",
@@ -753,12 +977,67 @@
           "items": ["Support", "Pembayaran"]
         }
       },
-      "banner": "Order yang sudah selesai tidak otomatis refundable. Keputusan tetap mengikuti bukti dan hasil review.",
+      "banner": "Refund bisa dipertimbangkan jika ada mismatch, error, atau kewajiban hukum.",
+      "quickNav": [
+        { "label": "Prinsip", "target": "#review-principles" },
+        { "label": "Kasus", "target": "#reviewable-cases" },
+        { "label": "Bukti", "target": "#claim-evidence" }
+      ],
+      "actionsTitle": "Aksi cepat refund",
+      "actionsLead": "Pilih jalur review sesuai jenis masalahnya.",
+      "actions": [
+        { "label": "Buka Support", "href": "/support", "tone": "primary" },
+        { "label": "Baca Ketentuan", "href": "/terms", "tone": "" },
+        { "label": "Buka Help", "href": "/help", "tone": "warning" }
+      ],
+      "decisionMatrix": {
+        "eyebrow": "Review refund",
+        "title": "Matriks evaluasi klaim",
+        "lead": "Pilah klaim berdasarkan bukti.",
+        "headers": ["Skenario", "Cek cepat", "Bukti wajib", "Aksi"],
+        "rows": [
+          {
+            "symptom": "Payment sukses tapi grant gagal",
+            "check": "Pastikan status settlement dan hasil grant",
+            "evidence": "Order ID + receipt + bukti hasil",
+            "next": "Kirim klaim investigasi ke support"
+          },
+          {
+            "symptom": "Terjadi duplicate charge",
+            "check": "Cocokkan jumlah charge dan grant",
+            "evidence": "Bukti dua charge + status order",
+            "next": "Ajukan review koreksi/refund"
+          },
+          {
+            "symptom": "Ingin refund karena berubah pikiran",
+            "check": "Lihat status order dan kebijakan finalitas",
+            "evidence": "Order normal tanpa mismatch",
+            "next": "Klaim biasanya ditolak sesuai policy"
+          }
+        ]
+      },
+      "faqEyebrow": "FAQ refund",
+      "faqTitle": "Pertanyaan umum refund",
+      "faqLead": "Jawaban singkat untuk proses refund.",
+      "faq": [
+        {
+          "q": "Apakah refund otomatis setelah bayar?",
+          "a": "Tidak. Semua klaim melalui review bukti dan status fulfillment."
+        },
+        {
+          "q": "Jika grant sudah masuk benar, bisa refund?",
+          "a": "Umumnya tidak, karena order dianggap final ketika grant sukses ke UID yang tepat."
+        },
+        {
+          "q": "Apa bukti minimum agar klaim diproses?",
+          "a": "Order ID, UID, waktu transaksi, nominal, currency, dan bukti pembayaran."
+        }
+      ],
       "cards": [
         {
           "eyebrow": "Prinsip review",
           "title": "Aturan dasar refund",
-          "lead": "Fokus utamanya adalah akurasi grant dan pencegahan penyalahgunaan.",
+          "lead": "Fokus review: akurasi grant dan anti-penyalahgunaan.",
           "items": [
             "refund adalah pengecualian, bukan hasil default setiap order yang sudah dibayar",
             "semua klaim refund atau reversal masuk pengecekan manual dengan bukti yang jelas",
@@ -769,7 +1048,7 @@
         {
           "eyebrow": "Kasus yang bisa ditinjau",
           "title": "Kapan refund atau koreksi bisa dipertimbangkan",
-          "lead": "Kasus ini menyentuh uang, settlement, atau hasil grant.",
+          "lead": "Kasus ini terkait uang, settlement, atau grant.",
           "items": [
             "payment berhasil tetapi grant gagal, tertahan, atau tidak bisa diverifikasi",
             "duplicate charge yang tidak menghasilkan grant yang setara",
@@ -780,7 +1059,7 @@
         {
           "eyebrow": "Data yang harus dikirim",
           "title": "Bukti untuk proses review",
-          "lead": "Tanpa bukti, klaim tidak bisa diprioritaskan.",
+          "lead": "Tanpa bukti, klaim tidak diprioritaskan.",
           "items": [
             "order ID, Game UID, waktu transaksi, nominal, currency, dan bukti payment",
             "jelaskan hasil yang diterima: belum masuk, dobel charge, atau status tidak sinkron",

@@ -90,9 +90,13 @@
             <p class="page-kicker">Privasi</p>
             <h1 class="page-title">Kebijakan Privasi</h1>
             <p class="info-hero-copy">
-              Portal hanya menyimpan data yang dibutuhkan untuk login, order, pembayaran, dan
-              pengecekan dasar.
+              Kami menyimpan data yang diperlukan untuk login, order, dan audit transaksi.
             </p>
+            <div class="info-pill-row" aria-label="Fokus data utama">
+              <span class="info-pill"><i class="fa-solid fa-user"></i>Akun</span>
+              <span class="info-pill"><i class="fa-solid fa-id-card"></i>UID</span>
+              <span class="info-pill"><i class="fa-solid fa-receipt"></i>Order</span>
+            </div>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
@@ -112,11 +116,31 @@
         </aside>
       </header>
       <div class="status-banner status-warning">
-        Data order dan pembayaran disimpan agar receipt, settlement, dan review bisa ditelusuri.
+        Data transaksi disimpan agar receipt, grant, dan review bisa ditelusuri.
       </div>
-      <div class="info-layout info-layout--single">
+      <div class="info-layout">
         <main class="info-content">
-          <section class="panel-dark info-card">
+          <nav class="info-quick-nav" data-info-quick-nav aria-label="Navigasi bagian">
+            <a href="#collected-data" class="info-quick-nav-link">Data dikumpulkan</a>
+            <a href="#data-usage" class="info-quick-nav-link">Penggunaan data</a>
+            <a href="#retention-control" class="info-quick-nav-link">Retensi</a>
+            <a href="#decision-matrix" class="info-quick-nav-link">Matriks</a>
+            <a href="#faq" class="info-quick-nav-link">FAQ</a>
+          </nav>
+          <section class="info-action-grid" data-info-action-grid>
+            <div class="info-action-head">
+              <strong>Aksi cepat privasi</strong>
+              <p>Pilih halaman yang paling relevan dengan pertanyaan data Anda.</p>
+            </div>
+            <div class="info-action-links">
+              <a class="info-action-link" href="/terms"><span>Baca Ketentuan</span></a>
+              <a class="info-action-link is-warning" href="/refund"><span>Baca Refund</span></a>
+              <a class="info-action-link is-primary" href="/support">
+                <span>Hubungi Support</span>
+              </a>
+            </div>
+          </section>
+          <section class="panel-dark info-card" id="collected-data">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Data yang dikumpulkan</span>
               <div class="info-card-title-row">
@@ -134,7 +158,7 @@
               <li>log error dan request ID untuk audit dasar dan penanganan insiden</li>
             </ul>
           </section>
-          <section class="panel-dark info-card">
+          <section class="panel-dark info-card" id="data-usage">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Cara data digunakan</span>
               <div class="info-card-title-row">
@@ -154,7 +178,7 @@
               </li>
             </ul>
           </section>
-          <section class="panel-dark info-card">
+          <section class="panel-dark info-card" id="retention-control">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Retensi dan kontrol</span>
               <div class="info-card-title-row">
@@ -179,7 +203,55 @@
               </li>
             </ul>
           </section>
+          <section
+            class="panel-dark info-card"
+            id="decision-matrix"
+            data-info-decision-matrix
+            hidden
+          ></section>
+          <section class="panel-dark info-card" id="faq" data-info-faq hidden></section>
         </main>
+        <aside class="info-sidebar">
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Kontak</span>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Email</span>
+                <a data-launch-support-email>Belum tersedia</a>
+              </div>
+              <div class="scope-summary-item">
+                <span>Channel</span>
+                <strong data-launch-support-channel>Belum tersedia</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Jam</span>
+                <strong data-launch-support-hours>Belum tersedia</strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Layanan aktif</span>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Market</span>
+                <strong data-launch-primary-market>Belum tersedia</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Mata uang</span>
+                <strong data-launch-currencies>Belum tersedia</strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Halaman terkait</span>
+            <div class="info-link-list">
+              <a href="/terms">Ketentuan</a>
+              <a href="/refund">Refund</a>
+              <a href="/help">Bantuan</a>
+              <a href="/support">Support</a>
+            </div>
+          </section>
+        </aside>
       </div>
     </div>
     <footer class="landing-footer" data-shared-footer></footer>

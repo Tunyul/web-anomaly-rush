@@ -92,9 +92,12 @@
           <div class="info-hero-summary">
             <p class="page-kicker">Aturan layanan</p>
             <h1 class="page-title">Ketentuan Layanan</h1>
-            <p class="info-hero-copy">
-              Halaman ini menjelaskan aturan dasar penggunaan akun, UID, checkout, dan bantuan.
-            </p>
+            <p class="info-hero-copy">Aturan singkat untuk akun, UID, checkout, dan bantuan.</p>
+            <div class="info-pill-row" aria-label="Aturan utama layanan">
+              <span class="info-pill"><i class="fa-solid fa-right-to-bracket"></i>Login wajib</span>
+              <span class="info-pill"><i class="fa-solid fa-id-card"></i>UID wajib</span>
+              <span class="info-pill"><i class="fa-solid fa-shield"></i>Metode resmi</span>
+            </div>
           </div>
         </div>
         <aside class="panel-dark info-hero-status">
@@ -117,13 +120,30 @@
       </header>
 
       <div class="status-banner status-warning">
-        Gunakan portal hanya untuk alur resmi: login, verifikasi UID, checkout, dan cek status
-        order.
+        Sebelum bayar, pastikan Anda login dan UID sudah terverifikasi.
       </div>
 
-      <div class="info-layout info-layout--single">
+      <div class="info-layout">
         <main class="info-content">
-          <section class="panel-dark info-card">
+          <nav class="info-quick-nav" data-info-quick-nav aria-label="Navigasi bagian">
+            <a href="#service-scope" class="info-quick-nav-link">Cakupan</a>
+            <a href="#user-obligations" class="info-quick-nav-link">Kewajiban</a>
+            <a href="#order-review" class="info-quick-nav-link">Aturan order</a>
+            <a href="#decision-matrix" class="info-quick-nav-link">Matriks</a>
+            <a href="#faq" class="info-quick-nav-link">FAQ</a>
+          </nav>
+          <section class="info-action-grid" data-info-action-grid>
+            <div class="info-action-head">
+              <strong>Aksi cepat ketentuan</strong>
+              <p>Buka kebijakan terkait untuk cek aturan lebih cepat.</p>
+            </div>
+            <div class="info-action-links">
+              <a class="info-action-link" href="/privacy"><span>Baca Privasi</span></a>
+              <a class="info-action-link is-warning" href="/refund"><span>Baca Refund</span></a>
+              <a class="info-action-link is-primary" href="/help"><span>Buka Help</span></a>
+            </div>
+          </section>
+          <section class="panel-dark info-card" id="service-scope">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Cakupan layanan</span>
               <div class="info-card-title-row">
@@ -147,7 +167,7 @@
             </ul>
           </section>
 
-          <section class="panel-dark info-card">
+          <section class="panel-dark info-card" id="user-obligations">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Aturan akun</span>
               <div class="info-card-title-row">
@@ -171,7 +191,7 @@
             </ul>
           </section>
 
-          <section class="panel-dark info-card">
+          <section class="panel-dark info-card" id="order-review">
             <div class="info-card-head">
               <span class="info-card-eyebrow">Aturan order</span>
               <div class="info-card-title-row">
@@ -194,7 +214,55 @@
               <li>refund mengikuti halaman Refund Policy dan tidak menjadi hak otomatis</li>
             </ul>
           </section>
+          <section
+            class="panel-dark info-card"
+            id="decision-matrix"
+            data-info-decision-matrix
+            hidden
+          ></section>
+          <section class="panel-dark info-card" id="faq" data-info-faq hidden></section>
         </main>
+        <aside class="info-sidebar">
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Layanan aktif</span>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Market</span>
+                <strong data-launch-primary-market>Belum tersedia</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Mata uang</span>
+                <strong data-launch-currencies>Belum tersedia</strong>
+              </div>
+              <div class="scope-summary-item">
+                <span>Pembayaran</span>
+                <strong data-launch-payment-methods>Belum tersedia</strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Kontak</span>
+            <div class="scope-summary">
+              <div class="scope-summary-item">
+                <span>Email</span>
+                <a data-launch-support-email>Belum tersedia</a>
+              </div>
+              <div class="scope-summary-item">
+                <span>Channel</span>
+                <strong data-launch-support-channel>Belum tersedia</strong>
+              </div>
+            </div>
+          </section>
+          <section class="panel-dark info-side-card">
+            <span class="section-label">Halaman terkait</span>
+            <div class="info-link-list">
+              <a href="/privacy">Privasi</a>
+              <a href="/refund">Refund</a>
+              <a href="/help">Bantuan</a>
+              <a href="/support">Support</a>
+            </div>
+          </section>
+        </aside>
       </div>
     </div>
 
