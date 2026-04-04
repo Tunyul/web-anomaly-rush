@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0-beta.1] - 2026-04-04
+
+This release opens the `1.6` line from the stabilized `1.5.0-beta.3` portal snapshot and adds a
+modern frontend toolchain without forcing a risky rewrite of the existing Express multipage app.
+
+### Added
+
+- **Restore Point Tag**: Added a dedicated restore marker `backup-v1.5.0-beta.3-20260404` before
+  the larger frontend upgrade batch so the pre-`1.6` portal state can be restored cleanly.
+- **Modern Frontend Pipeline**: Added a Vite-based UI pipeline with `Vue 3`, `Tailwind CSS 4`, and
+  `Sass`, wired to compile into `public/ui` so the existing Express runtime can serve the new
+  bundle directly.
+- **Landing Command Deck**: Added a language-aware Vue command deck on the landing page with
+  tabbed store/account/help views, live release metadata, and a clearer portal-orientation panel.
+
+### Changed
+
+- **Release Marker Bump**: Raised package metadata, landing release strings, localized update copy,
+  and OpenAPI docs from `1.5.0-beta.3` to `1.6.0-beta.1`.
+- **Development Workflow**: `npm run dev` now runs backend restart, LiveReload, and Vite watch
+  together so Vue/Tailwind/Sass changes rebuild into `public/ui` automatically during local work.
+- **Project Docs**: Updated `README.md` with the new Node baseline required by Vite and added
+  explicit UI build commands for the progressive frontend layer.
+
 ## [1.5.0-beta.3] - 2026-04-04
 
 This release stabilizes the post-beta.2 portal batches. It closes the gap between the

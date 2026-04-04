@@ -47,6 +47,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/site-footer.css" />
     <script defer src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
     <script
@@ -121,6 +122,11 @@
     <main class="landing-main">
       <section id="heroSection" class="landing-section landing-hero-shell"></section>
       <section id="hubSection" class="landing-section"></section>
+      <section id="commandDeckSection" class="landing-section landing-command-deck-shell">
+        <div class="container">
+          <div data-vue-portal-upgrade></div>
+        </div>
+      </section>
       <section id="ctaSection" class="landing-section"></section>
     </main>
 
@@ -136,5 +142,6 @@
     <script defer src="js/landing-renderer.js"></script>
     <script defer src="js/hero-slider.js"></script>
     <script defer src="js/landing.js"></script>
+    <script type="module" src="/ui/portal-ui.js"></script>
   </body>
 </html>

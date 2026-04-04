@@ -21,18 +21,18 @@ window.landingData = {
       panelLabel: { id: 'Ringkasan', en: 'Overview' },
       panelMeta: { id: 'Versi aktif', en: 'Active version' },
       brief: [
-        { label: { id: 'Versi', en: 'Version' }, value: '1.5.0-beta.3' },
+        { label: { id: 'Versi', en: 'Version' }, value: '1.6.0-beta.1' },
         { label: { id: 'Store', en: 'Store' }, value: { id: '2 paket live', en: '2 live packs' } },
         {
           label: { id: 'Aturan', en: 'Rule' },
           value: { id: 'UID wajib', en: 'UID required' },
         },
       ],
-      alertLabel: { id: 'Update 2 April', en: 'April 2 update' },
+      alertLabel: { id: 'Update 4 April', en: 'April 4 update' },
       alertTitle: { id: 'Halaman dibuat lebih ringkas', en: 'Pages are now more compact' },
       alertBody: {
-        id: 'Langkah utama sekarang lebih cepat terlihat dari layar pertama.',
-        en: 'The main steps now show up faster from the first screen.',
+        id: 'Portal kini punya fondasi UI baru tanpa memutus alur store yang sudah hidup.',
+        en: 'The portal now has a new UI foundation without breaking the live store flow.',
       },
     },
     {
@@ -80,15 +80,15 @@ window.landingData = {
   ],
   updateSpotlight: {
     badge: { id: 'Update web', en: 'Web update' },
-    version: '1.5.0-beta.3',
-    date: '2026.04.02',
+    version: '1.6.0-beta.1',
+    date: '2026.04.04',
     title: {
-      id: 'Versi 1.5.0-beta.3',
-      en: 'Version 1.5.0-beta.3',
+      id: 'Versi 1.6.0-beta.1',
+      en: 'Version 1.6.0-beta.1',
     },
     body: {
-      id: 'Versi ini merapikan halaman publik dan menjaga checkout tetap pada paket aktif.',
-      en: 'This version tightens public pages and keeps checkout on active packs only.',
+      id: 'Versi ini membuka fondasi UI baru sambil menjaga checkout tetap pada paket aktif.',
+      en: 'This version opens a new UI foundation while keeping checkout on active packs only.',
     },
     metrics: [
       {
@@ -101,21 +101,175 @@ window.landingData = {
       },
       {
         label: { id: 'Bahasa halaman', en: 'Page copy' },
-        value: { id: 'Lebih singkat', en: 'Shorter and clearer' },
+        value: { id: 'Lebih jelas', en: 'Clearer and tighter' },
       },
     ],
     points: [
       {
-        id: 'landing fokus ke update, store, dan bantuan',
-        en: 'the landing page now focuses on updates, the store, and help',
+        id: 'landing kini punya deck interaktif untuk store, akun, dan bantuan',
+        en: 'the landing page now has an interactive deck for store, account, and help',
       },
       {
         id: 'checkout live tetap pada dua paket aktif',
         en: 'live checkout stays on the two active packs',
       },
       {
-        id: 'copy dashboard dan help dibuat lebih ringkas',
-        en: 'dashboard and help copy are now more compact',
+        id: 'alur halaman publik disiapkan untuk batch upgrade berikutnya',
+        en: 'the public-page flow is now prepared for the next upgrade batches',
+      },
+    ],
+  },
+  commandDeck: {
+    kicker: { id: 'Jalur portal', en: 'Portal lanes' },
+    version: '1.6.0-beta.1',
+    date: '2026.04.04',
+    title: {
+      id: 'Satu portal, tiga jalur yang lebih jelas.',
+      en: 'One portal, three clearer lanes.',
+    },
+    body: {
+      id: 'Store, akun, dan bantuan sekarang dipisah lebih tegas tanpa memutus alur order.',
+      en: 'Store, account, and help are now separated more clearly without breaking the order flow.',
+    },
+    versionLabel: { id: 'Rilis aktif', en: 'Active release' },
+    checksLabel: { id: 'Baseline aktif', en: 'Active baseline' },
+    checks: [
+      {
+        id: 'checkout live tetap dibatasi ke dua paket aktif',
+        en: 'live checkout still stays limited to the two active packs',
+      },
+      {
+        id: 'UID aktif tetap wajib sebelum order dibuat',
+        en: 'an active UID is still required before an order is created',
+      },
+      {
+        id: 'riwayat order tetap dibaca dari akun yang sama',
+        en: 'order history still stays tied to the same account',
+      },
+    ],
+    tabs: [
+      {
+        id: 'store',
+        label: { id: 'Store', en: 'Store' },
+        eyebrow: { id: 'Checkout live', en: 'Live checkout' },
+        title: {
+          id: 'Paket aktif tetap jadi jalur utama pembelian.',
+          en: 'The active packs stay as the main purchase lane.',
+        },
+        body: {
+          id: 'Release baru ini menjaga store tetap fokus, pendek, dan jelas sejak layar pertama.',
+          en: 'This new release keeps the store focused, shorter, and clearer from the first screen.',
+        },
+        metrics: [
+          {
+            label: { id: 'Paket live', en: 'Live packs' },
+            value: { id: '2 paket', en: '2 packs' },
+          },
+          {
+            label: { id: 'Mata uang', en: 'Currency' },
+            value: 'IDR',
+          },
+          {
+            label: { id: 'Target', en: 'Target' },
+            value: { id: 'UID aktif', en: 'Active UID' },
+          },
+        ],
+        bullets: [
+          {
+            id: 'ringkasan grant dan bonus tetap terlihat dari kartu produk',
+            en: 'grant and bonus summaries stay visible from the product cards',
+          },
+          {
+            id: 'produk roadmap tetap dipisah dari checkout aktif',
+            en: 'roadmap products still stay separate from active checkout',
+          },
+        ],
+        cta: {
+          href: '/topup',
+          label: { id: 'Buka store', en: 'Open store' },
+        },
+      },
+      {
+        id: 'account',
+        label: { id: 'Akun', en: 'Account' },
+        eyebrow: { id: 'Jalur order', en: 'Order lane' },
+        title: {
+          id: 'Dashboard tetap jadi rumah untuk UID, status, dan receipt.',
+          en: 'The dashboard stays the home for UID, status, and receipts.',
+        },
+        body: {
+          id: 'Upgrade ini menjaga alur akun tetap tenang sambil menyiapkan fondasi UI yang lebih modular.',
+          en: 'This upgrade keeps the account flow calm while preparing a more modular UI foundation.',
+        },
+        metrics: [
+          {
+            label: { id: 'Login', en: 'Login' },
+            value: { id: 'Wajib', en: 'Required' },
+          },
+          {
+            label: { id: 'Riwayat', en: 'History' },
+            value: { id: 'Tetap di akun', en: 'Stays in account' },
+          },
+          {
+            label: { id: 'Refresh', en: 'Refresh' },
+            value: { id: 'Lebih stabil', en: 'More stable' },
+          },
+        ],
+        bullets: [
+          {
+            id: 'session restore dan navigasi dashboard tetap dijaga',
+            en: 'session restore and dashboard navigation still stay guarded',
+          },
+          {
+            id: 'jalur akun tetap dekat dengan bantuan dan status order',
+            en: 'the account lane stays close to help and order status',
+          },
+        ],
+        cta: {
+          href: '/dashboard',
+          label: { id: 'Buka dashboard', en: 'Open dashboard' },
+        },
+      },
+      {
+        id: 'help',
+        label: { id: 'Bantuan', en: 'Help' },
+        eyebrow: { id: 'Panduan publik', en: 'Public guidance' },
+        title: {
+          id: 'Help dan legal sekarang lebih siap dipindai cepat.',
+          en: 'Help and legal pages are now easier to scan quickly.',
+        },
+        body: {
+          id: 'Quick nav, action path, matrix, dan FAQ tetap jadi jalur utama saat user butuh bantuan.',
+          en: 'Quick nav, action paths, the decision matrix, and FAQ stay as the main lane when users need help.',
+        },
+        metrics: [
+          {
+            label: { id: 'Quick nav', en: 'Quick nav' },
+            value: { id: '5 anchor', en: '5 anchors' },
+          },
+          {
+            label: { id: 'Action path', en: 'Action path' },
+            value: { id: '3 jalur', en: '3 routes' },
+          },
+          {
+            label: { id: 'FAQ', en: 'FAQ' },
+            value: { id: 'Tetap aktif', en: 'Still active' },
+          },
+        ],
+        bullets: [
+          {
+            id: 'halaman help, support, terms, privacy, dan refund tetap satu baseline',
+            en: 'help, support, terms, privacy, and refund now stay on one baseline',
+          },
+          {
+            id: 'copy publik dibuat lebih langsung tanpa mengubah boundary launch',
+            en: 'public copy is more direct without changing the launch boundary',
+          },
+        ],
+        cta: {
+          href: '/help',
+          label: { id: 'Buka help', en: 'Open help' },
+        },
       },
     ],
   },

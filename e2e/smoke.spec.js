@@ -42,6 +42,21 @@ test.describe('public smoke flows', () => {
     await expect(page.locator('.hero-title')).toContainText('ANOMALY');
     await expect(page.locator('[data-hero-cta="topup"]')).toBeVisible();
     await expect(page.locator('.nav-links > a[href="/update"]')).toBeVisible();
+    await expect(page.locator('[data-vue-portal-upgrade] [data-command-deck]')).toBeVisible();
+    await expect(page.locator('[data-vue-portal-upgrade]')).toContainText('1.6.0-beta.1');
+  });
+
+  test('landing command deck switches between store, account, and help lanes', async ({ page }) => {
+    await page.goto('/');
+
+    const commandDeck = page.locator('[data-vue-portal-upgrade] [data-command-deck]');
+
+    await expect(commandDeck).toBeVisible();
+    await page.locator('[data-deck-tab="account"]').click();
+    await expect(page.locator('[data-deck-panel]')).toContainText(/dashboard|riwayat/i);
+
+    await page.locator('[data-deck-tab="help"]').click();
+    await expect(page.locator('[data-deck-panel]')).toContainText(/help|FAQ|quick nav/i);
   });
 
   test('landing hero carousel auto-rotates and responds to controls', async ({ page }) => {

@@ -1,0 +1,78 @@
+.pcd-shell {
+  --pcd-border: rgba(255, 255, 255, 0.12);
+  --pcd-ink: #f8fbff;
+  --pcd-muted: rgba(226, 232, 240, 0.76);
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at top left, rgba(34, 211, 238, 0.26), transparent 42%),
+      radial-gradient(circle at bottom right, rgba(251, 191, 36, 0.14), transparent 36%);
+    pointer-events: none;
+  }
+}
+
+.pcd-noise {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-position: center;
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.pcd-title {
+  text-wrap: balance;
+}
+
+.pcd-tab {
+  backdrop-filter: blur(14px);
+
+  strong,
+  span {
+    transition:
+      color 180ms ease,
+      opacity 180ms ease;
+  }
+
+  &.is-active {
+    strong,
+    span {
+      color: #020617;
+      opacity: 1;
+    }
+  }
+}
+
+.pcd-panel,
+.pcd-metric,
+.pcd-bullet {
+  backdrop-filter: blur(18px);
+}
+
+.pcd-cta {
+  white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .pcd-shell {
+    border-radius: 28px;
+  }
+
+  .pcd-title {
+    text-wrap: pretty;
+  }
+
+  .pcd-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}

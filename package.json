@@ -1,11 +1,14 @@
 {
   "name": "web-anomaly-rush",
-  "version": "1.5.0-beta.3",
+  "version": "1.6.0-beta.1",
   "description": "Secure game profile and web top-up platform",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
+    "build": "npm run build:ui",
+    "build:ui": "vite build",
     "dev": "node scripts/dev-with-live.js",
+    "dev:ui": "vite build --watch",
     "dev:server": "nodemon src/server.js",
     "dev:live": "node ./node_modules/livereload/bin/livereload.js public --wait 100",
     "lint": "eslint .",
@@ -78,6 +81,7 @@
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "umzug": "^3.8.2",
+    "vue": "^3.5.32",
     "winston": "^3.11.0"
   },
   "devDependencies": {
@@ -87,6 +91,8 @@
     "@lhci/cli": "^0.15.1",
     "@playwright/mcp": "^0.0.68",
     "@playwright/test": "^1.58.2",
+    "@tailwindcss/vite": "^4.2.2",
+    "@vitejs/plugin-vue": "^6.0.5",
     "chrome-devtools-mcp": "^0.20.3",
     "connect-livereload": "^0.6.1",
     "eslint": "^10.1.0",
@@ -95,7 +101,10 @@
     "livereload": "^0.10.3",
     "localtunnel": "^2.0.2",
     "nodemon": "^3.0.2",
-    "prettier": "^3.8.1"
+    "prettier": "^3.8.1",
+    "sass": "^1.99.0",
+    "tailwindcss": "^4.2.2",
+    "vite": "^8.0.3"
   },
   "lint-staged": {
     "*.{js,cjs,mjs}": [

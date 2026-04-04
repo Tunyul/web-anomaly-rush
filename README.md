@@ -1,7 +1,7 @@
 # Web Anomaly Rush
 
 ![Status](https://img.shields.io/badge/status-active-success.svg)
-![Release](https://img.shields.io/badge/release-1.5.0--beta.2-blue.svg)
+![Release](https://img.shields.io/badge/release-1.6.0--beta.1-blue.svg)
 ![Branch](https://img.shields.io/badge/branch-develop-informational.svg)
 ![License](https://img.shields.io/badge/license-ISC-blue.svg)
 
@@ -12,8 +12,8 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 | Item                          | Status                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | Branch shown in GitLab        | `develop`                                                                                  |
-| Current release marker        | `1.5.0-beta.2`                                                                             |
-| Local automated API suite     | `20/20` passing                                                                            |
+| Current release marker        | `1.6.0-beta.1`                                                                             |
+| Local automated API suite     | `23/23` passing                                                                            |
 | Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
 | Real game backend integration | Not connected yet, still stubbed                                                           |
 | Real live payment readiness   | Not final yet, still sandbox / mock oriented                                               |
@@ -48,6 +48,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 - Payments: Airwallex-ready sandbox flow
 - Security: Helmet, bcrypt, jsonwebtoken, express-validator, rate limiting
 - Logging and monitoring: Winston, Morgan, Sentry, OpenTelemetry-ready
+- Frontend enhancement: Vue 3, Vite, Tailwind CSS 4, Sass
 - Tests: Node test runner and Playwright
 - Internationalization: i18next
 
@@ -55,7 +56,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 
 ### Prerequisites
 
-- Node.js `18+` recommended
+- Node.js `20.19+` or `22.12+` recommended
 - npm `9+` recommended
 
 ### Installation
@@ -104,7 +105,10 @@ If you use WSL, note that `/etc/hosts` may be regenerated after a restart unless
 | Command                            | Purpose                                                                     |
 | ---------------------------------- | --------------------------------------------------------------------------- |
 | `npm run dev`                      | Start local development server with backend restart and browser live reload |
+| `npm run dev:ui`                   | Watch and rebuild the Vue/Tailwind/Sass frontend bundle into `public/ui`    |
 | `npm start`                        | Start production mode server                                                |
+| `npm run build`                    | Build the current frontend bundle                                           |
+| `npm run build:ui`                 | Build Vue/Tailwind/Sass assets into `public/ui`                             |
 | `npm run lint`                     | Run repo-wide ESLint checks                                                 |
 | `npm run format:check`             | Verify repo-wide Prettier formatting                                        |
 | `npm run migrate:up`               | Apply pending database migrations                                           |
@@ -118,6 +122,12 @@ If you use WSL, note that `/etc/hosts` may be regenerated after a restart unless
 
 GitLab CI is currently configured in opt-in mode. Without a registered runner, normal pushes should stay local-only.
 To create a pipeline later, run it manually in GitLab with `RUN_GITLAB_CI=1` after a runner exists.
+
+`npm run dev` now starts three watchers together:
+
+- Express via `nodemon`
+- LiveReload for static/public assets
+- Vite build watch for the Vue + Tailwind + Sass bundle
 
 ## Environment Notes
 
@@ -146,7 +156,8 @@ Start here if you want the project docs in a clean order:
 ```text
 web-anomaly-rush/
 ├── src/            # Express app, controllers, middleware, models, services
-├── public/         # Static HTML, CSS, JS for the portal UI
+├── frontend/       # Vue entry, Tailwind, and Sass source for the modern UI layer
+├── public/         # Static HTML plus built browser assets served by Express
 ├── docs/           # Planning notes, checkpoints, references, and timeline docs
 ├── test/           # Automated backend/API tests
 ├── e2e/            # Browser smoke tests
