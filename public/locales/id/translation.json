@@ -737,7 +737,9 @@
       "quickNav": [
         { "label": "Cakupan", "target": "#service-scope" },
         { "label": "Kewajiban", "target": "#user-obligations" },
-        { "label": "Aturan order", "target": "#order-review" }
+        { "label": "Aturan order", "target": "#order-review" },
+        { "label": "Matriks", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
       ],
       "actionsTitle": "Aksi cepat ketentuan",
       "actionsLead": "Buka kebijakan terkait untuk cek aturan lebih cepat.",
@@ -859,7 +861,9 @@
       "quickNav": [
         { "label": "Data dikumpulkan", "target": "#collected-data" },
         { "label": "Penggunaan data", "target": "#data-usage" },
-        { "label": "Retensi", "target": "#retention-control" }
+        { "label": "Retensi", "target": "#retention-control" },
+        { "label": "Matriks", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
       ],
       "actionsTitle": "Aksi cepat privasi",
       "actionsLead": "Pilih halaman yang paling relevan dengan pertanyaan data Anda.",
@@ -981,7 +985,9 @@
       "quickNav": [
         { "label": "Prinsip", "target": "#review-principles" },
         { "label": "Kasus", "target": "#reviewable-cases" },
-        { "label": "Bukti", "target": "#claim-evidence" }
+        { "label": "Bukti", "target": "#claim-evidence" },
+        { "label": "Matriks", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
       ],
       "actionsTitle": "Aksi cepat refund",
       "actionsLead": "Pilih jalur review sesuai jenis masalahnya.",

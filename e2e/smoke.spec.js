@@ -1,5 +1,10 @@
 const { test, expect } = require('@playwright/test');
 const crypto = require('node:crypto');
+const {
+  INFO_PAGE_CONTRACT,
+  INFO_PAGE_COUNT_CONTRACT,
+  INFO_PAGE_LAYOUT_VERSION,
+} = require('../test/support/info-page-contract');
 
 async function createTestUser(request) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -84,6 +89,62 @@ test.describe('public smoke flows', () => {
     await expect(page.locator('.info-card--support h2')).toContainText(/support/i);
     await expect(page.locator('[data-info-faq] .info-faq-item')).toHaveCount(3);
     await expect(page.locator('.status-banner.status-warning')).toContainText('order ID');
+  });
+
+  test('info pages keep the locked layout contract across help and legal surfaces', async ({
+    page,
+  }) => {
+    for (const contract of Object.values(INFO_PAGE_CONTRACT)) {
+      await page.goto(contract.path);
+
+      await expect(page.locator('body')).toHaveAttribute(
+        'data-info-layout-version',
+        INFO_PAGE_LAYOUT_VERSION,
+      );
+      await expect(page.locator('body')).toHaveAttribute('data-info-page', contract.key);
+      await expect(page.locator('.status-banner.status-warning')).toBeVisible();
+      await expect(page.locator('.page-title')).toBeVisible();
+      await expect(page.locator('.page-kicker')).toBeVisible();
+      await expect(page.locator('.info-pill')).toHaveCount(INFO_PAGE_COUNT_CONTRACT.heroPills);
+      await expect(page.locator('.info-status-item')).toHaveCount(
+        INFO_PAGE_COUNT_CONTRACT.statusItems,
+      );
+      await expect(page.locator('[data-info-action-grid] .info-action-link')).toHaveCount(
+        INFO_PAGE_COUNT_CONTRACT.actionLinks,
+      );
+      await expect(page.locator('.info-content .info-card')).toHaveCount(
+        INFO_PAGE_COUNT_CONTRACT.mainCards,
+      );
+      await expect(page.locator('.info-sidebar .info-side-card')).toHaveCount(
+        INFO_PAGE_COUNT_CONTRACT.sidebarCards,
+      );
+
+      const quickNavLinks = page.locator('[data-info-quick-nav] .info-quick-nav-link');
+      await expect(quickNavLinks).toHaveCount(INFO_PAGE_COUNT_CONTRACT.quickNavLinks);
+
+      const quickNavTargets = await quickNavLinks.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('href')),
+      );
+      expect(quickNavTargets).toEqual(contract.quickNavTargets);
+
+      for (const sectionId of contract.sectionIds) {
+        await expect(page.locator(`#${sectionId}`)).toHaveCount(1);
+      }
+
+      await expect(page.locator('[data-info-decision-matrix]')).toBeVisible();
+      await expect(page.locator('[data-info-faq]')).toBeVisible();
+
+      const relatedLinks = await page
+        .locator('.info-sidebar .info-link-list a')
+        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+      expect(relatedLinks).toEqual(contract.relatedLinks);
+
+      const matrixRows = await page.locator('[data-info-decision-matrix] .info-matrix-row').count();
+      const faqItems = await page.locator('[data-info-faq] .info-faq-item').count();
+
+      expect(matrixRows).toBeGreaterThan(1);
+      expect(faqItems).toBeGreaterThan(0);
+    }
   });
 
   test('dashboard keeps auth gate and redirects to login', async ({ page }) => {

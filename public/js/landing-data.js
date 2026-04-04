@@ -83,12 +83,12 @@ window.landingData = {
     version: '1.5.0-beta.3',
     date: '2026.04.02',
     title: {
-      id: 'Ringkasan versi 1.5.0-beta.3',
-      en: 'Version 1.5.0-beta.3 summary',
+      id: 'Versi 1.5.0-beta.3',
+      en: 'Version 1.5.0-beta.3',
     },
     body: {
-      id: 'Versi ini merapikan halaman publik, memperhalus perpindahan, dan menjaga checkout tetap ke paket aktif.',
-      en: 'This version tightens public pages, smooths transitions, and keeps checkout on active packs only.',
+      id: 'Versi ini merapikan halaman publik dan menjaga checkout tetap pada paket aktif.',
+      en: 'This version tightens public pages and keeps checkout on active packs only.',
     },
     metrics: [
       {
@@ -106,28 +106,28 @@ window.landingData = {
     ],
     points: [
       {
-        id: 'landing sekarang fokus ke update, store resmi, dan bantuan',
-        en: 'the landing page now focuses on updates, the official store, and help',
+        id: 'landing fokus ke update, store, dan bantuan',
+        en: 'the landing page now focuses on updates, the store, and help',
       },
       {
-        id: 'checkout live dibatasi ke dua paket aktif',
-        en: 'live checkout is limited to the two active packs',
+        id: 'checkout live tetap pada dua paket aktif',
+        en: 'live checkout stays on the two active packs',
       },
       {
-        id: 'dashboard dan help memakai copy yang lebih langsung',
-        en: 'the dashboard and help pages now use more direct copy',
+        id: 'copy dashboard dan help dibuat lebih ringkas',
+        en: 'dashboard and help copy are now more compact',
       },
     ],
   },
   signalBoard: {
     kicker: { id: 'Cara pakai', en: 'How it works' },
     title: {
-      id: 'Alur utama portal',
-      en: 'Core portal flow',
+      id: 'Alur utama',
+      en: 'Core flow',
     },
     body: {
-      id: 'Masuk akun, verifikasi UID, lalu buat order dari store resmi.',
-      en: 'Sign in, verify the UID, then create an order from the official store.',
+      id: 'Masuk akun, verifikasi UID, lalu buat order.',
+      en: 'Sign in, verify the UID, then create the order.',
     },
     pills: [
       { id: 'Masuk akun', en: 'Sign in' },
@@ -144,8 +144,8 @@ window.landingData = {
           en: 'The web account stores orders and receipts.',
         },
         body: {
-          id: 'Login membuka store, dashboard, dan riwayat pembayaran.',
-          en: 'Login opens the store, dashboard, and payment history.',
+          id: 'Login membuka store dan dashboard.',
+          en: 'Login opens the store and dashboard.',
         },
         items: [
           {
@@ -174,8 +174,8 @@ window.landingData = {
           en: 'Top-up only routes to the correct UID.',
         },
         body: {
-          id: 'UID harus terhubung dan terverifikasi sebelum checkout dibuka.',
-          en: 'UID must be linked and verified before checkout opens.',
+          id: 'UID wajib sebelum checkout dibuka.',
+          en: 'A verified UID is required before checkout.',
         },
         items: [
           {
@@ -204,8 +204,8 @@ window.landingData = {
           en: 'The latest order can be checked again in the dashboard.',
         },
         body: {
-          id: 'Status pembayaran dan review manual tetap dibaca dari akun yang sama.',
-          en: 'Payment status and manual review stay readable from the same account.',
+          id: 'Status order tetap dibaca dari dashboard.',
+          en: 'Order status stays readable from the dashboard.',
         },
         items: [
           {
@@ -236,8 +236,8 @@ window.landingData = {
         en: 'The landing page and public pages were shortened.',
       },
       body: {
-        id: 'Halaman depan sekarang fokus ke update, store, dan bantuan.',
-        en: 'The front page now focuses on updates, the store, and help.',
+        id: 'Landing kini fokus ke update, store, dan bantuan.',
+        en: 'The landing page now focuses on updates, the store, and help.',
       },
       date: '2026.04.02',
       href: '/update',
@@ -251,8 +251,8 @@ window.landingData = {
         en: 'Live checkout now shows only active packs.',
       },
       body: {
-        id: 'Store resmi saat ini dibatasi ke dua paket yang aktif.',
-        en: 'The official store is currently limited to the two active packs.',
+        id: 'Store resmi tetap dibatasi ke dua paket aktif.',
+        en: 'The official store stays limited to the two active packs.',
       },
       date: '2026.04.02',
       href: '/topup',

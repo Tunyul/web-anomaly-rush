@@ -26,6 +26,7 @@ const {
   TopupTransaction,
   GrantLedger,
 } = require('../src/models');
+const { INFO_PAGE_CONTRACT, assertInfoPageHtmlContract } = require('./support/info-page-contract');
 
 let server;
 let baseUrl;
@@ -358,43 +359,15 @@ test('launch scope endpoint exposes phase 1 draft state and legal pages publish 
   assert.equal(scopeResult.body.launchScope.supportChannel, 'Contact pending publication');
   assert.equal(scopeResult.body.launchScope.supportHours, 'Hours published after owner approval');
 
-  const pageChecks = {
-    '/terms': [
-      'Aturan singkat untuk akun, UID, checkout, dan bantuan.',
-      'Payment, grant, dan review',
-    ],
-    '/privacy': [
-      'Kami menyimpan data yang diperlukan untuk login, order, dan audit transaksi.',
-      'Tujuan penggunaan data',
-    ],
-    '/refund': [
-      'Refund tidak otomatis. Klaim diputuskan dari bukti dan hasil review.',
-      'Bukti untuk proses review',
-    ],
-    '/help': [
-      'Ikuti urutan ini: masuk akun, verifikasi UID, buat order, lalu cek dashboard.',
-      'Kapan Anda perlu menghubungi kami?',
-    ],
-    '/support': [
-      'Gunakan halaman ini untuk masalah order, pembayaran, grant, atau akses akun.',
-      'Hal yang tidak dapat kami tangani',
-    ],
-  };
-
-  for (const [pathname, snippets] of Object.entries(pageChecks)) {
-    const response = await fetch(`${baseUrl}${pathname}`);
+  for (const contract of Object.values(INFO_PAGE_CONTRACT)) {
+    const response = await fetch(`${baseUrl}${contract.path}`);
     const body = await response.text();
 
     assert.equal(response.status, 200);
     assert.match(body, /data-launch-/i);
-    assert.match(body, /data-info-quick-nav/i);
-    assert.match(body, /data-info-action-grid/i);
-    assert.match(body, /data-info-decision-matrix/i);
-    assert.match(body, /data-info-faq/i);
-
-    for (const snippet of snippets) {
-      assert.match(body, new RegExp(snippet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
-    }
+    assertInfoPageHtmlContract(assert, body, contract);
+    assert.match(body, new RegExp(contract.heroSnippet.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(body, new RegExp(contract.sectionHeading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
 });
 

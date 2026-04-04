@@ -18,6 +18,10 @@ finishes the current help/legal guidance surface without cutting a new version m
 
 ### Added
 
+- **Info Page Layout Contract**: Added a shared `2026-04-info-v1` layout contract for `Help`,
+  `Support`, `Terms`, `Privacy`, and `Refund`, documented the locked structure, and added reusable
+  test helpers so future revisions must update the contract explicitly before changing the page
+  foundation.
 - **Auth Browser Preflight Closure**: Added Playwright smoke coverage for dashboard session restore
   after a full page reload and aligned the suite with the current shared-nav routes plus
   `auth_session_v1` browser state.
@@ -47,6 +51,13 @@ finishes the current help/legal guidance surface without cutting a new version m
   - Reworked the static fallback HTML and the live locale copy so the hero text, support guidance,
     and policy summaries read more directly in both Indonesian and English without changing the
     release marker from `1.5.0-beta.3`.
+- **Info Page Baseline Lock**:
+  - Tagged the five public info pages with a shared layout-version marker so the hero, warning
+    banner, quick-nav, action-grid, core cards, matrix mount, FAQ mount, and sidebar stay on one
+    stable composition unless the contract is intentionally revised.
+  - Extended browser smoke and API contract coverage so both static HTML and locale-driven runtime
+    output are checked against the same info-page structure instead of only checking isolated text
+    snippets.
 - **Landing Flow Stabilization**:
   - Restored floating social links, update action rows, platform badges, and slide-specific hero
     content by reconnecting the renderer to current landing data.
@@ -149,6 +160,9 @@ finishes the current help/legal guidance surface without cutting a new version m
 - **Info-Page Label Drift**: Fixed the info-page runtime so hero-status labels no longer overwrite
   support values such as contact placeholders or service hours while locale text and launch-scope
   data are being rendered.
+- **Info-Page Quick-Nav Drift**: Fixed the locale runtime for `Terms`, `Privacy`, and `Refund` so
+  the quick-nav keeps the same five-link structure as the static HTML instead of collapsing to a
+  shorter three-link variant after i18n hydration.
 
 ## [1.5.0-beta.2] - 2026-03-30
 

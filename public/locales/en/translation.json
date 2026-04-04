@@ -737,7 +737,9 @@
       "quickNav": [
         { "label": "Scope", "target": "#service-scope" },
         { "label": "Obligations", "target": "#user-obligations" },
-        { "label": "Order review", "target": "#order-review" }
+        { "label": "Order review", "target": "#order-review" },
+        { "label": "Matrix", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
       ],
       "actionsTitle": "Terms quick actions",
       "actionsLead": "Open the related policy page for a faster rule check.",
@@ -859,7 +861,9 @@
       "quickNav": [
         { "label": "Collected data", "target": "#collected-data" },
         { "label": "Data use", "target": "#data-usage" },
-        { "label": "Retention", "target": "#retention-control" }
+        { "label": "Retention", "target": "#retention-control" },
+        { "label": "Matrix", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
       ],
       "actionsTitle": "Privacy quick actions",
       "actionsLead": "Pick the page that best matches your data question.",
@@ -981,7 +985,9 @@
       "quickNav": [
         { "label": "Principles", "target": "#review-principles" },
         { "label": "Reviewable cases", "target": "#reviewable-cases" },
-        { "label": "Evidence", "target": "#claim-evidence" }
+        { "label": "Evidence", "target": "#claim-evidence" },
+        { "label": "Matrix", "target": "#decision-matrix" },
+        { "label": "FAQ", "target": "#faq" }
       ],
       "actionsTitle": "Refund quick actions",
       "actionsLead": "Pick the review path that matches the issue.",

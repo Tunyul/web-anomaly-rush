@@ -132,7 +132,7 @@ const renderUpdateSpotlightPoints = (items) =>
     .map(
       (item) => `
         <li class="update-spotlight-point">
-            <i class="fa-solid fa-check"></i>
+            <span class="update-spotlight-point-dot" aria-hidden="true"></span>
             <span>${localize(item)}</span>
         </li>
     `,
@@ -374,20 +374,20 @@ const renderHubSection = () => {
         <div class="container hub-shell">
             <section id="signalSection" class="signal-board reveal">
                 <div class="signal-board-copy">
-                    <span class="section-kicker">${localize(signalBoard.kicker)}</span>
+                    <span class="section-kicker section-kicker--soft">${localize(signalBoard.kicker)}</span>
                     <h2>${localize(signalBoard.title)}</h2>
                     <p>${localize(signalBoard.body)}</p>
                 </div>
                 <ol class="signal-step-list">
                     ${signalBoard.lanes
                       .map(
-                        (lane) => `
+                        (lane, index) => `
                         <li class="signal-step-item signal-step-item--${lane.tone}">
-                            <span class="signal-step-kicker">${localize(lane.kicker)}</span>
-                            <div class="signal-step-copy">
+                            <div class="signal-step-head">
+                                <span class="signal-step-index">${index + 1}</span>
                                 <strong>${localize(lane.state)}</strong>
-                                <p>${localize(lane.body)}</p>
                             </div>
+                            <p>${localize(lane.body)}</p>
                         </li>
                     `,
                       )
@@ -396,9 +396,10 @@ const renderHubSection = () => {
             </section>
 
             <section id="updateSection" class="hub-panel update-panel reveal">
-                <div class="panel-header">
-                    <span class="section-kicker">${localize(spotlight.badge)}</span>
+                <div class="panel-header panel-header--soft">
+                    <span class="section-kicker section-kicker--soft">${localize(spotlight.badge)}</span>
                     <h2>${localize({ id: 'Ringkasan update terbaru', en: 'Latest update summary' })}</h2>
+                    <p>${localize({ id: 'Versi aktif dan dua perubahan utama dari halaman publik.', en: 'The active version and two key public-page changes.' })}</p>
                 </div>
                 <div class="update-board update-board--compact">
                     <article class="update-spotlight">
