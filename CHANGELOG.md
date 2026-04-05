@@ -7,6 +7,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0-beta.2] - 2026-04-05
+
+This release continues the `1.6` frontend rollout after the April 4 foundation cut. The work on
+April 5 pushes the new UI layer into more pages, fixes the install and dev workflow regressions
+introduced by the new toolchain, and brings the admin surface onto the same shared portal
+baseline.
+
+### Added
+
+- **Install-Time Vendor Sync**: Added a `postinstall` vendor-sync step that copies the required
+  browser assets for `i18next`, `Font Awesome`, and `Lenis` into `public/vendor`, so a fresh
+  `npm install` restores the frontend runtime without manual copying.
+- **Info-Page Vue Shells**: Added shared Vue shells for the public info pages (`Help`, `Support`,
+  `Terms`, `Privacy`, `Refund`) and routed them through the Vite or Tailwind bundle without
+  removing the no-JS fallback HTML.
+- **Main-Page Portal Shells**: Added release-aware Vue or Tailwind shells for `Login`,
+  `Dashboard`, `Top Up`, and `Admin` so the primary pages now share the same progressive UI
+  upgrade path as landing and the public docs pages.
+
+### Changed
+
+- **Release Marker Bump**: Raised package metadata, README release markers, landing release data,
+  page-shell release strings, locale version copy, Playwright smoke expectations, and OpenAPI
+  docs from `1.6.0-beta.1` to `1.6.0-beta.2`.
+- **Admin Baseline Alignment**: Rebuilt the admin page onto the shared portal baseline by adding
+  the shared nav, footer, language runtime, bundle CSS or JS, and localized page copy so the
+  admin surface is no longer detached from the main portal stack.
+- **Language-Aware Vue Shells**: Extended the Vue shells so release cards, info-page heroes, and
+  sidebars respond to the current language instead of shipping Indonesian-only shell text.
+- **Changelog Separation by Day**: Split the April 4 and April 5 rollout narrative into separate
+  release entries so the `1.6` upgrade history now matches the actual day-by-day delivery.
+
+### Fixed
+
+- **`npm run dev` Rebuild Loop**: Stopped the new Vite watch pipeline from rebuilding against its
+  own output and from causing backend restarts when frontend assets change, so local development
+  now stays stable after the `1.6` toolchain rollout.
+- **Admin Runtime Gaps**: Restored missing admin transaction pagination mount, fixed shared-nav
+  hydration on `/admin`, and made admin labels or feedback rerender correctly after a language
+  switch.
+- **Install Drift After Fresh Clone**: Removed the missing-browser-asset failure mode that
+  happened after a clean install when `public/vendor` had not been repopulated yet.
+
 ## [1.6.0-beta.1] - 2026-04-04
 
 This release opens the `1.6` line from the stabilized `1.5.0-beta.3` portal snapshot and adds a
