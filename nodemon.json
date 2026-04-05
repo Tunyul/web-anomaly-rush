@@ -1,11 +1,12 @@
 {
+  "watch": ["src"],
   "ignore": [
     "database.sqlite",
     "database.sqlite-journal",
     "logs/*",
     "playwright-report/*",
     "test-results/*",
-    "public/*"
+    "public/**"
   ],
   "ext": "js,json"
 }

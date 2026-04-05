@@ -5,7 +5,7 @@ const nodeExecutable = process.execPath;
 const projectRoot = path.resolve(__dirname, '..');
 const nodemonBin = require.resolve('nodemon/bin/nodemon.js');
 const livereloadBin = path.join(projectRoot, 'node_modules', 'livereload', 'bin', 'livereload.js');
-const viteBin = require.resolve('vite/bin/vite.js');
+const viteBin = path.join(projectRoot, 'node_modules', 'vite', 'bin', 'vite.js');
 
 const sharedEnv = {
   ...process.env,
@@ -64,7 +64,7 @@ const shutdown = (signal) => {
 };
 
 startProcess('server', nodemonBin, ['src/server.js'], { LIVE_RELOAD: '1' });
-startProcess('ui', viteBin, ['build', '--watch']);
+startProcess('ui', viteBin, ['build', '--watch', '--logLevel', 'error']);
 startProcess('live', livereloadBin, ['public', '--wait', '100']);
 
 process.on('SIGINT', () => shutdown('SIGINT'));

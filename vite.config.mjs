@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue';
 import tailwindcss from '@tailwindcss/vite';
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url));
+const isWatchBuild = process.argv.includes('--watch');
 
 export default defineConfig({
   plugins: [tailwindcss(), vue()],
@@ -13,7 +14,24 @@ export default defineConfig({
     outDir: path.resolve(projectRoot, 'public'),
     emptyOutDir: false,
     cssCodeSplit: false,
+    watch: isWatchBuild
+      ? {
+          include: ['frontend/**', 'public/*.html', 'public/js/**'],
+          exclude: ['public/ui/**'],
+        }
+      : undefined,
     rollupOptions: {
+      onwarn(warning, defaultHandler) {
+        if (
+          isWatchBuild &&
+          warning.code === 'FILE_NAME_CONFLICT' &&
+          warning.fileName === 'ui/portal-ui.css'
+        ) {
+          return;
+        }
+
+        defaultHandler(warning);
+      },
       input: {
         'portal-ui': path.resolve(projectRoot, 'frontend/main.js'),
       },
