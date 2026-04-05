@@ -373,109 +373,111 @@
       </div>
     </nav>
 
-    <div class="container auth-container">
-      <div class="auth-layout">
-        <section class="panel-dark auth-panel">
-          <div data-vue-page-shell="login">
-            <div class="auth-panel-head">
-              <span class="auth-panel-kicker" data-i18n="login.panel.kicker">Akses akun</span>
-              <h1 class="auth-panel-title" data-i18n="login.panel.title">Masuk akun</h1>
-              <p class="auth-panel-copy" data-i18n="login.panel.copy">
-                Login membuka store, dashboard, dan riwayat order. Semua pembelian tetap dikunci ke
-                akun ini dan ke Game UID yang sudah terverifikasi.
-              </p>
-            </div>
-            <div class="auth-compact-note" data-i18n="login.panel.update_note">
-              Update 2 April merapikan navigasi, memendekkan isi halaman, dan memperjelas alur
-              order.
-            </div>
-          </div>
-        </section>
-
-        <div class="card auth-box">
-          <div style="text-align: center; margin-bottom: 2rem">
-            <h1 class="auth-title" data-i18n="login.title">Anomaly Rush</h1>
-            <p class="auth-subtitle" data-i18n="login.subtitle">Portal akun dan store resmi</p>
-          </div>
-
-          <form id="loginForm" novalidate>
-            <div
-              id="errorMsg"
-              class="status-banner status-error auth-feedback hidden"
-              role="alert"
-              aria-live="polite"
-            >
-              <i class="fa-solid fa-circle-exclamation auth-feedback-icon" aria-hidden="true"></i>
-              <span id="errorMsgText" class="auth-feedback-text"></span>
-            </div>
-            <div id="registerNote" class="status-banner hidden" style="margin-bottom: 1rem"></div>
-
-            <div class="form-group">
-              <label for="identifier" data-i18n="login.label_id">Username / Email</label>
-              <input
-                type="text"
-                id="identifier"
-                placeholder="Contoh: ranger01 atau nama@email.com"
-                required
-                autocomplete="username"
-                data-i18n-placeholder="login.placeholder_id"
-              />
-            </div>
-
-            <div class="form-group">
-              <label for="password" data-i18n="login.label_pass">Password</label>
-              <div class="password-field">
-                <input
-                  type="password"
-                  id="password"
-                  placeholder="••••••••"
-                  required
-                  autocomplete="current-password"
-                />
-                <button
-                  id="passwordToggle"
-                  class="password-toggle"
-                  type="button"
-                  aria-label="Lihat password"
-                  title="Lihat password"
-                >
-                  <i class="fa-regular fa-eye"></i>
-                </button>
+    <main id="mainContent">
+      <div class="container auth-container">
+        <div class="auth-layout">
+          <section class="panel-dark auth-panel">
+            <div data-vue-page-shell="login">
+              <div class="auth-panel-head">
+                <span class="auth-panel-kicker" data-i18n="login.panel.kicker">Akses akun</span>
+                <h1 class="auth-panel-title" data-i18n="login.panel.title">Masuk akun</h1>
+                <p class="auth-panel-copy" data-i18n="login.panel.copy">
+                  Login membuka store, dashboard, dan riwayat order. Semua pembelian tetap dikunci
+                  ke akun ini dan ke Game UID yang sudah terverifikasi.
+                </p>
+              </div>
+              <div class="auth-compact-note" data-i18n="login.panel.update_note">
+                Update 2 April merapikan navigasi, memendekkan isi halaman, dan memperjelas alur
+                order.
               </div>
             </div>
+          </section>
 
-            <div class="remember-row">
-              <label class="remember-option" for="rememberMe">
-                <input type="checkbox" id="rememberMe" />
-                <span data-i18n="login.remember_me">Ingat saya</span>
-              </label>
+          <div class="card auth-box">
+            <div style="text-align: center; margin-bottom: 2rem">
+              <h1 class="auth-title" data-i18n="login.title">Anomaly Rush</h1>
+              <p class="auth-subtitle" data-i18n="login.subtitle">Portal akun dan store resmi</p>
             </div>
 
-            <button
-              type="submit"
-              class="btn btn-primary auth-submit"
-              style="width: 100%; margin-top: 1rem"
-              data-i18n="login.btn"
-            >
-              MASUK
-            </button>
-          </form>
-
-          <div style="margin-top: 1.5rem; text-align: center">
-            <p style="font-size: 0.9rem; color: var(--text-muted)">
-              <span data-i18n="login.footer">Belum punya akun?</span>
-              <a
-                href="#"
-                id="toggleAuthModeLink"
-                style="color: var(--secondary); text-decoration: none; font-weight: bold"
-                data-i18n="login.register"
-                >Daftar Petualangan Baru</a
+            <form id="loginForm" novalidate>
+              <div
+                id="errorMsg"
+                class="status-banner status-error auth-feedback hidden"
+                role="alert"
+                aria-live="polite"
               >
-            </p>
+                <i class="fa-solid fa-circle-exclamation auth-feedback-icon" aria-hidden="true"></i>
+                <span id="errorMsgText" class="auth-feedback-text"></span>
+              </div>
+              <div id="registerNote" class="status-banner hidden" style="margin-bottom: 1rem"></div>
+
+              <div class="form-group">
+                <label for="identifier" data-i18n="login.label_id">Username / Email</label>
+                <input
+                  type="text"
+                  id="identifier"
+                  placeholder="Contoh: ranger01 atau nama@email.com"
+                  required
+                  autocomplete="username"
+                  data-i18n-placeholder="login.placeholder_id"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="password" data-i18n="login.label_pass">Password</label>
+                <div class="password-field">
+                  <input
+                    type="password"
+                    id="password"
+                    placeholder="••••••••"
+                    required
+                    autocomplete="current-password"
+                  />
+                  <button
+                    id="passwordToggle"
+                    class="password-toggle"
+                    type="button"
+                    aria-label="Lihat password"
+                    title="Lihat password"
+                  >
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="remember-row">
+                <label class="remember-option" for="rememberMe">
+                  <input type="checkbox" id="rememberMe" />
+                  <span data-i18n="login.remember_me">Ingat saya</span>
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary auth-submit"
+                style="width: 100%; margin-top: 1rem"
+                data-i18n="login.btn"
+              >
+                MASUK
+              </button>
+            </form>
+
+            <div style="margin-top: 1.5rem; text-align: center">
+              <p style="font-size: 0.9rem; color: var(--text-muted)">
+                <span data-i18n="login.footer">Belum punya akun?</span>
+                <a
+                  href="#"
+                  id="toggleAuthModeLink"
+                  style="color: var(--secondary); text-decoration: none; font-weight: bold"
+                  data-i18n="login.register"
+                  >Daftar Petualangan Baru</a
+                >
+              </p>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </main>
 
     <footer class="landing-footer" data-shared-footer></footer>
 

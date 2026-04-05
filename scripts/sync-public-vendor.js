@@ -15,6 +15,10 @@ const vendorAssets = [
     to: 'public/vendor/lenis/lenis.min.js',
   },
   {
+    from: 'node_modules/lenis/dist/lenis.min.js.map',
+    to: 'public/vendor/lenis/lenis.min.js.map',
+  },
+  {
     from: 'node_modules/@fortawesome/fontawesome-free/css/all.min.css',
     to: 'public/vendor/fontawesome/css/all.min.css',
   },

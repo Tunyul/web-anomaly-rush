@@ -107,22 +107,55 @@ const buildHelmetOptions = () => {
   };
 };
 
-const buildCorsOptions = () => {
-  if (!config.cors.origins.length) {
-    return {
-      origin: config.env === 'production' ? false : true,
-    };
+const normalizeOrigin = (value) => {
+  if (!value) {
+    return '';
   }
+
+  try {
+    return new URL(String(value).trim()).origin.toLowerCase();
+  } catch {
+    return '';
+  }
+};
+
+const buildRequestOrigin = (req) => {
+  const host = req.get('host');
+
+  if (!host) {
+    return '';
+  }
+
+  return normalizeOrigin(`${req.protocol}://${host}`);
+};
+
+const buildCorsOptions = (req) => {
+  const configuredOrigins = new Set(
+    [config.appBaseUrl, ...config.cors.origins].map(normalizeOrigin).filter(Boolean),
+  );
+  const requestOrigin = buildRequestOrigin(req);
+
+  if (requestOrigin) {
+    configuredOrigins.add(requestOrigin);
+  }
+
+  const allowAnyOrigin = config.env !== 'production' && configuredOrigins.size === 0;
 
   return {
     origin(origin, callback) {
-      if (!origin || config.cors.origins.includes(origin)) {
+      if (!origin || allowAnyOrigin) {
+        callback(null, true);
+        return;
+      }
+
+      if (configuredOrigins.has(normalizeOrigin(origin))) {
         callback(null, true);
         return;
       }
 
       callback(new Error('Origin not allowed by CORS'));
     },
+    credentials: true,
   };
 };
 
@@ -177,7 +210,9 @@ app.use((req, res, next) => {
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
   next();
 });
-app.use(cors(buildCorsOptions()));
+app.use((req, res, next) => {
+  cors(buildCorsOptions(req))(req, res, next);
+});
 app.use(compression());
 app.use(attachRequestContext);
 app.use(cookieParser());

@@ -84,163 +84,165 @@
       </div>
     </nav>
 
-    <div class="container page-shell">
-      <section class="mb-5" data-vue-page-shell="dashboard"></section>
+    <main id="mainContent">
+      <div class="container page-shell">
+        <section class="mb-5" data-vue-page-shell="dashboard"></section>
 
-      <header class="page-header dashboard-header">
-        <div class="page-header-main">
-          <div id="dashboardAvatar" class="dashboard-avatar">AR</div>
-          <div>
-            <p class="page-kicker" data-i18n="dashboard.kicker">Akun pemain</p>
-            <h1 id="welcomeName" class="page-title" data-i18n-runtime="true">Dashboard Akun</h1>
-          </div>
-        </div>
-        <div class="page-header-actions">
-          <a
-            id="adminPanelLink"
-            href="/admin"
-            class="btn btn-secondary hidden"
-            data-i18n="dashboard.actions.admin"
-            >Admin Panel</a
-          >
-          <a href="/topup" class="btn btn-primary" data-i18n="nav.topup">Top Up</a>
-          <button
-            id="logoutButton"
-            class="btn btn-accent"
-            type="button"
-            data-i18n="dashboard.actions.logout"
-          >
-            Logout
-          </button>
-        </div>
-      </header>
-
-      <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
-
-      <div class="dashboard-grid">
-        <aside class="panel-dark account-summary-card">
-          <div class="section-heading">
-            <div class="step-badge">1</div>
+        <header class="page-header dashboard-header">
+          <div class="page-header-main">
+            <div id="dashboardAvatar" class="dashboard-avatar">AR</div>
             <div>
-              <p class="section-label" data-i18n="dashboard.account.label">Akun</p>
-              <h2 data-i18n="dashboard.account.title">Akun saya</h2>
+              <p class="page-kicker" data-i18n="dashboard.kicker">Akun pemain</p>
+              <h1 id="welcomeName" class="page-title" data-i18n-runtime="true">Dashboard Akun</h1>
             </div>
           </div>
-
-          <div class="account-row">
-            <span data-i18n="dashboard.account.username">Username</span>
-            <strong id="profileName">-</strong>
-          </div>
-          <div class="account-row">
-            <span data-i18n="dashboard.account.user_id">User ID</span>
-            <strong id="profileId">-</strong>
-          </div>
-          <div class="account-row">
-            <span data-i18n="dashboard.account.role">Peran</span>
-            <strong id="profileRole">-</strong>
-          </div>
-
-          <section id="uidPanel" class="uid-card">
-            <div class="account-row">
-              <span data-i18n="uid.label">Game UID</span>
-              <strong id="uidValue">-</strong>
-            </div>
-            <div class="account-row">
-              <span data-i18n="uid.status_label">Status</span>
-              <strong id="uidStatusValue">-</strong>
-            </div>
-            <p id="uidPlayerSummary" class="uid-summary hidden"></p>
-            <div id="uidBanner" class="status-banner hidden" role="status"></div>
-
-            <form id="linkUidForm" class="uid-form">
-              <label for="gameUidInput" data-i18n="uid.input_label">Game UID</label>
-              <input
-                type="text"
-                id="gameUidInput"
-                autocomplete="off"
-                placeholder="AR123456"
-                data-i18n-placeholder="uid.placeholder"
-              />
-              <button
-                id="linkUidButton"
-                class="btn btn-secondary"
-                type="submit"
-                data-i18n="uid.link_button"
-              >
-                Tautkan UID
-              </button>
-            </form>
-
-            <div
-              id="uidChallengeCard"
-              class="uid-challenge hidden"
-              role="region"
-              aria-labelledby="uidChallengeTitle"
+          <div class="page-header-actions">
+            <a
+              id="adminPanelLink"
+              href="/admin"
+              class="btn btn-secondary hidden"
+              data-i18n="dashboard.actions.admin"
+              >Admin Panel</a
             >
-              <h3 id="uidChallengeTitle" class="section-label" data-i18n="uid.challenge_label">
-                Challenge
-              </h3>
-              <div class="uid-code-wrapper">
-                <strong id="uidChallengeCode" class="uid-code">-</strong>
-                <button
-                  type="button"
-                  id="copyChallengeButton"
-                  class="admin-inline-btn admin-inline-btn--secondary"
-                  aria-label="Copy challenge code"
-                >
-                  <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                </button>
-              </div>
-              <p id="uidChallengeInstructions" class="uid-summary" data-i18n-runtime="true">
-                Gunakan kode challenge ini lalu konfirmasi verifikasi.
-              </p>
-              <button
-                id="verifyUidButton"
-                class="btn btn-primary"
-                type="button"
-                data-i18n="uid.verify_button"
-              >
-                Konfirmasi verifikasi
-              </button>
-            </div>
-          </section>
-
-          <div class="account-grid">
-            <div class="metric-card">
-              <span data-i18n="dashboard.stats.balance">Saldo</span>
-              <strong id="balanceDisplay">Rp 0</strong>
-            </div>
-            <div class="metric-card">
-              <span data-i18n="dashboard.stats.gems">Diamond</span>
-              <strong id="gemsDisplay">0</strong>
-            </div>
-          </div>
-        </aside>
-
-        <section class="panel-dark history-card">
-          <div class="section-heading section-heading-inline">
-            <div>
-              <p class="section-label" data-i18n="dashboard.history.label">Aktivitas</p>
-              <h2 data-i18n="dashboard.history.title">Riwayat transaksi</h2>
-            </div>
+            <a href="/topup" class="btn btn-primary" data-i18n="nav.topup">Top Up</a>
             <button
-              id="refreshTransactionsButton"
-              class="btn btn-secondary"
+              id="logoutButton"
+              class="btn btn-accent"
               type="button"
-              data-i18n="dashboard.history.refresh"
+              data-i18n="dashboard.actions.logout"
             >
-              Muat ulang
+              Logout
             </button>
           </div>
+        </header>
 
-          <ul class="transaction-list" id="transactionList">
-            <li class="transaction-empty" data-i18n="dashboard.history.loading">
-              Memuat transaksi...
-            </li>
-          </ul>
-        </section>
+        <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
+
+        <div class="dashboard-grid">
+          <aside class="panel-dark account-summary-card">
+            <div class="section-heading">
+              <div class="step-badge">1</div>
+              <div>
+                <p class="section-label" data-i18n="dashboard.account.label">Akun</p>
+                <h2 data-i18n="dashboard.account.title">Akun saya</h2>
+              </div>
+            </div>
+
+            <div class="account-row">
+              <span data-i18n="dashboard.account.username">Username</span>
+              <strong id="profileName">-</strong>
+            </div>
+            <div class="account-row">
+              <span data-i18n="dashboard.account.user_id">User ID</span>
+              <strong id="profileId">-</strong>
+            </div>
+            <div class="account-row">
+              <span data-i18n="dashboard.account.role">Peran</span>
+              <strong id="profileRole">-</strong>
+            </div>
+
+            <section id="uidPanel" class="uid-card">
+              <div class="account-row">
+                <span data-i18n="uid.label">Game UID</span>
+                <strong id="uidValue">-</strong>
+              </div>
+              <div class="account-row">
+                <span data-i18n="uid.status_label">Status</span>
+                <strong id="uidStatusValue">-</strong>
+              </div>
+              <p id="uidPlayerSummary" class="uid-summary hidden"></p>
+              <div id="uidBanner" class="status-banner hidden" role="status"></div>
+
+              <form id="linkUidForm" class="uid-form">
+                <label for="gameUidInput" data-i18n="uid.input_label">Game UID</label>
+                <input
+                  type="text"
+                  id="gameUidInput"
+                  autocomplete="off"
+                  placeholder="AR123456"
+                  data-i18n-placeholder="uid.placeholder"
+                />
+                <button
+                  id="linkUidButton"
+                  class="btn btn-secondary"
+                  type="submit"
+                  data-i18n="uid.link_button"
+                >
+                  Tautkan UID
+                </button>
+              </form>
+
+              <div
+                id="uidChallengeCard"
+                class="uid-challenge hidden"
+                role="region"
+                aria-labelledby="uidChallengeTitle"
+              >
+                <h3 id="uidChallengeTitle" class="section-label" data-i18n="uid.challenge_label">
+                  Challenge
+                </h3>
+                <div class="uid-code-wrapper">
+                  <strong id="uidChallengeCode" class="uid-code">-</strong>
+                  <button
+                    type="button"
+                    id="copyChallengeButton"
+                    class="admin-inline-btn admin-inline-btn--secondary"
+                    aria-label="Copy challenge code"
+                  >
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <p id="uidChallengeInstructions" class="uid-summary" data-i18n-runtime="true">
+                  Gunakan kode challenge ini lalu konfirmasi verifikasi.
+                </p>
+                <button
+                  id="verifyUidButton"
+                  class="btn btn-primary"
+                  type="button"
+                  data-i18n="uid.verify_button"
+                >
+                  Konfirmasi verifikasi
+                </button>
+              </div>
+            </section>
+
+            <div class="account-grid">
+              <div class="metric-card">
+                <span data-i18n="dashboard.stats.balance">Saldo</span>
+                <strong id="balanceDisplay">Rp 0</strong>
+              </div>
+              <div class="metric-card">
+                <span data-i18n="dashboard.stats.gems">Diamond</span>
+                <strong id="gemsDisplay">0</strong>
+              </div>
+            </div>
+          </aside>
+
+          <section class="panel-dark history-card">
+            <div class="section-heading section-heading-inline">
+              <div>
+                <p class="section-label" data-i18n="dashboard.history.label">Aktivitas</p>
+                <h2 data-i18n="dashboard.history.title">Riwayat transaksi</h2>
+              </div>
+              <button
+                id="refreshTransactionsButton"
+                class="btn btn-secondary"
+                type="button"
+                data-i18n="dashboard.history.refresh"
+              >
+                Muat ulang
+              </button>
+            </div>
+
+            <ul class="transaction-list" id="transactionList">
+              <li class="transaction-empty" data-i18n="dashboard.history.loading">
+                Memuat transaksi...
+              </li>
+            </ul>
+          </section>
+        </div>
       </div>
-    </div>
+    </main>
 
     <footer class="landing-footer" data-shared-footer></footer>
 
