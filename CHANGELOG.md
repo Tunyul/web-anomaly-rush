@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0-beta.3] - 2026-04-05
+
+This release simplifies the landing and top-up orientation flow so users can read the portal
+faster and move to checkout with less UI noise.
+
+### Changed
+
+- **Landing Command Deck Simplification**: Reworked command-deck visual treatment to reduce heavy
+  decorative effects, keep card hierarchy cleaner, and align the section rhythm with the rest of
+  landing.
+- **Hero Readability Pass**: Tightened hero title typography so long slide titles stay clearer and
+  reduce line-break risk on desktop.
+- **Flow Copy Compression**: Shortened landing command-deck and update copy to keep lanes and
+  actions easier to scan in one pass.
+- **Release Marker Bump**: Raised release strings and expectations from `1.6.0-beta.2` to
+  `1.6.0-beta.3` across package metadata, OpenAPI, locale copy, landing data, shell data, README,
+  and smoke assertions.
+
+### Fixed
+
+- **Hero Audit Drift**: Reduced the wrap-prone hero title state (`ACCOUNT AND ORDERS`) by using a
+  shorter, clearer title (`ACCOUNT FLOW`) for a more stable desktop headline.
+
 ## [1.6.0-beta.2] - 2026-04-05
 
 This release continues the `1.6` frontend rollout after the April 4 foundation cut. The work on

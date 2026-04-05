@@ -5,7 +5,7 @@ const pageShells = {
     kicker: { id: 'Jalur akses', en: 'Access lane' },
     release: {
       label: { id: 'Build', en: 'Build' },
-      value: '1.6.0-beta.2',
+      value: '1.6.0-beta.3',
     },
     title: {
       id: 'Masuk sekali. Store, dashboard, dan order tetap ke akun yang sama.',
@@ -120,7 +120,7 @@ const pageShells = {
     kicker: { id: 'Jalur akun', en: 'Account lane' },
     release: {
       label: { id: 'Build', en: 'Build' },
-      value: '1.6.0-beta.2',
+      value: '1.6.0-beta.3',
     },
     title: {
       id: 'Pantau UID, wallet, dan order tanpa pindah jalur.',
@@ -232,7 +232,7 @@ const pageShells = {
     kicker: { id: 'Checkout live', en: 'Live checkout' },
     release: {
       label: { id: 'Build', en: 'Build' },
-      value: '1.6.0-beta.2',
+      value: '1.6.0-beta.3',
     },
     title: {
       id: 'Store resmi dipersempit ke paket aktif dan UID terverifikasi.',
@@ -338,7 +338,7 @@ const pageShells = {
     kicker: { id: 'Jalur admin', en: 'Admin lane' },
     release: {
       label: { id: 'Build', en: 'Build' },
-      value: '1.6.0-beta.2',
+      value: '1.6.0-beta.3',
     },
     title: {
       id: 'Pantau user, order, dan audit stream dari satu panel operasi.',

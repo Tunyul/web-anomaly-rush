@@ -275,6 +275,22 @@ Pekerjaan yang tercatat selesai pada working tree:
 - Verifikasi ditutup dengan smoke Playwright help publik dan test API legal/help pages, lalu marker release tetap di **`1.5.0-beta.3`** dengan sinkronisasi tanggal changelog ke **`4 Apr 2026`** tanpa bump versi baru.
 - Catatan timeline: blok makro aktif masih **`T04 Auth Hardening`** dan tetap **Pending**; kerja `4 Apr 2026` dipakai untuk menutup batch surface publik/info-page yang tersisa agar baseline help/legal tidak lagi setengah aktif.
 
+## Sinkronisasi Realisasi 5 Apr 2026
+
+Pekerjaan yang tercatat selesai pada working tree:
+
+- Landing command deck dipadatkan ulang agar lebih sederhana, lebih mudah dipindai, dan tidak
+  terasa seperti panel terpisah dari section lain; fokus visual dipindahkan ke lane aktif dan CTA
+  utama tanpa dekorasi berlebihan.
+- Flow copy untuk lane `Store`, `Account`, dan `Help` diringkas agar jalur tindakan lebih jelas:
+  baca ringkasannya, pilih lane, lalu masuk ke halaman aksi.
+- Typography hero dikencangkan untuk menurunkan risiko title wrap pada slide desktop; state teks
+  panjang `ACCOUNT AND ORDERS` diganti menjadi `ACCOUNT FLOW`.
+- Marker release dinaikkan ke **`1.6.0-beta.3`** dan disinkronkan ke package metadata, OpenAPI,
+  locale, landing data, shell data, README, dan smoke assertion.
+- Verifikasi ditutup dengan build UI, lint, dan smoke landing command deck; dev server tetap
+  dipakai sebagai baseline validasi visual cepat.
+
 ## Sinkronisasi Commit, Tag, dan Push 29 Mar - 2 Apr 2026
 
 - **29 Mar 2026**: commit `f885c96`
@@ -286,7 +302,7 @@ Pekerjaan yang tercatat selesai pada working tree:
 - **Tag yang dipush pada 2 Apr 2026**:
   `v1.5.0-beta.2`, `v1.5.0-beta.3`
 
-## Ringkasan realisasi 28 Mar - 4 Apr 2026
+## Ringkasan realisasi 28 Mar - 5 Apr 2026
 
 | Tanggal    | Fokus utama                                                                                                                 | Output disetujui catat                                                                                                         |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -297,5 +313,6 @@ Pekerjaan yang tercatat selesai pada working tree:
 | **2 Apr**  | Browser stabilization lintas halaman, release **v1.5.0-beta.3**, navbar shell/bootstrap/font stabilization, push branch/tag | fix landing/dashboard/admin, bump beta.3, stabilkan navbar shared shell dan font lokal, push `develop`, tag `v1.5.0-beta.2/.3` |
 | **3 Apr**  | Verifikasi reload-session browser, compaction landing desktop, dan refresh panduan Help publik                              | smoke Playwright auth/help, penutupan gap restore session lintas reload, landing `1090x768` lebih rapat, help lebih ringkas    |
 | **4 Apr**  | Penyelesaian surface info page publik dan sinkronisasi changelog/timeline                                                   | quick nav/actions/matrix/FAQ/sidebar untuk help-legal, copy ID/EN lebih jelas, bug label status tertutup, marker beta.3 tetap  |
+| **5 Apr**  | Simplifikasi landing command deck, kompresi flow copy, dan bump release **1.6.0-beta.3**                                    | UI command deck lebih ringan, headline hero lebih stabil, release marker sinkron lintas package/openapi/locale/smoke           |
 
 **Versi:** pembaruan **28–30 Mar 2026** tetap berada di release **`1.5.0-beta.2`**. Marker baru **`1.5.0-beta.3`** dipotong pada **2 Apr 2026** dan tetap dipakai sampai sinkronisasi help/legal serta timeline pada **4 Apr 2026** tanpa bump versi tambahan.

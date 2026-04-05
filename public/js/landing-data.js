@@ -5,8 +5,8 @@ window.landingData = {
       badge: { id: 'Store resmi', en: 'Official store' },
       title: { id: 'ANOMALY RUSH', en: 'ANOMALY RUSH' },
       body: {
-        id: 'Store, update, dan bantuan resmi ada di satu tempat.',
-        en: 'The store, updates, and official help now live in one place.',
+        id: 'Portal resmi untuk update, live store, dan jalur order di dunia Anomaly Rush.',
+        en: 'The official portal for updates, the live store, and the order lane inside Anomaly Rush.',
       },
       sceneLabel: { id: 'Yang tersedia', en: 'Available now' },
       sceneTags: [
@@ -21,7 +21,7 @@ window.landingData = {
       panelLabel: { id: 'Ringkasan', en: 'Overview' },
       panelMeta: { id: 'Versi aktif', en: 'Active version' },
       brief: [
-        { label: { id: 'Versi', en: 'Version' }, value: '1.6.0-beta.2' },
+        { label: { id: 'Versi', en: 'Version' }, value: '1.6.0-beta.3' },
         { label: { id: 'Store', en: 'Store' }, value: { id: '2 paket live', en: '2 live packs' } },
         {
           label: { id: 'Aturan', en: 'Rule' },
@@ -41,10 +41,10 @@ window.landingData = {
     {
       image: 'assets/brand-hero-command-v1.webp',
       badge: { id: 'Akun dan order', en: 'Account and orders' },
-      title: { id: 'AKUN DAN ORDER', en: 'ACCOUNT AND ORDERS' },
+      title: { id: 'AKUN & ORDER', en: 'ACCOUNT FLOW' },
       body: {
-        id: 'Login untuk melihat UID, status order, dan riwayat pembayaran.',
-        en: 'Sign in to view UID, order status, and payment history.',
+        id: 'Login untuk melihat UID, wallet, status order, dan riwayat pembayaran dari akun yang sama.',
+        en: 'Sign in to view the UID, wallet, order status, and payment history from the same account.',
       },
       sceneLabel: { id: 'Yang dipantau', en: 'What you track' },
       sceneTags: [
@@ -83,11 +83,11 @@ window.landingData = {
   ],
   updateSpotlight: {
     badge: { id: 'Update web', en: 'Web update' },
-    version: '1.6.0-beta.2',
+    version: '1.6.0-beta.3',
     date: '2026.04.05',
     title: {
-      id: 'Versi 1.6.0-beta.2',
-      en: 'Version 1.6.0-beta.2',
+      id: 'Versi 1.6.0-beta.3',
+      en: 'Version 1.6.0-beta.3',
     },
     body: {
       id: 'Versi ini memperluas fondasi UI baru ke halaman akun, store, admin, dan docs sambil menjaga checkout tetap pada paket aktif.',
@@ -124,7 +124,7 @@ window.landingData = {
   },
   commandDeck: {
     kicker: { id: 'Jalur portal', en: 'Portal lanes' },
-    version: '1.6.0-beta.2',
+    version: '1.6.0-beta.3',
     date: '2026.04.05',
     title: {
       id: 'Satu portal, tiga jalur yang lebih jelas.',
@@ -434,13 +434,18 @@ window.landingData = {
   cta: {
     kicker: { id: 'Akses utama', en: 'Main access' },
     title: {
-      id: 'Buka store atau dashboard.',
-      en: 'Open the store or dashboard.',
+      id: 'Masuk ke store, lalu lanjutkan order dari dashboard.',
+      en: 'Open the store, then continue the order trail from the dashboard.',
     },
     body: {
-      id: 'Store dipakai untuk membuat order, dashboard dipakai untuk mengecek statusnya.',
-      en: 'Use the store to create an order and the dashboard to check its status.',
+      id: 'Landing dipakai untuk memahami jalur resmi. Store dipakai untuk membuat order. Dashboard dipakai untuk membaca status akhirnya.',
+      en: 'Use the landing page to understand the official lane, the store to create the order, and the dashboard to read the final status.',
     },
+    pills: [
+      { id: 'Official checkout', en: 'Official checkout' },
+      { id: 'UID verified delivery', en: 'UID verified delivery' },
+      { id: 'Dashboard-linked status', en: 'Dashboard-linked status' },
+    ],
     primary: {
       href: '/topup',
       icon: 'fa-solid fa-bolt',

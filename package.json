@@ -1,6 +1,6 @@
 {
   "name": "web-anomaly-rush",
-  "version": "1.6.0-beta.2",
+  "version": "1.6.0-beta.3",
   "description": "Secure game profile and web top-up platform",
   "main": "src/server.js",
   "scripts": {
@@ -17,10 +17,14 @@
     "format:check": "prettier --check .",
     "lighthouse:ci": "lhci autorun --config=.lighthouserc.cjs",
     "test": "node --test test/*.test.js",
+    "test:api:supertest": "node --test test/supertest.test.js",
     "test:e2e": "playwright test",
+    "test:e2e:a11y": "playwright test e2e/a11y.spec.js",
     "test:e2e:dev": "PLAYWRIGHT_BASE_URL=http://127.0.0.1:3000 playwright test",
     "test:e2e:headed": "playwright test --headed",
     "test:e2e:install": "playwright install chromium",
+    "openapi:export": "node scripts/export-openapi.js",
+    "openapi:lint": "npm run openapi:export && spectral lint .tmp/openapi.json",
     "audit:browser": "node scripts/browser-audit.js",
     "audit:media": "node scripts/media-audit.js",
     "doctor:media": "node scripts/media-tooling-doctor.js",
@@ -90,12 +94,14 @@
     "winston": "^3.11.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.1",
     "@commitlint/cli": "^20.4.4",
     "@commitlint/config-conventional": "^20.4.4",
     "@eslint/mcp": "^0.3.2",
     "@lhci/cli": "^0.15.1",
     "@playwright/mcp": "^0.0.68",
     "@playwright/test": "^1.58.2",
+    "@stoplight/spectral-cli": "^6.15.0",
     "@tailwindcss/vite": "^4.2.2",
     "@vitejs/plugin-vue": "^6.0.5",
     "chrome-devtools-mcp": "^0.20.3",
@@ -108,6 +114,7 @@
     "nodemon": "^3.0.2",
     "prettier": "^3.8.1",
     "sass": "^1.99.0",
+    "supertest": "^7.2.2",
     "tailwindcss": "^4.2.2",
     "vite": "^8.0.3"
   },

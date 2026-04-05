@@ -1,7 +1,7 @@
 # Web Anomaly Rush
 
 ![Status](https://img.shields.io/badge/status-active-success.svg)
-![Release](https://img.shields.io/badge/release-1.6.0--beta.2-blue.svg)
+![Release](https://img.shields.io/badge/release-1.6.0--beta.3-blue.svg)
 ![Branch](https://img.shields.io/badge/branch-develop-informational.svg)
 ![License](https://img.shields.io/badge/license-ISC-blue.svg)
 
@@ -12,7 +12,7 @@ Web Anomaly Rush is a secure game profile and web top-up platform focused on UID
 | Item                          | Status                                                                                     |
 | ----------------------------- | ------------------------------------------------------------------------------------------ |
 | Branch shown in GitLab        | `develop`                                                                                  |
-| Current release marker        | `1.6.0-beta.2`                                                                             |
+| Current release marker        | `1.6.0-beta.3`                                                                             |
 | Local automated API suite     | `23/23` passing                                                                            |
 | Manual validation completed   | public pages, auth flow, UID linking, create-order, history, negative cases, manual review |
 | Real game backend integration | Not connected yet, still stubbed                                                           |

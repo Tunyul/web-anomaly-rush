@@ -8,7 +8,7 @@ const options = {
     openapi: '3.0.3',
     info: {
       title: 'Web Anomaly Rush API',
-      version: '1.6.0-beta.2',
+      version: '1.6.0-beta.3',
       description:
         'API docs for auth, Game UID verification, top-up flow, and supporting endpoints.',
     },
@@ -236,7 +236,7 @@ const options = {
                 },
               },
             },
-            catalog_version: { type: 'string', nullable: true, example: '1.6.0-beta.2-t03' },
+            catalog_version: { type: 'string', nullable: true, example: '1.6.0-beta.3-t03' },
             product_category: { type: 'string', nullable: true, example: 'currency' },
             bonus_policy: {
               type: 'object',
@@ -282,7 +282,7 @@ const options = {
             currency: { type: 'string', example: 'IDR' },
             icon_class: { type: 'string', example: 'fa-solid fa-diamond' },
             bonus: { type: 'string', nullable: true, example: 'HOT' },
-            catalog_version: { type: 'string', example: '1.6.0-beta.2-t03' },
+            catalog_version: { type: 'string', example: '1.6.0-beta.3-t03' },
             live: { type: 'boolean', example: true },
             roadmap: { type: 'boolean', example: false },
             category: {
@@ -368,7 +368,7 @@ const options = {
             mock_mode: { type: 'boolean', example: true },
             product_id: { type: 'string', example: 'diamond_100' },
             product_name: { type: 'string', example: '100 Diamond Pack' },
-            catalog_version: { type: 'string', example: '1.6.0-beta.2-t03' },
+            catalog_version: { type: 'string', example: '1.6.0-beta.3-t03' },
             bonus_policy: {
               $ref: '#/components/schemas/TransactionResponse/properties/bonus_policy',
             },
