@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const pageKey = document.body.dataset.infoPage || '';
+  let hasInitialLanguageSync = false;
   const isEnglish = () => document.documentElement.lang?.startsWith('en');
   const getUiText = () =>
     isEnglish()
@@ -641,6 +642,17 @@ document.addEventListener('DOMContentLoaded', () => {
   void updateScope();
 
   document.addEventListener('app:language-changed', () => {
+    const activeLanguage = document.documentElement.lang?.split('-')[0]?.toLowerCase() || 'id';
+
+    if (!hasInitialLanguageSync) {
+      hasInitialLanguageSync = true;
+
+      if (activeLanguage === 'id') {
+        void updateScope();
+        return;
+      }
+    }
+
     renderInfoPageStaticContent();
     void updateScope();
   });

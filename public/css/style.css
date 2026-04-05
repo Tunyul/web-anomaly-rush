@@ -58,6 +58,10 @@ html {
   scrollbar-color: rgba(255, 212, 90, 0.78) rgba(8, 15, 24, 0.72);
 }
 
+html.i18n-pending body {
+  opacity: 0;
+}
+
 * {
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 212, 90, 0.78) rgba(8, 15, 24, 0.72);
@@ -97,6 +101,7 @@ body {
   font-family: 'Nunito', sans-serif;
   line-height: 1.6;
   color: var(--text-main);
+  transition: opacity 0.18s ease;
   background:
     radial-gradient(circle at 14% 10%, rgba(255, 255, 255, 0.2), transparent 18%),
     radial-gradient(circle at 82% 92%, rgba(95, 184, 85, 0.18), transparent 24%),

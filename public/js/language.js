@@ -37,6 +37,24 @@ const bootstrapTranslations = {
   'nav.dashboard': { id: 'Dashboard', en: 'Dashboard' },
 };
 
+const pendingLanguageRevealClass = 'i18n-pending';
+let translationRevealTimer = null;
+
+const clearTranslationRevealTimer = () => {
+  if (translationRevealTimer) {
+    window.clearTimeout(translationRevealTimer);
+    translationRevealTimer = null;
+  }
+};
+
+const finalizeTranslationBoot = () => {
+  clearTranslationRevealTimer();
+  document.documentElement.classList.remove(pendingLanguageRevealClass);
+};
+
+const shouldSkipTranslation = (element) =>
+  element?.hasAttribute('data-i18n-runtime') || element?.closest?.('[data-i18n-runtime]');
+
 window.resolvePreferredLanguage = function () {
   return normalizeLanguageCode(window.__preferredLanguage || readPersistedLanguage());
 };
@@ -59,6 +77,11 @@ window.getBootstrapTranslation = function (key, fallback) {
 window.__preferredLanguage = window.resolvePreferredLanguage();
 document.documentElement.lang = window.__preferredLanguage;
 
+if (window.__preferredLanguage !== 'id') {
+  document.documentElement.classList.add(pendingLanguageRevealClass);
+  translationRevealTimer = window.setTimeout(finalizeTranslationBoot, 2500);
+}
+
 window.formatCurrency = function (value, currency = 'IDR') {
   const locale = currency === 'IDR' ? 'id-ID' : 'en-US';
   return new Intl.NumberFormat(locale, {
@@ -73,9 +96,12 @@ window.formatNumber = function (value) {
   return Number(value || 0).toLocaleString(locale);
 };
 
-window.t = function (key, fallback) {
+window.t = function (key, fallback, options = {}) {
   if (typeof i18next !== 'undefined') {
-    const translated = i18next.t(key);
+    const translated = i18next.t(key, {
+      ...options,
+      defaultValue: fallback,
+    });
     if (translated && translated !== key) {
       return translated;
     }
@@ -157,7 +183,11 @@ document.addEventListener('DOMContentLoaded', () => {
           },
         },
         function (err, _t) {
-          if (err) return console.error('i18next init error:', err);
+          if (err) {
+            console.error('i18next init error:', err);
+            finalizeTranslationBoot();
+            return;
+          }
           updateContent();
           updateActiveLanguage(i18next.language);
           document.dispatchEvent(
@@ -165,13 +195,18 @@ document.addEventListener('DOMContentLoaded', () => {
               detail: { language: i18next.language.split('-')[0] },
             }),
           );
+          finalizeTranslationBoot();
         },
       );
 
     // 3. Handle Language Change
     function changeLanguage(lng) {
       i18next.changeLanguage(lng, (err, _t) => {
-        if (err) return console.error('Error changing language:', err);
+        if (err) {
+          console.error('Error changing language:', err);
+          finalizeTranslationBoot();
+          return;
+        }
         updateContent();
         updateActiveLanguage(lng);
         document.dispatchEvent(
@@ -182,12 +217,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = new URL(window.location);
         url.searchParams.set('lng', lng);
         window.history.pushState({}, '', url);
+        finalizeTranslationBoot();
       });
     }
 
     // 4. Update Content
     window.updateTranslations = function () {
       document.querySelectorAll('[data-i18n]').forEach((element) => {
+        if (shouldSkipTranslation(element)) {
+          return;
+        }
+
         const key = element.getAttribute('data-i18n');
         const translation = i18next.t(key);
         if (translation !== key) {
@@ -196,6 +236,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       document.querySelectorAll('[data-i18n-content]').forEach((element) => {
+        if (shouldSkipTranslation(element)) {
+          return;
+        }
+
         const key = element.getAttribute('data-i18n-content');
         const translation = i18next.t(key);
         if (translation !== key) {
@@ -204,6 +248,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       document.querySelectorAll('[data-i18n-title]').forEach((element) => {
+        if (shouldSkipTranslation(element)) {
+          return;
+        }
+
         const key = element.getAttribute('data-i18n-title');
         const translation = i18next.t(key);
         if (translation !== key) {
@@ -212,6 +260,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
+        if (shouldSkipTranslation(element)) {
+          return;
+        }
+
         const key = element.getAttribute('data-i18n-aria-label');
         const translation = i18next.t(key);
         if (translation !== key) {
@@ -220,6 +272,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => {
+        if (shouldSkipTranslation(element)) {
+          return;
+        }
+
         const key = element.getAttribute('data-i18n-placeholder');
         const translation = i18next.t(key);
         if (translation !== key) {
@@ -268,5 +324,9 @@ document.addEventListener('DOMContentLoaded', () => {
         langBtn.setAttribute('aria-expanded', 'false');
       }
     });
+  }
+
+  if (typeof i18next === 'undefined') {
+    finalizeTranslationBoot();
   }
 });

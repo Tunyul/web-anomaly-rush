@@ -129,7 +129,7 @@
       },
       "update": {
         "label": "Web update",
-        "title": "Version 1.6.0-beta.1",
+        "title": "Version 1.6.0-beta.2",
         "body": "The portal UI foundation was upgraded, navigation stayed compact, and active product info remained clear."
       }
     },
@@ -466,6 +466,122 @@
           "review": "Manual review happens only when the evidence requires it"
         }
       }
+    }
+  },
+  "admin": {
+    "meta": {
+      "title": "Admin Panel - Anomaly Rush",
+      "description": "Anomaly Rush admin panel for monitoring users, orders, wallets, UID state, and audit logs."
+    },
+    "kicker": "Admin panel",
+    "title": "Monitor Portal",
+    "subtitle": "One page to monitor users, UID state, wallets, orders, and the audit log without switching views.",
+    "roles": {
+      "admin": "Admin",
+      "user": "User"
+    },
+    "common": {
+      "loading": "Loading data...",
+      "processing": "Processing..."
+    },
+    "chips": {
+      "role": "Admin",
+      "identity_loading": "Loading session...",
+      "identity_format": "{{username}} · {{role}}"
+    },
+    "actions": {
+      "dashboard": "Dashboard",
+      "topup": "Top Up",
+      "refresh": "Refresh",
+      "logout": "Logout"
+    },
+    "stats": {
+      "users": "Total users",
+      "active_users": "Active users",
+      "verified_users": "Verified UID",
+      "pending_orders": "Pending orders",
+      "manual_review": "Manual review",
+      "paid_volume": "Paid volume"
+    },
+    "feedback": {
+      "reload_notice": "Reloading the admin panel...",
+      "ready": "Admin panel is active.",
+      "load_failed": "Failed to load the admin panel.",
+      "clipboard_failed": "Clipboard access failed."
+    },
+    "transactions": {
+      "label": "Order monitor",
+      "title": "Latest orders",
+      "filters": {
+        "all": "All",
+        "pending": "Pending",
+        "manual": "Manual review",
+        "success": "Success"
+      },
+      "headers": {
+        "order": "Order",
+        "user": "User",
+        "status": "Status",
+        "payment": "Payment",
+        "uid": "Game UID",
+        "action": "Action"
+      },
+      "loading": "Loading transactions...",
+      "empty": "No orders match this filter.",
+      "grant_status": "Grant {{status}}",
+      "grant_empty": "Grant -",
+      "actions": {
+        "copy": "Copy order",
+        "open": "Open payment",
+        "simulate": "Simulate"
+      },
+      "copy_success": "Order {{orderId}} copied.",
+      "simulate_success": "Order {{orderId}} moved to {{status}}.",
+      "simulate_failed": "Simulation failed.",
+      "load_failed": "Failed to load transactions.",
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "summary": "Page {{current}} of {{total}} ({{items}} items)"
+      }
+    },
+    "users": {
+      "label": "User monitor",
+      "title": "Latest users",
+      "headers": {
+        "user": "User",
+        "role": "Role",
+        "uid": "UID",
+        "wallet": "Wallet",
+        "status": "Status",
+        "action": "Action"
+      },
+      "loading": "Loading users...",
+      "empty": "No users yet.",
+      "uid_verified": "UID verified",
+      "uid_pending": "UID pending",
+      "status": {
+        "active": "Active",
+        "disabled": "Disabled"
+      },
+      "actions": {
+        "copy_email": "Copy email",
+        "disable": "Disable",
+        "activate": "Activate"
+      },
+      "copy_email_success": "Email {{email}} copied.",
+      "update_success": "User updated.",
+      "update_failed": "Failed to update user."
+    },
+    "audit": {
+      "label": "Audit stream",
+      "title": "Latest logs",
+      "loading": "Loading audit logs...",
+      "empty": "No audit logs yet.",
+      "no_details": "No extra details",
+      "load_more": "Load More",
+      "loading_more": "Loading...",
+      "load_failed": "Failed to load audit logs."
     }
   },
   "info_pages": {

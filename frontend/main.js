@@ -1,7 +1,11 @@
 import { createApp, h, ref } from 'vue';
+import InfoPageHero from './components/InfoPageHero.vue';
+import InfoPageSidebar from './components/InfoPageSidebar.vue';
 import PortalCommandDeck from './components/PortalCommandDeck.vue';
+import PortalPageShell from './components/PortalPageShell.vue';
+import infoPageShells from './data/info-page-shells.js';
+import pageShells from './data/page-shells.js';
 import './styles/portal-ui.css';
-import './styles/portal-ui.scss';
 
 const normalizeLanguage = (value) =>
   String(value || '')
@@ -16,6 +20,23 @@ const getInitialLanguage = () =>
     window.i18next?.language || window.__preferredLanguage || document.documentElement.lang || 'id',
   );
 
+const activeLanguage = ref(getInitialLanguage());
+let languageSyncBound = false;
+
+const ensureLanguageSync = () => {
+  if (languageSyncBound) {
+    return;
+  }
+
+  document.addEventListener('app:language-changed', (event) => {
+    activeLanguage.value = normalizeLanguage(
+      event.detail?.language || window.i18next?.language || getInitialLanguage(),
+    );
+  });
+
+  languageSyncBound = true;
+};
+
 const mountPortalUpgrade = () => {
   const root = document.querySelector('[data-vue-portal-upgrade]');
   const deck = window.landingData?.commandDeck;
@@ -24,25 +45,83 @@ const mountPortalUpgrade = () => {
     return;
   }
 
-  const language = ref(getInitialLanguage());
-
-  document.addEventListener('app:language-changed', (event) => {
-    language.value = normalizeLanguage(event.detail?.language || getInitialLanguage());
-  });
-
   createApp({
     setup() {
       return () =>
         h(PortalCommandDeck, {
           deck,
-          language: language.value,
+          language: activeLanguage.value,
         });
     },
   }).mount(root);
 };
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', mountPortalUpgrade, { once: true });
-} else {
+const mountInfoPageUpgrade = () => {
+  const pageKey = document.body?.dataset?.infoPage || '';
+  const config = infoPageShells[pageKey];
+
+  if (!config) {
+    return;
+  }
+
+  const heroRoot = document.querySelector('[data-vue-info-hero]');
+  const sidebarRoot = document.querySelector('[data-vue-info-sidebar]');
+
+  if (heroRoot) {
+    createApp({
+      setup() {
+        return () =>
+          h(InfoPageHero, {
+            hero: config.hero,
+            language: activeLanguage.value,
+          });
+      },
+    }).mount(heroRoot);
+  }
+
+  if (sidebarRoot) {
+    createApp({
+      setup() {
+        return () =>
+          h(InfoPageSidebar, {
+            sections: config.sidebar,
+            language: activeLanguage.value,
+          });
+      },
+    }).mount(sidebarRoot);
+  }
+};
+
+const mountPageShells = () => {
+  document.querySelectorAll('[data-vue-page-shell]').forEach((root) => {
+    const key = root.getAttribute('data-vue-page-shell') || '';
+    const config = pageShells[key];
+
+    if (!config) {
+      return;
+    }
+
+    createApp({
+      setup() {
+        return () =>
+          h(PortalPageShell, {
+            shell: config,
+            language: activeLanguage.value,
+          });
+      },
+    }).mount(root);
+  });
+};
+
+const mountUiUpgrades = () => {
+  ensureLanguageSync();
   mountPortalUpgrade();
+  mountInfoPageUpgrade();
+  mountPageShells();
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', mountUiUpgrades, { once: true });
+} else {
+  mountUiUpgrades();
 }

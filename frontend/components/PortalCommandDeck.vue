@@ -147,7 +147,7 @@ const activeTab = computed(
             {{ localize(deck.versionLabel) }}
           </span>
           <strong class="mt-3 block text-3xl font-black tracking-tight text-white">
-            {{ deck.version || '1.6.0-beta.1' }}
+            {{ deck.version || '1.6.0-beta.2' }}
           </strong>
           <p class="mt-2 text-sm leading-7 text-slate-200">
             {{ deck.date || '2026.04.04' }}

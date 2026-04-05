@@ -43,7 +43,7 @@ test.describe('public smoke flows', () => {
     await expect(page.locator('[data-hero-cta="topup"]')).toBeVisible();
     await expect(page.locator('.nav-links > a[href="/update"]')).toBeVisible();
     await expect(page.locator('[data-vue-portal-upgrade] [data-command-deck]')).toBeVisible();
-    await expect(page.locator('[data-vue-portal-upgrade]')).toContainText('1.6.0-beta.1');
+    await expect(page.locator('[data-vue-portal-upgrade]')).toContainText('1.6.0-beta.2');
   });
 
   test('landing command deck switches between store, account, and help lanes', async ({ page }) => {

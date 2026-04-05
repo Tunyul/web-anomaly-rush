@@ -78,7 +78,7 @@
 
 .info-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.92fr);
   gap: clamp(16px, 2.4vw, 24px);
   margin-bottom: 18px;
   padding: clamp(20px, 2.4vw, 28px);

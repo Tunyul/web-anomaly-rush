@@ -11,6 +11,7 @@
       data-i18n-content="topup.meta.description"
     />
     <meta name="theme-color" content="#42A5F5" />
+    <script src="js/i18n-bootstrap.js"></script>
     <link
       rel="preload"
       href="assets/fonts/fredoka-latin-variable.woff2"
@@ -25,24 +26,16 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/topup.css" />
     <link rel="stylesheet" href="css/site-footer.css" />
-    <script defer src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
-    <script
-      defer
-      src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"
-    ></script>
-    <script
-      defer
-      src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"
-    ></script>
+    <link rel="stylesheet" href="/ui/portal-ui.css" />
+    <script defer src="vendor/i18next/i18next.min.js"></script>
+    <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
+    <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
   <body class="store-page with-portal-nav">
     <div class="store-pattern"></div>
@@ -105,6 +98,8 @@
     </nav>
 
     <div class="container page-shell">
+      <section class="mb-5" data-vue-page-shell="topup"></section>
+
       <header class="page-header store-header">
         <div class="page-header-main">
           <a href="/dashboard" class="btn btn-secondary header-back" data-i18n="common.back"
@@ -381,7 +376,7 @@
                     <i class="fa-regular fa-copy" aria-hidden="true"></i>
                   </button>
                 </div>
-                <p id="uidChallengeInstructions" class="uid-summary" data-i18n="uid.challenge_help">
+                <p id="uidChallengeInstructions" class="uid-summary" data-i18n-runtime="true">
                   Gunakan kode challenge ini lalu konfirmasi verifikasi.
                 </p>
                 <button
@@ -430,6 +425,7 @@
     <script defer src="js/game-uid.js"></script>
     <script defer src="js/topup-utils.js"></script>
     <script defer src="js/topup-ui.js"></script>
+    <script type="module" src="/ui/portal-ui.js"></script>
     <script defer src="js/topup.js"></script>
   </body>
 </html>

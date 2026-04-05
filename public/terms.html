@@ -10,6 +10,7 @@
       content="Ketentuan layanan Anomaly Rush untuk akun, verifikasi UID, checkout resmi, dan aturan bantuan."
     />
     <meta name="theme-color" content="#ffd45a" />
+    <script src="js/i18n-bootstrap.js"></script>
     <link
       rel="preload"
       href="assets/fonts/fredoka-latin-variable.woff2"
@@ -24,24 +25,16 @@
       type="font/woff2"
       crossorigin
     />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/portal-nav.css" />
     <link rel="stylesheet" href="css/info-page.css" />
+    <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/site-footer.css" />
-    <script defer src="https://unpkg.com/i18next@21.6.10/i18next.min.js"></script>
-    <script
-      defer
-      src="https://unpkg.com/i18next-http-backend@1.3.2/i18nextHttpBackend.min.js"
-    ></script>
-    <script
-      defer
-      src="https://unpkg.com/i18next-browser-languagedetector@6.1.3/i18nextBrowserLanguageDetector.min.js"
-    ></script>
+    <script defer src="vendor/i18next/i18next.min.js"></script>
+    <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
+    <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
   <body
     class="info-page with-portal-nav"
@@ -91,37 +84,41 @@
     </nav>
 
     <div class="container page-shell">
-      <header class="page-header info-hero">
-        <div class="info-hero-main">
-          <div class="info-hero-summary">
-            <p class="page-kicker">Aturan layanan</p>
-            <h1 class="page-title">Ketentuan Layanan</h1>
-            <p class="info-hero-copy">Aturan singkat untuk akun, UID, checkout, dan bantuan.</p>
-            <div class="info-pill-row" aria-label="Aturan utama layanan">
-              <span class="info-pill"><i class="fa-solid fa-right-to-bracket"></i>Login wajib</span>
-              <span class="info-pill"><i class="fa-solid fa-id-card"></i>UID wajib</span>
-              <span class="info-pill"><i class="fa-solid fa-shield"></i>Metode resmi</span>
+      <div data-vue-info-hero>
+        <header class="page-header info-hero">
+          <div class="info-hero-main">
+            <div class="info-hero-summary">
+              <p class="page-kicker">Aturan layanan</p>
+              <h1 class="page-title">Ketentuan Layanan</h1>
+              <p class="info-hero-copy">Aturan singkat untuk akun, UID, checkout, dan bantuan.</p>
+              <div class="info-pill-row" aria-label="Aturan utama layanan">
+                <span class="info-pill"
+                  ><i class="fa-solid fa-right-to-bracket"></i>Login wajib</span
+                >
+                <span class="info-pill"><i class="fa-solid fa-id-card"></i>UID wajib</span>
+                <span class="info-pill"><i class="fa-solid fa-shield"></i>Metode resmi</span>
+              </div>
             </div>
           </div>
-        </div>
-        <aside class="panel-dark info-hero-status">
-          <span class="section-label">Aturan saat ini</span>
-          <strong data-launch-decision-status>Info saat ini</strong>
-          <p>
-            Checkout dipakai hanya oleh akun web yang valid dan UID yang sudah lolos verifikasi.
-          </p>
-          <div class="info-status-grid">
-            <div class="info-status-item">
-              <span>UID</span>
-              <strong data-launch-uid-verification>Wajib</strong>
+          <aside class="panel-dark info-hero-status">
+            <span class="section-label">Aturan saat ini</span>
+            <strong data-launch-decision-status>Info saat ini</strong>
+            <p>
+              Checkout dipakai hanya oleh akun web yang valid dan UID yang sudah lolos verifikasi.
+            </p>
+            <div class="info-status-grid">
+              <div class="info-status-item">
+                <span>UID</span>
+                <strong data-launch-uid-verification>Wajib</strong>
+              </div>
+              <div class="info-status-item">
+                <span>Guest checkout</span>
+                <strong data-launch-guest-checkout>Login wajib</strong>
+              </div>
             </div>
-            <div class="info-status-item">
-              <span>Guest checkout</span>
-              <strong data-launch-guest-checkout>Login wajib</strong>
-            </div>
-          </div>
-        </aside>
-      </header>
+          </aside>
+        </header>
+      </div>
 
       <div class="status-banner status-warning">
         Sebelum bayar, pastikan Anda login dan UID sudah terverifikasi.
@@ -226,7 +223,7 @@
           ></section>
           <section class="panel-dark info-card" id="faq" data-info-faq hidden></section>
         </main>
-        <aside class="info-sidebar">
+        <aside class="info-sidebar" data-vue-info-sidebar>
           <section class="panel-dark info-side-card">
             <span class="section-label">Layanan aktif</span>
             <div class="scope-summary">
@@ -279,6 +276,7 @@
     <script defer src="js/language.js"></script>
     <script defer src="js/portal-nav.js"></script>
     <script defer src="js/site-footer.js"></script>
+    <script type="module" src="/ui/portal-ui.js"></script>
     <script defer src="js/info-page.js"></script>
   </body>
 </html>

@@ -129,7 +129,7 @@
       },
       "update": {
         "label": "Update web",
-        "title": "Versi 1.6.0-beta.1",
+        "title": "Versi 1.6.0-beta.2",
         "body": "Fondasi UI portal diperbarui, navigasi tetap ringkas, dan info produk aktif tetap jelas."
       }
     },
@@ -466,6 +466,122 @@
           "review": "Manual review hanya saat bukti menuntutnya"
         }
       }
+    }
+  },
+  "admin": {
+    "meta": {
+      "title": "Admin Panel - Anomaly Rush",
+      "description": "Panel admin Anomaly Rush untuk memantau user, order, wallet, UID, dan audit log."
+    },
+    "kicker": "Admin panel",
+    "title": "Monitor Portal",
+    "subtitle": "Satu halaman untuk memantau user, UID, wallet, order, dan audit log tanpa pindah-pindah view.",
+    "roles": {
+      "admin": "Admin",
+      "user": "User"
+    },
+    "common": {
+      "loading": "Memuat data...",
+      "processing": "Memproses..."
+    },
+    "chips": {
+      "role": "Admin",
+      "identity_loading": "Memuat sesi...",
+      "identity_format": "{{username}} · {{role}}"
+    },
+    "actions": {
+      "dashboard": "Dashboard",
+      "topup": "Top Up",
+      "refresh": "Refresh",
+      "logout": "Logout"
+    },
+    "stats": {
+      "users": "Total user",
+      "active_users": "User aktif",
+      "verified_users": "UID verified",
+      "pending_orders": "Order pending",
+      "manual_review": "Manual review",
+      "paid_volume": "Paid volume"
+    },
+    "feedback": {
+      "reload_notice": "Memuat ulang panel admin...",
+      "ready": "Panel admin aktif.",
+      "load_failed": "Panel admin gagal dimuat.",
+      "clipboard_failed": "Clipboard gagal dipakai."
+    },
+    "transactions": {
+      "label": "Order monitor",
+      "title": "Order terbaru",
+      "filters": {
+        "all": "Semua",
+        "pending": "Pending",
+        "manual": "Manual review",
+        "success": "Success"
+      },
+      "headers": {
+        "order": "Order",
+        "user": "User",
+        "status": "Status",
+        "payment": "Pembayaran",
+        "uid": "Game UID",
+        "action": "Aksi"
+      },
+      "loading": "Memuat transaksi...",
+      "empty": "Tidak ada order pada filter ini.",
+      "grant_status": "Grant {{status}}",
+      "grant_empty": "Grant -",
+      "actions": {
+        "copy": "Copy order",
+        "open": "Open payment",
+        "simulate": "Simulate"
+      },
+      "copy_success": "Order {{orderId}} disalin.",
+      "simulate_success": "Order {{orderId}} diproses ke {{status}}.",
+      "simulate_failed": "Simulasi gagal.",
+      "load_failed": "Gagal memuat daftar transaksi.",
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "summary": "Halaman {{current}} dari {{total}} ({{items}} item)"
+      }
+    },
+    "users": {
+      "label": "User monitor",
+      "title": "User terbaru",
+      "headers": {
+        "user": "User",
+        "role": "Role",
+        "uid": "UID",
+        "wallet": "Wallet",
+        "status": "Status",
+        "action": "Aksi"
+      },
+      "loading": "Memuat user...",
+      "empty": "Belum ada user.",
+      "uid_verified": "UID verified",
+      "uid_pending": "UID pending",
+      "status": {
+        "active": "Active",
+        "disabled": "Disabled"
+      },
+      "actions": {
+        "copy_email": "Copy email",
+        "disable": "Disable",
+        "activate": "Activate"
+      },
+      "copy_email_success": "Email {{email}} disalin.",
+      "update_success": "User diperbarui.",
+      "update_failed": "User gagal diubah."
+    },
+    "audit": {
+      "label": "Audit stream",
+      "title": "Log terbaru",
+      "loading": "Memuat audit log...",
+      "empty": "Belum ada audit log.",
+      "no_details": "Tanpa detail tambahan",
+      "load_more": "Load More",
+      "loading_more": "Memuat...",
+      "load_failed": "Gagal memuat audit log."
     }
   },
   "info_pages": {

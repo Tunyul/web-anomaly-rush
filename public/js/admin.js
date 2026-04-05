@@ -8,7 +8,12 @@ const adminState = {
   auditLogs: [],
   auditPagination: { currentPage: 1, totalPages: 1, totalItems: 0 },
   canSimulateSuccess: false,
+  currentUserId: null,
+  currentUsername: '',
+  currentUserRole: '',
 };
+
+const translate = (key, fallback, options = {}) => window.t(key, fallback, options);
 
 const formatDateTime = (value) => {
   const date = new Date(value);
@@ -16,7 +21,7 @@ const formatDateTime = (value) => {
     return '-';
   }
 
-  return new Intl.DateTimeFormat('id-ID', {
+  return new Intl.DateTimeFormat(document.documentElement.lang === 'en' ? 'en-US' : 'id-ID', {
     dateStyle: 'medium',
     timeStyle: 'short',
   }).format(date);
@@ -45,6 +50,30 @@ const setFeedback = (tone, message) => {
 
   banner.textContent = message;
   banner.className = `status-banner status-${tone}`;
+};
+
+const getRoleLabel = (role) =>
+  translate(
+    `admin.roles.${role}`,
+    role === 'admin' ? 'Admin' : role === 'user' ? 'User' : role || '-',
+  );
+
+const renderIdentityChip = () => {
+  const identityChip = document.getElementById('adminIdentityChip');
+
+  if (!identityChip) {
+    return;
+  }
+
+  if (!adminState.currentUsername) {
+    identityChip.textContent = translate('admin.chips.identity_loading', 'Memuat sesi...');
+    return;
+  }
+
+  identityChip.textContent = translate('admin.chips.identity_format', '{{username}} · {{role}}', {
+    username: adminState.currentUsername,
+    role: getRoleLabel(adminState.currentUserRole || 'user'),
+  });
 };
 
 const getStatusBadgeClass = (status) => {
@@ -77,7 +106,7 @@ const getStatusLabel = (status) => {
     expired: 'Expired',
     needs_manual_review: 'Manual review',
   };
-  return t(key, fallbackMap[status] || status || '-');
+  return translate(key, fallbackMap[status] || status || '-');
 };
 
 const renderStats = (stats = {}) => {
@@ -104,7 +133,7 @@ const renderTransactions = () => {
   const transactions = adminState.transactions;
 
   if (!transactions.length) {
-    body.innerHTML = `<tr><td colspan="6" class="admin-empty">${t(
+    body.innerHTML = `<tr><td colspan="6" class="admin-empty">${translate(
       'admin.transactions.empty',
       'Tidak ada order pada filter ini.',
     )}</td></tr>`;
@@ -139,7 +168,11 @@ const renderTransactions = () => {
                 getStatusLabel(transaction.status),
               )}</span>
               <span class="${getStatusBadgeClass(transaction.grant_status || 'info')}">${escapeHtml(
-                transaction.grant_status ? `Grant ${transaction.grant_status}` : 'Grant -',
+                transaction.grant_status
+                  ? translate('admin.transactions.grant_status', 'Grant {{status}}', {
+                      status: transaction.grant_status,
+                    })
+                  : translate('admin.transactions.grant_empty', 'Grant -'),
               )}</span>
             </div>
           </td>
@@ -163,7 +196,7 @@ const renderTransactions = () => {
                 data-transaction-action="copy-order"
                 data-order-id="${escapeHtml(transaction.order_id)}"
               >
-                Copy order
+                ${escapeHtml(translate('admin.transactions.actions.copy', 'Copy order'))}
               </button>
               <button
                 class="admin-inline-btn admin-inline-btn--secondary"
@@ -172,7 +205,7 @@ const renderTransactions = () => {
                 data-payment-url="${escapeHtml(transaction.payment_url || '')}"
                 ${canOpenPayment ? '' : 'disabled'}
               >
-                Open payment
+                ${escapeHtml(translate('admin.transactions.actions.open', 'Open payment'))}
               </button>
               <button
                 class="admin-inline-btn admin-inline-btn--accent"
@@ -181,7 +214,7 @@ const renderTransactions = () => {
                 data-order-id="${escapeHtml(transaction.order_id)}"
                 ${canSimulate ? '' : 'disabled'}
               >
-                Simulate
+                ${escapeHtml(translate('admin.transactions.actions.simulate', 'Simulate'))}
               </button>
             </div>
           </td>
@@ -199,14 +232,17 @@ const renderUsers = (currentUserId) => {
   }
 
   if (!adminState.overview) {
-    body.innerHTML = `<tr><td colspan="6" class="admin-empty">Memuat data...</td></tr>`;
+    body.innerHTML = `<tr><td colspan="6" class="admin-empty">${translate(
+      'admin.common.loading',
+      'Memuat data...',
+    )}</td></tr>`;
     return;
   }
 
   const users = adminState.overview?.recent_users || [];
 
   if (!users.length) {
-    body.innerHTML = `<tr><td colspan="6" class="admin-empty">${t(
+    body.innerHTML = `<tr><td colspan="6" class="admin-empty">${translate(
       'admin.users.empty',
       'Belum ada user.',
     )}</td></tr>`;
@@ -227,11 +263,15 @@ const renderUsers = (currentUserId) => {
           </td>
           <td>
             <div class="admin-badge-row">
-              <span class="admin-badge admin-badge--info">${escapeHtml(user.role)}</span>
+              <span class="admin-badge admin-badge--info">${escapeHtml(getRoleLabel(user.role))}</span>
               ${
                 user.game_uid_verified
-                  ? '<span class="admin-badge admin-badge--success">UID verified</span>'
-                  : '<span class="admin-badge admin-badge--warning">UID pending</span>'
+                  ? `<span class="admin-badge admin-badge--success">${escapeHtml(
+                      translate('admin.users.uid_verified', 'UID verified'),
+                    )}</span>`
+                  : `<span class="admin-badge admin-badge--warning">${escapeHtml(
+                      translate('admin.users.uid_pending', 'UID pending'),
+                    )}</span>`
               }
             </div>
           </td>
@@ -245,7 +285,7 @@ const renderUsers = (currentUserId) => {
             <div class="admin-user-title">
               <strong>${escapeHtml(formatCurrency(user.wallet_balance, user.wallet_currency))}</strong>
               <span>${escapeHtml(
-                `${formatNumber(user.wallet_gems || 0)} ${t('dashboard.stats.gems', 'diamond')}`,
+                `${formatNumber(user.wallet_gems || 0)} ${translate('dashboard.stats.gems', 'diamond')}`,
               )}</span>
             </div>
           </td>
@@ -255,7 +295,11 @@ const renderUsers = (currentUserId) => {
                 ? 'admin-badge admin-badge--success'
                 : 'admin-badge admin-badge--danger'
             }">
-              ${user.is_active ? 'Active' : 'Disabled'}
+              ${escapeHtml(
+                user.is_active
+                  ? translate('admin.users.status.active', 'Active')
+                  : translate('admin.users.status.disabled', 'Disabled'),
+              )}
             </span>
           </td>
           <td>
@@ -266,7 +310,7 @@ const renderUsers = (currentUserId) => {
                 data-user-action="copy-email"
                 data-user-email="${escapeHtml(user.email)}"
               >
-                Copy email
+                ${escapeHtml(translate('admin.users.actions.copy_email', 'Copy email'))}
               </button>
               <button
                 class="admin-inline-btn ${user.is_active ? 'admin-inline-btn--danger' : 'admin-inline-btn--accent'}"
@@ -275,7 +319,11 @@ const renderUsers = (currentUserId) => {
                 data-user-id="${escapeHtml(user.id)}"
                 ${isCurrentUser ? 'disabled' : ''}
               >
-                ${user.is_active ? 'Disable' : 'Activate'}
+                ${escapeHtml(
+                  user.is_active
+                    ? translate('admin.users.actions.disable', 'Disable')
+                    : translate('admin.users.actions.activate', 'Activate'),
+                )}
               </button>
             </div>
           </td>
@@ -295,7 +343,7 @@ const renderAuditLogs = () => {
   const logs = adminState.auditLogs;
 
   if (!logs.length) {
-    list.innerHTML = `<div class="admin-empty admin-empty--card">${t(
+    list.innerHTML = `<div class="admin-empty admin-empty--card">${translate(
       'admin.audit.empty',
       'Belum ada audit log.',
     )}</div>`;
@@ -306,7 +354,7 @@ const renderAuditLogs = () => {
     .map((log) => {
       const changePreview = Object.keys(log.changes || {}).length
         ? escapeHtml(JSON.stringify(log.changes))
-        : 'Tanpa detail tambahan';
+        : translate('admin.audit.no_details', 'Tanpa detail tambahan');
 
       return `
         <article class="admin-audit-item">
@@ -332,10 +380,10 @@ const renderAuditLogs = () => {
     loadMoreBtn.style.width = '100%';
     loadMoreBtn.style.marginTop = '1rem';
     loadMoreBtn.style.justifyContent = 'center';
-    loadMoreBtn.textContent = 'Load More';
+    loadMoreBtn.textContent = translate('admin.audit.load_more', 'Load More');
     loadMoreBtn.addEventListener('click', () => {
       loadMoreBtn.disabled = true;
-      loadMoreBtn.textContent = 'Memuat...';
+      loadMoreBtn.textContent = translate('admin.audit.loading_more', 'Memuat...');
       void fetchAuditLogs(currentPage + 1);
     });
     list.appendChild(loadMoreBtn);
@@ -364,13 +412,23 @@ const renderTransactionPagination = () => {
   container.innerHTML = `
     <div class="admin-pagination">
       <button id="adminTxPrev" class="admin-inline-btn" ${currentPage === 1 ? 'disabled' : ''}>
-        Previous
+        ${escapeHtml(translate('admin.transactions.pagination.previous', 'Previous'))}
       </button>
       <span class="admin-pagination-text">
-        Page ${currentPage} of ${totalPages} (${totalItems} items)
+        ${escapeHtml(
+          translate(
+            'admin.transactions.pagination.summary',
+            'Halaman {{current}} dari {{total}} ({{items}} item)',
+            {
+              current: currentPage,
+              total: totalPages,
+              items: totalItems,
+            },
+          ),
+        )}
       </span>
       <button id="adminTxNext" class="admin-inline-btn" ${currentPage >= totalPages ? 'disabled' : ''}>
-        Next
+        ${escapeHtml(translate('admin.transactions.pagination.next', 'Next'))}
       </button>
     </div>
   `;
@@ -405,7 +463,10 @@ const fetchOverview = async (currentUserId, withNotice = false) => {
   }
 
   if (withNotice) {
-    setFeedback('warning', 'Memuat ulang panel admin...');
+    setFeedback(
+      'warning',
+      translate('admin.feedback.reload_notice', 'Memuat ulang panel admin...'),
+    );
   }
 
   try {
@@ -424,10 +485,10 @@ const fetchOverview = async (currentUserId, withNotice = false) => {
     adminState.canSimulateSuccess = Boolean(adminState.overview?.actions?.can_simulate_success);
     renderOverview(currentUserId);
     renderTransactionView();
-    setFeedback('success', 'Panel admin aktif.');
+    setFeedback('success', translate('admin.feedback.ready', 'Panel admin aktif.'));
   } catch (error) {
     console.error(error);
-    setFeedback('danger', 'Panel admin gagal dimuat.');
+    setFeedback('danger', translate('admin.feedback.load_failed', 'Panel admin gagal dimuat.'));
   } finally {
     if (refreshButton) {
       refreshButton.disabled = false;
@@ -440,7 +501,10 @@ const fetchTransactions = async (page = 1) => {
   const paginationContainer = document.getElementById('adminTransactionsPagination');
 
   if (body) {
-    body.innerHTML = `<tr><td colspan="6" class="admin-empty">Memuat transaksi...</td></tr>`;
+    body.innerHTML = `<tr><td colspan="6" class="admin-empty">${translate(
+      'admin.transactions.loading',
+      'Memuat transaksi...',
+    )}</td></tr>`;
   }
   if (paginationContainer) {
     paginationContainer.innerHTML = '';
@@ -463,8 +527,11 @@ const fetchTransactions = async (page = 1) => {
     adminState.transactions = data.transactions;
     adminState.transactionPagination = data.pagination;
     renderTransactionView();
-  } catch (error) {
-    setFeedback('danger', 'Gagal memuat daftar transaksi.');
+  } catch {
+    setFeedback(
+      'danger',
+      translate('admin.transactions.load_failed', 'Gagal memuat daftar transaksi.'),
+    );
   }
 };
 
@@ -472,7 +539,10 @@ const fetchAuditLogs = async (page = 1) => {
   const list = document.getElementById('adminAuditList');
 
   if (page === 1 && list) {
-    list.innerHTML = `<div class="admin-empty admin-empty--card">Memuat data...</div>`;
+    list.innerHTML = `<div class="admin-empty admin-empty--card">${translate(
+      'admin.common.loading',
+      'Memuat data...',
+    )}</div>`;
   }
 
   try {
@@ -492,8 +562,8 @@ const fetchAuditLogs = async (page = 1) => {
     adminState.auditPagination = data.pagination;
 
     renderAuditLogs();
-  } catch (error) {
-    setFeedback('danger', 'Gagal memuat audit log.');
+  } catch {
+    setFeedback('danger', translate('admin.audit.load_failed', 'Gagal memuat audit log.'));
   }
 };
 
@@ -503,11 +573,11 @@ const copyText = async (value, successMessage) => {
     setFeedback('success', successMessage);
   } catch (error) {
     console.error(error);
-    setFeedback('danger', 'Clipboard gagal dipakai.');
+    setFeedback('danger', translate('admin.feedback.clipboard_failed', 'Clipboard gagal dipakai.'));
   }
 };
 
-const handleTransactionAction = async (event, currentUserId) => {
+const handleTransactionAction = async (event, _currentUserId) => {
   const button = event.target.closest('[data-transaction-action]');
 
   if (!button) {
@@ -517,7 +587,10 @@ const handleTransactionAction = async (event, currentUserId) => {
   const { transactionAction, orderId, paymentUrl } = button.dataset;
 
   if (transactionAction === 'copy-order') {
-    await copyText(orderId, `Order ${orderId} disalin.`);
+    await copyText(
+      orderId,
+      translate('admin.transactions.copy_success', 'Order {{orderId}} disalin.', { orderId }),
+    );
     return;
   }
 
@@ -531,7 +604,7 @@ const handleTransactionAction = async (event, currentUserId) => {
   if (transactionAction === 'simulate-success' && orderId) {
     const originalText = button.textContent;
     button.disabled = true;
-    button.textContent = 'Memproses...';
+    button.textContent = translate('admin.common.processing', 'Memproses...');
 
     try {
       const response = await window.authSession.fetchWithAuth(
@@ -547,11 +620,24 @@ const handleTransactionAction = async (event, currentUserId) => {
         throw new Error(payload?.error || 'Simulation failed.');
       }
 
-      setFeedback('success', `Order ${orderId} diproses ke ${payload.status}.`);
+      setFeedback(
+        'success',
+        translate(
+          'admin.transactions.simulate_success',
+          'Order {{orderId}} diproses ke {{status}}.',
+          {
+            orderId,
+            status: getStatusLabel(payload.status || ''),
+          },
+        ),
+      );
       await fetchTransactions(adminState.transactionPagination.currentPage);
     } catch (error) {
       console.error(error);
-      setFeedback('danger', error.message || 'Simulasi gagal.');
+      setFeedback(
+        'danger',
+        error.message || translate('admin.transactions.simulate_failed', 'Simulasi gagal.'),
+      );
     } finally {
       button.disabled = false;
       button.textContent = originalText;
@@ -569,14 +655,17 @@ const handleUserAction = async (event, currentUserId) => {
   const { userAction, userEmail, userId } = button.dataset;
 
   if (userAction === 'copy-email') {
-    await copyText(userEmail, `Email ${userEmail} disalin.`);
+    await copyText(
+      userEmail,
+      translate('admin.users.copy_email_success', 'Email {{email}} disalin.', { email: userEmail }),
+    );
     return;
   }
 
   if (userAction === 'toggle-active' && userId) {
     const originalText = button.textContent;
     button.disabled = true;
-    button.textContent = 'Memproses...';
+    button.textContent = translate('admin.common.processing', 'Memproses...');
 
     try {
       const response = await window.authSession.fetchWithAuth(
@@ -592,11 +681,17 @@ const handleUserAction = async (event, currentUserId) => {
         throw new Error(payload?.error || 'User update failed.');
       }
 
-      setFeedback('success', payload.message || 'User diperbarui.');
+      setFeedback(
+        'success',
+        payload.message || translate('admin.users.update_success', 'User diperbarui.'),
+      );
       await fetchOverview(currentUserId); // Refreshing users is correct here
     } catch (error) {
       console.error(error);
-      setFeedback('danger', error.message || 'User gagal diubah.');
+      setFeedback(
+        'danger',
+        error.message || translate('admin.users.update_failed', 'User gagal diubah.'),
+      );
     } finally {
       button.disabled = false;
       button.textContent = originalText;
@@ -653,15 +748,27 @@ const initAdmin = async () => {
     return;
   }
 
-  const identityChip = document.getElementById('adminIdentityChip');
-  if (identityChip) {
-    identityChip.textContent = `${session.user.username} · ${session.user.role || 'user'}`;
-  }
+  adminState.currentUserId = session.user.id;
+  adminState.currentUsername = session.user.username;
+  adminState.currentUserRole = session.user.role || 'user';
+
+  renderIdentityChip();
 
   bindEvents(session.user.id);
   renderOverview(session.user.id); // Renders loading states for non-transaction parts
   await Promise.all([fetchOverview(session.user.id), fetchTransactions(1), fetchAuditLogs(1)]);
 };
+
+document.addEventListener('app:language-changed', () => {
+  if (!adminState.currentUserId) {
+    return;
+  }
+
+  renderIdentityChip();
+  renderOverview(adminState.currentUserId);
+  renderTransactionView();
+  renderAuditLogs();
+});
 
 document.addEventListener('DOMContentLoaded', () => {
   void initAdmin();

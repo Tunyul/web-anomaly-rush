@@ -21,18 +21,21 @@ window.landingData = {
       panelLabel: { id: 'Ringkasan', en: 'Overview' },
       panelMeta: { id: 'Versi aktif', en: 'Active version' },
       brief: [
-        { label: { id: 'Versi', en: 'Version' }, value: '1.6.0-beta.1' },
+        { label: { id: 'Versi', en: 'Version' }, value: '1.6.0-beta.2' },
         { label: { id: 'Store', en: 'Store' }, value: { id: '2 paket live', en: '2 live packs' } },
         {
           label: { id: 'Aturan', en: 'Rule' },
           value: { id: 'UID wajib', en: 'UID required' },
         },
       ],
-      alertLabel: { id: 'Update 4 April', en: 'April 4 update' },
-      alertTitle: { id: 'Halaman dibuat lebih ringkas', en: 'Pages are now more compact' },
+      alertLabel: { id: 'Update 5 April', en: 'April 5 update' },
+      alertTitle: {
+        id: 'Shell portal diperluas ke halaman utama',
+        en: 'Portal shells expanded to the core pages',
+      },
       alertBody: {
-        id: 'Portal kini punya fondasi UI baru tanpa memutus alur store yang sudah hidup.',
-        en: 'The portal now has a new UI foundation without breaking the live store flow.',
+        id: 'Login, dashboard, top up, dan admin sekarang ikut fondasi UI yang sama tanpa memutus alur akun dan checkout.',
+        en: 'Login, dashboard, top up, and admin now use the same UI foundation without breaking the account and checkout flows.',
       },
     },
     {
@@ -80,15 +83,15 @@ window.landingData = {
   ],
   updateSpotlight: {
     badge: { id: 'Update web', en: 'Web update' },
-    version: '1.6.0-beta.1',
-    date: '2026.04.04',
+    version: '1.6.0-beta.2',
+    date: '2026.04.05',
     title: {
-      id: 'Versi 1.6.0-beta.1',
-      en: 'Version 1.6.0-beta.1',
+      id: 'Versi 1.6.0-beta.2',
+      en: 'Version 1.6.0-beta.2',
     },
     body: {
-      id: 'Versi ini membuka fondasi UI baru sambil menjaga checkout tetap pada paket aktif.',
-      en: 'This version opens a new UI foundation while keeping checkout on active packs only.',
+      id: 'Versi ini memperluas fondasi UI baru ke halaman akun, store, admin, dan docs sambil menjaga checkout tetap pada paket aktif.',
+      en: 'This version expands the new UI foundation to account, store, admin, and docs pages while keeping checkout limited to active packs.',
     },
     metrics: [
       {
@@ -101,28 +104,28 @@ window.landingData = {
       },
       {
         label: { id: 'Bahasa halaman', en: 'Page copy' },
-        value: { id: 'Lebih jelas', en: 'Clearer and tighter' },
+        value: { id: 'Lebih luas dan jelas', en: 'Broader and clearer' },
       },
     ],
     points: [
       {
-        id: 'landing kini punya deck interaktif untuk store, akun, dan bantuan',
-        en: 'the landing page now has an interactive deck for store, account, and help',
+        id: 'landing, docs, login, dashboard, top up, dan admin kini memakai jalur UI yang sama',
+        en: 'landing, docs, login, dashboard, top up, and admin now share the same UI lane',
       },
       {
-        id: 'checkout live tetap pada dua paket aktif',
-        en: 'live checkout stays on the two active packs',
+        id: 'install kini langsung menyinkronkan asset vendor browser',
+        en: 'install now syncs browser vendor assets automatically',
       },
       {
-        id: 'alur halaman publik disiapkan untuk batch upgrade berikutnya',
-        en: 'the public-page flow is now prepared for the next upgrade batches',
+        id: 'dev loop baru sudah diputus agar rebuild lokal kembali stabil',
+        en: 'the new dev loop has been cut so local rebuilds stay stable again',
       },
     ],
   },
   commandDeck: {
     kicker: { id: 'Jalur portal', en: 'Portal lanes' },
-    version: '1.6.0-beta.1',
-    date: '2026.04.04',
+    version: '1.6.0-beta.2',
+    date: '2026.04.05',
     title: {
       id: 'Satu portal, tiga jalur yang lebih jelas.',
       en: 'One portal, three clearer lanes.',
