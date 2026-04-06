@@ -36,8 +36,13 @@ Tanggal	Tugas Utama	Detail Aktivitas	Jenis Pekerjaan	Status
 2 Apr 2026	Manual Log	Navbar Shell + Shared Chrome Batch: ratakan shared navbar jadi satu shell tanpa nested card, samakan metrik nav lintas halaman, pulihkan floating social rail dengan hide saat footer, dan theme scrollbar global sesuai portal; commit repo ff8be9e.	Bug Fixing	Completed
 2 Apr 2026	Manual Log	Navbar Font Stability Batch: self-host font Fredoka dan Nunito, preload font lokal di landing, top-up, login, dashboard, help/legal, dan admin, hapus dependensi Google Fonts, tutup drift navbar 1-2 detik sesudah pindah halaman, lalu push develop ke Git Rakhasa; commit repo 24f4bff.	Coding	Completed
 4 Apr 2026	Update Development	T04 Auth Hardening: Siapkan fondasi login atau register yang aman untuk portal.	Coding	Pending
-5 Apr 2026	Manual Log	T04 Auth Hardening: Implement password hashing, validasi input, dan aturan kredensial minimum.	Coding	Pending
+5 Apr 2026	Manual Log	Landing Simplification Batch: ringkas command deck agar lebih ringan, rapikan hierarchy card/lane/CTA, sederhanakan visual treatment, dan kunci flow baca -> pilih lane -> lanjut aksi supaya lebih jelas di desktop dan mobile.	Coding	Completed
+5 Apr 2026	Manual Log	Release Sync Batch: pertahankan marker aktif 1.6.0-beta.3, sinkronkan package/openapi/locale/landing-data/smoke assertion, update changelog, dan catat realisasi 4-5 Apr 2026 di timeline tanpa bump versi baru.	Admin/Setup	Completed
+5 Apr 2026	Manual Log	Hero Readability Stabilization: kencangkan typography hero landing, ganti state headline panjang yang rawan wrap, dan tutup smoke assertion agar headline desktop lebih stabil.	Coding	Completed
 6 Apr 2026	Manual Log	T04 Auth Hardening: Bangun session flow atau JWT policy yang singkat dan aman.	Coding	Pending
+6 Apr 2026	Manual Log	Stage-1 Official Portal Batch: hidupkan route minimum `/`, `/topup`, `/login`, `/dashboard`, `/orders`, `/orders/:id`, dan `/help` dalam satu portal Anomaly Rush yang konsisten serta mobile-first.	Coding	Completed
+6 Apr 2026	Manual Log	Catalog + Order Tracking Alignment: migrasikan runtime ke tujuh product_id source-of-truth game, tambahkan endpoint order detail user-owned, aktifkan redirect create-order ke tracking_url, dan sinkronkan serializer transaksi/grant.	Coding	Completed
+6 Apr 2026	Manual Log	Professional Landing Upgrade Batch: bangun hero resmi yang lebih kuat, feature highlight, testimonial, footer kontak, lazy-load gambar, hover polish, smoke Playwright landing, dan browser audit untuk struktur landing baru.	Coding	Completed
 8 Apr 2026	Manual Log	T04 Auth Hardening: Tambahkan rate limit untuk login, register, dan endpoint sensitif.	Coding	Pending
 9 Apr 2026	Manual Log	T04 Auth Hardening: Simpan audit log login dasar dan event autentikasi penting.	Coding	Pending
 10 Apr 2026	Manual Log	T04 Auth Hardening: Pasang route guard untuk area Top Up, Dashboard, dan halaman akun.	Coding	Pending

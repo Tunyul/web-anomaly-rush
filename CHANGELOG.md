@@ -7,10 +7,105 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Daily documentation sync below keeps the visible release marker at `1.6.0-beta.3`; no version number
+changes are introduced by these notes.
+
+### 2026-04-05
+
+#### Developed Features
+
+- **Install-Time Vendor Sync**: Added a `postinstall` vendor-copy path so `i18next`, `Font
+Awesome`, and `Lenis` browser assets repopulate `public/vendor` automatically after a fresh
+  install.
+- **Progressive Portal Shell Expansion**: Extended the shared portal shell to `Login`,
+  `Dashboard`, `Top Up`, `Admin`, and the public info pages so the main user flow no longer mixes
+  detached page layouts.
+- **Landing Simplification Pass**: Reworked the landing command deck, lane hierarchy, and CTA flow
+  so the first-screen read path is shorter and more direct on desktop and mobile.
+- **Release-Aware Public UI Sync**: Synchronized landing data, localized shell copy, smoke
+  assertions, and public-facing release labels around the active `1.6.0-beta.3` marker.
+
+#### Fixed Bugs
+
+- **Dev Rebuild Loop**: Stopped the Vite watch pipeline from rebuilding against its own generated
+  output and from triggering unnecessary backend restarts during local development.
+- **Page Asset Delivery Gaps**: Restored missing public asset delivery paths so dashboard, login,
+  top-up, and shared page assets load consistently after a clean install or browser audit run.
+- **Admin Runtime Drift**: Repaired admin transaction hydration, localized rerender behavior, and
+  shared-nav mounting so the admin surface stays aligned with the main portal shell.
+- **Hero Headline Wrap Risk**: Replaced the wrap-prone `ACCOUNT AND ORDERS` hero state with the
+  shorter `ACCOUNT FLOW` state for a more stable headline.
+
+#### Configuration Changes
+
+- **Version Marker Sync Without New Cut**: Aligned package metadata, OpenAPI release strings,
+  localized release copy, landing release data, README release notes, and smoke expectations to
+  the already active `1.6.0-beta.3` marker.
+- **Vendor Restore Configuration**: Added install-time asset copy configuration so required browser
+  libraries are available in the static runtime without manual setup.
+
+#### Performance Improvements
+
+- **Landing Readability Compression**: Removed heavy decorative treatment from the command deck so
+  the first fold is lighter, easier to scan, and less visually noisy.
+- **Local Workflow Stability**: Reduced rebuild churn in the dev loop so UI feedback stays faster
+  during active frontend work.
+
+### 2026-04-06
+
+#### Developed Features
+
+- **Stage-1 Official Portal Routes**: Completed the minimum public routes `/`, `/topup`, `/login`,
+  `/dashboard`, `/orders`, `/orders/:id`, and `/help` as one coherent Anomaly Rush portal flow.
+- **Seven-SKU Top-Up Catalog**: Aligned the storefront and backend source-of-truth runtime with the
+  exact game product IDs `gems_small`, `gems_standard`, `gems_big`, `gems_mega`,
+  `starter_bundle`, `progress_bundle`, and `cosmetic_bundle`.
+- **Account Lookup and Dashboard Flow**: Added a cleaner login or account-lookup path, branded
+  dashboard wallet presentation, linked order entry points, and profile treatment that reuse local
+  game assets.
+- **Order Tracking Experience**: Added `/orders`, `/orders/:id`, a user-owned order detail API,
+  tracking redirects from create-order, payment reopen support, and order polling for active
+  states.
+- **Professional Landing Upgrade**: Expanded landing with a stronger branded hero, feature
+  highlights, testimonial cards, clearer trust messaging, and a richer contact footer while
+  keeping the official game visual language.
+- **Bundle-Aware Settlement Serialization**: Extended transaction serialization and wallet grant
+  application so mixed coin or gems bundle data is surfaced more clearly through the backend flow.
+
+#### Fixed Bugs
+
+- **Legacy Product-ID Drift**: Removed remaining old `diamond_*` and `portal_pass` assumptions from
+  catalog tests and runtime-facing stage-1 flows.
+- **Missing Order Surface Coverage**: Closed the gap between create-order and post-payment tracking
+  by adding the missing order list/detail pages and the protected order fetch endpoint.
+- **Wallet Display Semantics**: Corrected wallet presentation so coin balance and gems are shown in
+  the right places instead of being treated like generic currency display.
+- **Landing Audit Regressions**: Updated browser smoke and browser-audit expectations to match the
+  new professional landing structure, hero controls, and footer content.
+
+#### Configuration Changes
+
+- **Catalog Publication Policy Sync**: Updated the published catalog policy and SKU mapping so the
+  stage-1 runtime now exposes the seven imported game-source products as the only live checkout
+  path.
+- **Route and Audit Configuration Sync**: Extended route wiring, smoke assertions, and browser
+  audit checks to cover the new orders pages, footer contact surface, and professional landing
+  sections without changing the active version number.
+
+#### Performance Improvements
+
+- **Asset Loading Optimization**: Applied lazy loading and async decoding to non-critical landing,
+  testimonial, and feature images while reserving eager loading only for the primary hero assets.
+- **Motion and Scroll Polish**: Tightened smooth-scroll fallback behavior, reduced-motion
+  compliance, and hover-state transitions so the landing feels smoother without causing navigation
+  jitter.
+- **Responsive Scan Speed**: Reworked section density and card layout so desktop, tablet, and
+  mobile views keep the CTA and trust blocks readable with fewer oversized gaps.
+
 ## [1.6.0-beta.3] - 2026-04-05
 
-This release simplifies the landing and top-up orientation flow so users can read the portal
-faster and move to checkout with less UI noise.
+This April 5 release tightens the landing and top-up reading flow so users can scan the first
+screen faster, understand the account path more clearly, and move to checkout with less UI noise.
 
 ### Changed
 
@@ -19,8 +114,11 @@ faster and move to checkout with less UI noise.
   landing.
 - **Hero Readability Pass**: Tightened hero title typography so long slide titles stay clearer and
   reduce line-break risk on desktop.
-- **Flow Copy Compression**: Shortened landing command-deck and update copy to keep lanes and
-  actions easier to scan in one pass.
+- **Landing and Top-up Flow Compression**: Shortened landing command-deck, landing release copy,
+  and top-up guidance so the active path is easier to scan in one pass.
+- **Landing Shell Alignment**: Refreshed landing data, landing shell styling, and shared page-shell
+  release metadata so the simplified flow stays consistent between the landing surface and the core
+  public UI bundle.
 - **Release Marker Bump**: Raised release strings and expectations from `1.6.0-beta.2` to
   `1.6.0-beta.3` across package metadata, OpenAPI, locale copy, landing data, shell data, README,
   and smoke assertions.
@@ -67,6 +165,9 @@ baseline.
 - **`npm run dev` Rebuild Loop**: Stopped the new Vite watch pipeline from rebuilding against its
   own output and from causing backend restarts when frontend assets change, so local development
   now stays stable after the `1.6` toolchain rollout.
+- **Page Asset Delivery Hardening**: Hardened dashboard, login, and top-up asset delivery paths,
+  added the missing public crawl/runtime support files, and aligned static app serving so browser
+  audits no longer trip over missing public assets during the April 5 rollout.
 - **Admin Runtime Gaps**: Restored missing admin transaction pagination mount, fixed shared-nav
   hydration on `/admin`, and made admin labels or feedback rerender correctly after a language
   switch.

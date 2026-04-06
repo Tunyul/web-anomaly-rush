@@ -291,6 +291,42 @@ Pekerjaan yang tercatat selesai pada working tree:
 - Verifikasi ditutup dengan build UI, lint, dan smoke landing command deck; dev server tetap
   dipakai sebagai baseline validasi visual cepat.
 
+| Task                           | Status    | Durasi aktif | Milestone                                                                       |
+| ------------------------------ | --------- | ------------ | ------------------------------------------------------------------------------- |
+| Landing Simplification Batch   | Completed | 1 hari aktif | Command deck landing lebih ringan dan alur baca → pilih lane → aksi lebih jelas |
+| Release Sync Batch             | Completed | 1 hari aktif | Marker **`1.6.0-beta.3`** tetap aktif dan sinkron lintas package/OpenAPI/locale |
+| Hero Readability Stabilization | Completed | 1 hari aktif | Risiko wrap headline desktop turun dan smoke assertion hero ikut stabil         |
+
+## Sinkronisasi Realisasi 6 Apr 2026
+
+Pekerjaan yang tercatat selesai pada working tree:
+
+- Route minimum stage 1 ditutup menjadi satu portal utuh: `/`, `/topup`, `/login`, `/dashboard`,
+  `/orders`, `/orders/:id`, dan `/help`.
+- Katalog top-up dipindahkan penuh ke tujuh `product_id` source-of-truth game:
+  `gems_small`, `gems_standard`, `gems_big`, `gems_mega`, `starter_bundle`,
+  `progress_bundle`, dan `cosmetic_bundle`.
+- Flow login atau lookup akun, dashboard wallet, riwayat order, dan detail order dipoles ulang
+  supaya lebih resmi, lebih mudah dipindai di mobile, dan siap diganti ke backend nyata tanpa
+  grant dari frontend.
+- Endpoint backend order detail ditambahkan agar create-order bisa langsung mengarah ke tracking
+  URL resmi dan state order dapat dipantau sampai final.
+- Landing di-upgrade menjadi surface resmi yang lebih profesional dengan hero lebih kuat, feature
+  highlight, testimonial, footer kontak, penggunaan asset game lokal, hover state, dan loading
+  gambar yang lebih efisien.
+- Verifikasi ditutup dengan build, lint, test API, seluruh test backend, smoke route minimum,
+  smoke Playwright landing, dan browser audit yang diselaraskan ke struktur landing baru.
+- Catatan timeline: blok makro aktif masih **`T04 Auth Hardening`** dan tetap **Pending**; kerja
+  `6 Apr 2026` dipakai untuk batch implementasi portal resmi stage 1 dan sinkronisasi runtime
+  order atau katalog agar baseline user-facing benar-benar siap dipresentasikan.
+
+| Task                                  | Status    | Durasi aktif | Milestone                                                                             |
+| ------------------------------------- | --------- | ------------ | ------------------------------------------------------------------------------------- |
+| Stage-1 Official Portal Batch         | Completed | 1 hari aktif | Seluruh route minimum stage 1 hidup dan saling terhubung                              |
+| Catalog + Order Tracking Alignment    | Completed | 1 hari aktif | Tujuh SKU game live di runtime dan flow `/orders` + `/orders/:id` aktif               |
+| Professional Landing Upgrade Batch    | Completed | 1 hari aktif | Landing resmi dengan hero, features, testimonial, footer kontak, dan audit hijau      |
+| Validation + Browser Audit Sync Batch | Completed | 1 hari aktif | Build, lint, backend tests, smoke landing, dan audit browser ditutup tanpa bump versi |
+
 ## Sinkronisasi Commit, Tag, dan Push 29 Mar - 2 Apr 2026
 
 - **29 Mar 2026**: commit `f885c96`
@@ -302,17 +338,18 @@ Pekerjaan yang tercatat selesai pada working tree:
 - **Tag yang dipush pada 2 Apr 2026**:
   `v1.5.0-beta.2`, `v1.5.0-beta.3`
 
-## Ringkasan realisasi 28 Mar - 5 Apr 2026
+## Ringkasan realisasi 28 Mar - 6 Apr 2026
 
-| Tanggal    | Fokus utama                                                                                                                 | Output disetujui catat                                                                                                         |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| **28 Mar** | T02 draft tanpa owner; portal refocus; admin monitor; auth/OpenAPI cleanup; UI polish & aset; changelog **v1.5.0-beta.2**   | Halaman legal/help, launch-scope jujur, `/admin`, scrypt path, aset merek, changelog                                           |
-| **29 Mar** | MCP analysis dan simulator backend game                                                                                     | `docs/notes_mcp_analysis.md`, `scripts/mcp-game-backend.js`, commit `f885c96`                                                  |
-| **30 Mar** | Compliance docs batch, T03 struktur katalog awal, MCP editor follow-up, release **v1.5.0-beta.2**                           | `t02` risk boundary docs, `t03-catalog-source-of-truth.md`, `catalogIntegrity`, tag beta.2                                     |
-| **1 Apr**  | Auth hardening, top-up modularization, admin shell alignment                                                                | `topup-ui`, `topup-utils`, hardening auth/backend, worklog/refinement docs, `82ca855`                                          |
-| **2 Apr**  | Browser stabilization lintas halaman, release **v1.5.0-beta.3**, navbar shell/bootstrap/font stabilization, push branch/tag | fix landing/dashboard/admin, bump beta.3, stabilkan navbar shared shell dan font lokal, push `develop`, tag `v1.5.0-beta.2/.3` |
-| **3 Apr**  | Verifikasi reload-session browser, compaction landing desktop, dan refresh panduan Help publik                              | smoke Playwright auth/help, penutupan gap restore session lintas reload, landing `1090x768` lebih rapat, help lebih ringkas    |
-| **4 Apr**  | Penyelesaian surface info page publik dan sinkronisasi changelog/timeline                                                   | quick nav/actions/matrix/FAQ/sidebar untuk help-legal, copy ID/EN lebih jelas, bug label status tertutup, marker beta.3 tetap  |
-| **5 Apr**  | Simplifikasi landing command deck, kompresi flow copy, dan bump release **1.6.0-beta.3**                                    | UI command deck lebih ringan, headline hero lebih stabil, release marker sinkron lintas package/openapi/locale/smoke           |
+| Tanggal    | Fokus utama                                                                                                                 | Output disetujui catat                                                                                                           |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **28 Mar** | T02 draft tanpa owner; portal refocus; admin monitor; auth/OpenAPI cleanup; UI polish & aset; changelog **v1.5.0-beta.2**   | Halaman legal/help, launch-scope jujur, `/admin`, scrypt path, aset merek, changelog                                             |
+| **29 Mar** | MCP analysis dan simulator backend game                                                                                     | `docs/notes_mcp_analysis.md`, `scripts/mcp-game-backend.js`, commit `f885c96`                                                    |
+| **30 Mar** | Compliance docs batch, T03 struktur katalog awal, MCP editor follow-up, release **v1.5.0-beta.2**                           | `t02` risk boundary docs, `t03-catalog-source-of-truth.md`, `catalogIntegrity`, tag beta.2                                       |
+| **1 Apr**  | Auth hardening, top-up modularization, admin shell alignment                                                                | `topup-ui`, `topup-utils`, hardening auth/backend, worklog/refinement docs, `82ca855`                                            |
+| **2 Apr**  | Browser stabilization lintas halaman, release **v1.5.0-beta.3**, navbar shell/bootstrap/font stabilization, push branch/tag | fix landing/dashboard/admin, bump beta.3, stabilkan navbar shared shell dan font lokal, push `develop`, tag `v1.5.0-beta.2/.3`   |
+| **3 Apr**  | Verifikasi reload-session browser, compaction landing desktop, dan refresh panduan Help publik                              | smoke Playwright auth/help, penutupan gap restore session lintas reload, landing `1090x768` lebih rapat, help lebih ringkas      |
+| **4 Apr**  | Penyelesaian surface info page publik dan sinkronisasi changelog/timeline                                                   | quick nav/actions/matrix/FAQ/sidebar untuk help-legal, copy ID/EN lebih jelas, bug label status tertutup, marker beta.3 tetap    |
+| **5 Apr**  | Simplifikasi landing command deck, kompresi flow copy, dan sinkronisasi marker **1.6.0-beta.3**                             | UI command deck lebih ringan, headline hero lebih stabil, release marker aktif tetap sinkron lintas package/OpenAPI/locale/smoke |
+| **6 Apr**  | Implementasi portal resmi stage 1, migrasi 7 SKU game-source, order tracking, dan upgrade landing profesional               | route minimum hidup, order detail API aktif, landing branded lebih lengkap, verifikasi build/lint/test/audit tertutup            |
 
-**Versi:** pembaruan **28–30 Mar 2026** tetap berada di release **`1.5.0-beta.2`**. Marker baru **`1.5.0-beta.3`** dipotong pada **2 Apr 2026** dan tetap dipakai sampai sinkronisasi help/legal serta timeline pada **4 Apr 2026** tanpa bump versi tambahan.
+**Versi:** pembaruan **28–30 Mar 2026** tetap berada di release **`1.5.0-beta.2`**. Marker baru **`1.5.0-beta.3`** dipotong pada **2 Apr 2026** dan tetap dipakai sampai sinkronisasi landing, help/legal, timeline, serta portal stage 1 pada **6 Apr 2026** tanpa bump versi tambahan.
