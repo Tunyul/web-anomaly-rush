@@ -1,31 +1,23 @@
 const landingState = {
-  heroIndex: 0,
   observer: null,
   navIntentPath: '',
   navIntentUntil: 0,
-  railHiddenForFooter: false,
-  pendingRouteSyncCount: 0,
+  heroCarouselTimer: null,
+  heroCarouselIndex: 0,
 };
 
 const HOME_PATH = '/';
-const SIGNAL_PATH = '/jalur';
-const ANOMALY_PATH = '/anomali';
-const SPOTLIGHT_PATH = '/sorotan';
+const LANES_PATH = '/jalur';
+const PACKS_PATH = '/anomali';
 const UPDATE_PATH = '/update';
+const SPOTLIGHT_PATH = '/sorotan';
+
 const LANDING_ROUTE_MAP = new Map([
   [HOME_PATH, { selector: '#heroSection', navHref: HOME_PATH }],
-  [SIGNAL_PATH, { selector: '#signalSection', navHref: UPDATE_PATH }],
-  [ANOMALY_PATH, { selector: '#updateSection', navHref: UPDATE_PATH }],
+  [LANES_PATH, { selector: '#lanesSection', navHref: HOME_PATH }],
+  [PACKS_PATH, { selector: '#packsSection', navHref: HOME_PATH }],
   [SPOTLIGHT_PATH, { selector: '#updateSection', navHref: UPDATE_PATH }],
   [UPDATE_PATH, { selector: '#updateSection', navHref: UPDATE_PATH }],
-]);
-const LEGACY_HASH_ROUTE_MAP = new Map([
-  ['#heroSection', HOME_PATH],
-  ['#signalSection', UPDATE_PATH],
-  ['#anomalySection', UPDATE_PATH],
-  ['#spotlightSection', UPDATE_PATH],
-  ['#featureSection', UPDATE_PATH],
-  ['#updateSection', UPDATE_PATH],
 ]);
 
 if ('scrollRestoration' in window.history) {
@@ -37,16 +29,8 @@ const prefersReducedMotion = () =>
 
 const getScrollY = () => {
   const lenis = window.__appLenis;
-
-  if (lenis && Number.isFinite(lenis.animatedScroll)) {
-    return lenis.animatedScroll;
-  }
-
-  return window.scrollY || window.pageYOffset || 0;
+  return lenis && typeof lenis.scroll === 'number' ? lenis.scroll : window.scrollY;
 };
-
-const resolveThresholdState = (isActive, value, enterAt, leaveAt) =>
-  isActive ? value >= leaveAt : value >= enterAt;
 
 const resolveKnownLandingPath = (value) => {
   const rawValue = String(value || '').trim() || HOME_PATH;
@@ -54,21 +38,9 @@ const resolveKnownLandingPath = (value) => {
   return LANDING_ROUTE_MAP.has(pathname) ? pathname : '';
 };
 
-const normalizeLandingPath = (value) => {
-  return resolveKnownLandingPath(value) || HOME_PATH;
-};
+const normalizeLandingPath = (value) => resolveKnownLandingPath(value) || HOME_PATH;
 
-const resolveLandingPath = (pathname, hash) => {
-  const normalizedHash = String(hash || '').trim();
-  if (normalizedHash && LEGACY_HASH_ROUTE_MAP.has(normalizedHash)) {
-    return LEGACY_HASH_ROUTE_MAP.get(normalizedHash);
-  }
-
-  return normalizeLandingPath(pathname);
-};
-
-const getRequestedLandingPath = () =>
-  resolveLandingPath(window.location.pathname, window.location.hash);
+const getRequestedLandingPath = () => normalizeLandingPath(window.location.pathname);
 
 const setActiveNavLink = (path) => {
   const route =
@@ -104,23 +76,13 @@ const getActiveNavIntent = () => {
 };
 
 const isLandingRouteRequest = (href) => {
-  const rawHref = String(href || '').trim();
-  if (!rawHref || rawHref === '#') {
-    return false;
-  }
-
-  if (rawHref.startsWith('#')) {
-    return LEGACY_HASH_ROUTE_MAP.has(rawHref);
-  }
-
-  return Boolean(resolveKnownLandingPath(rawHref));
+  if (!href) return false;
+  const path = normalizeLandingPath(href);
+  return LANDING_ROUTE_MAP.has(path);
 };
 
 const scrollToSection = (href, { pushHistory = false, immediate = false } = {}) => {
-  const rawHref = String(href || '').trim() || HOME_PATH;
-  const requestedPath = rawHref.startsWith('#')
-    ? LEGACY_HASH_ROUTE_MAP.get(rawHref) || HOME_PATH
-    : normalizeLandingPath(rawHref);
+  const requestedPath = normalizeLandingPath(href);
   const route = LANDING_ROUTE_MAP.get(requestedPath) || LANDING_ROUTE_MAP.get(HOME_PATH);
   const navbar = document.querySelector('.landing-nav');
   const navOffset = navbar ? navbar.offsetHeight + 20 : 96;
@@ -134,8 +96,7 @@ const scrollToSection = (href, { pushHistory = false, immediate = false } = {}) 
 
   setActiveNavLink(route.navHref);
 
-  const selector = route.selector || '#heroSection';
-  const target = document.querySelector(selector) || document.getElementById('heroSection');
+  const target = document.querySelector(route.selector) || document.getElementById('heroSection');
 
   if (!target) {
     return;
@@ -149,54 +110,105 @@ const scrollToSection = (href, { pushHistory = false, immediate = false } = {}) 
     return;
   }
 
+  if (immediate || prefersReducedMotion()) {
+    const previousHtmlScrollBehavior = document.documentElement.style.scrollBehavior;
+    const previousBodyScrollBehavior = document.body.style.scrollBehavior;
+
+    document.documentElement.style.scrollBehavior = 'auto';
+    document.body.style.scrollBehavior = 'auto';
+    window.scrollTo(0, scrollTarget);
+
+    window.requestAnimationFrame(() => {
+      document.documentElement.style.scrollBehavior = previousHtmlScrollBehavior;
+      document.body.style.scrollBehavior = previousBodyScrollBehavior;
+    });
+    return;
+  }
+
   window.scrollTo({
     top: scrollTarget,
-    behavior: immediate || prefersReducedMotion() ? 'auto' : 'smooth',
+    behavior: 'smooth',
   });
+};
+
+const clearHeroCarousel = () => {
+  if (landingState.heroCarouselTimer) {
+    window.clearInterval(landingState.heroCarouselTimer);
+    landingState.heroCarouselTimer = null;
+  }
+};
+
+const initializeHeroCarousel = () => {
+  clearHeroCarousel();
+
+  const carousel = document.querySelector('[data-hero-carousel]');
+
+  if (!carousel) {
+    return;
+  }
+
+  const slides = Array.from(carousel.querySelectorAll('[data-hero-slide]'));
+  const dots = Array.from(carousel.querySelectorAll('[data-hero-dot]'));
+
+  if (slides.length <= 1) {
+    return;
+  }
+
+  const setActiveSlide = (nextIndex) => {
+    landingState.heroCarouselIndex = (nextIndex + slides.length) % slides.length;
+
+    slides.forEach((slide, index) => {
+      const isActive = index === landingState.heroCarouselIndex;
+      slide.classList.toggle('is-active', isActive);
+      slide.setAttribute('aria-hidden', String(!isActive));
+    });
+
+    dots.forEach((dot, index) => {
+      const isActive = index === landingState.heroCarouselIndex;
+      dot.classList.toggle('is-active', isActive);
+      dot.setAttribute('aria-pressed', String(isActive));
+    });
+  };
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const nextIndex = Number(dot.getAttribute('data-hero-dot')) || 0;
+      setActiveSlide(nextIndex);
+    });
+  });
+
+  const startAutoplay = () => {
+    if (prefersReducedMotion()) {
+      return;
+    }
+
+    landingState.heroCarouselTimer = window.setInterval(() => {
+      setActiveSlide(landingState.heroCarouselIndex + 1);
+    }, 4800);
+  };
+
+  carousel.addEventListener('mouseenter', clearHeroCarousel);
+  carousel.addEventListener('mouseleave', startAutoplay);
+
+  setActiveSlide(0);
+  startAutoplay();
 };
 
 const bindNavigation = () => {
   const navbar = document.querySelector('.landing-nav');
-
   let navFrame = null;
+
   const updateNavState = () => {
-    const heroSection = document.getElementById('heroSection');
-    const hubSection = document.getElementById('hubSection');
-    const updateSection = document.getElementById('updateSection');
-    const footer = document.getElementById('landingFooter');
-    const floatingRail = document.getElementById('landingFloatRail');
-    const scrollY = getScrollY();
-    const compactThreshold = heroSection
-      ? Math.max(Math.min(heroSection.offsetHeight * 0.24, 200), 108)
-      : 136;
-    const compactEnter = compactThreshold + 16;
-    const compactLeave = Math.max(compactThreshold - 24, 56);
-
-    if (floatingRail) {
-      const footerTop = footer?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY;
-      landingState.railHiddenForFooter = footerTop <= window.innerHeight - 72;
-
-      const shouldShowRail = window.innerWidth > 980 && !landingState.railHiddenForFooter;
-
-      floatingRail.classList.toggle('is-active', shouldShowRail);
-      floatingRail.classList.toggle(
-        'is-compact',
-        resolveThresholdState(
-          floatingRail.classList.contains('is-compact'),
-          scrollY,
-          compactEnter,
-          compactLeave,
-        ),
-      );
-    }
-
     const navIntentPath = getActiveNavIntent();
+
     if (navIntentPath) {
       setActiveNavLink(navIntentPath);
       return;
     }
 
-    const navAnchor = navbar.offsetHeight + 44;
+    const heroSection = document.getElementById('heroSection');
+    const updateSection = document.getElementById('updateSection');
+    const navAnchor = (navbar?.offsetHeight || 0) + 44;
     const heroBottom = heroSection
       ? heroSection.getBoundingClientRect().bottom
       : Number.POSITIVE_INFINITY;
@@ -206,12 +218,7 @@ const bindNavigation = () => {
       return;
     }
 
-    if (updateSection && updateSection.getBoundingClientRect().top <= window.innerHeight * 0.72) {
-      setActiveNavLink(UPDATE_PATH);
-      return;
-    }
-
-    if (hubSection && hubSection.getBoundingClientRect().top <= navAnchor) {
+    if (updateSection && updateSection.getBoundingClientRect().top <= window.innerHeight * 0.65) {
       setActiveNavLink(UPDATE_PATH);
       return;
     }
@@ -258,74 +265,49 @@ const bindNavigation = () => {
 
   window.addEventListener('scroll', requestNavRefresh, { passive: true });
   window.addEventListener('app:motion-scroll', requestNavRefresh, { passive: true });
-  window.addEventListener(
-    'resize',
-    () => {
-      requestNavRefresh();
-      requestHeroMeasurementSync();
-    },
-    { passive: true },
-  );
+  window.addEventListener('resize', requestNavRefresh, { passive: true });
   window.addEventListener('popstate', () => {
-    scrollToSection(resolveLandingPath(window.location.pathname, window.location.hash), {
+    scrollToSection(getRequestedLandingPath(), {
       pushHistory: false,
       immediate: true,
     });
   });
+
   updateNavState();
 };
 
-const renderLanding = () => {
-  renderHeroSection();
-  renderHubSection();
-  renderCtaSection();
-  renderFooter();
-  renderFloatingSocialRail();
-  observeRevealItems();
-  requestHeroMeasurementSync();
-};
+window.addEventListener('DOMContentLoaded', () => {
+  if (typeof window.renderLanding === 'function') {
+    window.renderLanding();
+  }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderLanding();
   bindNavigation();
 
-  const requestedPath = getRequestedLandingPath();
+  window.addEventListener(
+    'resize',
+    () => {
+      // Do nothing, simplified hero
+    },
+    { passive: true },
+  );
 
-  if (window.location.hash || normalizeLandingPath(window.location.pathname) !== requestedPath) {
-    window.history.replaceState({}, '', requestedPath);
-  }
-
-  if (requestedPath !== HOME_PATH) {
-    window.requestAnimationFrame(() => {
-      scrollToSection(requestedPath, { pushHistory: false, immediate: true });
+  const initRoute = resolveKnownLandingPath(window.location.pathname);
+  if (initRoute && initRoute !== HOME_PATH) {
+    scrollToSection(initRoute, {
+      pushHistory: false,
+      immediate: true,
     });
   }
-
-  window.addEventListener(
-    'load',
-    () => {
-      requestHeroMeasurementSync();
-      if (requestedPath !== HOME_PATH) {
-        scrollToSection(requestedPath, { pushHistory: false, immediate: true });
-      }
-    },
-    { once: true },
-  );
 });
 
 document.addEventListener('app:language-changed', () => {
   const previousPath = getRequestedLandingPath();
-  renderLanding();
-
-  // After re-rendering, the scroll position might be lost.
-  // Restore it without animation.
-  if (previousPath !== HOME_PATH) {
-    // A small delay allows the browser to process the new DOM.
-    setTimeout(() => {
-      scrollToSection(previousPath, {
-        pushHistory: false,
-        immediate: true,
-      });
-    }, 50);
-  }
+  window.renderLanding();
+  initializeHeroCarousel();
+  setTimeout(() => {
+    scrollToSection(previousPath, {
+      pushHistory: false,
+      immediate: true,
+    });
+  }, 50);
 });

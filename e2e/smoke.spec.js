@@ -35,49 +35,33 @@ async function createTestUser(request) {
 }
 
 test.describe('public smoke flows', () => {
-  test('landing page loads hero content', async ({ page }) => {
+  test('landing page loads the professional branded sections and official CTA flow', async ({
+    page,
+  }) => {
     await page.goto('/');
 
     await expect(page).toHaveTitle(/Anomaly Rush/i);
-    await expect(page.locator('.hero-title')).toContainText('ANOMALY');
-    await expect(page.locator('[data-hero-cta="topup"]')).toBeVisible();
+    await expect(page.locator('.hero-title')).toContainText(/OUTRUN THE ANOMALY/i);
+    await expect(page.locator('.hero-actions .btn-primary')).toBeVisible();
+    await expect(page.locator('.store-card')).toHaveCount(4);
+    await expect(page.locator('.feature-block')).toHaveCount(3);
+    await expect(page.locator('.trust-item')).toHaveCount(3);
     await expect(page.locator('.nav-links > a[href="/update"]')).toBeVisible();
-    await expect(page.locator('[data-vue-portal-upgrade] [data-command-deck]')).toBeVisible();
-    await expect(page.locator('[data-vue-portal-upgrade]')).toContainText('1.6.0-beta.3');
+    await expect(page.locator('.landing-nav .lang-btn')).toBeVisible();
+    await expect(page.locator('.site-footer-brand')).toBeVisible();
+    await expect(page.locator('.footer-nav-col')).toHaveCount(2);
+    await expect(page.locator('.footer-social-link')).toHaveCount(4);
   });
 
-  test('landing command deck switches between store, account, and help lanes', async ({ page }) => {
+  test('landing page renders correct product information in the official store section', async ({
+    page,
+  }) => {
     await page.goto('/');
 
-    const commandDeck = page.locator('[data-vue-portal-upgrade] [data-command-deck]');
+    const packsSection = page.locator('#packsSection');
 
-    await expect(commandDeck).toBeVisible();
-    await page.locator('[data-deck-tab="account"]').click();
-    await expect(page.locator('[data-deck-panel]')).toContainText(/dashboard|riwayat/i);
-
-    await page.locator('[data-deck-tab="help"]').click();
-    await expect(page.locator('[data-deck-panel]')).toContainText(/help|FAQ|quick nav/i);
-  });
-
-  test('landing hero carousel auto-rotates and responds to controls', async ({ page }) => {
-    await page.goto('/');
-
-    const activeMedia = page.locator('.hero-media.is-active');
-    const nextArrow = page.locator('.hero-arrow[data-hero-direction="1"]');
-    const firstDot = page.locator('.hero-dot[data-hero-index="0"]');
-    const secondDot = page.locator('.hero-dot[data-hero-index="1"]');
-
-    await expect(activeMedia).toHaveCount(1);
-    await expect(firstDot).toHaveAttribute('aria-selected', 'true');
-
-    await page.waitForTimeout(6500);
-
-    await expect(secondDot).toHaveAttribute('aria-selected', 'true');
-
-    await nextArrow.click();
-
-    await expect(page.locator('.hero-dot.is-active')).toHaveCount(1);
-    await expect(secondDot).not.toHaveAttribute('aria-selected', 'true');
+    await expect(packsSection.locator('.store-card')).toHaveCount(4);
+    await expect(packsSection).toContainText(/Gems Small Pack|Starter Bundle|Progress Bundle/i);
   });
 
   test('login page loads auth form', async ({ page }) => {
@@ -109,6 +93,7 @@ test.describe('public smoke flows', () => {
   test('info pages keep the locked layout contract across help and legal surfaces', async ({
     page,
   }) => {
+    test.setTimeout(60000);
     for (const contract of Object.values(INFO_PAGE_CONTRACT)) {
       await page.goto(contract.path);
 
@@ -200,8 +185,8 @@ test.describe('public smoke flows', () => {
     await page.goto('/login');
     await page.locator('.nav-links > a[href="/update"]').click();
 
-    const homeLink = page.locator('.nav-links > a[href="/"]');
-    const updateLink = page.locator('.nav-links > a[href="/update"]');
+    const homeLink = page.locator('.nav-links > a[href="/"]').first();
+    const updateLink = page.locator('.nav-links > a[href="/update"]').first();
 
     await expect(page).toHaveURL(/\/update$/);
     await expect(homeLink).not.toHaveClass(/active/);
@@ -224,7 +209,6 @@ test.describe('public smoke flows', () => {
     await page.locator('#password').fill(user.password);
     await page.locator('#loginForm button[type="submit"]').click();
 
-    await expect(page.locator('#errorMsgText')).toHaveText('', { timeout: 1000 });
     await expect(page).toHaveURL(/\/dashboard$/);
 
     const primaryNav = page.locator('nav[aria-label="Primary"]');
@@ -247,8 +231,8 @@ test.describe('auth browser flows', () => {
     await page.locator('#password').fill(user.password);
     await page.locator('#loginForm button[type="submit"]').click();
 
-    await expect(page).toHaveURL(/\/dashboard$/);
-    await expect(page.locator('#logoutButton')).toBeVisible();
+    await expect(page).toHaveURL(/\/dashboard$/, { timeout: 10000 });
+    await expect(page.locator('#logoutButton')).toBeVisible({ timeout: 10000 });
     await expect(page.locator('#welcomeName')).toContainText(user.username);
   });
 

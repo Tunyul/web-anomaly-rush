@@ -18,25 +18,39 @@ test('published catalog exposes only live checkout products with T03 policy fiel
 
   assert.deepEqual(
     catalog.map((product) => product.id),
-    ['diamond_100', 'diamond_550'],
+    [
+      'gems_small',
+      'gems_standard',
+      'gems_big',
+      'gems_mega',
+      'starter_bundle',
+      'progress_bundle',
+      'cosmetic_bundle',
+    ],
   );
 
-  const fieldPack = catalog.find((product) => product.id === 'diamond_550');
-  assert.equal(fieldPack.catalog_version, CATALOG_VERSION);
-  assert.equal(fieldPack.live, true);
-  assert.equal(fieldPack.roadmap, false);
-  assert.equal(fieldPack.pricing.currency, 'IDR');
-  assert.equal(fieldPack.grant.base_amount, 550);
-  assert.equal(fieldPack.grant.live_bonus, 50);
-  assert.equal(fieldPack.grant.live_total_amount, 600);
-  assert.equal(fieldPack.grant.first_purchase_total_amount, 1100);
-  assert.equal(fieldPack.bonus_policy.publication_state, 'published_not_active');
-  assert.equal(fieldPack.checkout_policy.order_enabled, true);
+  const progressBundle = catalog.find((product) => product.id === 'progress_bundle');
+  assert.equal(progressBundle.catalog_version, CATALOG_VERSION);
+  assert.equal(progressBundle.live, true);
+  assert.equal(progressBundle.roadmap, false);
+  assert.equal(progressBundle.pricing.currency, 'IDR');
+  assert.equal(progressBundle.grant.base_amount, 2750);
+  assert.equal(progressBundle.grant.live_bonus, 0);
+  assert.equal(progressBundle.grant.live_total_amount, 2750);
+  assert.equal(progressBundle.grant.first_purchase_total_amount, 2750);
+  assert.equal(progressBundle.grant.coins, 2500);
+  assert.equal(progressBundle.grant.gems, 250);
+  assert.equal(progressBundle.grant.powerups.magnet_30s_tokens, 3);
+  assert.equal(progressBundle.bonus_policy.publication_state, 'live');
+  assert.equal(progressBundle.checkout_policy.order_enabled, true);
 
-  const portalPass = getPublishedProductById('portal_pass');
-  assert.equal(portalPass.live, false);
-  assert.equal(portalPass.roadmap, true);
-  assert.equal(portalPass.checkout_policy.order_enabled, false);
+  const cosmeticBundle = getPublishedProductById('cosmetic_bundle');
+  assert.equal(cosmeticBundle.live, true);
+  assert.equal(cosmeticBundle.roadmap, false);
+  assert.equal(cosmeticBundle.checkout_policy.order_enabled, true);
+
+  const unknownProduct = getPublishedProductById('portal_pass');
+  assert.equal(unknownProduct, null);
 });
 
 test('provider status map resolves grant path and terminal states', () => {

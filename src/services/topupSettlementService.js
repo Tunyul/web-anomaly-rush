@@ -89,6 +89,62 @@ const buildGrantMetadata = ({ metadata, state, details = {} }) => ({
   },
 });
 
+const getCheckoutGrantBreakdown = (metadata = {}) => {
+  const checkoutGrant = metadata.checkout?.grant;
+  const legacyGrant = metadata.grant;
+  const source =
+    checkoutGrant && typeof checkoutGrant === 'object'
+      ? checkoutGrant
+      : legacyGrant && typeof legacyGrant === 'object'
+        ? legacyGrant
+        : {};
+
+  const powerups = source.powerups && typeof source.powerups === 'object' ? source.powerups : {};
+
+  return {
+    coins: Number(source.coins || 0),
+    gems: Number(source.gems || 0),
+    powerups,
+    summary: source.summary || null,
+    type: source.type || null,
+    engineSku: source.engine_sku || null,
+    requestedAmount: Number(
+      source.requested_amount || source.live_total_amount || source.base_amount || 0,
+    ),
+  };
+};
+
+const getPrimaryGrantSnapshot = (grantBreakdown = {}, providerAmount, transactionAmount) => {
+  const gems = Number(grantBreakdown.gems || 0);
+  const coins = Number(grantBreakdown.coins || 0);
+
+  if (gems > 0 && coins <= 0) {
+    return {
+      grantType: 'gems',
+      grantAmount: gems,
+    };
+  }
+
+  if (coins > 0 && gems <= 0) {
+    return {
+      grantType: 'coins',
+      grantAmount: coins,
+    };
+  }
+
+  if (gems > 0 || coins > 0) {
+    return {
+      grantType: 'bundle',
+      grantAmount: gems > 0 ? gems : coins,
+    };
+  }
+
+  return {
+    grantType: 'balance',
+    grantAmount: Number(providerAmount || transactionAmount || 0),
+  };
+};
+
 const saveTransaction = async ({
   transaction,
   transactionContext,
@@ -125,18 +181,25 @@ const writeAuditLog = ({
 
 const getGrantDetails = (transaction, providerAmount) => {
   const metadata = getTransactionMetadata(transaction);
+  const grantBreakdown = getCheckoutGrantBreakdown(metadata);
 
   if (metadata.product_id) {
-    // Phase 3: Gunakan SkuMapper untuk kalkulasi amount & engine SKU.
-    // Default false untuk isFirstTime, ini akan dimodifikasi di fase lanjutan ketika histori dicek.
     const mapping = getEngineSkuMapping(metadata.product_id, false);
+    const primaryGrant = getPrimaryGrantSnapshot(
+      grantBreakdown,
+      providerAmount,
+      transaction.amount,
+    );
 
     return {
-      grantType: mapping.type === 'currency' ? 'gems' : mapping.type,
+      grantType: primaryGrant.grantType,
       grantAmount:
-        mapping.totalAmount > 0 ? mapping.totalAmount : Number(metadata.gems_amount || 0),
+        primaryGrant.grantAmount > 0
+          ? primaryGrant.grantAmount
+          : Number(mapping.totalAmount || grantBreakdown.requestedAmount || 0),
       productId: metadata.product_id,
       engineSku: mapping.engineSku,
+      grantBreakdown,
     };
   }
 
@@ -145,6 +208,7 @@ const getGrantDetails = (transaction, providerAmount) => {
     grantAmount: Number(providerAmount || transaction.amount || 0),
     productId: null,
     engineSku: null,
+    grantBreakdown,
   };
 };
 
@@ -154,10 +218,12 @@ const serializeTransaction = (transaction) => {
   const grantMetadata = metadata.grant || {};
   const paymentMetadata = metadata.payment || {};
   const checkoutMetadata = metadata.checkout || {};
-  const inferredGrantType = metadata.product_id ? 'gems' : 'balance';
-  const requestedGrantAmount = metadata.product_id
-    ? Number(metadata.gems_amount || 0)
-    : Number(transaction.amount || 0);
+  const grantBreakdown = getCheckoutGrantBreakdown(metadata);
+  const primaryGrant = getPrimaryGrantSnapshot(
+    grantBreakdown,
+    paymentMetadata.provider_amount,
+    transaction.amount,
+  );
 
   return {
     order_id: transaction.order_id,
@@ -170,8 +236,8 @@ const serializeTransaction = (transaction) => {
     product_id: metadata.product_id || null,
     product_name: metadata.product_name || null,
     granted_amount: ledgerEntry ? Number(ledgerEntry.amount || 0) : 0,
-    requested_grant_amount: requestedGrantAmount,
-    grant_type: inferredGrantType,
+    requested_grant_amount: primaryGrant.grantAmount,
+    grant_type: grantMetadata.grant_type || grantBreakdown.type || primaryGrant.grantType,
     grant_status: grantMetadata.state || null,
     grant_reference: grantMetadata.grant_id || null,
     payment_state: paymentMetadata.state || null,
@@ -179,13 +245,21 @@ const serializeTransaction = (transaction) => {
     payment_provider_status: paymentMetadata.provider_status || null,
     payment_provider_event: paymentMetadata.provider_event_name || null,
     payment_status_detail: paymentMetadata.provider_status_detail || null,
+    payment_url: checkoutMetadata.payment_url || metadata.payment_url || null,
+    provider_mock: Boolean(checkoutMetadata.provider_mock || metadata.provider_mock),
     catalog_version: metadata.catalog_version || checkoutMetadata.version || null,
     product_category: metadata.category || checkoutMetadata.product?.category || null,
     bonus_policy: metadata.bonus_policy || checkoutMetadata.bonus_policy || null,
-    grant_breakdown: metadata.grant || checkoutMetadata.grant || null,
+    grant_breakdown: {
+      coins: grantBreakdown.coins,
+      gems: grantBreakdown.gems,
+      powerups: grantBreakdown.powerups,
+      summary: grantBreakdown.summary,
+    },
     created_at: transaction.createdAt,
     updated_at: transaction.updatedAt,
     settled_at: grantMetadata.acknowledged_at || (ledgerEntry ? ledgerEntry.createdAt : null),
+    player_summary: grantMetadata.player_summary || null,
   };
 };
 
@@ -355,13 +429,24 @@ const applyWalletGrant = async ({
   referenceId,
   grantType,
   grantAmount,
+  grantBreakdown,
 }) => {
-  const walletField = grantType === 'gems' ? 'gems' : 'balance';
+  const coinsDelta = Number(grantBreakdown?.coins || 0);
+  const gemsDelta = Number(grantBreakdown?.gems || 0);
 
-  await wallet.increment(walletField, {
-    by: grantAmount,
-    transaction: transactionContext,
-  });
+  if (coinsDelta > 0) {
+    await wallet.increment('balance', {
+      by: coinsDelta,
+      transaction: transactionContext,
+    });
+  }
+
+  if (gemsDelta > 0) {
+    await wallet.increment('gems', {
+      by: gemsDelta,
+      transaction: transactionContext,
+    });
+  }
 
   return GrantLedger.create(
     {
@@ -436,7 +521,7 @@ const handleSuccessfulSettlement = async ({
     userId: transaction.user_id,
     transactionContext,
   });
-  const { grantAmount, grantType, productId, engineSku } = getGrantDetails(
+  const { grantAmount, grantType, productId, engineSku, grantBreakdown } = getGrantDetails(
     transaction,
     providerAmount,
   );
@@ -499,6 +584,7 @@ const handleSuccessfulSettlement = async ({
     referenceId,
     grantType,
     grantAmount,
+    grantBreakdown,
   });
 
   await markTransactionSuccess({

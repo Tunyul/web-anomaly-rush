@@ -150,8 +150,12 @@ async function bootstrapLoginPage() {
   const passwordInput = document.getElementById('password');
   const passwordToggle = document.getElementById('passwordToggle');
   const rememberMe = document.getElementById('rememberMe');
+  const lookupForm = document.getElementById('lookupForm');
 
   loginForm.addEventListener('submit', handleLoginSubmit);
+  if (lookupForm) {
+    lookupForm.addEventListener('submit', handleLookupSubmit);
+  }
   rememberMe.checked = window.authSession.isRemembered();
   updatePasswordToggleState(passwordInput, passwordToggle, false);
 
@@ -167,6 +171,43 @@ async function bootstrapLoginPage() {
   document.addEventListener('app:language-changed', () => {
     updatePasswordToggleState(passwordInput, passwordToggle, passwordInput.type === 'text');
   });
+}
+
+async function handleLookupSubmit(event) {
+  event.preventDefault();
+
+  const lookupIdentifier = document.getElementById('lookupIdentifier');
+  const lookupResult = document.getElementById('lookupResult');
+  const identifier = lookupIdentifier?.value?.trim();
+
+  if (!lookupResult || !identifier) {
+    if (lookupResult) {
+      lookupResult.className = 'status-banner status-warning';
+      lookupResult.textContent = 'Masukkan player ID atau username lebih dulu.';
+    }
+    return;
+  }
+
+  lookupResult.className = 'status-banner status-warning';
+  lookupResult.textContent = 'Memeriksa akun...';
+
+  try {
+    const response = await fetch(`${API_URL}/users/check/${encodeURIComponent(identifier)}`);
+    const payload = await readJsonSafely(response);
+
+    if (!response.ok) {
+      lookupResult.className = 'status-banner status-error';
+      lookupResult.textContent = payload?.error || 'Akun tidak ditemukan.';
+      return;
+    }
+
+    lookupResult.className = 'status-banner status-success';
+    lookupResult.textContent = `Akun ditemukan: ${payload.username} · ID ${payload.id}`;
+  } catch (error) {
+    console.error(error);
+    lookupResult.className = 'status-banner status-error';
+    lookupResult.textContent = 'Lookup akun gagal diproses.';
+  }
 }
 
 bootstrapLoginPage();

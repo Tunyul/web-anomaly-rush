@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-i18n="topup.meta.title">Top Up Resmi - Anomaly Rush</title>
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="icon" type="image/png" href="assets/icon_apk.png" />
     <meta
       name="description"
       content="Top up resmi Anomaly Rush. Pilih paket aktif, verifikasi UID, lalu buat order dari akun yang sama."
@@ -43,7 +43,7 @@
     <nav class="landing-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
         <a href="/" class="landing-brand">
-          <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark" />
+          <img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
           <div class="landing-brand-copy">
             <strong>ANOMALY RUSH</strong>
           </div>
@@ -53,6 +53,7 @@
           <a href="/" data-i18n="nav.home">Home</a>
           <a href="/update" data-i18n="nav.updates">Update</a>
           <a href="/topup" class="highlight active" data-i18n="nav.topup">Top Up</a>
+          <a href="/orders">Orders</a>
           <a href="/help" data-i18n="nav.help">Help</a>
           <a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
 
@@ -129,11 +130,10 @@
                 <div class="store-lane-copy">
                   <span class="section-label" data-i18n="topup.lane.live_label">Info checkout</span>
                   <strong data-i18n="topup.lane.live_title">
-                    Bayar untuk paket aktif lalu cek status di dashboard
+                    Pilih salah satu dari 7 paket live lalu pantau order sampai selesai
                   </strong>
                   <p data-i18n="topup.lane.live_body">
-                    Store resmi saat ini dibatasi ke dua paket diamond aktif. Produk lain belum
-                    masuk checkout live.
+                    Katalog stage 1 mengikuti source of truth game: 4 paket gems dan 3 bundle resmi.
                   </p>
                 </div>
               </div>
@@ -295,8 +295,19 @@
 
             <div id="accountSignedIn" class="account-summary hidden">
               <div class="player-banner">
-                <div class="player-banner-avatar">
-                  <img src="assets/logo.svg" alt="Anomaly Rush" />
+                <div class="player-banner-avatar player-banner-avatar--framed">
+                  <img
+                    id="accountAvatarImage"
+                    class="player-banner-avatar-image"
+                    src="assets/profile/profile_basic.png"
+                    alt="Player avatar"
+                  />
+                  <img
+                    id="accountAvatarBorder"
+                    class="player-banner-avatar-border"
+                    src="assets/profile/borders/border_neon_v2.png"
+                    alt=""
+                  />
                 </div>
                 <div class="player-banner-copy">
                   <span class="section-label" data-i18n="topup.account.label">Akun saya</span>
@@ -304,6 +315,15 @@
                   <p data-i18n="topup.account.hero_note">
                     Checkout akan selalu diarahkan ke Game UID yang sudah terverifikasi.
                   </p>
+                  <div class="player-banner-flags" aria-live="polite">
+                    <span id="accountSessionBadge" class="player-chip player-chip-info">
+                      Login aktif
+                    </span>
+                    <span id="accountUidBadge" class="player-chip player-chip-muted">
+                      Memuat UID...
+                    </span>
+                    <span class="player-chip player-chip-trust">Grant backend only</span>
+                  </div>
                 </div>
               </div>
 
@@ -317,13 +337,37 @@
               </div>
               <div class="account-grid">
                 <div class="metric-card">
-                  <span data-i18n="dashboard.stats.balance">Saldo</span>
-                  <strong id="accountBalance">Rp 0</strong>
+                  <span>Coin</span>
+                  <strong id="accountBalance">0 coin</strong>
                 </div>
                 <div class="metric-card">
-                  <span data-i18n="dashboard.stats.gems">Diamond</span>
+                  <span>Gems</span>
                   <strong id="accountGems">0</strong>
                 </div>
+              </div>
+
+              <div class="account-trust-grid">
+                <article class="account-trust-card">
+                  <i class="fa-solid fa-link" aria-hidden="true"></i>
+                  <div>
+                    <strong>Akun terkunci</strong>
+                    <p>Order hanya dibuat dari sesi login ini dan diarahkan ke UID yang sama.</p>
+                  </div>
+                </article>
+                <article class="account-trust-card">
+                  <i class="fa-solid fa-server" aria-hidden="true"></i>
+                  <div>
+                    <strong>Grant diproses backend</strong>
+                    <p>Coin, gems, dan bundle tidak pernah diberikan langsung oleh frontend.</p>
+                  </div>
+                </article>
+                <article class="account-trust-card">
+                  <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                  <div>
+                    <strong>Tracking tetap aktif</strong>
+                    <p>Setelah checkout dibuat, status bisa dipantau ulang di halaman Orders.</p>
+                  </div>
+                </article>
               </div>
 
               <section id="uidPanel" class="uid-card hidden">
@@ -393,9 +437,16 @@
             </div>
 
             <div id="accountSignedOut" class="account-guest hidden">
-              <p data-i18n="topup.account.login_required">
-                Login diperlukan untuk membuat pesanan top-up.
-              </p>
+              <div class="account-guest-card">
+                <img src="assets/profile/profile_explorer.png" alt="" />
+                <div class="account-guest-copy">
+                  <span class="section-label">Portal resmi</span>
+                  <strong>Masuk untuk membuka checkout akun Anda</strong>
+                  <p data-i18n="topup.account.login_required">
+                    Login diperlukan untuk membuat pesanan top-up.
+                  </p>
+                </div>
+              </div>
               <a
                 href="/login?redirect=/topup"
                 class="btn btn-primary"

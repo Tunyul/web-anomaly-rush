@@ -4,44 +4,51 @@
  */
 
 const SKU_MAP = {
-  diamond_100: {
-    engineSku: 'engine_pack_scout',
+  gems_small: {
+    engineSku: 'gems_small',
     baseAmount: 100,
     baseBonus: 0,
-    firstTimeBonus: 100,
-    type: 'currency',
+    firstTimeBonus: 0,
+    type: 'gems',
   },
-  diamond_550: {
-    engineSku: 'engine_pack_field',
-    baseAmount: 550,
-    baseBonus: 50,
-    firstTimeBonus: 550,
-    type: 'currency',
-  },
-  portal_pass: {
-    engineSku: 'engine_sub_portal_monthly',
-    baseAmount: 0,
+  gems_standard: {
+    engineSku: 'gems_standard',
+    baseAmount: 330,
     baseBonus: 0,
     firstTimeBonus: 0,
-    type: 'subscription',
+    type: 'gems',
   },
-  rift_vip: {
-    engineSku: 'engine_sub_rift_vip',
-    baseAmount: 0,
+  gems_big: {
+    engineSku: 'gems_big',
+    baseAmount: 950,
     baseBonus: 0,
     firstTimeBonus: 0,
-    type: 'subscription',
+    type: 'gems',
   },
-  clean_run: {
-    engineSku: 'engine_unlock_no_ads',
-    baseAmount: 0,
+  gems_mega: {
+    engineSku: 'gems_mega',
+    baseAmount: 2500,
     baseBonus: 0,
     firstTimeBonus: 0,
-    type: 'utility',
+    type: 'gems',
   },
-  bundle_starter: {
-    engineSku: 'engine_bundle_starter_burst',
-    baseAmount: 200,
+  starter_bundle: {
+    engineSku: 'starter_bundle',
+    baseAmount: 1100,
+    baseBonus: 0,
+    firstTimeBonus: 0,
+    type: 'bundle',
+  },
+  progress_bundle: {
+    engineSku: 'progress_bundle',
+    baseAmount: 2750,
+    baseBonus: 0,
+    firstTimeBonus: 0,
+    type: 'bundle',
+  },
+  cosmetic_bundle: {
+    engineSku: 'cosmetic_bundle',
+    baseAmount: 1700,
     baseBonus: 0,
     firstTimeBonus: 0,
     type: 'bundle',

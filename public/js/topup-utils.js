@@ -31,40 +31,60 @@ function isEnglishUi() {
 
 function getProductDescriptor(product) {
   const descriptors = {
-    diamond_100: {
-      lane: t('topup.catalog.diamond_100.lane', 'Paket dasar'),
+    gems_small: {
+      lane: 'Quick refill',
       body: t(
-        'topup.catalog.diamond_100.body',
-        'Top-up singkat untuk isi cepat ke akun yang sudah terverifikasi.',
+        'topup.catalog.gems_small.body',
+        'Paket kecil untuk isi cepat saat butuh gems instan ke akun yang sudah terverifikasi.',
       ),
       tier: 'starter',
     },
-    diamond_550: {
-      lane: t('topup.catalog.diamond_550.lane', 'Paket utama'),
+    gems_standard: {
+      lane: 'Most chosen',
       body: t(
-        'topup.catalog.diamond_550.body',
-        'Paket live dengan bonus aktif untuk top-up yang lebih besar.',
+        'topup.catalog.gems_standard.body',
+        'Paket standar yang paling aman untuk repeat purchase dan event belanja reguler.',
       ),
       tier: 'core',
     },
-    portal_pass: {
-      lane: t('topup.catalog.portal_pass.lane', 'Langganan'),
-      body: t('topup.catalog.portal_pass.body', 'Produk berikutnya. Belum masuk checkout live.'),
+    gems_big: {
+      lane: 'Event ready',
+      body: t(
+        'topup.catalog.gems_big.body',
+        'Cadangan gems besar untuk pemain aktif yang ingin stok premium lebih panjang.',
+      ),
       tier: 'power',
     },
-    rift_vip: {
-      lane: t('topup.catalog.rift_vip.lane', 'Premium'),
-      body: t('topup.catalog.rift_vip.body', 'Produk berikutnya. Belum masuk checkout live.'),
+    gems_mega: {
+      lane: 'Heavy spender',
+      body: t(
+        'topup.catalog.gems_mega.body',
+        'Paket gems terbesar dengan value paling tinggi untuk kebutuhan jangka panjang.',
+      ),
       tier: 'vault',
     },
-    clean_run: {
-      lane: t('topup.catalog.clean_run.lane', 'Utilitas'),
-      body: t('topup.catalog.clean_run.body', 'Produk berikutnya. Belum masuk checkout live.'),
+    starter_bundle: {
+      lane: 'Starter bundle',
+      body: t(
+        'topup.catalog.starter_bundle.body',
+        'Bundle entry-level untuk pemain baru dengan coin, gems, dan utilitas run inti.',
+      ),
+      tier: 'starter',
+    },
+    progress_bundle: {
+      lane: 'Progress boost',
+      body: t(
+        'topup.catalog.progress_bundle.body',
+        'Bundle percepatan progres dengan grant paling lengkap untuk account growth.',
+      ),
       tier: 'core',
     },
-    bundle_starter: {
-      lane: t('topup.catalog.bundle_starter.lane', 'Bundle'),
-      body: t('topup.catalog.bundle_starter.body', 'Produk berikutnya. Belum masuk checkout live.'),
+    cosmetic_bundle: {
+      lane: 'Style lane',
+      body: t(
+        'topup.catalog.cosmetic_bundle.body',
+        'Bundle hemat untuk kosmetik dan shield tambahan tanpa mengorbankan supply gems.',
+      ),
       tier: 'power',
     },
   };
@@ -85,68 +105,46 @@ function getProductGrantSummary(product) {
     return '';
   }
 
-  if (grant.type === 'currency') {
-    return isEnglishUi()
-      ? `Live now: ${formatNumber(grant.live_total_amount || 0)} Diamonds`
-      : `Masuk sekarang: ${formatNumber(grant.live_total_amount || 0)} Diamond`;
+  const summaryParts = [];
+
+  if (Number(grant.coins || 0) > 0) {
+    summaryParts.push(`${formatNumber(grant.coins)} coin`);
   }
 
-  if (grant.type === 'bundle') {
-    return isEnglishUi()
-      ? `Live now: bundle + ${formatNumber(grant.live_total_amount || 0)} Diamonds`
-      : `Masuk sekarang: bundle + ${formatNumber(grant.live_total_amount || 0)} Diamond`;
+  if (Number(grant.gems || 0) > 0) {
+    summaryParts.push(`${formatNumber(grant.gems)} gems`);
   }
 
-  if (grant.type === 'subscription') {
-    return isEnglishUi()
-      ? 'Live now: subscription entitlement'
-      : 'Masuk sekarang: entitlement subscription';
-  }
+  Object.entries(grant.powerups || {}).forEach(([key, value]) => {
+    if (Number(value || 0) > 0) {
+      summaryParts.push(`${formatNumber(value)} ${key.replaceAll('_', ' ')}`);
+    }
+  });
 
-  if (grant.type === 'utility') {
-    return isEnglishUi()
-      ? 'Live now: permanent utility unlock'
-      : 'Masuk sekarang: unlock utility permanen';
-  }
-
-  return '';
+  return summaryParts.join(' • ');
 }
 
 function getProductPolicySummary(product) {
   const bonusPolicy = product?.bonus_policy;
+  const checkoutPolicy = product?.checkout_policy;
 
-  if (!bonusPolicy) {
+  if (!bonusPolicy || !checkoutPolicy) {
     return '';
   }
 
-  const liveBonus = Number(bonusPolicy.live_bonus || 0);
-  const firstPurchaseBonus = Number(bonusPolicy.first_purchase_bonus || 0);
+  const parts = [];
 
-  if (bonusPolicy.publication_state === 'published_not_active') {
-    if (liveBonus > 0) {
-      return isEnglishUi()
-        ? `Active bonus +${liveBonus} Diamonds. First purchase bonus is not active yet.`
-        : `Bonus aktif +${liveBonus} Diamond. Bonus pembelian pertama belum aktif.`;
-    }
-
-    return isEnglishUi()
-      ? 'First purchase bonus is announced but not active yet.'
-      : 'Bonus pembelian pertama sudah diumumkan, tetapi belum aktif.';
+  if (bonusPolicy.label) {
+    parts.push(bonusPolicy.label);
   }
 
-  if (bonusPolicy.publication_state === 'live_standard_bonus' && liveBonus > 0) {
-    return isEnglishUi()
-      ? `Active bonus +${liveBonus} Diamonds.`
-      : `Bonus aktif +${liveBonus} Diamond.`;
+  if (checkoutPolicy.requires_verified_game_uid) {
+    parts.push('UID verified wajib');
   }
 
-  if (firstPurchaseBonus > 0) {
-    return isEnglishUi()
-      ? 'First purchase bonus is announced but not active yet.'
-      : 'Bonus pembelian pertama sudah diumumkan, tetapi belum aktif.';
-  }
+  parts.push('Grant backend only');
 
-  return isEnglishUi() ? 'No extra bonus right now.' : 'Tidak ada bonus tambahan saat ini.';
+  return parts.join(' • ');
 }
 
 function setFeedback(type, message) {
@@ -170,3 +168,15 @@ function getUidStatusText(status) {
 
   return t('uid.pending', 'Menunggu verifikasi');
 }
+
+Object.assign(window, {
+  isLocalDevelopmentHost,
+  getPaymentLabel,
+  isEnglishUi,
+  getProductDescriptor,
+  getProductGrantSummary,
+  getProductPolicySummary,
+  setFeedback,
+  clearFeedback,
+  getUidStatusText,
+});

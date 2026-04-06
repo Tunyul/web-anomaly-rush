@@ -97,7 +97,7 @@
     "kicker": "Official store",
     "title": "Official Store",
     "header": {
-      "live": "2 Live Packs",
+      "live": "7 Live Products",
       "uid_required": "UID Required",
       "order_saved": "Order Saved"
     },
@@ -119,8 +119,8 @@
     "overview": {
       "active": {
         "label": "Live store",
-        "title": "2 active packs",
-        "body": "Live checkout currently opens only the 100 Diamond Pack and 550 Diamond Pack."
+        "title": "7 active products",
+        "body": "Live checkout currently opens 4 gems packs and 3 official bundles from the game source of truth."
       },
       "reward": {
         "label": "Account target",
@@ -136,11 +136,11 @@
     "lane": {
       "live_label": "Checkout info",
       "live_title": "Active-pack checkout",
-      "live_body": "The official store is currently limited to two active diamond packs. Other products are not in live checkout yet.",
+      "live_body": "The stage-1 catalog follows the game source of truth: 4 gems packs and 3 official bundles.",
       "tags": {
         "uid": "UID required",
-        "diamond": "100 Diamond",
-        "global": "550 Diamond"
+        "diamond": "4 gems packs",
+        "global": "3 official bundles"
       }
     },
     "system": {
@@ -247,13 +247,33 @@
       }
     },
     "catalog": {
-      "diamond_100": {
-        "lane": "Starter pack",
-        "body": "A short top-up for a fast refill on a verified account."
+      "gems_small": {
+        "lane": "Quick refill",
+        "body": "A smaller pack for a fast gems refill on a verified account."
       },
-      "diamond_550": {
-        "lane": "Main pack",
-        "body": "A live pack with an active bonus for a bigger top-up."
+      "gems_standard": {
+        "lane": "Most chosen",
+        "body": "The safest standard pack for repeat purchases and regular spending events."
+      },
+      "gems_big": {
+        "lane": "Event ready",
+        "body": "A bigger gems reserve for active players who want longer premium stock."
+      },
+      "gems_mega": {
+        "lane": "Heavy stock",
+        "body": "The largest gems pack with the highest value for longer-term use."
+      },
+      "starter_bundle": {
+        "lane": "Starter bundle",
+        "body": "An entry-level bundle for new players with coins, gems, and core run utility."
+      },
+      "progress_bundle": {
+        "lane": "Progress boost",
+        "body": "A growth-focused bundle with the most complete grant mix for account progress."
+      },
+      "cosmetic_bundle": {
+        "lane": "Style lane",
+        "body": "A lean bundle for cosmetics and extra shields without cutting gems supply."
       },
       "portal_pass": {
         "lane": "Subscription",
@@ -450,9 +470,9 @@
         "label": "Store status",
         "badge": "Live",
         "title": "The store shows only active packs",
-        "body": "Live checkout is currently limited to two diamond packs.",
+        "body": "Live checkout currently opens 4 gems packs and 3 official bundles.",
         "items": {
-          "packages": "100 Diamond Pack and 550 Diamond Pack",
+          "packages": "4 gems packs and 3 official bundles",
           "payment": "Payments run only through official methods"
         }
       },

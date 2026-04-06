@@ -1,3 +1,79 @@
+const topupAvatarProfiles = [
+  'assets/profile/profile_basic.png',
+  'assets/profile/profile_explorer.png',
+  'assets/profile/profile_astro_blue.png',
+  'assets/profile/profile_premium.png',
+  'assets/profile/profile_robot.png',
+  'assets/profile/profile_pirate_v2.png',
+];
+
+const topupAvatarBorders = [
+  'assets/profile/borders/border_neon_v2.png',
+  'assets/profile/borders/border_gold_premium.png',
+  'assets/profile/borders/border_cyber.png',
+  'assets/profile/borders/border_shadow_v2.png',
+];
+
+function hydrateAccountAvatar(user) {
+  const stableIndex = Number(user?.id || 0);
+  const avatarImage = document.getElementById('accountAvatarImage');
+  const avatarBorder = document.getElementById('accountAvatarBorder');
+
+  if (avatarImage) {
+    avatarImage.src = topupAvatarProfiles[stableIndex % topupAvatarProfiles.length];
+    avatarImage.alt = user?.username || 'Player avatar';
+  }
+
+  if (avatarBorder) {
+    avatarBorder.src = topupAvatarBorders[stableIndex % topupAvatarBorders.length];
+    avatarBorder.alt = '';
+  }
+}
+
+function syncAccountRailSignals() {
+  const sessionBadge = document.getElementById('accountSessionBadge');
+  const uidBadge = document.getElementById('accountUidBadge');
+
+  if (sessionBadge) {
+    sessionBadge.textContent = getCurrentUser()
+      ? t('topup.account.session_active', 'Login aktif')
+      : t('topup.account.session_inactive', 'Belum login');
+  }
+
+  if (!uidBadge) {
+    return;
+  }
+
+  const status = state.uidStatus;
+
+  if (!getCurrentUser()) {
+    uidBadge.className = 'player-chip player-chip-muted';
+    uidBadge.textContent = t('topup.account.uid_locked', 'Checkout terkunci');
+    return;
+  }
+
+  if (!status) {
+    uidBadge.className = 'player-chip player-chip-info';
+    uidBadge.textContent = t('topup.account.uid_loading', 'Memuat UID...');
+    return;
+  }
+
+  if (!status.linked) {
+    uidBadge.className = 'player-chip player-chip-warning';
+    uidBadge.textContent = t('topup.account.uid_unlinked', 'UID belum tertaut');
+    return;
+  }
+
+  if (!status.verified) {
+    uidBadge.className = 'player-chip player-chip-warning';
+    uidBadge.textContent = t('topup.account.uid_pending', 'UID menunggu verifikasi');
+    return;
+  }
+
+  uidBadge.className = 'player-chip player-chip-success';
+  uidBadge.textContent = t('topup.account.uid_verified', 'UID terverifikasi');
+}
+
 function renderAccountState() {
   const user = getCurrentUser();
   const signedIn = document.getElementById('accountSignedIn');
@@ -11,10 +87,13 @@ function renderAccountState() {
     document.getElementById('accountUsername').textContent = user.username || '-';
     document.getElementById('accountHeroName').textContent = user.username || '-';
     document.getElementById('accountUserId').textContent = user.id || '-';
+    hydrateAccountAvatar(user);
+    syncAccountRailSignals();
   } else {
     signedIn.classList.add('hidden');
     signedOut.classList.remove('hidden');
     uidPanel.classList.add('hidden');
+    syncAccountRailSignals();
   }
 }
 
@@ -22,6 +101,12 @@ function renderProducts() {
   const grid = document.getElementById('productsGrid');
   if (!grid) return;
   grid.innerHTML = '';
+
+  if (!state.products.length) {
+    grid.innerHTML =
+      '<div class="transaction-empty">Katalog top up belum tersedia. Coba refresh beberapa saat lagi.</div>';
+    return;
+  }
 
   state.products.forEach((product, index) => {
     const descriptor = getProductDescriptor(product);
@@ -44,10 +129,17 @@ function renderProducts() {
 
     const iconWrap = document.createElement('div');
     iconWrap.className = 'item-icon';
-
-    const icon = document.createElement('i');
-    icon.className = product.icon_class || 'fa-solid fa-diamond';
-    iconWrap.appendChild(icon);
+    if (product.icon_asset) {
+      const iconImage = document.createElement('img');
+      iconImage.src = product.icon_asset;
+      iconImage.alt = product.name;
+      iconImage.loading = 'lazy';
+      iconWrap.appendChild(iconImage);
+    } else {
+      const icon = document.createElement('i');
+      icon.className = product.icon_class || 'fa-solid fa-gem';
+      iconWrap.appendChild(icon);
+    }
 
     const contentWrap = document.createElement('div');
     contentWrap.className = 'item-content';
@@ -159,10 +251,13 @@ function renderGameUidState() {
   }
 
   uidBanner.classList.remove('hidden');
+  syncAccountRailSignals();
 }
 
 function renderOrder(order, statusOverride) {
-  state.activeOrder = statusOverride ? { ...order, status: statusOverride } : order;
+  const resolvedStatus =
+    statusOverride || order.transaction_status || order.order_state || order.status;
+  state.activeOrder = { ...order, status: resolvedStatus };
 
   document.getElementById('orderCard').classList.remove('hidden');
   document.getElementById('orderIdValue').textContent = state.activeOrder.order_id;
@@ -183,3 +278,12 @@ function renderOrder(order, statusOverride) {
   const canSimulate = isLocalDevelopmentHost(window.location.hostname);
   simulateButton.classList.toggle('hidden', !canSimulate || !state.activeOrder.mock_mode);
 }
+
+Object.assign(window, {
+  renderAccountState,
+  renderProducts,
+  updateSelectionSummary,
+  updatePayButtonState,
+  renderGameUidState,
+  renderOrder,
+});

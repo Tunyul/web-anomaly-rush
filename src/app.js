@@ -44,6 +44,7 @@ const pageRoutes = new Map([
   ['/login', 'login.html'],
   ['/topup', 'topup.html'],
   ['/dashboard', 'dashboard.html'],
+  ['/orders', 'orders.html'],
   ['/admin', 'admin.html'],
   ['/mock-checkout', 'mock-checkout.html'],
   ['/terms', 'terms.html'],
@@ -58,6 +59,7 @@ const legacyPageRedirects = new Map([
   ['/login.html', '/login'],
   ['/topup.html', '/topup'],
   ['/dashboard.html', '/dashboard'],
+  ['/orders.html', '/orders'],
   ['/admin.html', '/admin'],
   ['/mock-checkout.html', '/mock-checkout'],
 ]);
@@ -272,6 +274,14 @@ pageRoutes.forEach((fileName, routePath) => {
       next(error);
     }
   });
+});
+
+app.get('/orders/:id', async (req, res, next) => {
+  try {
+    await sendPage(req, res, 'order-detail.html');
+  } catch (error) {
+    next(error);
+  }
 });
 
 // Static Files

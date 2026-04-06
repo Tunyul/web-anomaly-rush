@@ -1,7 +1,0 @@
-<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
-  <rect width="300" height="200" rx="24" fill="#13351A"/>
-  <rect x="14" y="14" width="272" height="172" rx="18" fill="#204B2A" stroke="#8EE46E" stroke-width="4" stroke-dasharray="10 8"/>
-  <circle cx="150" cy="86" r="34" fill="#7FD3FF" opacity="0.25"/>
-  <path d="M112 140 C128 118 172 118 188 140" stroke="#FFE082" stroke-width="10" stroke-linecap="round"/>
-  <text x="150" y="104" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="22" fill="#FFE082" font-weight="700">ANOMALY</text>
-</svg>

@@ -1,7 +1,7 @@
 const { TopupTransaction, AuditLog, User, sequelize } = require('../models');
 const logger = require('../config/logger');
 const config = require('../config/env');
-const { settleTopup } = require('../services/topupSettlementService');
+const { serializeTransaction, settleTopup } = require('../services/topupSettlementService');
 const { validationResult } = require('express-validator');
 const {
   createPaymentSession,
@@ -103,13 +103,15 @@ exports.createOrder = async (req, res, next) => {
       });
 
       // Create Pending Transaction
+      const persistedStatus = 'pending';
+
       await TopupTransaction.create(
         {
           user_id: userId,
           order_id: orderId,
           amount: product.pricing.amount,
           currency: product.pricing.currency,
-          status: 'pending',
+          status: persistedStatus,
           payment_method: selectedPaymentMethod,
           external_ref: paymentSession.providerReference || null,
           game_uid: lockedUser.game_uid,
@@ -160,7 +162,10 @@ exports.createOrder = async (req, res, next) => {
         amount: product.pricing.amount,
         currency: product.pricing.currency,
         payment_url: paymentSession.paymentUrl,
-        status: 'pending',
+        status: 'created',
+        order_state: 'created',
+        transaction_status: persistedStatus,
+        payment_state: persistedStatus,
         provider: PAYMENT_PROVIDER,
         game_uid: lockedUser.game_uid,
         mock_mode: Boolean(paymentSession.metadata?.mock),
@@ -169,6 +174,7 @@ exports.createOrder = async (req, res, next) => {
         catalog_version: product.catalog_version,
         bonus_policy: product.bonus_policy,
         grant: product.grant,
+        tracking_url: `/orders/${encodeURIComponent(orderId)}`,
       });
     } catch (innerError) {
       await t.rollback();
@@ -261,6 +267,28 @@ exports.simulateSuccess = async (req, res, next) => {
     res.json({
       status: result.state,
       order_id: transaction.order_id,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.getOrder = async (req, res, next) => {
+  try {
+    const transaction = await TopupTransaction.findOne({
+      where: {
+        order_id: req.params.order_id,
+        user_id: req.user.id,
+      },
+    });
+
+    if (!transaction) {
+      return res.status(404).json({ error: 'Transaction not found' });
+    }
+
+    res.json({
+      ...serializeTransaction(transaction),
+      order_state: transaction.status,
     });
   } catch (error) {
     next(error);

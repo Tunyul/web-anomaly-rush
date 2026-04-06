@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riwayat Order - Anomaly Rush</title>
+    <link rel="icon" type="image/png" href="assets/icon_apk.png" />
+    <meta
+      name="description"
+      content="Lacak seluruh order top up resmi Anomaly Rush dari akun yang sama."
+    />
+    <meta name="theme-color" content="#44d9ff" />
+    <script src="js/i18n-bootstrap.js"></script>
+    <link
+      rel="preload"
+      href="assets/fonts/fredoka-latin-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/nunito-latin-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="vendor/lenis/lenis.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/portal-nav.css" />
+    <link rel="stylesheet" href="css/site-footer.css" />
+    <script defer src="vendor/i18next/i18next.min.js"></script>
+    <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
+    <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
+  </head>
+  <body class="dashboard-page with-portal-nav">
+    <nav class="landing-nav" aria-label="Primary">
+      <div class="container landing-nav-inner">
+        <a href="/" class="landing-brand">
+          <img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy">
+            <strong>ANOMALY RUSH</strong>
+          </div>
+        </a>
+        <div class="nav-links" id="portalNavOrders">
+          <a href="/">Home</a>
+          <a href="/topup" class="highlight">Top Up</a>
+          <a href="/dashboard">Dashboard</a>
+          <a href="/orders" class="active">Orders</a>
+          <a href="/help">Help</a>
+          <a href="/login" class="nav-auth-link">Masuk</a>
+          <div class="language-selector">
+            <button class="lang-btn" type="button">
+              <span class="lang-flag" id="currentLangFlag" aria-hidden="true">ID</span>
+              <span id="currentLangText">ID</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="lang-dropdown">
+              <div class="lang-option" data-lang="id">
+                <span class="lang-flag" aria-hidden="true">ID</span> Bahasa Indonesia
+              </div>
+              <div class="lang-option" data-lang="en">
+                <span class="lang-flag" aria-hidden="true">EN</span> English
+              </div>
+            </div>
+          </div>
+        </div>
+        <button
+          class="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle menu"
+          aria-controls="portalNavOrders"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+
+    <main id="mainContent">
+      <div class="container page-shell">
+        <header class="page-header portal-hero-card">
+          <div class="page-header-main">
+            <div>
+              <p class="page-kicker">Order tracking</p>
+              <h1 class="page-title">Riwayat Order Resmi</h1>
+              <p class="page-subtitle">
+                Semua order tetap menempel ke akun login yang sama dan bisa dibuka ulang kapan saja.
+              </p>
+            </div>
+          </div>
+          <div class="page-header-actions">
+            <a href="/topup" class="btn btn-primary">Buat order baru</a>
+            <a href="/dashboard" class="btn btn-secondary">Kembali ke dashboard</a>
+          </div>
+        </header>
+
+        <div id="ordersFeedback" class="status-banner hidden" role="status"></div>
+
+        <div class="orders-grid">
+          <section class="panel-dark">
+            <div class="section-heading section-heading-inline">
+              <div class="order-section-head">
+                <p class="section-label">Daftar order</p>
+                <h2>Semua status pembayaran</h2>
+                <p>State yang terbaca: created, pending, paid, failed, expired, cancelled.</p>
+              </div>
+              <button id="refreshOrdersButton" class="btn btn-secondary" type="button">
+                Muat ulang
+              </button>
+            </div>
+            <div id="ordersSummaryGrid" class="orders-summary-grid" aria-live="polite"></div>
+            <div id="ordersList" class="order-stack">
+              <div class="grid-loading">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+              </div>
+            </div>
+          </section>
+
+          <aside class="summary-panel">
+            <section class="panel-dark summary-panel-hero summary-panel-hero--portal">
+              <div class="summary-panel-illustration">
+                <img
+                  class="summary-panel-stage"
+                  src="assets/ui-reference/bg/bg-shop.png"
+                  alt="Shop reference"
+                />
+                <img
+                  class="summary-panel-avatar"
+                  src="assets/profile/profile_premium.png"
+                  alt="Anomaly Rush portal avatar"
+                />
+              </div>
+              <h2>Jalur order yang trustable</h2>
+              <p>
+                Order ID, target UID, dan hasil grant dibaca dari backend. Frontend hanya
+                menampilkan status dan arahan berikutnya.
+              </p>
+            </section>
+
+            <section class="panel-dark">
+              <div class="section-heading">
+                <div class="step-badge">1</div>
+                <div>
+                  <p class="section-label">Cek cepat</p>
+                  <h2>Yang perlu diperhatikan</h2>
+                </div>
+              </div>
+              <ul class="order-support-list">
+                <li>Pending berarti payment belum dikonfirmasi webhook.</li>
+                <li>Paid berarti provider sudah sukses dan grant sedang diselesaikan backend.</li>
+                <li>Success berarti grant sudah tercatat aman ke akun.</li>
+                <li>Expired atau cancelled perlu membuat order baru.</li>
+              </ul>
+            </section>
+
+            <section class="panel-dark">
+              <div class="section-heading">
+                <div class="step-badge">2</div>
+                <div>
+                  <p class="section-label">Bantuan</p>
+                  <h2>Siapkan ini saat eskalasi</h2>
+                </div>
+              </div>
+              <ul class="order-support-list">
+                <li>Order ID</li>
+                <li>Game UID terverifikasi</li>
+                <li>Nominal pembayaran</li>
+                <li>Bukti checkout atau bukti transfer</li>
+              </ul>
+              <div class="order-actions-row">
+                <a href="/help" class="btn btn-secondary">Buka help</a>
+                <a href="/topup" class="btn btn-accent">Ke top up</a>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <footer class="landing-footer" data-shared-footer></footer>
+
+    <script defer src="vendor/lenis/lenis.min.js"></script>
+    <script defer src="js/app-motion.js"></script>
+    <script defer src="js/auth-session.js"></script>
+    <script defer src="js/language.js"></script>
+    <script defer src="js/portal-nav.js"></script>
+    <script defer src="js/site-footer.js"></script>
+    <script defer src="js/orders.js"></script>
+  </body>
+</html>

@@ -1,147 +1,76 @@
 (function () {
-  const localize = (value) => {
-    if (typeof value === 'string') {
-      return value;
-    }
+  const language = document.documentElement.lang?.startsWith('en') ? 'en' : 'id';
 
-    const language = (
-      typeof i18next !== 'undefined' && i18next.language
-        ? i18next.language
-        : document.documentElement.lang || 'en'
-    )
-      .split('-')[0]
-      .toLowerCase();
-
-    return value?.[language] || value?.en || value?.id || '';
+  const t = (idContent, enContent) => {
+    return language === 'en' ? enContent : idContent;
   };
 
-  const resolveFooterHref = (href) => {
-    if (!href) {
-      return '/';
-    }
+  const getFooterMarkup = () => {
+    return `
+      <div class="container">
+        <div class="site-footer-grid">
+          <div class="footer-col-brand">
+            <a href="/" class="site-footer-brand" aria-label="Anomaly Rush home">
+              <span class="site-footer-brand-mark">
+                <img src="assets/icon_apk.png" alt="Anomaly Rush" />
+              </span>
+              <span class="site-footer-brand-copy">
+                <strong>ANOMALY RUSH</strong>
+              </span>
+            </a>
+            <p style="font-size: 0.95rem; line-height: 1.6; margin-top: 16px;">
+              ${t('Dunia Anomaly Rush. Jelajahi, bertahan, dan kumpulkan resource tertinggi.', 'The Anomaly Rush world. Explore, survive, and collect the highest resources.')}
+            </p>
+            <div class="footer-social-row">
+              <a href="#" class="footer-social-link" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+              <a href="#" class="footer-social-link" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" class="footer-social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" class="footer-social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+          </div>
 
-    if (href === '#signalSection') {
-      return '/update';
-    }
+          <div class="footer-nav-col">
+            <h4>${t('Eksplorasi', 'Explore')}</h4>
+            <ul class="footer-nav-list">
+              <li><a href="/">${t('Home', 'Home')}</a></li>
+              <li><a href="/update">${t('Update', 'Updates')}</a></li>
+              <li><a href="/topup">${t('Store Resmi', 'Official Store')}</a></li>
+              <li><a href="/orders">${t('Cek Order', 'Check Order')}</a></li>
+            </ul>
+          </div>
 
-    if (
-      href === '#anomalySection' ||
-      href === '#featureSection' ||
-      href === '#spotlightSection' ||
-      href === '#updateSection'
-    ) {
-      return '/update';
-    }
-
-    return href;
-  };
-
-  const renderSharedFooter = (target) => {
-    const footer = target || document.querySelector('[data-shared-footer]');
-    const footerData = window.landingData?.footer;
-
-    if (!footer || !footerData) {
-      return;
-    }
-
-    footer.innerHTML = `
-      <div class="container site-footer-shell">
-        <div class="site-footer-main">
-          <a href="/" class="site-footer-brand" aria-label="Anomaly Rush home">
-            <span class="site-footer-brand-mark">
-              <img src="assets/logo.svg" alt="Anomaly Rush" />
-            </span>
-            <span class="site-footer-brand-copy">
-              <strong>ANOMALY RUSH</strong>
-              <span>${localize(footerData.tagline)}</span>
-            </span>
-          </a>
-          <p class="site-footer-summary">${localize(footerData.summary || footerData.tagline)}</p>
-          <div class="site-footer-capabilities" aria-label="Portal capabilities">
-            ${footerData.capabilities
-              .map(
-                (item) => `
-                  <span class="site-footer-capability">${localize(item)}</span>
-                `,
-              )
-              .join('')}
+          <div class="footer-nav-col">
+            <h4>${t('Bantuan & Legal', 'Help & Legal')}</h4>
+            <ul class="footer-nav-list">
+              <li><a href="/help">${t('Pusat Bantuan', 'Help Center')}</a></li>
+              <li><a href="/support">${t('Kontak Support', 'Contact Support')}</a></li>
+              <li><a href="/terms">${t('Syarat Layanan', 'Terms of Service')}</a></li>
+              <li><a href="/privacy">${t('Kebijakan Privasi', 'Privacy Policy')}</a></li>
+              <li><a href="/refund">${t('Kebijakan Refund', 'Refund Policy')}</a></li>
+            </ul>
           </div>
         </div>
-        <div class="site-footer-nav">
-          <section class="site-footer-group" aria-label="${localize(footerData.quickLabel)}">
-            <span class="site-footer-label">${localize(footerData.quickLabel)}</span>
-            <div class="site-footer-links">
-              ${footerData.quickLinks
-                .map(
-                  (link) => `
-                    <a href="${resolveFooterHref(link.href)}">${localize(link.label)}</a>
-                  `,
-                )
-                .join('')}
-            </div>
-          </section>
-          <section class="site-footer-group" aria-label="${localize(footerData.policyLabel)}">
-            <span class="site-footer-label">${localize(footerData.policyLabel)}</span>
-            <div class="site-footer-links">
-              ${footerData.policyLinks
-                .map(
-                  (link) => `
-                    <a href="${resolveFooterHref(link.href)}">${localize(link.label)}</a>
-                  `,
-                )
-                .join('')}
-            </div>
-          </section>
-        </div>
-        <div class="site-footer-strip">
-          <section class="site-footer-inline-group" aria-label="${localize(footerData.socialLabel)}">
-            <span class="site-footer-inline-label">${localize(footerData.socialLabel)}</span>
-            <div class="site-footer-social-links">
-              ${footerData.socialLinks
-                .map(
-                  (link) => `
-                    <a href="${link.href}" class="site-footer-social-link" data-social-platform="${link.key || ''}" target="_blank" rel="noopener noreferrer" aria-label="${localize(link.label)}" title="${localize(link.label)}">
-                      <i class="${link.icon}" aria-hidden="true"></i>
-                    </a>
-                  `,
-                )
-                .join('')}
-            </div>
-          </section>
-          <section class="site-footer-inline-group" aria-label="${localize(footerData.paymentLabel)}">
-            <span class="site-footer-inline-label">${localize(footerData.paymentLabel)}</span>
-            <div class="site-footer-payment-list">
-              ${footerData.paymentMethods
-                .map(
-                  (method) => `
-                    <span class="site-footer-payment-item" aria-label="${localize(method.label)}">
-                      <i class="${method.icon}" aria-hidden="true"></i>
-                      <span>${localize(method.label)}</span>
-                    </span>
-                  `,
-                )
-                .join('')}
-            </div>
-          </section>
-        </div>
-        <div class="site-footer-meta">
-          <p class="site-footer-copyright">${localize(footerData.copyright)}</p>
+
+        <div class="site-footer-bottom">
+          <p>© 2026 Rakhasa Team. ${t('Seluruh hak cipta dilindungi.', 'All rights reserved.')}</p>
         </div>
       </div>
     `;
   };
 
-  window.renderSharedFooter = renderSharedFooter;
+  const mountFooter = (container) => {
+    if (!container) return;
+    container.innerHTML = getFooterMarkup();
+  };
 
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-shared-footer]').forEach((footer) => {
-      renderSharedFooter(footer);
-    });
-  });
+  if (typeof window !== 'undefined') {
+    window.renderSharedFooter = mountFooter;
 
-  document.addEventListener('app:language-changed', () => {
-    document.querySelectorAll('[data-shared-footer]').forEach((footer) => {
-      renderSharedFooter(footer);
+    document.addEventListener('DOMContentLoaded', () => {
+      const footerElement = document.querySelector('[data-shared-footer]');
+      if (footerElement && !window.renderLanding) {
+        mountFooter(footerElement);
+      }
     });
-  });
+  }
 })();

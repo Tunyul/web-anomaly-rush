@@ -9,6 +9,21 @@ function setFeedback(type, message) {
 function hydrateProfile() {
   const user = window.authSession?.getUser?.() || {};
   const username = user.username || 'Player';
+  const avatarProfiles = [
+    'assets/profile/profile_basic.png',
+    'assets/profile/profile_explorer.png',
+    'assets/profile/profile_astro_blue.png',
+    'assets/profile/profile_premium.png',
+    'assets/profile/profile_robot.png',
+    'assets/profile/profile_pirate_v2.png',
+  ];
+  const avatarBorders = [
+    'assets/profile/borders/border_neon_v2.png',
+    'assets/profile/borders/border_gold_premium.png',
+    'assets/profile/borders/border_cyber.png',
+    'assets/profile/borders/border_shadow_v2.png',
+  ];
+  const stableIndex = Number(user.id || 0);
 
   const setText = (id, text) => {
     const el = document.getElementById(id);
@@ -19,10 +34,21 @@ function hydrateProfile() {
   setText('profileName', username);
   setText('profileId', user.id || '-');
   setText('profileRole', user.role || '-');
-  setText('dashboardAvatar', username.slice(0, 2).toUpperCase());
 
   const adminLink = document.getElementById('adminPanelLink');
   if (adminLink) adminLink.classList.toggle('hidden', user.role !== 'admin');
+
+  const avatarImage = document.getElementById('dashboardAvatarImage');
+  if (avatarImage) {
+    avatarImage.src = avatarProfiles[stableIndex % avatarProfiles.length];
+    avatarImage.alt = username;
+  }
+
+  const avatarBorder = document.getElementById('dashboardAvatarBorder');
+  if (avatarBorder) {
+    avatarBorder.src = avatarBorders[stableIndex % avatarBorders.length];
+    avatarBorder.alt = '';
+  }
 }
 
 function renderTransactions(transactions) {
@@ -44,7 +70,12 @@ function renderTransactions(transactions) {
 
   transactions.forEach((transaction) => {
     const item = document.createElement('li');
-    item.className = 'transaction-item';
+    const link = document.createElement('a');
+    link.className = 'order-card-link';
+    link.href = `/orders/${encodeURIComponent(transaction.order_id)}`;
+
+    const card = document.createElement('article');
+    card.className = 'transaction-item';
 
     const left = document.createElement('div');
     left.className = 'transaction-main';
@@ -100,8 +131,10 @@ function renderTransactions(transactions) {
     right.appendChild(amount);
     right.appendChild(status);
 
-    item.appendChild(left);
-    item.appendChild(right);
+    card.appendChild(left);
+    card.appendChild(right);
+    link.appendChild(card);
+    item.appendChild(link);
     list.appendChild(item);
   });
 }
@@ -226,3 +259,10 @@ function formatStatus(status) {
 
   return normalized.toUpperCase();
 }
+
+Object.assign(window, {
+  setFeedback,
+  hydrateProfile,
+  renderTransactions,
+  renderGameUidState,
+});

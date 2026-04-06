@@ -85,7 +85,7 @@ async function fetchWallet() {
     const wallet = await response.json();
     const balanceDisplay = document.getElementById('balanceDisplay');
     if (balanceDisplay) {
-      balanceDisplay.textContent = formatCurrency(wallet.balance, wallet.currency);
+      balanceDisplay.textContent = `${formatNumber(wallet.balance)} coin`;
     }
 
     const gemsDisplay = document.getElementById('gemsDisplay');

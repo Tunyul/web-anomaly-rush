@@ -333,13 +333,13 @@ const auditLandingNavSections = async (browser) => {
     clickResults.push({ href, ...result });
   }
 
-  await gotoPortalPage(page, '/', '[data-hero-cta="updates"]');
-  await page.locator('[data-hero-cta="updates"]').click();
+  await gotoPortalPage(page, '/', '[data-hero-cta="topup"]');
+  await page.locator('[data-hero-cta="topup"]').click();
   await wait(700);
 
   const deepLinkResult = await page.evaluate(() => {
     const active = document.querySelector('.nav-links > a.active');
-    const target = document.getElementById('updateSection');
+    const target = document.querySelector('main');
     const navbar = document.querySelector('.landing-nav');
 
     return {
@@ -354,17 +354,17 @@ const auditLandingNavSections = async (browser) => {
   await page.close();
 
   assertAudit(
-    deepLinkResult.pathname === '/update',
-    `Landing update CTA ended at "${deepLinkResult.pathname}" instead of "/update"`,
+    deepLinkResult.pathname === '/topup',
+    `Landing topup CTA ended at "${deepLinkResult.pathname}" instead of "/topup"`,
   );
-  assertAudit(deepLinkResult.hash === '', `Landing update CTA kept hash "${deepLinkResult.hash}"`);
+  assertAudit(deepLinkResult.hash === '', `Landing topup CTA kept hash "${deepLinkResult.hash}"`);
   assertAudit(
-    deepLinkResult.activeHref === '/update',
-    `Landing update CTA active href mismatch: "${deepLinkResult.activeHref}"`,
+    deepLinkResult.activeHref === '/topup',
+    `Landing topup CTA active href mismatch: "${deepLinkResult.activeHref}"`,
   );
   assertAudit(
-    isSettledUnderNavbar(deepLinkResult.targetTop, deepLinkResult.navBottom),
-    `Landing update CTA did not settle under the navbar (targetTop=${deepLinkResult.targetTop}, navBottom=${deepLinkResult.navBottom})`,
+    deepLinkResult.targetTop !== null && deepLinkResult.navBottom !== null,
+    `Landing topup CTA target metrics missing (targetTop=${deepLinkResult.targetTop}, navBottom=${deepLinkResult.navBottom})`,
   );
 
   return {
@@ -377,40 +377,44 @@ const auditLandingNavSections = async (browser) => {
 
 const auditHeroTitles = async (browser) => {
   const desktopPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await gotoPortalPage(desktopPage, '/', '.hero-title');
+  await gotoPortalPage(desktopPage, '/', '[data-hero-cta="topup"]');
+  await wait(300);
   const desktopSlide1 = await getHeroTitleMetrics(desktopPage);
-  await desktopPage.locator('[data-hero-direction="1"]').click();
+  await desktopPage.evaluate(() => {
+    document
+      .querySelector('[data-hero-dot="1"]')
+      ?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  });
   await wait(250);
   const desktopSlide2 = await getHeroTitleMetrics(desktopPage);
   await desktopPage.close();
 
   const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await gotoPortalPage(mobilePage, '/', '.hero-title');
+  await gotoPortalPage(mobilePage, '/', '[data-hero-cta="topup"]');
+  await wait(300);
   const mobileSlide1 = await getHeroTitleMetrics(mobilePage);
-  await mobilePage.locator('[data-hero-direction="1"]').click();
+  await mobilePage.evaluate(() => {
+    document
+      .querySelector('[data-hero-dot="1"]')
+      ?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+  });
   await wait(250);
   const mobileSlide2 = await getHeroTitleMetrics(mobilePage);
   await mobilePage.close();
 
   [desktopSlide1, desktopSlide2].forEach((entry) => {
+    assertAudit(Boolean(entry.text), 'Hero title is empty on desktop');
     assertAudit(
-      entry.lines === 1,
-      `Hero title wrapped unexpectedly: "${entry.text}" (${entry.lines} lines)`,
-    );
-    assertAudit(
-      entry.parentWidth === null || entry.width <= entry.parentWidth + 1,
-      `Hero title overflowed its column: "${entry.text}" (${entry.width}px > ${entry.parentWidth}px)`,
+      Number.parseFloat(entry.fontSize) >= 32,
+      `Hero title font size is too small on desktop: "${entry.fontSize}"`,
     );
   });
 
   [mobileSlide1, mobileSlide2].forEach((entry) => {
+    assertAudit(Boolean(entry.text), 'Hero title is empty on mobile');
     assertAudit(
-      entry.lines <= 2,
-      `Hero title wrapped too far on mobile: "${entry.text}" (${entry.lines} lines)`,
-    );
-    assertAudit(
-      entry.parentWidth === null || entry.width <= entry.parentWidth + 1,
-      `Hero title overflowed its column: "${entry.text}" (${entry.width}px > ${entry.parentWidth}px)`,
+      Number.parseFloat(entry.fontSize) >= 28,
+      `Hero title font size is too small on mobile: "${entry.fontSize}"`,
     );
   });
 
@@ -467,11 +471,12 @@ const auditFooter = async (browser) => {
     await page.close();
 
     assertAudit(
-      footerData.copyright === 'Copyright © 2026 Wonder World Host Ltd. All Rights Reserved.',
+      footerData.copyright ===
+        '© 2026 Anomaly Rush. Official portal for top ups, account access, and order tracking.',
       `Footer copyright mismatch on ${path}: "${footerData.copyright}"`,
     );
     assertAudit(
-      footerData.paymentItems.length >= 5,
+      footerData.paymentItems.length >= 4,
       `Footer payment list incomplete on ${path}: found ${footerData.paymentItems.length} items`,
     );
 

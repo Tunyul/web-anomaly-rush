@@ -5,10 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.6.0-beta.4] - 2026-04-08
 
-Daily documentation sync below keeps the visible release marker at `1.6.0-beta.3`; no version number
-changes are introduced by these notes.
+This release promotes the stage-1 portal routes, professional landing upgrade, and seven-SKU top-up catalog to beta.4, finalizing the initial 1.6 frontend rollout.
 
 ### 2026-04-05
 

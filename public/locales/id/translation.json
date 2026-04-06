@@ -97,7 +97,7 @@
     "kicker": "Store resmi",
     "title": "Store Resmi",
     "header": {
-      "live": "2 Paket Live",
+      "live": "7 Produk Live",
       "uid_required": "UID Wajib",
       "order_saved": "Order Tersimpan"
     },
@@ -119,8 +119,8 @@
     "overview": {
       "active": {
         "label": "Store live",
-        "title": "2 paket aktif",
-        "body": "Checkout live saat ini hanya membuka 100 Diamond Pack dan 550 Diamond Pack."
+        "title": "7 produk aktif",
+        "body": "Checkout live saat ini membuka 4 paket gems dan 3 bundle resmi dari source of truth game."
       },
       "reward": {
         "label": "Target akun",
@@ -135,12 +135,12 @@
     },
     "lane": {
       "live_label": "Info checkout",
-      "live_title": "Checkout paket aktif",
-      "live_body": "Store resmi saat ini dibatasi ke dua paket diamond aktif. Produk lain belum masuk checkout live.",
+      "live_title": "Pilih salah satu dari 7 produk live lalu pantau order sampai selesai",
+      "live_body": "Katalog stage 1 mengikuti source of truth game: 4 paket gems dan 3 bundle resmi.",
       "tags": {
         "uid": "UID wajib",
-        "diamond": "100 Diamond",
-        "global": "550 Diamond"
+        "diamond": "4 paket gems",
+        "global": "3 bundle resmi"
       }
     },
     "system": {
@@ -247,13 +247,33 @@
       }
     },
     "catalog": {
-      "diamond_100": {
-        "lane": "Paket dasar",
-        "body": "Top-up singkat untuk isi cepat ke akun yang sudah terverifikasi."
+      "gems_small": {
+        "lane": "Isi cepat",
+        "body": "Paket kecil untuk isi cepat saat butuh gems instan ke akun yang sudah terverifikasi."
       },
-      "diamond_550": {
-        "lane": "Paket utama",
-        "body": "Paket live dengan bonus aktif untuk top-up yang lebih besar."
+      "gems_standard": {
+        "lane": "Paling dipilih",
+        "body": "Paket standar yang paling aman untuk repeat purchase dan event belanja reguler."
+      },
+      "gems_big": {
+        "lane": "Siap event",
+        "body": "Cadangan gems besar untuk pemain aktif yang ingin stok premium lebih panjang."
+      },
+      "gems_mega": {
+        "lane": "Stok besar",
+        "body": "Paket gems terbesar dengan value paling tinggi untuk kebutuhan jangka panjang."
+      },
+      "starter_bundle": {
+        "lane": "Bundle awal",
+        "body": "Bundle entry-level untuk pemain baru dengan coin, gems, dan utilitas run inti."
+      },
+      "progress_bundle": {
+        "lane": "Boost progres",
+        "body": "Bundle percepatan progres dengan grant paling lengkap untuk pertumbuhan akun."
+      },
+      "cosmetic_bundle": {
+        "lane": "Jalur style",
+        "body": "Bundle hemat untuk kosmetik dan shield tambahan tanpa mengorbankan supply gems."
       },
       "portal_pass": {
         "lane": "Langganan",
@@ -450,9 +470,9 @@
         "label": "Status store",
         "badge": "Live",
         "title": "Store hanya menampilkan paket aktif",
-        "body": "Checkout live saat ini dibatasi ke dua paket diamond.",
+        "body": "Checkout live saat ini membuka 4 paket gems dan 3 bundle resmi.",
         "items": {
-          "packages": "100 Diamond Pack dan 550 Diamond Pack",
+          "packages": "4 paket gems dan 3 bundle resmi",
           "payment": "Pembayaran hanya lewat metode resmi"
         }
       },

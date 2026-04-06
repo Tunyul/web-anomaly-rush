@@ -18,10 +18,8 @@ document.addEventListener('app:language-changed', () => {
   updateSelectionSummary();
 
   if (state.wallet) {
-    document.getElementById('accountBalance').textContent = formatCurrency(
-      state.wallet.balance,
-      state.wallet.currency || 'IDR',
-    );
+    document.getElementById('accountBalance').textContent =
+      `${formatNumber(state.wallet.balance)} coin`;
     document.getElementById('accountGems').textContent = formatNumber(state.wallet.gems || 0);
   }
 
@@ -135,10 +133,7 @@ async function fetchWallet() {
 
     const wallet = await response.json();
     state.wallet = wallet;
-    document.getElementById('accountBalance').textContent = formatCurrency(
-      wallet.balance,
-      wallet.currency || 'IDR',
-    );
+    document.getElementById('accountBalance').textContent = `${formatNumber(wallet.balance)} coin`;
     document.getElementById('accountGems').textContent = formatNumber(wallet.gems || 0);
   } catch (error) {
     console.error(error);
@@ -393,11 +388,9 @@ async function processTopup() {
       'success',
       t('topup.feedback.order_created', 'Pesanan berhasil dibuat dan menunggu pembayaran.'),
     );
-
-    const orderCard = document.getElementById('orderCard');
-    if (orderCard) {
-      orderCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    window.setTimeout(() => {
+      window.location.href = data.tracking_url || `/orders/${encodeURIComponent(data.order_id)}`;
+    }, 500);
   } catch (error) {
     console.error(error);
     setFeedback('error', t('topup.feedback.order_failed', 'Pesanan gagal dibuat.'));
@@ -476,3 +469,5 @@ async function copyChallengeCode() {
 function logout() {
   window.authSession.logout('/login?redirect=/topup');
 }
+
+window.selectProduct = selectProduct;

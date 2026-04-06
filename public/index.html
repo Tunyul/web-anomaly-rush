@@ -4,28 +4,29 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Anomaly Rush</title>
-    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="icon" type="image/png" href="assets/icon_apk.png" />
     <meta
       name="description"
-      content="Anomaly Rush official portal. Read portal updates, open the official store, and manage account-linked orders."
+      content="Anomaly Rush official portal. Discover world updates, preview live packs, and enter the official top-up lane."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Anomaly Rush" />
     <meta
       property="og:description"
-      content="Official portal for updates, official store access, and account-linked order tracking in Anomaly Rush."
+      content="Official portal for updates, live top-up access, and account-linked order tracking in Anomaly Rush."
     />
-    <meta property="og:image" content="/assets/brand-social-card-v1.jpg" />
+    <meta property="og:image" content="/assets/brand/title_game.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Anomaly Rush" />
     <meta
       name="twitter:description"
-      content="Official portal for updates, official store access, and account-linked order tracking in Anomaly Rush."
+      content="Official portal for updates, live top-up access, and account-linked order tracking in Anomaly Rush."
     />
-    <meta name="twitter:image" content="/assets/brand-social-card-v1.jpg" />
+    <meta name="twitter:image" content="/assets/brand/title_game.png" />
     <meta name="theme-color" content="#44d9ff" />
     <script src="js/i18n-bootstrap.js"></script>
-    <link rel="preload" as="image" href="assets/brand-hero-portal-v1.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/hero/background/Sky.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="assets/brand/title_game.png" fetchpriority="high" />
     <link
       rel="preload"
       href="assets/fonts/fredoka-latin-variable.woff2"
@@ -43,18 +44,18 @@
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/portal-nav.css" />
+    <link rel="stylesheet" href="css/site-footer.css" />
     <link rel="stylesheet" href="css/landing.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
   <body class="landing-page with-portal-nav">
-    <div class="landing-backdrop"></div>
-
     <nav class="landing-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
         <a href="/" class="landing-brand">
-          <img src="assets/logo.svg" alt="Anomaly Rush" class="landing-brand-mark" />
+          <img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
           <div class="landing-brand-copy">
             <strong>ANOMALY RUSH</strong>
           </div>
@@ -64,6 +65,7 @@
           <a href="/" class="active" data-i18n="nav.home">Home</a>
           <a href="/update" data-i18n="nav.updates">Update</a>
           <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
+          <a href="/orders">Orders</a>
           <a href="/help" data-i18n="nav.help">Help</a>
           <a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
 
@@ -110,18 +112,29 @@
 
     <main class="landing-main">
       <section id="heroSection" class="landing-section landing-hero-shell"></section>
-      <section id="hubSection" class="landing-section"></section>
-      <section id="commandDeckSection" class="landing-section landing-command-deck-shell">
-        <div class="container">
-          <div data-vue-portal-upgrade></div>
-        </div>
-      </section>
-      <section id="ctaSection" class="landing-section"></section>
+
+      <!-- Store Section Wavy Divider -->
+      <div class="store-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" fill="#0F172A">
+          <path d="M0,60 C280,-40 720,160 1440,60 L1440,120 L0,120 Z"></path>
+        </svg>
+      </div>
+      <section id="packsSection" class="landing-section store-section"></section>
+
+      <!-- Features Section Divider -->
+      <div class="features-divider">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none" fill="#00AEEF">
+          <polygon points="0,80 1440,0 1440,80"></polygon>
+        </svg>
+      </div>
+      <section id="featuresSection" class="landing-section features-section"></section>
+
+      <section id="trustSection" class="landing-section trust-section"></section>
     </main>
 
     <footer id="landingFooter" class="landing-footer" data-shared-footer></footer>
 
-    <script defer src="js/landing-data.js"></script>
+    <!-- <script defer src="js/landing-data.js"></script> -->
     <script defer src="vendor/lenis/lenis.min.js"></script>
     <script defer src="js/app-motion.js"></script>
     <script defer src="js/auth-session.js"></script>
@@ -129,8 +142,6 @@
     <script defer src="js/portal-nav.js"></script>
     <script defer src="js/site-footer.js"></script>
     <script defer src="js/landing-renderer.js"></script>
-    <script defer src="js/hero-slider.js"></script>
-    <script defer src="js/landing.js"></script>
-    <script type="module" src="/ui/portal-ui.js"></script>
+    <!-- <script defer src="js/landing.js"></script> -->
   </body>
 </html>

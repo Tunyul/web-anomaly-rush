@@ -172,12 +172,12 @@ const pageShells = {
           en: 'The store stays limited to active packs',
         },
         body: {
-          id: 'Checkout live saat ini tetap dibuka hanya untuk dua paket diamond.',
-          en: 'Live checkout stays open only for the two diamond packs right now.',
+          id: 'Checkout live saat ini membuka empat paket gems dan tiga bundle resmi dari katalog game.',
+          en: 'Live checkout now opens four gems packs and three official bundles from the game catalog.',
         },
         points: [
-          { id: '100 Diamond Pack', en: '100 Diamond Pack' },
-          { id: '550 Diamond Pack', en: '550 Diamond Pack' },
+          { id: '4 paket gems live', en: '4 live gems packs' },
+          { id: '3 bundle resmi', en: '3 official bundles' },
         ],
       },
       {
@@ -211,7 +211,10 @@ const pageShells = {
       },
       items: [
         { label: { id: 'Route', en: 'Route' }, value: { id: 'Dashboard', en: 'Dashboard' } },
-        { label: { id: 'Store', en: 'Store' }, value: { id: '2 paket live', en: '2 live packs' } },
+        {
+          label: { id: 'Store', en: 'Store' },
+          value: { id: '7 produk live', en: '7 live products' },
+        },
         { label: { id: 'Support', en: 'Support' }, value: { id: 'Docs aktif', en: 'Docs live' } },
       ],
     },
@@ -243,7 +246,7 @@ const pageShells = {
       en: 'The page top now summarizes the core rules faster before users pick a package and payment method.',
     },
     pills: [
-      { icon: 'fa-solid fa-bolt', label: { id: '2 paket live', en: '2 live packs' } },
+      { icon: 'fa-solid fa-bolt', label: { id: '7 produk live', en: '7 live products' } },
       { icon: 'fa-solid fa-id-card', label: { id: 'UID wajib', en: 'UID required' } },
       { icon: 'fa-solid fa-receipt', label: { id: 'Order tersimpan', en: 'Order saved' } },
     ],
@@ -264,14 +267,20 @@ const pageShells = {
     cards: [
       {
         kicker: { id: 'Store live', en: 'Live store' },
-        title: { id: '2 paket aktif', en: '2 active packs' },
+        title: { id: '7 produk aktif', en: '7 active products' },
         body: {
-          id: 'Checkout live saat ini hanya membuka 100 Diamond Pack dan 550 Diamond Pack.',
-          en: 'Live checkout currently opens only the 100 Diamond Pack and 550 Diamond Pack.',
+          id: 'Checkout live saat ini membuka 4 paket gems dan 3 bundle resmi dari source of truth game.',
+          en: 'Live checkout currently opens 4 gems packs and 3 official bundles from the game source of truth.',
         },
         points: [
-          { id: 'jalur checkout tetap pendek', en: 'the checkout path stays short' },
-          { id: 'produk roadmap tetap dipisah', en: 'roadmap products stay separate' },
+          {
+            id: 'gems dan bundle tetap dipisah jelas',
+            en: 'gems and bundles stay clearly separated',
+          },
+          {
+            id: 'semua SKU live mengikuti katalog game',
+            en: 'every live SKU follows the game catalog',
+          },
         ],
       },
       {

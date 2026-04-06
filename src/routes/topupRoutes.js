@@ -77,6 +77,32 @@ router.post(
   topupController.simulateSuccess,
 );
 
+/**
+ * @openapi
+ * /api/v1/topup/order/{order_id}:
+ *   get:
+ *     tags: [Topup]
+ *     summary: Get a single top-up order for the authenticated user
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: path
+ *         name: order_id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       200:
+ *         description: Order detail
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/TransactionResponse'
+ *       404:
+ *         description: Transaction not found
+ */
+router.get('/order/:order_id', verifyToken, topupController.getOrder);
+
 // Endpoint untuk Webhook (Dipanggil oleh Server Airwallex, tidak butuh login user tapi butuh validasi signature)
 /**
  * @openapi

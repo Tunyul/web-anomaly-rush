@@ -5,7 +5,15 @@ const { getEngineSkuMapping } = require('./skuMapper');
 
 const CATALOG_VERSION = `${packageJson.version}-t03`;
 const DEFAULT_PAYMENT_METHODS = ['card', 'apple_pay', 'google_pay', 'bank_transfer'];
-const DEFAULT_LIVE_PRODUCT_IDS = ['diamond_100', 'diamond_550'];
+const DEFAULT_LIVE_PRODUCT_IDS = [
+  'gems_small',
+  'gems_standard',
+  'gems_big',
+  'gems_mega',
+  'starter_bundle',
+  'progress_bundle',
+  'cosmetic_bundle',
+];
 const PAYMENT_PROVIDER = 'airwallex';
 
 const CURRENCY_RULES = Object.freeze({
@@ -129,34 +137,43 @@ const getCurrencyRule = (currency = 'IDR') => {
 
 const getGrantUnitLabel = (type) => {
   const labels = {
-    currency: 'diamond',
+    gems: 'gems',
     bundle: 'bundle',
-    subscription: 'subscription_access',
-    utility: 'unlock',
     unknown: 'unit',
   };
 
   return labels[type] || labels.unknown;
 };
 
-const buildBonusSummary = ({ type, baseBonus, firstTimeBonus }) => {
-  if (type === 'currency') {
-    if (baseBonus > 0 && firstTimeBonus > 0) {
-      return `Bonus aktif +${baseBonus} Diamond. Bonus pembelian pertama sudah diumumkan, tetapi belum aktif.`;
-    }
+const getPowerups = (grant = {}) =>
+  grant?.powerups && typeof grant.powerups === 'object' ? grant.powerups : {};
 
-    if (baseBonus > 0) {
-      return `Bonus aktif +${baseBonus} Diamond.`;
-    }
+const getPrimaryGrantAmount = (grant = {}) => {
+  const gems = Number(grant.gems || 0);
+  const coins = Number(grant.coins || 0);
+  return gems > 0 ? gems : coins;
+};
 
-    if (firstTimeBonus > 0) {
-      return 'Bonus pembelian pertama sudah diumumkan, tetapi belum aktif.';
-    }
+const buildGrantSummary = (grant = {}) => {
+  const parts = [];
+  const coins = Number(grant.coins || 0);
+  const gems = Number(grant.gems || 0);
 
-    return 'Tidak ada bonus tambahan saat ini.';
+  if (coins > 0) {
+    parts.push(`${coins} coins`);
   }
 
-  return 'Grant mengikuti jenis produk yang dibeli.';
+  if (gems > 0) {
+    parts.push(`${gems} gems`);
+  }
+
+  Object.entries(getPowerups(grant)).forEach(([key, value]) => {
+    if (Number(value || 0) > 0) {
+      parts.push(`${value} ${key}`);
+    }
+  });
+
+  return parts.join(', ');
 };
 
 const buildPublishedProduct = (product) => {
@@ -164,8 +181,7 @@ const buildPublishedProduct = (product) => {
   const launchScope = getLaunchScopeSnapshot();
   const currencyRule = getCurrencyRule(product.currency);
   const liveProductIds = getLiveProductIds();
-  const firstPurchaseTotal = Number(mapping.baseAmount || 0) + Number(mapping.firstTimeBonus || 0);
-  const liveTotal = Number(mapping.totalAmount || 0);
+  const primaryGrantAmount = getPrimaryGrantAmount(product.grant);
   const isLive = liveProductIds.includes(product.id);
 
   return {
@@ -186,32 +202,29 @@ const buildPublishedProduct = (product) => {
     grant: {
       type: mapping.type,
       engine_sku: mapping.engineSku,
-      requested_amount: Number(product.amount || 0),
-      base_amount: Number(mapping.baseAmount || 0),
+      requested_amount: primaryGrantAmount,
+      base_amount: Number(mapping.baseAmount || primaryGrantAmount || 0),
       live_bonus: Number(mapping.baseBonus || 0),
-      live_total_amount: liveTotal,
+      live_total_amount: Number(mapping.totalAmount || primaryGrantAmount || 0),
       first_purchase_bonus: Number(mapping.firstTimeBonus || 0),
-      first_purchase_total_amount: firstPurchaseTotal,
+      first_purchase_total_amount: Number(mapping.totalAmount || primaryGrantAmount || 0),
       first_purchase_enabled: false,
       unit_label: getGrantUnitLabel(mapping.type),
+      coins: Number(product.grant?.coins || 0),
+      gems: Number(product.grant?.gems || 0),
+      powerups: getPowerups(product.grant),
+      summary: buildGrantSummary(product.grant),
     },
     bonus_policy: {
-      label: product.bonus || null,
-      live_bonus: Number(mapping.baseBonus || 0),
-      first_purchase_bonus: Number(mapping.firstTimeBonus || 0),
-      applies_once_per_account: Number(mapping.firstTimeBonus || 0) > 0,
+      label: product.badge || product.bonus || null,
+      live_bonus: 0,
+      first_purchase_bonus: 0,
+      applies_once_per_account: false,
       first_purchase_enabled: false,
-      publication_state:
-        Number(mapping.firstTimeBonus || 0) > 0
-          ? 'published_not_active'
-          : Number(mapping.baseBonus || 0) > 0
-            ? 'live_standard_bonus'
-            : 'none',
-      summary: buildBonusSummary({
-        type: mapping.type,
-        baseBonus: Number(mapping.baseBonus || 0),
-        firstTimeBonus: Number(mapping.firstTimeBonus || 0),
-      }),
+      publication_state: 'live',
+      summary:
+        product.description ||
+        'Grant diproses backend setelah pembayaran tervalidasi dan tetap melekat ke UID terverifikasi.',
     },
     checkout_policy: {
       payment_provider: PAYMENT_PROVIDER,
@@ -282,6 +295,7 @@ const buildCheckoutMetadata = ({
     name: publishedProduct.name,
     category: publishedProduct.category,
     icon_class: publishedProduct.icon_class,
+    icon_asset: publishedProduct.icon_asset || null,
     label: publishedProduct.bonus || null,
   },
   pricing: publishedProduct.pricing,

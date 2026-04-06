@@ -480,20 +480,30 @@ test('products endpoint exposes the live T03 catalog only', async () => {
   const productsResult = await request('/api/v1/products');
 
   assert.equal(productsResult.response.status, 200);
-  assert.equal(productsResult.body.length, 2);
+  assert.equal(productsResult.body.length, 7);
   assert.deepEqual(
     productsResult.body.map((product) => product.id),
-    ['diamond_100', 'diamond_550'],
+    [
+      'gems_small',
+      'gems_standard',
+      'gems_big',
+      'gems_mega',
+      'starter_bundle',
+      'progress_bundle',
+      'cosmetic_bundle',
+    ],
   );
 
-  const fieldPack = productsResult.body.find((product) => product.id === 'diamond_550');
-  assert.equal(fieldPack.live, true);
-  assert.equal(fieldPack.roadmap, false);
-  assert.equal(fieldPack.pricing.currency, 'IDR');
-  assert.equal(fieldPack.grant.live_total_amount, 600);
-  assert.equal(fieldPack.grant.first_purchase_total_amount, 1100);
-  assert.equal(fieldPack.bonus_policy.publication_state, 'published_not_active');
-  assert.equal(fieldPack.checkout_policy.order_enabled, true);
+  const progressBundle = productsResult.body.find((product) => product.id === 'progress_bundle');
+  assert.equal(progressBundle.live, true);
+  assert.equal(progressBundle.roadmap, false);
+  assert.equal(progressBundle.pricing.currency, 'IDR');
+  assert.equal(progressBundle.grant.live_total_amount, 2750);
+  assert.equal(progressBundle.grant.first_purchase_total_amount, 2750);
+  assert.equal(progressBundle.grant.coins, 2500);
+  assert.equal(progressBundle.grant.gems, 250);
+  assert.equal(progressBundle.bonus_policy.publication_state, 'live');
+  assert.equal(progressBundle.checkout_policy.order_enabled, true);
 });
 
 test('create-order requires a verified game uid and stores the target uid on new transactions', async () => {
@@ -505,7 +515,7 @@ test('create-order requires a verified game uid and stores the target uid on new
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'diamond_100',
+      product_id: 'gems_small',
       payment_method: 'card',
     },
   });
@@ -530,42 +540,38 @@ test('create-order requires a verified game uid and stores the target uid on new
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'diamond_100',
+      product_id: 'gems_small',
       payment_method: 'cash',
     },
   });
 
   assert.equal(unsupportedPaymentMethod.response.status, 400);
 
-  const roadmapOrder = await request('/api/v1/topup/create-order', {
-    method: 'POST',
-    headers: authHeaders(registered.token),
-    body: {
-      product_id: 'portal_pass',
-      payment_method: 'card',
-    },
-  });
-
-  assert.equal(roadmapOrder.response.status, 409);
-
   const validOrder = await request('/api/v1/topup/create-order', {
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'diamond_100',
+      product_id: 'gems_small',
       payment_method: 'card',
     },
   });
 
   assert.equal(validOrder.response.status, 201);
-  assert.equal(validOrder.body.status, 'pending');
+  assert.equal(validOrder.body.status, 'created');
+  assert.equal(validOrder.body.order_state, 'created');
+  assert.equal(validOrder.body.transaction_status, 'pending');
+  assert.equal(validOrder.body.payment_state, 'pending');
   assert.equal(validOrder.body.currency, 'IDR');
   assert.equal(validOrder.body.game_uid, 'AR-ORDER-3003');
-  assert.equal(validOrder.body.product_id, 'diamond_100');
-  assert.equal(validOrder.body.product_name, '100 Diamond Pack');
+  assert.equal(validOrder.body.product_id, 'gems_small');
+  assert.equal(validOrder.body.product_name, 'Gems Small Pack');
   assert.ok(validOrder.body.catalog_version);
   assert.equal(validOrder.body.grant.live_total_amount, 100);
-  assert.equal(validOrder.body.bonus_policy.publication_state, 'published_not_active');
+  assert.equal(validOrder.body.bonus_policy.publication_state, 'live');
+  assert.equal(
+    validOrder.body.tracking_url,
+    `/orders/${encodeURIComponent(validOrder.body.order_id)}`,
+  );
 
   const walletAfter = await Wallet.findOne({ where: { user_id: registered.user.id } });
   const transaction = await TopupTransaction.findOne({
@@ -578,12 +584,13 @@ test('create-order requires a verified game uid and stores the target uid on new
   assert.equal(transaction.status, 'pending');
   assert.equal(transaction.game_uid, 'AR-ORDER-3003');
   assert.equal(metadata.catalog_version, validOrder.body.catalog_version);
-  assert.equal(metadata.category, 'currency');
+  assert.equal(metadata.category, 'gems');
   assert.equal(metadata.checkout.payment_method, 'card');
   assert.equal(metadata.checkout.currency, 'IDR');
-  assert.equal(metadata.checkout.product.id, 'diamond_100');
+  assert.equal(metadata.checkout.product.id, 'gems_small');
   assert.equal(metadata.checkout.grant.live_total_amount, 100);
-  assert.equal(metadata.checkout.bonus_policy.publication_state, 'published_not_active');
+  assert.equal(metadata.checkout.grant.gems, 100);
+  assert.equal(metadata.checkout.bonus_policy.publication_state, 'live');
   assert.equal(metadata.checkout.checkout_policy.order_enabled, true);
 });
 
@@ -595,7 +602,7 @@ test('webhook requires a valid signature, settles once, and transactions include
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'diamond_550',
+      product_id: 'gems_standard',
       payment_method: 'google_pay',
     },
   });
@@ -657,7 +664,7 @@ test('webhook requires a valid signature, settles once, and transactions include
   });
   const metadata = JSON.parse(transaction.metadata);
 
-  assert.equal(wallet.gems, 600);
+  assert.equal(wallet.gems, 330);
   assert.equal(ledgerEntries.length, 1);
   assert.equal(transaction.status, 'success');
   assert.equal(transaction.game_uid, verifiedStatus.game_uid);
@@ -683,7 +690,7 @@ test('webhook requires a valid signature, settles once, and transactions include
   assert.equal(transactionsResponse.response.status, 200);
   assert.equal(transactionsResponse.body.length, 1);
   assert.equal(transactionsResponse.body[0].status, 'success');
-  assert.equal(transactionsResponse.body[0].granted_amount, 600);
+  assert.equal(transactionsResponse.body[0].granted_amount, 330);
   assert.equal(transactionsResponse.body[0].payment_method, 'google_pay');
   assert.equal(transactionsResponse.body[0].game_uid, verifiedStatus.game_uid);
   assert.equal(transactionsResponse.body[0].grant_status, 'success');
@@ -691,8 +698,9 @@ test('webhook requires a valid signature, settles once, and transactions include
   assert.equal(transactionsResponse.body[0].payment_provider_status, 'SUCCESS');
   assert.equal(transactionsResponse.body[0].payment_status_detail.normalized_status, 'success');
   assert.equal(transactionsResponse.body[0].catalog_version, metadata.catalog_version);
-  assert.equal(transactionsResponse.body[0].product_category, 'currency');
-  assert.equal(transactionsResponse.body[0].grant_breakdown.live_total_amount, 600);
+  assert.equal(transactionsResponse.body[0].product_category, 'gems');
+  assert.equal(transactionsResponse.body[0].grant_breakdown.gems, 330);
+  assert.equal(transactionsResponse.body[0].grant_breakdown.coins, 0);
 });
 
 test('cancelled webhook keeps the order cancelled and skips any grant', async () => {
@@ -703,7 +711,7 @@ test('cancelled webhook keeps the order cancelled and skips any grant', async ()
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'diamond_100',
+      product_id: 'gems_small',
       payment_method: 'card',
     },
   });
@@ -751,7 +759,7 @@ test('successful payment can fall back to manual review when grant acknowledgmen
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'diamond_100',
+      product_id: 'gems_small',
       payment_method: 'card',
     },
   });
@@ -825,7 +833,7 @@ test('dev simulator is disabled outside development and uses the same settlement
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'diamond_100',
+      product_id: 'gems_small',
       payment_method: 'bank_transfer',
     },
   });
@@ -875,7 +883,7 @@ test('admin overview exposes monitoring data and admin actions can toggle users 
     method: 'POST',
     headers: authHeaders(registered.token),
     body: {
-      product_id: 'diamond_100',
+      product_id: 'gems_small',
       payment_method: 'card',
     },
   });

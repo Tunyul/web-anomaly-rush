@@ -2,6 +2,16 @@
 
 This folder stores planning notes, architecture references, checkpoints, and delivery tracking for Web Anomaly Rush.
 
+## Important External Reference Docs
+
+These Godot/mobile cross-project references are consolidated in [`external-mobile-reference-docs.md`](./external-mobile-reference-docs.md) so the main docs index does not need to repeat external file paths.
+
+## Imported Game Source Docs
+
+- Local snapshot docs from the game project live in [`game-source`](./game-source)
+- Product source of truth for the web import is available in [`TOPUP_PRODUCT_LIST.md`](./game-source/TOPUP_PRODUCT_LIST.md)
+- Raw catalog script from the game is available in [`ShopCatalog.gd`](./game-source/scripts-data/ShopCatalog.gd)
+
 ## Recommended Reading Order
 
 1. [`global-topup-project-timeline-2026.md`](./global-topup-project-timeline-2026.md)  

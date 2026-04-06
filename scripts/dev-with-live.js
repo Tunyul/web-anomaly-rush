@@ -65,7 +65,7 @@ const shutdown = (signal) => {
 
 startProcess('server', nodemonBin, ['src/server.js'], { LIVE_RELOAD: '1' });
 startProcess('ui', viteBin, ['build', '--watch', '--logLevel', 'error']);
-startProcess('live', livereloadBin, ['public', '--wait', '100']);
+startProcess('live', livereloadBin, ['public', '--wait', '100', '--exts', 'html,js,css']);
 
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
