@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This release promotes the stage-1 portal routes, professional landing upgrade, and seven-SKU top-up catalog to beta.4, finalizing the initial 1.6 frontend rollout.
 
+### 2026-04-08
+
+#### Improved
+
+- **Hero Section Layout**: Redesigned the hero layout to move the copy (text and buttons) to the top-right, keeping the game logo on the left and the MC character at the bottom-left.
+- **CTA Button Styling**: Implemented a "chunky 3D" visual style for the primary Top Up button to align with the "Cartoonish Premium" identity.
+- **Store Integration**: Added official Google Play and App Store badges using high-quality SVG assets, arranged in a horizontal row.
+- **Hero Typography**: Refined the hero body text using the `Nunito` font for better readability and playful feel.
+- **UI Bug Fix**: Resolved an overlap issue where the MC character was covering the CTA button.
+- **Landing Page Hero Animation**: Upgraded the parallax system to use **GSAP (GreenSock)** for smoother, high-performance infinite loops.
+- **MC Animation Quality**: Fixed flickering (blink) issues by implementing image preloading and switching to `requestAnimationFrame` for frame updates.
+- **Visual Depth & Proportions**: Refined the size and layering of parallax hills and the Main Character (MC) to align with the "Cartoonish Premium" visual identity.
+- **Asset Delivery**: Implemented cache-busting versioning for CSS and JS assets to ensure immediate browser updates.
+
+#### Added
+
+- **Frontend Animation Guide**: Created `docs/frontend/animation-guide.md` to provide technical documentation for future maintenance of the animation system.
+
 ### 2026-04-05
 
 #### Developed Features

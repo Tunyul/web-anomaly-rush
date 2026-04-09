@@ -33,25 +33,38 @@ const renderHeroSection = () => {
   section.innerHTML = `
     <div class="container">
       <section class="hero-shell reveal" data-landing-section="hero">
-        <div class="hero-media hero-media--carousel" data-hero-carousel>
-        </div>
+        <div class="hero-parallax-container">
+      <div class="hero-bg-layer hero-bg-sky"></div>
+      <div class="hero-bg-layer hero-bg-mountain-1"></div>
+      <div class="hero-bg-layer hero-bg-mountain-2"></div>
+      <div class="hero-bg-layer hero-bg-mountain-3"></div>
+      <div class="hero-bg-layer hero-bg-mountain-4"></div>
+      <div class="hero-bg-layer hero-bg-hills-2"></div>
+      <div class="hero-bg-layer hero-bg-hills-1"></div>
+    </div>
         <div class="hero-overlay" aria-hidden="true"></div>
         <div class="hero-layout">
+          <div class="hero-logo-container">
+            <img src="/assets/brand/title_game.png" alt="Anomaly Rush" class="hero-logo">
+          </div>
           <div class="hero-copy">
             <div class="hero-summary">
-              <h1 class="hero-title" style="text-shadow: 0 4px 0 rgba(0,0,0,0.8), 0 -2px 0 rgba(0,0,0,0.8), 2px 0 0 rgba(0,0,0,0.8), -2px 0 0 rgba(0,0,0,0.8); letter-spacing: 2px;">OUTRUN THE ANOMALY!</h1>
-              <p class="hero-body" style="font-size: 1.2rem; font-weight: 700; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">The ultimate endless chase begins now. Gear up and survive!</p>
-              <div class="hero-actions" style="margin-top: 32px;">
-                <a href="/topup" class="btn btn-primary" style="font-size: 1.4rem; padding: 20px 40px; border-radius: 999px;">
+              <p class="hero-body">The ultimate endless chase begins now. Gear up and survive!</p>
+              <div class="hero-actions">
+                <a href="/topup" class="btn btn-primary hero-cta">
                   <span>TOP UP NOW</span>
+                </a>
+                <a href="#" class="store-btn">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
+                </a>
+                <a href="#" class="store-btn">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
                 </a>
               </div>
             </div>
           </div>
-          <div class="hero-character-stage" style="position: relative; z-index: 4; display: flex; align-items: flex-end; justify-content: center; height: 100%;">
-            <img src="/assets/characters/sprite-jump-256px-16-v2.png" alt="Runner" style="max-height: 400px; transform: scale(1.2); filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); margin-bottom: -40px; animation: bounce 2s ease-in-out infinite alternate;" />
-          </div>
         </div>
+        <div id="heroMcAnimation" class="hero-mc-animation" style="position: absolute; bottom: 0; left: 0; z-index: 10; width: 220px; height: 220px; background-size: contain; background-repeat: no-repeat; background-position: center; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); margin-bottom: -40px; margin-left: -20px;"></div>
       </section>
     </div>
   `;
@@ -471,8 +484,16 @@ const renderTrustSection = () => {
   `;
 };
 
+// End of landing-renderer.js
+
 window.renderLanding = () => {
   renderHeroSection();
+  if (window.initHeroParallax) {
+    window.initHeroParallax();
+  }
+  if (window.initHeroMcAnimation) {
+    window.initHeroMcAnimation();
+  }
   renderLiveCatalog();
   renderFeatureShowcase();
   renderTrustSection();

@@ -5,6 +5,7 @@ import PortalCommandDeck from './components/PortalCommandDeck.vue';
 import PortalPageShell from './components/PortalPageShell.vue';
 import infoPageShells from './data/info-page-shells.js';
 import pageShells from './data/page-shells.js';
+import './animations/landing.js';
 import './styles/portal-ui.css';
 
 const normalizeLanguage = (value) =>
