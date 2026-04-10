@@ -1,7 +1,7 @@
 window.landingData = {
   release: {
-    version: 'stage-1',
-    date: '2026.04.06',
+    version: '1.6.0-beta.5',
+    date: '2026.04.10',
   },
   hero: {
     image: 'assets/hero/background/Sky.png',

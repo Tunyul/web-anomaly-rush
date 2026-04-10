@@ -155,7 +155,7 @@ const formatTabIndex = (index) => String(index + 1).padStart(2, '0');
             {{ localize(deck.versionLabel) }}
           </span>
           <strong class="pcd-release-value block text-white">
-            {{ deck.version || '1.6.0-beta.3' }}
+            {{ deck.version || '1.6.0-beta.5' }}
           </strong>
           <p class="pcd-release-date text-sm leading-6 text-slate-200">
             {{ deck.date || '2026.04.04' }}

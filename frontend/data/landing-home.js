@@ -1,6 +1,6 @@
 const landingHome = {
-  release: '1.6.0-beta.3',
-  date: '2026.04.05',
+  release: '1.6.0-beta.5',
+  date: '2026.04.10',
   languageLabel: { id: 'Pilih bahasa', en: 'Choose language' },
   brandLabel: { id: 'Situs resmi', en: 'Official site' },
   releaseLabel: { id: 'Build', en: 'Build' },

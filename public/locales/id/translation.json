@@ -129,8 +129,8 @@
       },
       "update": {
         "label": "Update web",
-        "title": "Versi 1.6.0-beta.3",
-        "body": "Fondasi UI portal diperbarui, navigasi tetap ringkas, dan info produk aktif tetap jelas."
+        "title": "Versi 1.6.0-beta.5",
+        "body": "Loop parallax hero distabilkan, layer bukit dan gunung dirapikan, dan surface hero tetap ringan."
       }
     },
     "lane": {

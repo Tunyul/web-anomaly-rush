@@ -5,6 +5,56 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0-beta.5] - 2026-04-10
+
+This release stabilizes the landing hero parallax after the `1.6.0-beta.4` hero refresh. The
+goal of this cut is narrower than the previous hero redesign: keep the stripped download-first
+hero, preserve the local layered background assets, and remove the visible reset or blink that
+appeared when the parallax loop snapped back to its origin.
+
+<details>
+<summary>Task commit - <code>b72b86f</code> - <code>fix(hero): stabilize parallax loop and layer depth</code></summary>
+
+- Corrected the visual depth model so `Mountain_1` is treated as the nearest mountain layer and
+  `Mountain_4` as the farthest.
+- Reduced `Hills_2` height and kept `Hills_1` as the closest foreground reference layer.
+- Replaced the old `background-position` repeat loop with recycled `A/B/C` image tiles per
+  parallax layer so layers wrap continuously instead of resetting in one visible jump.
+- Added `Hills_1` debug tiles (`A` red, `B` blue, `C` normal) to inspect the recycle path while
+  using the same wrap model for sky, mountains, and hills.
+- Regenerated the active landing bundle so the shipped page now uses the recycled-tile parallax
+  runtime.
+
+</details>
+
+<details>
+<summary>Task commit - release sync for <code>v1.6.0-beta.5</code></summary>
+
+- Bumped the project marker from `1.6.0-beta.4` to `1.6.0-beta.5`.
+- Synced the release marker across package metadata, README, OpenAPI, landing or portal shell
+  data, visible locale copy, landing release data, cache-busting references, and this changelog.
+- Cut tag `v1.6.0-beta.5` from the synchronized `develop` state.
+
+</details>
+
+### Changed
+
+- **Hero Parallax Runtime**: Every hero background layer now loops through recycled image tiles
+  instead of restarting the whole background-position track.
+- **Layer Depth Alignment**: Mountain depth and speed order now match the asset stack where
+  `Mountain_1` sits in front of `Mountain_4`.
+- **Foreground Proportion Tuning**: `Hills_2` was reduced again so the foreground stack does not
+  overpower the logo and store badges.
+- **Runtime Release Marker Sync**: Public release strings and hero asset cache-busting now point to
+  `1.6.0-beta.5`.
+
+### Fixed
+
+- **Parallax Blink On Loop Reset**: The visible blink caused by all parallax backgrounds jumping
+  back to origin at the end of a cycle has been removed by switching to recycled `A/B/C` tiles.
+- **Hero Layer Order Drift**: Mountain ordering no longer runs backward relative to the intended
+  art depth.
+
 ## Repository Reconciliation Note - 2026-04-10
 
 - The last pushed product-branch update on Git Rakhasa before this documentation reconciliation is `origin/develop` at commit `42ca21c` (`2026-04-09 09:52 +0700`).
@@ -72,10 +122,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 </details>
 
 <details>
-<summary>2026-04-10 - 1 commit dokumentasi rekonsiliasi dipush ke Git Rakhasa</summary>
+<summary>2026-04-10 - batch rekonsiliasi histori dan stabilisasi hero dipush ke Git Rakhasa</summary>
 
-- Hari ini dipakai untuk audit divergence lokal vs remote, normalisasi changelog/timeline,
-  dan push satu commit dokumentasi rekonsiliasi histori agar catatan 5 / 6 / 8 / 9 Apr konsisten.
+- `1c8fd38` `docs(history): normalize rewritten develop timeline`
+  - Menormalkan histori `develop` sesudah audit divergence lokal vs remote dan rewrite commit
+    kanonik sebelumnya.
+- `b72b86f` `fix(hero): stabilize parallax loop and layer depth`
+  - Menyetel ulang depth mountain atau hills, mengecilkan `Hills_2`, dan mengganti loop parallax
+    hero ke tile recycle `A/B/C` agar tidak blink saat reset.
+- Release sync `1.6.0-beta.5`
+  - Marker versi, changelog, dan tag release baru disinkronkan dari state branch yang sudah
+    distabilkan.
 
 </details>
 
