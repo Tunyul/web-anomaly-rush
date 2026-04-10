@@ -103,51 +103,66 @@
 .hero-bg-layer {
   position: absolute;
   inset: 0;
-  background-repeat: repeat-x;
-  background-size: auto 100%;
-  background-position: 0% bottom;
+  overflow: hidden;
 }
 
 .hero-bg-sky {
-  background-image: url('/assets/hero/background/Sky.png');
   z-index: 2;
-  opacity: 0.8;
+  --layer-height: 100%;
+  --layer-opacity: 0.8;
 }
 
 .hero-bg-mountain-1 {
-  background-image: url('/assets/hero/background/Mountain_1.png');
-  z-index: 3;
-  background-size: auto 30%;
+  z-index: 6;
+  --layer-height: 30%;
 }
 
 .hero-bg-mountain-2 {
-  background-image: url('/assets/hero/background/Mountain_2.png');
-  z-index: 4;
-  background-size: auto 55%;
+  z-index: 5;
+  --layer-height: 55%;
 }
 
 .hero-bg-mountain-3 {
-  background-image: url('/assets/hero/background/Mountain_3.png');
-  z-index: 5;
-  background-size: auto 40%;
+  z-index: 4;
+  --layer-height: 40%;
 }
 
 .hero-bg-mountain-4 {
-  background-image: url('/assets/hero/background/Mountain_4.png');
-  z-index: 6;
-  background-size: auto 65%;
+  z-index: 3;
+  --layer-height: 65%;
 }
 
 .hero-bg-hills-2 {
-  background-image: url('/assets/hero/background/Hills_2.png');
   z-index: 7;
-  background-size: auto 70%;
+  --layer-height: 45%;
 }
 
 .hero-bg-hills-1 {
-  background-image: url('/assets/hero/background/Hills_1.png');
   z-index: 8;
-  background-size: auto 40%;
+  --layer-height: 40%;
+}
+
+.hero-bg-tile {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: var(--layer-height, 100%);
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: var(--layer-opacity, 1);
+}
+
+.hero-bg-tile--debug-red {
+  filter: brightness(0) saturate(100%) invert(17%) sepia(98%) saturate(7483%) hue-rotate(357deg)
+    brightness(102%) contrast(117%);
+}
+
+.hero-bg-tile--debug-blue {
+  filter: brightness(0) saturate(100%) invert(16%) sepia(100%) saturate(7489%) hue-rotate(229deg)
+    brightness(102%) contrast(109%);
 }
 
 .hero-shell--baseline {
@@ -307,6 +322,10 @@
   padding: clamp(24px, 3vw, 40px);
 }
 
+.hero-layout--downloads {
+  align-items: center;
+}
+
 @media (max-width: 980px) {
   .hero-layout {
     grid-template-columns: 1fr;
@@ -437,18 +456,10 @@
   text-align: right;
 }
 
-.hero-summary {
-  display: grid;
-  gap: 14px;
-}
-
 @media (max-width: 980px) {
   .hero-copy {
     grid-column: 1;
     text-align: center;
-  }
-  .hero-summary {
-    justify-items: center;
   }
 }
 
@@ -465,6 +476,7 @@
   display: flex;
   gap: 12px;
   flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
 .store-btn {
@@ -473,7 +485,7 @@
 }
 
 .store-btn img {
-  height: 40px;
+  height: 54px;
   width: auto;
   display: block;
 }
@@ -486,16 +498,9 @@
   transform: translateY(0);
 }
 
-.hero-summary > .section-kicker {
-  width: fit-content;
-  justify-self: start;
-}
-
-.hero-support-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-  gap: 16px;
-  align-items: start;
+.hero-copy--downloads {
+  justify-self: end;
+  align-self: center;
 }
 
 .hero-brand-image {

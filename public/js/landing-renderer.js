@@ -16,55 +16,97 @@ const localize = (value) => {
   return value[language] || value.id || value.en || '';
 };
 
-const resolveButtonClass = (tone) => {
-  switch (tone) {
-    case 'secondary':
-      return 'btn btn-secondary';
-    case 'accent':
-      return 'btn btn-accent';
-    default:
-      return 'btn btn-primary';
-  }
-};
+const HERO_PARALLAX_LAYERS = [
+  { className: 'hero-bg-sky', asset: 'Sky' },
+  { className: 'hero-bg-mountain-1', asset: 'Mountain_1' },
+  { className: 'hero-bg-mountain-2', asset: 'Mountain_2' },
+  { className: 'hero-bg-mountain-3', asset: 'Mountain_3' },
+  { className: 'hero-bg-mountain-4', asset: 'Mountain_4' },
+  { className: 'hero-bg-hills-2', asset: 'Hills_2' },
+  {
+    className: 'hero-bg-hills-1',
+    asset: 'Hills_1',
+    debugSlots: {
+      a: 'hero-bg-tile--debug-red',
+      b: 'hero-bg-tile--debug-blue',
+    },
+  },
+];
+
+const renderParallaxLayer = ({ className, asset, debugSlots = {} }) => `
+  <div class="hero-bg-layer ${className}" data-parallax-layer="${asset}">
+    ${['a', 'b', 'c']
+      .map(
+        (slot) => `
+          <img
+            src="/assets/hero/background/${asset}.png"
+            alt=""
+            aria-hidden="true"
+            class="${['hero-bg-tile', `hero-bg-tile-${slot}`, debugSlots[slot]].filter(Boolean).join(' ')}"
+            data-loop-slot="${slot}"
+            decoding="async"
+          />
+        `,
+      )
+      .join('')}
+  </div>
+`;
 
 const renderHeroSection = () => {
   const section = document.getElementById('heroSection');
 
+  if (!section) {
+    return;
+  }
+
   section.innerHTML = `
     <div class="container">
       <section class="hero-shell reveal" data-landing-section="hero">
-        <div class="hero-parallax-container">
-      <div class="hero-bg-layer hero-bg-sky"></div>
-      <div class="hero-bg-layer hero-bg-mountain-1"></div>
-      <div class="hero-bg-layer hero-bg-mountain-2"></div>
-      <div class="hero-bg-layer hero-bg-mountain-3"></div>
-      <div class="hero-bg-layer hero-bg-mountain-4"></div>
-      <div class="hero-bg-layer hero-bg-hills-2"></div>
-      <div class="hero-bg-layer hero-bg-hills-1"></div>
-    </div>
+        <div class="hero-parallax-container" aria-hidden="true">
+          ${HERO_PARALLAX_LAYERS.map(renderParallaxLayer).join('')}
+        </div>
         <div class="hero-overlay" aria-hidden="true"></div>
-        <div class="hero-layout">
+        <div class="hero-layout hero-layout--downloads">
           <div class="hero-logo-container">
-            <img src="/assets/brand/title_game.png" alt="Anomaly Rush" class="hero-logo">
+            <img
+              src="/assets/brand/title_game.png"
+              alt="Anomaly Rush"
+              class="hero-logo"
+              loading="eager"
+              decoding="async"
+            />
           </div>
-          <div class="hero-copy">
-            <div class="hero-summary">
-              <p class="hero-body">The ultimate endless chase begins now. Gear up and survive!</p>
-              <div class="hero-actions">
-                <a href="/topup" class="btn btn-primary hero-cta">
-                  <span>TOP UP NOW</span>
-                </a>
-                <a href="#" class="store-btn">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Get it on Google Play">
-                </a>
-                <a href="#" class="store-btn">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg" alt="Download on the App Store">
-                </a>
-              </div>
+          <div class="hero-copy hero-copy--downloads">
+            <div class="store-links" aria-label="${getLanguage() === 'en' ? 'Download links' : 'Tautan download'}">
+              <a
+                href="https://play.google.com/store"
+                class="store-btn"
+                target="_blank"
+                rel="external noopener noreferrer"
+              >
+                <img
+                  src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
+                  alt="Get it on Google Play"
+                  loading="eager"
+                  decoding="async"
+                />
+              </a>
+              <a
+                href="https://apps.apple.com/"
+                class="store-btn"
+                target="_blank"
+                rel="external noopener noreferrer"
+              >
+                <img
+                  src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
+                  alt="Download on the App Store"
+                  loading="eager"
+                  decoding="async"
+                />
+              </a>
             </div>
           </div>
         </div>
-        <div id="heroMcAnimation" class="hero-mc-animation" style="position: absolute; bottom: 0; left: 0; z-index: 10; width: 220px; height: 220px; background-size: contain; background-repeat: no-repeat; background-position: center; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); margin-bottom: -40px; margin-left: -20px;"></div>
       </section>
     </div>
   `;
