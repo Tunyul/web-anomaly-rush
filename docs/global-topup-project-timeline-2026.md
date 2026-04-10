@@ -314,6 +314,10 @@ Pekerjaan yang tercatat selesai pada working tree:
 - Landing di-upgrade menjadi surface resmi yang lebih profesional dengan hero lebih kuat, feature
   highlight, testimonial, footer kontak, penggunaan asset game lokal, hover state, dan loading
   gambar yang lebih efisien.
+- Setelah histori `develop` dinormalisasi pada `10 Apr 2026`, effective branch state 6 Apr kini
+  direpresentasikan oleh commit batch `ad027a8`, lalu commit docs sync `a93af96`.
+- Marker lama `033d03a -> 5f97ca6` diarsipkan ke branch backup karena seluruh commit sesudah
+  `033d03a` memakai tree yang identik dan tidak membawa delta file tambahan.
 - Verifikasi ditutup dengan build, lint, test API, seluruh test backend, smoke route minimum,
   smoke Playwright landing, dan browser audit yang diselaraskan ke struktur landing baru.
 - Catatan timeline: blok makro aktif masih **`T04 Auth Hardening`** dan tetap **Pending**; kerja
@@ -325,20 +329,143 @@ Pekerjaan yang tercatat selesai pada working tree:
 | Stage-1 Official Portal Batch         | Completed | 1 hari aktif | Seluruh route minimum stage 1 hidup dan saling terhubung                              |
 | Catalog + Order Tracking Alignment    | Completed | 1 hari aktif | Tujuh SKU game live di runtime dan flow `/orders` + `/orders/:id` aktif               |
 | Professional Landing Upgrade Batch    | Completed | 1 hari aktif | Landing resmi dengan hero, features, testimonial, footer kontak, dan audit hijau      |
+| Changelog + Timeline Sync Batch       | Completed | 1 hari aktif | Commit `a93af96` merapikan changelog dan timeline sesudah batch portal stage 1 selesai |
 | Validation + Browser Audit Sync Batch | Completed | 1 hari aktif | Build, lint, backend tests, smoke landing, dan audit browser ditutup tanpa bump versi |
 
-## Sinkronisasi Commit, Tag, dan Push 29 Mar - 2 Apr 2026
+## Sinkronisasi Realisasi 8 Apr 2026
+
+Pekerjaan yang tercatat pada histori lokal:
+
+- Local workspace dibuatkan checkpoint lewat stash `1af7143` dan `501f745` sebelum branch
+  `develop` dipulihkan lagi.
+- Tidak ada commit kanonik ke branch dan tidak ada push ke Git Rakhasa pada hari ini.
+- Dua stash tersebut murni checkpoint lokal dan tidak pernah menjadi commit branch remote.
+- Catatan timeline: blok makro **`T04 Auth Hardening`** tetap **Pending** dan belum bergerak
+  pada hari ini.
+
+## Sinkronisasi Realisasi 9 Apr 2026
+
+Pekerjaan yang tercatat pada histori branch:
+
+- Git Rakhasa / `origin/develop` bergerak ke commit `42ca21c` dengan upgrade hero berbasis GSAP,
+  sprite animation, layout hero baru, dan cache-busting asset.
+- Scope commit remote mencakup penambahan `frontend/animations/landing.js`,
+  `docs/frontend/animation-guide.md`, `public/assets/characters/run/izan_run.gif`, revisi
+  `public/css/landing.css`, `public/index.html`, `public/js/landing-renderer.js`, serta bump
+  versi ke `1.6.0-beta.4`.
+- Branch lokal `develop` lalu divergen dengan dua commit tambahan: `8b2b455` (hero bilingual +
+  runtime animation) dan `68bfc48` (eksperimen hero background-only + 3-clone hills).
+- Dua commit lokal tersebut tidak dipush ke Git Rakhasa dan tidak punya tag release.
+- Marker branch pada commit remote tetap tertulis `1.6.0-beta.4`, sementara branch lokal drift ke
+  `1.6.0-beta.5` lalu `1.6.0-beta.6`.
+- Pada hari yang sama tag `v1.6.0-beta.4` masih tertinggal di commit batch 6 Apr; parity tag vs
+  branch baru ditutup pada `10 Apr 2026` saat tag dipindah ke `42ca21c`.
+
+## Sinkronisasi Realisasi 10 Apr 2026
+
+Pekerjaan yang tercatat selesai pada working tree:
+
+- Audit histori `develop` lokal vs `origin/develop` untuk memetakan commit kanonik, commit
+  lokal-only, tag yang meleset, dan celah timeline 8-10 Apr.
+- Branch lama diamankan ke `backup/develop-pre-rewrite-20260410`, lalu rantai 6 Apr
+  dinormalisasi agar marker empty/no-op tidak lagi menjadi histori kanonik `develop`.
+- `CHANGELOG.md` dinormalisasi agar update yang sudah dipush dibedakan dari eksperimen lokal yang
+  belum dipush.
+- Timeline markdown, CSV, dan TSV diselaraskan agar 8-10 Apr mencerminkan recovery workspace,
+  branch divergence, dan batch rekonsiliasi histori, bukan progress palsu **`T04 Auth Hardening`**.
+- Tag `v1.6.0-beta.4` diretargit ke `42ca21c` agar parity tag vs branch Git
+  Rakhasa kembali sinkron sesudah rewrite branch.
+
+## Toggle Deskripsi Commit Git Rakhasa 5 Apr - 10 Apr 2026
+
+<details>
+<summary>5 Apr 2026 - commit remote yang benar-benar tercatat</summary>
+
+- `04badcd` `chore(tooling): sync vendors and stabilize dev watch`
+- `5d3445f` `feat(portal): expand vue shells across core pages`
+- `5a64299` `chore(release): document 1.6.0-beta.2 rollout`
+- `5e1eb5f` `fix(audit): harden page asset delivery`
+- `1007855` `feat(toggle:landing-refresh:on): simplify landing/topup UX flow and cut 1.6.0-beta.3`
+- Ringkasan kerja:
+  - tooling frontend dan vendor browser distabilkan
+  - shell Vue diperluas ke halaman inti
+  - rollout `1.6.0-beta.2` didokumentasikan
+  - asset delivery publik dibetulkan
+  - landing/top-up dipadatkan dan marker kerja `1.6.0-beta.3` diaktifkan
+
+</details>
+
+<details>
+<summary>6 Apr 2026 - commit remote kanonik sesudah rewrite histori</summary>
+
+- `ad027a8` `feat(portal): ship stage-1 portal rollout batch`
+- `a93af96` `docs: sync changelog and timeline for 2026-04-05 and 2026-04-06`
+- Ringkasan kerja:
+  - effective work 6 Apr diringkas ke satu commit batch portal yang benar-benar mengubah tree
+  - changelog dan timeline 5-6 Apr ikut disinkronkan ke histori remote lewat commit docs terpisah
+  - marker lama `033d03a -> 5f97ca6` dipindah ke branch backup karena seluruh tree sesudah
+    `033d03a` identik
+
+</details>
+
+<details>
+<summary>8 Apr 2026 - status remote</summary>
+
+- Tidak ada commit branch baru di Git Rakhasa.
+- Checkpoint restore workspace lokal lewat stash `1af7143` dan `501f745` tidak termasuk histori
+  remote.
+
+</details>
+
+<details>
+<summary>9 Apr 2026 - commit remote yang benar-benar tercatat</summary>
+
+- `42ca21c` `feat(landing): upgrade hero section with GSAP animations and layout improvements`
+- Ringkasan kerja:
+  - hero diganti ke GSAP background loop
+  - sprite animation MC dipasang
+  - layout hero dan CTA diperbarui
+  - badge store resmi dan cache-busting asset ditambahkan
+  - animation guide dibuat
+  - `frontend/animations/landing.js`, `docs/frontend/animation-guide.md`, dan
+    `public/assets/characters/run/izan_run.gif` ditambahkan
+  - `public/css/landing.css`, `public/index.html`, dan `public/js/landing-renderer.js` diperbarui
+  - metadata branch ikut menulis `1.6.0-beta.4`; tag diselaraskan pada `10 Apr 2026`
+
+</details>
+
+<details>
+<summary>10 Apr 2026 - status remote</summary>
+
+- Ada satu commit dokumentasi rekonsiliasi histori yang dipush ke Git Rakhasa.
+- Commit ini dipakai untuk menormalkan changelog/timeline agar histori 5 / 6 / 8 / 9 Apr terbaca
+  jujur dan konsisten dengan branch remote.
+
+</details>
+
+## Sinkronisasi Commit, Tag, Push, dan Divergensi 29 Mar - 10 Apr 2026
 
 - **29 Mar 2026**: commit `f885c96`
 - **30 Mar 2026**: commit `1e676b0`, `f1b0e84`, `3da29bd`, `4212308`
 - **1 Apr 2026**: commit `82ca855`
 - **2 Apr 2026**: commit `c319c9c`, `f13464d`, `ff8be9e`, `24f4bff`
+- **6 Apr 2026**: histori kanonik sesudah rewrite memakai `ad027a8` (portal batch) lalu
+  `a93af96` (docs sync); marker lama `033d03a -> 5f97ca6` diarsipkan ke branch backup
+- **8 Apr 2026**: checkpoint lokal `1af7143` / `501f745` (stash restore), tanpa commit branch
+- **9 Apr 2026**: pushed branch update `42ca21c` di `origin/develop`; local-only commits
+  `8b2b455` dan `68bfc48` muncul sesudah itu pada `develop`
+- **10 Apr 2026**: backup branch dibuat, histori `develop` dinormalisasi, dan tag
+  `v1.6.0-beta.4` dipindah ke `42ca21c`
 - **Push bertahap ke `origin/develop` pada 2 Apr 2026**:
   `f885c96 -> 4212308 -> 82ca855 -> c319c9c -> f13464d -> ff8be9e -> 24f4bff`
+- **Status audit sebelum rewrite 10 Apr 2026**:
+  `develop` lokal berada pada state `ahead 2, behind 1` terhadap tip remote pre-rewrite
 - **Tag yang dipush pada 2 Apr 2026**:
   `v1.5.0-beta.2`, `v1.5.0-beta.3`
+- **Tag yang dinormalisasi pada 10 Apr 2026**:
+  `v1.6.0-beta.4` dipindah ke `42ca21c`
 
-## Ringkasan realisasi 28 Mar - 6 Apr 2026
+## Ringkasan realisasi 28 Mar - 10 Apr 2026
 
 | Tanggal    | Fokus utama                                                                                                                 | Output disetujui catat                                                                                                           |
 | ---------- | --------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -351,5 +478,8 @@ Pekerjaan yang tercatat selesai pada working tree:
 | **4 Apr**  | Penyelesaian surface info page publik dan sinkronisasi changelog/timeline                                                   | quick nav/actions/matrix/FAQ/sidebar untuk help-legal, copy ID/EN lebih jelas, bug label status tertutup, marker beta.3 tetap    |
 | **5 Apr**  | Simplifikasi landing command deck, kompresi flow copy, dan sinkronisasi marker **1.6.0-beta.3**                             | UI command deck lebih ringan, headline hero lebih stabil, release marker aktif tetap sinkron lintas package/OpenAPI/locale/smoke |
 | **6 Apr**  | Implementasi portal resmi stage 1, migrasi 7 SKU game-source, order tracking, dan upgrade landing profesional               | route minimum hidup, order detail API aktif, landing branded lebih lengkap, verifikasi build/lint/test/audit tertutup            |
+| **8 Apr**  | Recovery workspace lokal tanpa commit branch kanonik                                                                         | checkpoint stash `1af7143` / `501f745`, tidak ada push, T04 auth belum bergerak                                                   |
+| **9 Apr**  | Divergensi hero antara Git Rakhasa dan branch lokal                                                                          | `origin/develop` maju ke `42ca21c`, lalu lokal menambah `8b2b455` dan `68bfc48` tanpa push atau tag resmi                       |
+| **10 Apr** | Audit histori, changelog, timeline, rewrite `develop`, dan parity tag                                                       | backup branch histori lama, normalisasi commit kanonik 6 Apr, normalisasi dokumen, dan retag `v1.6.0-beta.4` ke `42ca21c`      |
 
 **Versi:** pembaruan **28–30 Mar 2026** tetap berada di release **`1.5.0-beta.2`**. Marker baru **`1.5.0-beta.3`** dipotong pada **2 Apr 2026** dan tetap dipakai sampai sinkronisasi landing, help/legal, timeline, serta portal stage 1 pada **6 Apr 2026** tanpa bump versi tambahan.

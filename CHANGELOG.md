@@ -5,27 +5,107 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.6.0-beta.4] - 2026-04-08
+## Repository Reconciliation Note - 2026-04-10
 
-This release promotes the stage-1 portal routes, professional landing upgrade, and seven-SKU top-up catalog to beta.4, finalizing the initial 1.6 frontend rollout.
+- The last pushed product-branch update on Git Rakhasa before this documentation reconciliation is `origin/develop` at commit `42ca21c` (`2026-04-09 09:52 +0700`).
+- Local commits `8b2b455` and `68bfc48` diverged from that branch tip and were never pushed.
+- There is no canonical Git Rakhasa repository commit on `2026-04-08`; the stash checkpoints
+  `1af7143` and `501f745` belong to local workspace recovery only and are not part of remote
+  branch history.
+- The pre-rewrite branch state was archived to `backup/develop-pre-rewrite-20260410` before `develop` was normalized.
+- Tag `v1.6.0-beta.4` was normalized on `2026-04-10` to point at commit `42ca21c`, matching the pushed Git Rakhasa branch update.
 
-### 2026-04-08
+## Git Rakhasa Commit Index - 2026-04-05 to 2026-04-10
 
-#### Improved
+<details>
+<summary>2026-04-05 - 5 commit pushed ke Git Rakhasa</summary>
 
-- **Hero Section Layout**: Redesigned the hero layout to move the copy (text and buttons) to the top-right, keeping the game logo on the left and the MC character at the bottom-left.
-- **CTA Button Styling**: Implemented a "chunky 3D" visual style for the primary Top Up button to align with the "Cartoonish Premium" identity.
-- **Store Integration**: Added official Google Play and App Store badges using high-quality SVG assets, arranged in a horizontal row.
-- **Hero Typography**: Refined the hero body text using the `Nunito` font for better readability and playful feel.
-- **UI Bug Fix**: Resolved an overlap issue where the MC character was covering the CTA button.
-- **Landing Page Hero Animation**: Upgraded the parallax system to use **GSAP (GreenSock)** for smoother, high-performance infinite loops.
-- **MC Animation Quality**: Fixed flickering (blink) issues by implementing image preloading and switching to `requestAnimationFrame` for frame updates.
-- **Visual Depth & Proportions**: Refined the size and layering of parallax hills and the Main Character (MC) to align with the "Cartoonish Premium" visual identity.
-- **Asset Delivery**: Implemented cache-busting versioning for CSS and JS assets to ensure immediate browser updates.
+- `04badcd` `chore(tooling): sync vendors and stabilize dev watch`
+  - Sinkronkan vendor browser dan stabilkan loop rebuild lokal.
+- `5d3445f` `feat(portal): expand vue shells across core pages`
+  - Perluas shell Vue ke login, dashboard, top-up, admin, dan halaman info.
+- `5a64299` `chore(release): document 1.6.0-beta.2 rollout`
+  - Rapikan catatan rollout `1.6.0-beta.2`.
+- `5e1eb5f` `fix(audit): harden page asset delivery`
+  - Tutup gap asset delivery untuk halaman publik dan audit browser.
+- `1007855` `feat(toggle:landing-refresh:on): simplify landing/topup UX flow and cut 1.6.0-beta.3`
+  - Ringkas flow landing/top-up dan aktifkan marker kerja `1.6.0-beta.3`.
 
-#### Added
+</details>
 
-- **Frontend Animation Guide**: Created `docs/frontend/animation-guide.md` to provide technical documentation for future maintenance of the animation system.
+<details>
+<summary>2026-04-06 - 2 commit kanonik pushed ke Git Rakhasa sesudah rewrite histori</summary>
+
+- `ad027a8` `feat(portal): ship stage-1 portal rollout batch`
+  - Satukan route minimum stage 1, tujuh SKU resmi, account/dashboard flow, order tracking,
+    landing profesional, serialization bundle-aware, closure drift katalog/order/wallet/audit,
+    dan polish asset-loading/motion/responsive scan ke satu commit batch yang benar-benar membawa
+    perubahan tree.
+- `a93af96` `docs: sync changelog and timeline for 2026-04-05 and 2026-04-06`
+  - Sinkronkan changelog dan timeline untuk 5-6 Apr sesudah batch portal stage 1 selesai.
+- Histori lama `033d03a -> 5f97ca6` diarsipkan ke branch backup karena seluruh marker setelah
+  `033d03a` memakai tree yang identik dan tidak membawa delta file tambahan.
+
+</details>
+
+<details>
+<summary>2026-04-08 - tidak ada commit branch di Git Rakhasa</summary>
+
+- Tidak ada commit kanonik ke `origin/develop`.
+- Checkpoint workspace lokal melalui stash `1af7143` dan `501f745` bukan bagian dari histori Git
+  Rakhasa.
+
+</details>
+
+<details>
+<summary>2026-04-09 - 1 commit pushed ke Git Rakhasa</summary>
+
+- `42ca21c` `feat(landing): upgrade hero section with GSAP animations and layout improvements`
+  - Upgrade hero ke loop GSAP, sprite animation, layout hero baru, CTA chunky, badge store resmi,
+    cache-busting asset, dan animation guide.
+  - Commit ini menambah `frontend/animations/landing.js`, `docs/frontend/animation-guide.md`,
+    `public/assets/characters/run/izan_run.gif`, lalu merombak `public/css/landing.css`,
+    `public/index.html`, `public/js/landing-renderer.js`, dan bump versi ke `1.6.0-beta.4`.
+  - Branch metadata ikut bergerak ke `1.6.0-beta.4`; parity tag diselesaikan pada `2026-04-10`
+    dengan memindahkan `v1.6.0-beta.4` ke commit yang sama.
+
+</details>
+
+<details>
+<summary>2026-04-10 - 1 commit dokumentasi rekonsiliasi dipush ke Git Rakhasa</summary>
+
+- Hari ini dipakai untuk audit divergence lokal vs remote, normalisasi changelog/timeline,
+  dan push satu commit dokumentasi rekonsiliasi histori agar catatan 5 / 6 / 8 / 9 Apr konsisten.
+
+</details>
+
+## [1.6.0-beta.4] - 2026-04-09
+
+This release note matches the Git Rakhasa branch update at commit `42ca21c`. On `2026-04-10`, tag `v1.6.0-beta.4` was moved to this commit so branch and tag now describe the same shipped hero update.
+
+### Changed
+
+- **Hero GSAP Upgrade**: The pushed branch moved the landing hero to GSAP-based background loops, added sprite-driven MC animation, and revised the hero layout around a stronger arcade-style CTA composition.
+- **Hero Asset Wiring**: Cache-busting asset references, the generated `izan_run.gif`, and the new animation guide were introduced as part of the pushed branch update.
+- **Branch And Tag Parity**: `package.json` and public release labels on the pushed branch were bumped to `1.6.0-beta.4`; pada `2026-04-10`, tag release yang sama dipindah ke commit ini.
+
+## [Local Experiments / Not Pushed] - 2026-04-09
+
+These notes cover the local-only commits `8b2b455` and `68bfc48`. They are intentionally separated from tagged releases because they never reached Git Rakhasa.
+
+### Local commit `8b2b455`
+
+- **Bilingual Hero Rewrite**: The hero renderer was rewritten around `landingData.hero` for bilingual title, body, chips, actions, metrics, and highlights.
+- **Expanded Hero Runtime**: `hero-animations.js`, stronger overlay treatment, responsive hero layout changes, and trust-card driven rendering were added locally.
+
+### Local commit `68bfc48`
+
+- **Background-Only Hero Experiment**: The previous hero composition was replaced locally by a background-only experiment plus a 3-clone `Hills_1` recycling loop.
+- **Local Metadata Drift**: Local metadata drifted further to `1.6.0-beta.6`, alongside copied GSAP vendor files and store badge assets, without a tag or push.
+
+## [Pre-Rewrite Backup Snapshot] - 2026-04-10
+
+This snapshot preserves the pre-rewrite 5-6 Apr documentation narrative that now lives on backup branch `backup/develop-pre-rewrite-20260410`. It exists for audit only; the canonical `develop` history now uses `ad027a8`, `a93af96`, and `42ca21c`.
 
 ### 2026-04-05
 
