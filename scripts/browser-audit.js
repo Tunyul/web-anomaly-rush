@@ -27,9 +27,9 @@ const CROSS_PAGE_NAV_CASES = [
   ['/help', '/update', 'updateSection', '/update'],
 ];
 const DIRECT_LANDING_ROUTE_CASES = [
-  ['/jalur', 'signalSection', '/jalur', '/update'],
-  ['/anomali', 'anomalySection', '/anomali', '/update'],
-  ['/sorotan', 'spotlightSection', '/sorotan', '/update'],
+  ['/jalur', 'lanesSection', '/jalur', '/'],
+  ['/anomali', 'packsSection', '/anomali', '/'],
+  ['/sorotan', 'updateSection', '/sorotan', '/update'],
   ['/update', 'updateSection', '/update', '/update'],
 ];
 const INFO_PAGES = ['/help', '/support', '/terms', '/privacy', '/refund'];
@@ -70,24 +70,35 @@ const fetchPortalHtml = async (path) => {
 };
 
 const getHeroTitleMetrics = async (page) =>
-  page.locator('.hero-title').evaluate((el) => {
-    const styles = getComputedStyle(el);
-    const rect = el.getBoundingClientRect();
-    const parentRect = el.parentElement?.getBoundingClientRect();
-    const lineHeight = Number.parseFloat(styles.lineHeight || '0');
-    const lines =
-      Number.isFinite(lineHeight) && lineHeight > 0
-        ? Math.max(1, Math.round(rect.height / lineHeight))
-        : 1;
+  page.evaluate(() => {
+    const logo = document.querySelector('.hero-logo');
+    const buttons = Array.from(document.querySelectorAll('.store-links .store-btn'));
+
+    if (!logo) {
+      return {
+        text: '',
+        width: 0,
+        parentWidth: null,
+        fontSize: '0',
+        whiteSpace: 'normal',
+        textWrap: 'wrap',
+        lines: 0,
+        buttonCount: buttons.length,
+      };
+    }
+
+    const rect = logo.getBoundingClientRect();
+    const parentRect = logo.parentElement?.getBoundingClientRect();
 
     return {
-      text: el.textContent.trim(),
+      text: logo.getAttribute('alt') || '',
       width: rect.width,
       parentWidth: parentRect?.width ?? null,
-      fontSize: styles.fontSize,
-      whiteSpace: styles.whiteSpace,
-      textWrap: styles.textWrap || styles.getPropertyValue('text-wrap'),
-      lines,
+      fontSize: `${rect.height}px`,
+      whiteSpace: 'normal',
+      textWrap: 'wrap',
+      lines: 1,
+      buttonCount: buttons.length,
     };
   });
 
@@ -333,8 +344,8 @@ const auditLandingNavSections = async (browser) => {
     clickResults.push({ href, ...result });
   }
 
-  await gotoPortalPage(page, '/', '[data-hero-cta="topup"]');
-  await page.locator('[data-hero-cta="topup"]').click();
+  await gotoPortalPage(page, '/', '#ctaSection .btn-primary');
+  await page.locator('#ctaSection .btn-primary').click();
   await wait(700);
 
   const deepLinkResult = await page.evaluate(() => {
@@ -377,52 +388,40 @@ const auditLandingNavSections = async (browser) => {
 
 const auditHeroTitles = async (browser) => {
   const desktopPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await gotoPortalPage(desktopPage, '/', '[data-hero-cta="topup"]');
+  await gotoPortalPage(desktopPage, '/', '.hero-logo');
   await wait(300);
   const desktopSlide1 = await getHeroTitleMetrics(desktopPage);
-  await desktopPage.evaluate(() => {
-    document
-      .querySelector('[data-hero-dot="1"]')
-      ?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-  });
-  await wait(250);
-  const desktopSlide2 = await getHeroTitleMetrics(desktopPage);
   await desktopPage.close();
 
   const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await gotoPortalPage(mobilePage, '/', '[data-hero-cta="topup"]');
+  await gotoPortalPage(mobilePage, '/', '.hero-logo');
   await wait(300);
   const mobileSlide1 = await getHeroTitleMetrics(mobilePage);
-  await mobilePage.evaluate(() => {
-    document
-      .querySelector('[data-hero-dot="1"]')
-      ?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-  });
-  await wait(250);
-  const mobileSlide2 = await getHeroTitleMetrics(mobilePage);
   await mobilePage.close();
 
-  [desktopSlide1, desktopSlide2].forEach((entry) => {
+  [desktopSlide1].forEach((entry) => {
     assertAudit(Boolean(entry.text), 'Hero title is empty on desktop');
+    assertAudit(entry.width >= 260, `Hero logo is too small on desktop: "${entry.width}"`);
     assertAudit(
-      Number.parseFloat(entry.fontSize) >= 32,
-      `Hero title font size is too small on desktop: "${entry.fontSize}"`,
+      entry.buttonCount === 2,
+      `Hero download button count mismatch on desktop: ${entry.buttonCount}`,
     );
   });
 
-  [mobileSlide1, mobileSlide2].forEach((entry) => {
+  [mobileSlide1].forEach((entry) => {
     assertAudit(Boolean(entry.text), 'Hero title is empty on mobile');
+    assertAudit(entry.width >= 180, `Hero logo is too small on mobile: "${entry.width}"`);
     assertAudit(
-      Number.parseFloat(entry.fontSize) >= 28,
-      `Hero title font size is too small on mobile: "${entry.fontSize}"`,
+      entry.buttonCount === 2,
+      `Hero download button count mismatch on mobile: ${entry.buttonCount}`,
     );
   });
 
   return {
     name: 'hero-title',
     baseUrl: DEFAULT_BASE_URL,
-    desktop: [desktopSlide1, desktopSlide2],
-    mobile: [mobileSlide1, mobileSlide2],
+    desktop: [desktopSlide1],
+    mobile: [mobileSlide1],
   };
 };
 

@@ -201,9 +201,7 @@ Project dianggap selesai jika:
 - `docs/FRONTEND_SPEC.md`
 - `docs/WEB_TOPUP_BLUEPRINT_ID.md`
 - `docs/TOPUP_PRODUCT_LIST.md`
-- `docs/mobile-game-web-topup-reference-analysis.md`
-- `docs/official-strategy-game-site-benchmark-2026-03-28.md`
-- `docs/the-ants-similar-portal-reference-2026-03-15.md`
+- `docs/official-game-portal-benchmark-2026-04-11.md`
 
 Fungsi masing-masing:
 
@@ -211,7 +209,7 @@ Fungsi masing-masing:
 - `FRONTEND_SPEC.md` untuk kontrak UI flow dan integrasi frontend
 - `WEB_TOPUP_BLUEPRINT_ID.md` untuk arsitektur backend, wallet, transaksi, webhook, dan grant ledger
 - `TOPUP_PRODUCT_LIST.md` untuk daftar produk topup tahap 1
-- tiga dokumen benchmark untuk arah visual, pola UX, susunan halaman, trust pattern, dan referensi kompetitor
+- dokumen benchmark portal aktif untuk arah visual, pola UX, susunan halaman, trust pattern, dan referensi kompetitor
 
 ## 9. Asset yang Perlu Dicopy ke Project Web
 

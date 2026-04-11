@@ -412,9 +412,8 @@ Urutan prioritas desain sekarang:
 
 1. [docs/assets/game-screenshots](./assets/game-screenshots)
 2. [docs/game-ui-screenshot-reference.md](./game-ui-screenshot-reference.md)
-3. [docs/the-ants-similar-portal-reference-2026-03-15.md](./the-ants-similar-portal-reference-2026-03-15.md)
-4. [docs/mobile-game-web-topup-reference-analysis.md](./mobile-game-web-topup-reference-analysis.md)
-5. [docs/landing-data-reference.md](./landing-data-reference.md)
+3. [docs/official-game-portal-benchmark-2026-04-11.md](./official-game-portal-benchmark-2026-04-11.md)
+4. [docs/landing-data-reference.md](./landing-data-reference.md)
 
 ## Kesimpulan
 

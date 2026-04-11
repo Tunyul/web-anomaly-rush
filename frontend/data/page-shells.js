@@ -318,8 +318,8 @@ const pageShells = {
         en: 'Top up runs only through a valid account and verified UID',
       },
       body: {
-        id: 'Area produk, metode pembayaran, dan order card lama tetap dipakai sebagai jalur transaksi.',
-        en: 'The existing product area, payment methods, and order card still act as the transaction path.',
+        id: 'Area produk, metode pembayaran, dan order card lama tetap dipakai sebagai jalur transaksi resmi.',
+        en: 'The existing product area, payment methods, and order card still act as the official transaction lane.',
       },
       items: [
         { label: { id: 'Currency', en: 'Currency' }, value: 'IDR' },
@@ -337,8 +337,217 @@ const pageShells = {
         en: 'The new shell sits above the page, not inside the interactive grid.',
       },
       body: {
-        id: 'Event product selection, payment, dan simulate tetap di-handle runtime lama.',
-        en: 'Product selection, payment, and simulate events are still handled by the legacy runtime.',
+        id: 'Pemilihan produk, payment, dan tracking order tetap di-handle runtime lama tanpa mutasi kontrak.',
+        en: 'Product selection, payment, and order tracking are still handled by the legacy runtime without contract mutations.',
+      },
+    },
+  },
+  orders: {
+    tone: 'amber',
+    kicker: { id: 'Order trail', en: 'Order trail' },
+    release: {
+      label: { id: 'Build', en: 'Build' },
+      value: '1.6.0-beta.5',
+    },
+    title: {
+      id: 'Semua status order dibaca dalam satu jalur resmi yang sama.',
+      en: 'Every order status is read from the same official lane.',
+    },
+    body: {
+      id: 'Halaman ini dipersempit ke fungsi inti: baca state, buka detail, dan eskalasi hanya bila hasilnya tidak cocok.',
+      en: 'This page is reduced to the core function: read state, open details, and escalate only when results do not match.',
+    },
+    pills: [
+      { icon: 'fa-solid fa-receipt', label: { id: 'Order ID', en: 'Order ID' } },
+      { icon: 'fa-solid fa-clock-rotate-left', label: { id: 'Status hidup', en: 'Live status' } },
+      { icon: 'fa-solid fa-link', label: { id: 'Detail terbuka', en: 'Open detail' } },
+    ],
+    actions: [
+      {
+        href: '/topup',
+        icon: 'fa-solid fa-diamond',
+        label: { id: 'Buat order baru', en: 'Create new order' },
+        tone: 'primary',
+      },
+      {
+        href: '/help',
+        icon: 'fa-solid fa-circle-info',
+        label: { id: 'Buka help', en: 'Open help' },
+        tone: 'neutral',
+      },
+    ],
+    cards: [
+      {
+        kicker: { id: 'Tracking', en: 'Tracking' },
+        title: { id: 'State selalu terlihat', en: 'State stays visible' },
+        body: {
+          id: 'Created, pending, paid, success, failed, expired, dan cancelled dipetakan sebagai keputusan berikutnya.',
+          en: 'Created, pending, paid, success, failed, expired, and cancelled are mapped to the next decision.',
+        },
+        points: [
+          { id: 'riwayat tetap menempel ke akun', en: 'history stays attached to the account' },
+          { id: 'detail order terbuka ulang', en: 'order detail reopens' },
+        ],
+      },
+      {
+        kicker: { id: 'Payment link', en: 'Payment link' },
+        title: { id: 'Jalur bayar bisa dibuka ulang', en: 'The pay lane can be reopened' },
+        body: {
+          id: 'Detail order menjaga link pembayaran dan jalur bantuan tetap dekat dari daftar order.',
+          en: 'Order detail keeps the payment link and help lane close to the order list.',
+        },
+        points: [
+          { id: 'pending tidak jadi blind spot', en: 'pending does not become a blind spot' },
+          { id: 'state aktif bisa dicek ulang', en: 'active state can be rechecked' },
+        ],
+      },
+      {
+        kicker: { id: 'Support gate', en: 'Support gate' },
+        title: { id: 'Eskalasi hanya dengan bukti', en: 'Escalation only with evidence' },
+        body: {
+          id: 'Help dipakai setelah order ID, nominal, UID, dan bukti checkout siap.',
+          en: 'Help is used only after the order ID, amount, UID, and checkout evidence are ready.',
+        },
+        points: [
+          { id: 'order ID tetap kunci', en: 'order ID stays as the key' },
+          { id: 'grant tetap backend-only', en: 'grant stays backend only' },
+        ],
+      },
+    ],
+    status: {
+      label: { id: 'Aturan aktif', en: 'Active rules' },
+      title: {
+        id: 'Frontend membaca state, backend memegang sumber kebenaran order.',
+        en: 'The frontend reads state while the backend holds the order source of truth.',
+      },
+      body: {
+        id: 'List order hanya menampilkan hasil yang sudah tersimpan; tidak ada grant atau rekonsiliasi di sisi klien.',
+        en: 'The order list only shows saved results; there is no client-side grant or reconciliation.',
+      },
+      items: [
+        {
+          label: { id: 'Source', en: 'Source' },
+          value: { id: 'Backend order log', en: 'Backend order log' },
+        },
+        { label: { id: 'States', en: 'States' }, value: { id: 'Readable', en: 'Readable' } },
+        {
+          label: { id: 'Escalation', en: 'Escalation' },
+          value: { id: 'Help lane', en: 'Help lane' },
+        },
+      ],
+    },
+    signal: {
+      label: { id: 'Prinsip', en: 'Principle' },
+      title: {
+        id: 'Halaman list order sekarang mengikuti bahasa visual store resmi, bukan tabel utilitarian polos.',
+        en: 'The order list now follows the official store visual language instead of a plain utilitarian table.',
+      },
+      body: {
+        id: 'Perubahan ini menjaga keterbacaan status tanpa mengganggu binding order list yang sudah hidup.',
+        en: 'This change keeps status readable without disturbing the live order-list binding.',
+      },
+    },
+  },
+  orderDetail: {
+    tone: 'sky',
+    kicker: { id: 'Order detail', en: 'Order detail' },
+    release: {
+      label: { id: 'Build', en: 'Build' },
+      value: '1.6.0-beta.5',
+    },
+    title: {
+      id: 'Detail order dipakai untuk membaca progress, bukan menebak hasil pembayaran.',
+      en: 'Order detail is used to read progress, not to guess payment results.',
+    },
+    body: {
+      id: 'Halaman ini memusatkan product, lifecycle, data order, reward, dan jalur bantuan dalam satu surface.',
+      en: 'This page centralizes the product, lifecycle, order data, reward, and help lane in one surface.',
+    },
+    pills: [
+      { icon: 'fa-solid fa-bag-shopping', label: { id: 'Produk aktif', en: 'Active product' } },
+      { icon: 'fa-solid fa-wave-square', label: { id: 'Lifecycle', en: 'Lifecycle' } },
+      { icon: 'fa-solid fa-gift', label: { id: 'Grant trace', en: 'Grant trace' } },
+    ],
+    actions: [
+      {
+        href: '/orders',
+        icon: 'fa-solid fa-clock-rotate-left',
+        label: { id: 'Semua order', en: 'All orders' },
+        tone: 'neutral',
+      },
+      {
+        href: '/topup',
+        icon: 'fa-solid fa-diamond',
+        label: { id: 'Top up lagi', en: 'Top up again' },
+        tone: 'primary',
+      },
+    ],
+    cards: [
+      {
+        kicker: { id: 'Lifecycle', en: 'Lifecycle' },
+        title: { id: 'Status diurai per langkah', en: 'Status is split per step' },
+        body: {
+          id: 'Created, payment, grant, dan final state dipisah agar user tahu kapan harus menunggu dan kapan harus cek ulang.',
+          en: 'Created, payment, grant, and the final state are separated so users know when to wait and when to recheck.',
+        },
+        points: [
+          { id: 'pending bisa dibaca', en: 'pending stays readable' },
+          { id: 'failed tidak ambigu', en: 'failed is not ambiguous' },
+        ],
+      },
+      {
+        kicker: { id: 'Payment reopen', en: 'Payment reopen' },
+        title: { id: 'Link bayar tetap dekat', en: 'The payment link stays close' },
+        body: {
+          id: 'Saat order masih aktif, link payment dan refresh status diletakkan di bagian status utama.',
+          en: 'While the order is active, the payment link and refresh action stay in the main status block.',
+        },
+        points: [
+          { id: 'order aktif bisa dipulihkan', en: 'active orders can be recovered' },
+          { id: 'aksi utama tidak tersembunyi', en: 'primary actions are not hidden' },
+        ],
+      },
+      {
+        kicker: { id: 'Evidence', en: 'Evidence' },
+        title: { id: 'Jalur bantuan tetap eksplisit', en: 'The help lane stays explicit' },
+        body: {
+          id: 'Jika hasil tidak cocok, user diarahkan menyiapkan bukti lalu masuk ke help center resmi.',
+          en: 'If results do not match, users are directed to prepare evidence before entering the official help center.',
+        },
+        points: [
+          { id: 'receipt dan nominal tetap dibaca', en: 'receipt and amount stay readable' },
+          { id: 'help tidak dipisah jauh', en: 'help is not moved far away' },
+        ],
+      },
+    ],
+    status: {
+      label: { id: 'Kontrak aktif', en: 'Active contract' },
+      title: {
+        id: 'Order detail menjaga keterbacaan tanpa mengubah polling dan refresh runtime.',
+        en: 'Order detail preserves readability without changing the runtime polling and refresh logic.',
+      },
+      body: {
+        id: 'Selector order status, payment URL, lifecycle, detail, dan grant tetap hidup seperti sebelumnya.',
+        en: 'Order status, payment URL, lifecycle, detail, and grant selectors stay alive as before.',
+      },
+      items: [
+        { label: { id: 'Poll', en: 'Poll' }, value: { id: 'Runtime live', en: 'Runtime live' } },
+        { label: { id: 'Grant', en: 'Grant' }, value: { id: 'Read only', en: 'Read only' } },
+        {
+          label: { id: 'Support', en: 'Support' },
+          value: { id: 'Help center', en: 'Help center' },
+        },
+      ],
+    },
+    signal: {
+      label: { id: 'Prinsip', en: 'Principle' },
+      title: {
+        id: 'State penting ditempatkan di fold atas agar keputusan user lebih cepat dan lebih tepat.',
+        en: 'Critical state is placed above the fold so user decisions get faster and more accurate.',
+      },
+      body: {
+        id: 'Visual baru hanya mengangkat keterbacaan. Kontrak API dan polling tetap utuh.',
+        en: 'The new visual layer only improves readability. The API contract and polling remain intact.',
       },
     },
   },

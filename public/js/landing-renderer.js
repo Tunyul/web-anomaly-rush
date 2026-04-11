@@ -112,39 +112,53 @@ const renderHeroSection = () => {
   `;
 };
 
+const renderSectionHead = (sectionData) => `
+  <div class="section-head">
+    <div>
+      <span class="section-label">${localize(sectionData.kicker)}</span>
+      <h2 class="section-title">${localize(sectionData.title)}</h2>
+    </div>
+    <p class="section-copy">${localize(sectionData.body)}</p>
+  </div>
+`;
+
 const renderPortalLanes = () => {
   const section = document.getElementById('lanesSection');
-  const { portalLanes } = window.landingData;
+  const laneData = window.landingData?.portalLanes;
+
+  if (!section || !laneData) {
+    return;
+  }
 
   section.innerHTML = `
     <div class="container">
       <section class="content-shell reveal" data-landing-section="lanes">
-        <header class="section-head">
-          <div>
-            <span class="section-kicker">${localize(portalLanes.kicker)}</span>
-            <h2 class="section-title">${localize(portalLanes.title)}</h2>
-          </div>
-          <p class="section-copy">${localize(portalLanes.body)}</p>
-        </header>
+        ${renderSectionHead(laneData)}
         <div class="lane-grid">
-          ${portalLanes.lanes
+          ${laneData.lanes
             .map(
               (lane) => `
-                <article class="lane-card lane-card--${lane.accent || 'default'}">
+                <article class="lane-card lane-card--${lane.accent}">
                   <div class="lane-card-head">
-                    <span class="lane-eyebrow">${localize(lane.eyebrow)}</span>
-                    <span class="lane-icon" aria-hidden="true">
-                      <i class="${lane.icon || 'fa-solid fa-arrow-right'}"></i>
-                    </span>
+                    <div>
+                      <span class="lane-eyebrow">${localize(lane.eyebrow)}</span>
+                      <h3>${localize(lane.title)}</h3>
+                    </div>
+                    <span class="lane-icon"><i class="${lane.icon}" aria-hidden="true"></i></span>
                   </div>
-                  <h3>${localize(lane.title)}</h3>
                   <p>${localize(lane.body)}</p>
                   <ul class="lane-points">
-                    ${lane.points.map((point) => `<li>${localize(point)}</li>`).join('')}
+                    ${lane.points
+                      .map(
+                        (point) => `
+                          <li>${localize(point)}</li>
+                        `,
+                      )
+                      .join('')}
                   </ul>
-                  <a href="${lane.action.href}" class="lane-link">
+                  <a class="lane-link" href="${lane.action.href}">
                     <span>${localize(lane.action.label)}</span>
-                    <i class="fa-solid fa-arrow-right"></i>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                   </a>
                 </article>
               `,
@@ -156,127 +170,115 @@ const renderPortalLanes = () => {
   `;
 };
 
-const renderFeatureShowcase = () => {
-  const section = document.getElementById('featuresSection');
-
-  section.innerHTML = `
-    <div class="container">
-      <div class="features-header" style="text-align: center; margin-bottom: 60px;">
-        <h2 class="section-title" style="color: #fff; text-shadow: 0 4px 0 rgba(0,0,0,0.4), 0 8px 16px rgba(0,0,0,0.3);">HOW TO SURVIVE</h2>
-      </div>
-      <div class="features-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px;">
-        
-        <div class="feature-block" style="text-align: center;">
-          <div class="feature-icon" style="width: 120px; height: 120px; margin: 0 auto 24px; background: #FFCC00; border: 4px solid #1E3A8A; border-radius: 32px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -6px 0 #D97706, 0 8px 16px rgba(0,0,0,0.3); transform: rotate(-5deg);">
-            <img src="/assets/icons/icon_boost_96x96.png" alt="Boost" style="max-width: 70%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));" />
-          </div>
-          <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.8rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.4); margin-bottom: 12px;">Endless Action</h3>
-          <p style="font-size: 1.1rem; color: #E0F2FE; font-weight: 600;">Run, jump, and dodge dynamic obstacles.</p>
-        </div>
-
-        <div class="feature-block" style="text-align: center;">
-          <div class="feature-icon" style="width: 120px; height: 120px; margin: 0 auto 24px; background: #FF5722; border: 4px solid #1E3A8A; border-radius: 32px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -6px 0 #C2410C, 0 8px 16px rgba(0,0,0,0.3); transform: rotate(5deg);">
-            <img src="/assets/icons/icon_magnet_v1_96x96.png" alt="Magnet" style="max-width: 70%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));" />
-          </div>
-          <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.8rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.4); margin-bottom: 12px;">Epic Power-ups</h3>
-          <p style="font-size: 1.1rem; color: #E0F2FE; font-weight: 600;">Collect magnets, shields, and boosts to survive longer.</p>
-        </div>
-
-        <div class="feature-block" style="text-align: center;">
-          <div class="feature-icon" style="width: 120px; height: 120px; margin: 0 auto 24px; background: #96f13e; border: 4px solid #1E3A8A; border-radius: 32px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -6px 0 #66c11e, 0 8px 16px rgba(0,0,0,0.3); transform: rotate(-3deg);">
-            <img src="/assets/icons/icon_trophy_128x128.png" alt="Trophy" style="max-width: 70%; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));" />
-          </div>
-          <h3 style="font-family: 'Fredoka', sans-serif; font-size: 1.8rem; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.4); margin-bottom: 12px;">Daily Missions</h3>
-          <p style="font-size: 1.1rem; color: #E0F2FE; font-weight: 600;">Complete challenges to earn massive rewards.</p>
-        </div>
-
-      </div>
-    </div>
-  `;
-};
-
 const renderLiveCatalog = () => {
   const section = document.getElementById('packsSection');
-  const packs = [
-    {
-      id: 'gems_small',
-      name: 'Gems Small Pack',
-      icon: '/assets/products/diamond-1024x1024.png',
-      price: 'Rp 15.000',
-      reward: '100 Gems',
-      badge: 'QUICK REFILL',
-    },
-    {
-      id: 'starter_bundle',
-      name: 'Starter Bundle',
-      icon: '/assets/icons/icon_boost_96x96.png',
-      price: 'Rp 29.000',
-      reward: '1000 Coins + 100 Gems + Boosts',
-      badge: 'BEST VALUE',
-    },
-    {
-      id: 'gems_standard',
-      name: 'Gems Standard Pack',
-      icon: '/assets/products/diamond-1024x1024.png',
-      price: 'Rp 45.000',
-      reward: '330 Gems',
-      badge: 'HOT',
-    },
-    {
-      id: 'progress_bundle',
-      name: 'Progress Bundle',
-      icon: '/assets/icons/icon_magnet_v1_96x96.png',
-      price: 'Rp 59.000',
-      reward: '2500 Coins + 250 Gems + Boosts',
-      badge: 'PRO',
-    },
-  ];
+  const catalog = window.landingData?.liveCatalog;
+
+  if (!section || !catalog) {
+    return;
+  }
 
   section.innerHTML = `
     <div class="container">
-      <div class="store-header" style="text-align: center; margin-bottom: 40px;">
-        <h2 class="section-title" style="color: #FFCC00; text-shadow: 0 4px 0 rgba(0,0,0,0.8), 0 -2px 0 rgba(0,0,0,0.8), 2px 0 0 rgba(0,0,0,0.8), -2px 0 0 rgba(0,0,0,0.8);">OFFICIAL STORE</h2>
-        <p style="color: #fff; font-size: 1.2rem; margin-top: 12px; font-weight: 700;">Gear up with verified active packs.</p>
-      </div>
-      <div class="store-grid">
-        ${packs
-          .map(
-            (pack) => `
-          <div class="store-card">
-            <div class="store-card-badge">${pack.badge}</div>
-            <div class="store-card-icon">
-              <img src="${pack.icon}" alt="${pack.name}" />
-            </div>
-            <h3 class="store-card-title">${pack.name}</h3>
-            <p class="store-card-reward">${pack.reward}</p>
-            <div class="store-card-price">${pack.price}</div>
-            <a href="/topup?sku=${pack.id}" class="btn btn-primary store-btn">BUY</a>
+      <section class="content-shell reveal" data-landing-section="catalog">
+        ${renderSectionHead(catalog)}
+        <div class="catalog-layout">
+          <div class="live-pack-grid">
+            ${catalog.cards
+              .map(
+                (pack) => `
+                  <article class="live-pack-card live-pack-card--${pack.accent}">
+                    <div class="live-pack-top">
+                      <div class="live-pack-heading">
+                        <span class="live-pack-art">
+                          <img src="/${pack.asset}" alt="${pack.display}" loading="lazy" decoding="async" />
+                        </span>
+                        <div>
+                          <span class="pack-state">${localize(catalog.liveLabel)}</span>
+                          <h3>${pack.display}</h3>
+                        </div>
+                      </div>
+                      <strong class="pack-price">${pack.price}</strong>
+                    </div>
+                    <p class="live-pack-body">${localize(pack.body)}</p>
+                    <div class="live-pack-stats">
+                      ${pack.stats
+                        .map(
+                          (stat) => `
+                            <div class="pack-stat">
+                              <span class="section-label">${localize(stat.label)}</span>
+                              <strong>${localize(stat.value)}</strong>
+                            </div>
+                          `,
+                        )
+                        .join('')}
+                    </div>
+                    <p class="pack-note">${localize(pack.note)}</p>
+                    <a class="hero-panel-link" href="/topup?sku=${pack.name}">
+                      <span>${getLanguage() === 'en' ? 'Open checkout' : 'Buka checkout'}</span>
+                      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                  </article>
+                `,
+              )
+              .join('')}
           </div>
-        `,
-          )
-          .join('')}
-      </div>
+          <aside class="roadmap-shell">
+            <div class="roadmap-head">
+              <div>
+                <span class="roadmap-kicker">${localize(catalog.sideLabel)}</span>
+                <h3>${getLanguage() === 'en' ? 'Official bundle lane' : 'Jalur bundle resmi'}</h3>
+              </div>
+              <span class="roadmap-state">${getLanguage() === 'en' ? 'Stage 1 live' : 'Stage 1 live'}</span>
+            </div>
+            <div class="roadmap-grid">
+              ${catalog.side
+                .map(
+                  (item) => `
+                    <article class="roadmap-card">
+                      <div class="roadmap-card-top">
+                        <span class="roadmap-icon">
+                          <img src="/${item.icon}" alt="${item.name}" loading="lazy" decoding="async" />
+                        </span>
+                        <div>
+                          <span class="roadmap-state">${localize(catalog.sideLabel)}</span>
+                          <h3>${item.name}</h3>
+                        </div>
+                      </div>
+                      <p>${localize(item.detail)}</p>
+                    </article>
+                  `,
+                )
+                .join('')}
+            </div>
+            <div class="catalog-footer">
+              <p>${localize(catalog.footer.body)}</p>
+              <a class="btn btn-primary" href="${catalog.footer.action.href}">
+                ${localize(catalog.footer.action.label)}
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
     </div>
   `;
 };
 
 const renderOfficialFlow = () => {
-  const section = document.getElementById('flowSection');
-  const { officialFlow } = window.landingData;
+  const section = document.getElementById('signalSection');
+  const flow = window.landingData?.officialFlow;
+
+  if (!section || !flow) {
+    return;
+  }
 
   section.innerHTML = `
     <div class="container">
       <section class="content-shell reveal" data-landing-section="flow">
-        <header class="section-head">
-          <div>
-            <span class="section-kicker">${localize(officialFlow.kicker)}</span>
-            <h2 class="section-title">${localize(officialFlow.title)}</h2>
-          </div>
-          <p class="section-copy">${localize(officialFlow.body)}</p>
-        </header>
+        ${renderSectionHead(flow)}
         <div class="flow-layout">
           <div class="flow-step-grid">
-            ${officialFlow.steps
+            ${flow.steps
               .map(
                 (step) => `
                   <article class="flow-step-card">
@@ -290,11 +292,13 @@ const renderOfficialFlow = () => {
           </div>
           <aside class="flow-status-panel">
             <div class="flow-status-head">
-              <span class="lane-eyebrow">${getLanguage() === 'en' ? 'Order states' : 'State order'}</span>
-              <strong>${getLanguage() === 'en' ? 'Visible states from the first click until the final result.' : 'State yang terlihat sejak klik pertama sampai hasil akhir.'}</strong>
+              <div>
+                <span class="flow-status-kicker">${getLanguage() === 'en' ? 'Visible order states' : 'State order terlihat'}</span>
+                <strong>${getLanguage() === 'en' ? 'Status stays explicit from create-order to settlement' : 'Status tetap eksplisit dari create-order sampai settlement'}</strong>
+              </div>
             </div>
             <div class="status-chip-grid">
-              ${officialFlow.statuses
+              ${flow.statuses
                 .map(
                   (status) => `
                     <span class="status-chip status-chip--${status.key}">${localize(status.label)}</span>
@@ -303,7 +307,7 @@ const renderOfficialFlow = () => {
                 .join('')}
             </div>
             <ul class="flow-note-list">
-              ${officialFlow.notes
+              ${flow.notes
                 .map(
                   (note) => `
                     <li>
@@ -323,30 +327,31 @@ const renderOfficialFlow = () => {
 
 const renderUpdateHub = () => {
   const section = document.getElementById('updateSection');
-  const { updateHub } = window.landingData;
+  const updateHub = window.landingData?.updateHub;
+
+  if (!section || !updateHub) {
+    return;
+  }
 
   section.innerHTML = `
     <div class="container">
-      <section class="content-shell reveal" data-landing-section="updates">
-        <header class="section-head">
-          <div>
-            <span class="section-kicker">${localize(updateHub.kicker)}</span>
-            <h2 class="section-title">${localize(updateHub.title)}</h2>
-          </div>
-          <p class="section-copy">${localize(updateHub.body)}</p>
-        </header>
+      <section class="content-shell reveal" data-landing-section="update">
+        ${renderSectionHead(updateHub)}
         <div class="update-layout">
           <article class="release-card">
-            <span class="update-tag">${localize(updateHub.releaseCard.badge)}</span>
+            <div class="release-card-top">
+              <span class="release-badge">${localize(updateHub.releaseCard.badge)}</span>
+              <span class="release-date">${window.landingData?.release?.date || ''}</span>
+            </div>
             <h3>${localize(updateHub.releaseCard.title)}</h3>
             <p>${localize(updateHub.releaseCard.body)}</p>
-            <span class="release-version">${window.landingData.release.date}</span>
+            <strong class="release-version">${window.landingData?.release?.version || ''}</strong>
             <div class="release-metrics">
               ${updateHub.releaseCard.metrics
                 .map(
                   (metric) => `
                     <div class="release-metric">
-                      <span>${localize(metric.label)}</span>
+                      <span class="section-label">${localize(metric.label)}</span>
                       <strong>${localize(metric.value)}</strong>
                     </div>
                   `,
@@ -357,11 +362,11 @@ const renderUpdateHub = () => {
           <div class="update-feed">
             ${updateHub.updates
               .map(
-                (item) => `
+                (update) => `
                   <article class="update-card">
-                    <span class="update-tag">${localize(item.tag)}</span>
-                    <h3>${localize(item.title)}</h3>
-                    <p>${localize(item.body)}</p>
+                    <span class="update-tag">${localize(update.tag)}</span>
+                    <h3>${localize(update.title)}</h3>
+                    <p>${localize(update.body)}</p>
                   </article>
                 `,
               )
@@ -385,68 +390,25 @@ const renderUpdateHub = () => {
   `;
 };
 
-const renderTestimonials = () => {
-  const section = document.getElementById('testimonialsSection');
-  const { testimonials } = window.landingData;
-
-  section.innerHTML = `
-    <div class="container">
-      <section class="content-shell reveal" data-landing-section="testimonials">
-        <header class="section-head">
-          <div>
-            <span class="section-kicker">${localize(testimonials.kicker)}</span>
-            <h2 class="section-title">${localize(testimonials.title)}</h2>
-          </div>
-          <p class="section-copy">${localize(testimonials.body)}</p>
-        </header>
-        <div class="testimonial-grid">
-          ${testimonials.items
-            .map(
-              (item) => `
-                <article class="testimonial-card">
-                  <span class="testimonial-proof">${localize(item.proof)}</span>
-                  <p class="testimonial-quote">${localize(item.quote)}</p>
-                  <div class="testimonial-person">
-                    <span class="testimonial-avatar">
-                      <img class="testimonial-avatar-photo" src="${item.avatar}" alt="${item.name}" loading="lazy" decoding="async" />
-                      <img class="testimonial-avatar-border" src="${item.border}" alt="" loading="lazy" decoding="async" />
-                    </span>
-                    <span class="testimonial-person-copy">
-                      <strong>${item.name}</strong>
-                      <span>${localize(item.role)}</span>
-                    </span>
-                  </div>
-                </article>
-              `,
-            )
-            .join('')}
-        </div>
-      </section>
-    </div>
-  `;
-};
-
 const renderCtaSection = () => {
   const section = document.getElementById('ctaSection');
-  const { cta } = window.landingData;
+  const cta = window.landingData?.cta;
+
+  if (!section || !cta) {
+    return;
+  }
 
   section.innerHTML = `
     <div class="container">
-      <section class="cta-banner reveal">
+      <section class="cta-banner reveal" data-landing-section="cta">
         <div class="cta-copy">
-          <span class="section-kicker">${localize(cta.kicker)}</span>
+          <span class="section-label">${localize(cta.kicker)}</span>
           <h2>${localize(cta.title)}</h2>
           <p>${localize(cta.body)}</p>
         </div>
         <div class="hero-actions">
-          <a href="${cta.primary.href}" class="btn btn-primary">
-            <i class="${cta.primary.icon}"></i>
-            <span>${localize(cta.primary.label)}</span>
-          </a>
-          <a href="${cta.secondary.href}" class="btn btn-secondary">
-            <i class="${cta.secondary.icon}"></i>
-            <span>${localize(cta.secondary.label)}</span>
-          </a>
+          <a class="btn btn-primary" href="${cta.primary.href}">${localize(cta.primary.label)}</a>
+          <a class="btn btn-secondary" href="${cta.secondary.href}">${localize(cta.secondary.label)}</a>
         </div>
       </section>
     </div>
@@ -504,30 +466,6 @@ const observeRevealItems = () => {
   });
 };
 
-const renderTrustSection = () => {
-  const section = document.getElementById('trustSection');
-  section.innerHTML = `
-    <div class="container">
-      <div class="trust-grid">
-        <div class="trust-item">
-          <i class="fa-solid fa-shield-halved"></i>
-          <span>100% Secure Official Top-up</span>
-        </div>
-        <div class="trust-item">
-          <i class="fa-solid fa-bolt"></i>
-          <span>Instant In-Game Delivery</span>
-        </div>
-        <div class="trust-item">
-          <i class="fa-solid fa-headset"></i>
-          <span>24/7 Customer Support</span>
-        </div>
-      </div>
-    </div>
-  `;
-};
-
-// End of landing-renderer.js
-
 window.renderLanding = () => {
   renderHeroSection();
   if (window.initHeroParallax) {
@@ -536,9 +474,11 @@ window.renderLanding = () => {
   if (window.initHeroMcAnimation) {
     window.initHeroMcAnimation();
   }
+  renderPortalLanes();
   renderLiveCatalog();
-  renderFeatureShowcase();
-  renderTrustSection();
+  renderOfficialFlow();
+  renderUpdateHub();
+  renderCtaSection();
   renderFooter();
   observeRevealItems();
 };

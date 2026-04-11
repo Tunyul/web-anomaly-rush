@@ -41,11 +41,14 @@ test.describe('public smoke flows', () => {
     await page.goto('/');
 
     await expect(page).toHaveTitle(/Anomaly Rush/i);
-    await expect(page.locator('.hero-title')).toContainText(/OUTRUN THE ANOMALY/i);
-    await expect(page.locator('.hero-actions .btn-primary')).toBeVisible();
-    await expect(page.locator('.store-card')).toHaveCount(4);
-    await expect(page.locator('.feature-block')).toHaveCount(3);
-    await expect(page.locator('.trust-item')).toHaveCount(3);
+    await expect(page.locator('.hero-logo')).toBeVisible();
+    await expect(page.locator('.store-links .store-btn')).toHaveCount(2);
+    await expect(page.locator('#lanesSection .lane-card')).toHaveCount(3);
+    await expect(page.locator('#packsSection .live-pack-card')).toHaveCount(4);
+    await expect(page.locator('#signalSection .flow-step-card')).toHaveCount(4);
+    await expect(page.locator('#updateSection .update-card')).toHaveCount(3);
+    await expect(page.locator('#updateSection .trust-card')).toHaveCount(3);
+    await expect(page.locator('#ctaSection .btn')).toHaveCount(2);
     await expect(page.locator('.nav-links > a[href="/update"]')).toBeVisible();
     await expect(page.locator('.landing-nav .lang-btn')).toBeVisible();
     await expect(page.locator('.site-footer-brand')).toBeVisible();
@@ -60,8 +63,8 @@ test.describe('public smoke flows', () => {
 
     const packsSection = page.locator('#packsSection');
 
-    await expect(packsSection.locator('.store-card')).toHaveCount(4);
-    await expect(packsSection).toContainText(/Gems Small Pack|Starter Bundle|Progress Bundle/i);
+    await expect(packsSection.locator('.live-pack-card')).toHaveCount(4);
+    await expect(packsSection).toContainText(/Gems Small Pack|Gems Standard Pack|Gems Big Pack/i);
   });
 
   test('login page loads auth form', async ({ page }) => {

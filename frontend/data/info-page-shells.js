@@ -3,7 +3,7 @@ const infoPageShells = {
     hero: {
       kicker: 'Bantuan',
       title: 'Pusat Bantuan',
-      copy: 'Ikuti urutan ini: masuk akun, verifikasi UID, buat order, lalu cek dashboard.',
+      copy: 'Ikuti jalur resmi: login, verifikasi UID, buat order, cek detail order, lalu eskalasi hanya bila hasil tidak cocok.',
       pills: [
         { icon: 'fa-solid fa-right-to-bracket', label: 'Masuk Akun' },
         { icon: 'fa-solid fa-id-card', label: 'Verifikasi UID' },
@@ -11,9 +11,9 @@ const infoPageShells = {
       ],
       status: {
         label: 'Informasi Layanan',
-        summary: 'Status Saat Ini',
+        summary: 'Jalur bantuan aktif',
         summaryAttr: 'data-launch-decision-status',
-        copy: 'Pantau status transaksi Anda melalui dashboard. Hubungi kami jika terdapat ketidaksesuaian.',
+        copy: 'Bantuan dipakai untuk mismatch pembayaran, grant, atau order trail yang tidak sinkron dengan akun Anda.',
         items: [
           {
             label: 'Email',
@@ -35,7 +35,7 @@ const infoPageShells = {
         type: 'chips',
         title: 'Layanan aktif',
         containerAttr: 'data-launch-chip-list',
-        chips: ['Anomaly Rush', 'IDR', 'Verifikasi UID wajib', 'Login wajib'],
+        chips: ['Anomaly Rush', 'Order tracking', 'Verifikasi UID wajib', 'Login wajib'],
       },
       {
         type: 'summary',
@@ -66,7 +66,7 @@ const infoPageShells = {
     hero: {
       kicker: 'Privasi',
       title: 'Kebijakan Privasi',
-      copy: 'Kami menyimpan data yang diperlukan untuk login, order, dan audit transaksi.',
+      copy: 'Data dipakai secukupnya untuk login, mengaitkan UID, menyimpan order, dan menelusuri audit transaksi resmi.',
       pills: [
         { icon: 'fa-solid fa-user', label: 'Akun' },
         { icon: 'fa-solid fa-id-card', label: 'UID' },
@@ -74,9 +74,9 @@ const infoPageShells = {
       ],
       status: {
         label: 'Ringkasan privasi',
-        summary: 'Info saat ini',
+        summary: 'Pemakaian data aktif',
         summaryAttr: 'data-launch-legal-status',
-        copy: 'Data dipakai seperlunya untuk menjalankan store resmi dan menelusuri transaksi.',
+        copy: 'Portal ini tidak memakai data akun untuk grant dari frontend. Seluruh fulfillment tetap dibaca dan dicatat dari backend.',
         items: [
           {
             label: 'Market',
@@ -147,7 +147,7 @@ const infoPageShells = {
     hero: {
       kicker: 'Refund',
       title: 'Kebijakan Refund',
-      copy: 'Refund tidak otomatis. Klaim diputuskan dari bukti dan hasil review.',
+      copy: 'Refund tidak otomatis. Keputusan hanya diambil dari bukti pembayaran, state order, dan hasil review.',
       pills: [
         { icon: 'fa-solid fa-clipboard-check', label: 'Review' },
         { icon: 'fa-solid fa-credit-card', label: 'Payment' },
@@ -155,9 +155,9 @@ const infoPageShells = {
       ],
       status: {
         label: 'Review order',
-        summary: 'Info saat ini',
+        summary: 'Review aktif',
         summaryAttr: 'data-launch-decision-status',
-        copy: 'Order yang sudah dibayar tetap bisa diperiksa bila hasil pembayaran dan grant tidak sinkron.',
+        copy: 'Order yang sudah dibayar hanya direview bila payment, grant, dan state akhir tidak saling cocok.',
         items: [
           {
             label: 'Support',
@@ -222,7 +222,7 @@ const infoPageShells = {
     hero: {
       kicker: 'Dukungan',
       title: 'Bantuan Transaksi',
-      copy: 'Gunakan halaman ini untuk masalah order, pembayaran, grant, atau akses akun.',
+      copy: 'Gunakan halaman ini untuk masalah order, pembayaran, grant, atau akses akun yang tidak selesai lewat jalur biasa.',
       pills: [
         { icon: 'fa-solid fa-credit-card', label: 'Pembayaran' },
         { icon: 'fa-solid fa-gift', label: 'Grant' },
@@ -230,9 +230,9 @@ const infoPageShells = {
       ],
       status: {
         label: 'Kontak Bantuan',
-        summary: 'Status Saat Ini',
+        summary: 'Support aktif',
         summaryAttr: 'data-launch-decision-status',
-        copy: 'Mohon siapkan Order ID dan bukti pembayaran agar kami dapat membantu Anda dengan lebih cepat.',
+        copy: 'Siapkan order ID, UID, nominal, dan bukti pembayaran sebelum membuat eskalasi.',
         items: [
           {
             label: 'Email',
@@ -308,7 +308,7 @@ const infoPageShells = {
     hero: {
       kicker: 'Aturan layanan',
       title: 'Ketentuan Layanan',
-      copy: 'Aturan singkat untuk akun, UID, checkout, dan bantuan.',
+      copy: 'Aturan inti untuk akun, UID, checkout resmi, dan eskalasi support.',
       pills: [
         { icon: 'fa-solid fa-right-to-bracket', label: 'Login wajib' },
         { icon: 'fa-solid fa-id-card', label: 'UID wajib' },
@@ -316,9 +316,9 @@ const infoPageShells = {
       ],
       status: {
         label: 'Aturan saat ini',
-        summary: 'Info saat ini',
+        summary: 'Kontrak layanan aktif',
         summaryAttr: 'data-launch-decision-status',
-        copy: 'Checkout dipakai hanya oleh akun web yang valid dan UID yang sudah lolos verifikasi.',
+        copy: 'Checkout resmi hanya dipakai oleh akun web yang valid dan UID yang sudah lolos verifikasi.',
         items: [
           { label: 'UID', value: 'Wajib', attr: 'data-launch-uid-verification', tag: 'strong' },
           {
