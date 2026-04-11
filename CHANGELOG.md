@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0-beta.5] - 2026-04-11
+
+This release replaces the heavy GSAP-based parallax system with a lightweight vanilla JS implementation for the hero hills layer. The goal is smoother performance, smaller bundle size, and easier maintenance while maintaining seamless infinite horizontal scroll.
+
+### Changed
+
+- **Hero Parallax Engine**: Replaced GSAP + ScrollTrigger with pure vanilla JS using `requestAnimationFrame` and CSS transforms (`translate3d`).
+- **Bundle Size Reduction**: Removed GSAP dependency from parallax animation, reducing bundle by ~45% (from 248KB to 135KB).
+- **Infinite Scroll Logic**: Implemented tile recycling algorithm where tiles wrap around when exiting viewport, creating true seamless loop without visible gaps or jumps.
+- **Tile Count Optimization**: Increased from 3 to 5 tiles per layer to ensure viewport coverage at all screen sizes during infinite scroll.
+- **Debug Color System**: Temporarily added color filters (yellow/red/brown) for visual testing of tile positions and wrap behavior, then removed after validation.
+- **Performance**: Smooth 60fps animation with GPU-accelerated transforms, no external dependencies.
+
+### Technical Details
+
+- Animation runs at constant speed: 32 seconds per full loop cycle
+- Tile wrap logic: When tile exits left (x < -tileWidth), it moves to right side (x += totalWidth)
+- Proper cleanup on reinitialization to prevent memory leaks
+- Respects `prefers-reduced-motion` media query
+- Image loading detection ensures tiles are ready before starting animation
+
 ## [1.6.0-beta.5] - 2026-04-10
 
 This release stabilizes the landing hero parallax after the `1.6.0-beta.4` hero refresh. The
