@@ -17,40 +17,35 @@ const localize = (value) => {
 };
 
 const HERO_PARALLAX_LAYERS = [
-  { className: 'hero-bg-sky', asset: 'Sky' },
-  { className: 'hero-bg-mountain-1', asset: 'Mountain_1' },
-  { className: 'hero-bg-mountain-2', asset: 'Mountain_2' },
-  { className: 'hero-bg-mountain-3', asset: 'Mountain_3' },
-  { className: 'hero-bg-mountain-4', asset: 'Mountain_4' },
-  { className: 'hero-bg-hills-2', asset: 'Hills_2' },
   {
     className: 'hero-bg-hills-1',
     asset: 'Hills_1',
-    debugSlots: {
-      a: 'hero-bg-tile--debug-red',
-      b: 'hero-bg-tile--debug-blue',
-    },
+    debugSlots: {},
   },
 ];
 
-const renderParallaxLayer = ({ className, asset, debugSlots = {} }) => `
-  <div class="hero-bg-layer ${className}" data-parallax-layer="${asset}">
-    ${['a', 'b', 'c']
-      .map(
-        (slot) => `
-          <img
-            src="/assets/hero/background/${asset}.png"
-            alt=""
-            aria-hidden="true"
-            class="${['hero-bg-tile', `hero-bg-tile-${slot}`, debugSlots[slot]].filter(Boolean).join(' ')}"
-            data-loop-slot="${slot}"
-            decoding="async"
-          />
-        `,
-      )
-      .join('')}
-  </div>
-`;
+const renderParallaxLayer = ({ className, asset, debugSlots = {} }) => {
+  // Generate 5 tiles for seamless infinite scroll
+  const tileSlots = ['a', 'b', 'c', 'd', 'e'];
+  return `
+    <div class="hero-bg-layer ${className}" data-parallax-layer="${asset}">
+      ${tileSlots
+        .map(
+          (slot) => `
+            <img
+              src="/assets/hero/background/${asset}.png"
+              alt=""
+              aria-hidden="true"
+              class="hero-bg-tile"
+              data-loop-slot="${slot}"
+              decoding="async"
+            />
+          `,
+        )
+        .join('')}
+    </div>
+  `;
+};
 
 const renderHeroSection = () => {
   const section = document.getElementById('heroSection');
@@ -65,47 +60,8 @@ const renderHeroSection = () => {
         <div class="hero-parallax-container" aria-hidden="true">
           ${HERO_PARALLAX_LAYERS.map(renderParallaxLayer).join('')}
         </div>
-        <div class="hero-overlay" aria-hidden="true"></div>
-        <div class="hero-layout hero-layout--downloads">
-          <div class="hero-logo-container">
-            <img
-              src="/assets/brand/title_game.png"
-              alt="Anomaly Rush"
-              class="hero-logo"
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-          <div class="hero-copy hero-copy--downloads">
-            <div class="store-links" aria-label="${getLanguage() === 'en' ? 'Download links' : 'Tautan download'}">
-              <a
-                href="https://play.google.com/store"
-                class="store-btn"
-                target="_blank"
-                rel="external noopener noreferrer"
-              >
-                <img
-                  src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-                  alt="Get it on Google Play"
-                  loading="eager"
-                  decoding="async"
-                />
-              </a>
-              <a
-                href="https://apps.apple.com/"
-                class="store-btn"
-                target="_blank"
-                rel="external noopener noreferrer"
-              >
-                <img
-                  src="https://toolbox.marketingtools.apple.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
-                  alt="Download on the App Store"
-                  loading="eager"
-                  decoding="async"
-                />
-              </a>
-            </div>
-          </div>
+        <div class="hero-layout">
+          <!-- Title and download buttons removed -->
         </div>
       </section>
     </div>

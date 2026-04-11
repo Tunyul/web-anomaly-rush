@@ -1,173 +1,136 @@
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+// Simple infinite horizontal parallax for hero hills
+// Pure vanilla JS, no external dependencies, smooth 60fps
 
 const PARALLAX_STATE_KEY = '__anomalyHeroParallax';
 
 const getParallaxState = () => {
   if (!window[PARALLAX_STATE_KEY]) {
     window[PARALLAX_STATE_KEY] = {
-      animations: [],
-      resizeObserver: null,
-      reinitFrame: 0,
+      animationId: null,
+      startTime: null,
+      tiles: [],
+      tileWidth: 0,
+      totalWidth: 0,
+      isRunning: false,
     };
   }
-
   return window[PARALLAX_STATE_KEY];
 };
 
 const cleanupParallax = () => {
   const state = getParallaxState();
-
-  state.animations.forEach((animation) => {
-    if (animation && typeof animation.kill === 'function') {
-      animation.kill();
-    }
-  });
-
-  state.animations = [];
-
-  if (state.resizeObserver) {
-    state.resizeObserver.disconnect();
-    state.resizeObserver = null;
+  if (state.animationId) {
+    cancelAnimationFrame(state.animationId);
+    state.animationId = null;
   }
-
-  if (state.reinitFrame) {
-    cancelAnimationFrame(state.reinitFrame);
-    state.reinitFrame = 0;
-  }
+  state.isRunning = false;
+  state.tiles = [];
+  state.tileWidth = 0;
+  state.totalWidth = 0;
 };
 
-const scheduleReinit = () => {
+const animateInfiniteScroll = (timestamp) => {
   const state = getParallaxState();
 
-  if (state.reinitFrame) {
+  if (!state.isRunning || !state.tiles.length) {
     return;
   }
 
-  state.reinitFrame = requestAnimationFrame(() => {
-    state.reinitFrame = 0;
-    window.initHeroParallax?.();
-  });
-};
-
-const layoutLayerTiles = (layerElement) => {
-  const tiles = Array.from(layerElement.querySelectorAll('.hero-bg-tile'));
-
-  if (!tiles.length) {
-    return null;
+  if (!state.startTime) {
+    state.startTime = timestamp;
   }
 
-  const tileWidth = tiles[0].getBoundingClientRect().width;
+  // Calculate speed: pixels per millisecond
+  const speed = state.totalWidth / 32000; // 32s loop
+  const elapsed = timestamp - state.startTime;
+  const totalOffset = -(elapsed * speed);
 
-  if (!tileWidth) {
-    tiles.forEach((tile) => {
-      if (!tile.complete) {
-        tile.addEventListener('load', scheduleReinit, { once: true });
-      }
-    });
+  // Apply transform to all tiles with wrap-around logic
+  state.tiles.forEach((tile, index) => {
+    const baseX = index * state.tileWidth;
+    let x = baseX + totalOffset;
 
-    return null;
-  }
+    // Wrap tile when it goes off-screen to the left
+    while (x < -state.tileWidth) {
+      x += state.totalWidth;
+    }
 
-  tiles.forEach((tile, index) => {
-    gsap.set(tile, {
-      x: index * tileWidth,
-      y: 0,
-      force3D: true,
-      willChange: 'transform',
-    });
+    tile.style.transform = `translate3d(${x}px, 0, 0)`;
   });
 
-  return {
-    tileWidth,
-    tiles,
-  };
+  state.animationId = requestAnimationFrame(animateInfiniteScroll);
 };
 
 export const initParallax = () => {
   const heroShell = document.querySelector('.hero-shell');
   const parallaxContainer = heroShell?.querySelector('.hero-parallax-container');
-  const state = getParallaxState();
+  const layer = parallaxContainer?.querySelector('.hero-bg-hills-1');
 
-  cleanupParallax();
-
-  if (!heroShell || !parallaxContainer) {
+  if (!heroShell || !parallaxContainer || !layer) {
+    console.warn('[Parallax] Required elements not found');
     return;
   }
 
-  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  const layers = [
-    { selector: '.hero-bg-sky', loopDuration: 128, scrollLag: 0 },
-    { selector: '.hero-bg-mountain-4', loopDuration: 96, scrollLag: 2 },
-    { selector: '.hero-bg-mountain-3', loopDuration: 82, scrollLag: 4 },
-    { selector: '.hero-bg-mountain-2', loopDuration: 68, scrollLag: 6 },
-    { selector: '.hero-bg-mountain-1', loopDuration: 56, scrollLag: 9 },
-    { selector: '.hero-bg-hills-2', loopDuration: 40, scrollLag: 13 },
-    { selector: '.hero-bg-hills-1', loopDuration: 28, scrollLag: 18 },
-  ];
-
-  layers.forEach((layer) => {
-    const element = parallaxContainer.querySelector(layer.selector);
-
-    if (!element) {
-      return;
-    }
-
-    const layerLayout = layoutLayerTiles(element);
-
-    gsap.set(element, {
-      yPercent: 0,
-      willChange: 'transform',
-    });
-
-    if (!layerLayout || prefersReducedMotion) {
-      return;
-    }
-
-    const { tileWidth, tiles } = layerLayout;
-    const wrapX = gsap.utils.wrap(-tileWidth, tileWidth * (tiles.length - 1));
-
-    state.animations.push(
-      gsap.to(tiles, {
-        x: `-=${tileWidth * tiles.length}`,
-        duration: layer.loopDuration * tiles.length,
-        ease: 'none',
-        repeat: -1,
-        modifiers: {
-          x: (value) => `${wrapX(parseFloat(value))}px`,
-        },
-        force3D: true,
-      }),
-    );
-
-    state.animations.push(
-      gsap.to(element, {
-        yPercent: layer.scrollLag,
-        ease: 'none',
-        overwrite: 'auto',
-        scrollTrigger: {
-          trigger: heroShell,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      }),
-    );
-  });
-
-  if (window.ResizeObserver) {
-    state.resizeObserver = new ResizeObserver(() => {
-      scheduleReinit();
-    });
-    state.resizeObserver.observe(heroShell);
+  // Check for reduced motion preference
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    console.warn('[Parallax] Reduced motion preference detected, skipping animation');
+    return;
   }
 
-  requestAnimationFrame(() => {
-    ScrollTrigger.refresh();
-  });
+  // Get tiles
+  const tiles = Array.from(layer.querySelectorAll('.hero-bg-tile'));
+  if (tiles.length < 2) {
+    console.warn('[Parallax] Not enough tiles for infinite scroll');
+    return;
+  }
+
+  // Wait for first tile to load to get dimensions
+  const initLayer = () => {
+    const firstTile = tiles[0];
+    const tileWidth = firstTile.getBoundingClientRect().width;
+
+    if (!tileWidth) {
+      console.warn('[Parallax] Tile width not available, retrying...');
+      setTimeout(initLayer, 100);
+      return;
+    }
+
+    const state = getParallaxState();
+    cleanupParallax();
+
+    // Set initial horizontal positions for seamless tiling
+    tiles.forEach((tile, index) => {
+      tile.style.position = 'absolute';
+      tile.style.left = '0';
+      tile.style.bottom = '0';
+      // Store initial offset for each tile
+      tile.dataset.initialOffset = index * tileWidth;
+    });
+
+    state.tiles = tiles;
+    state.tileWidth = tileWidth;
+    state.totalWidth = tileWidth * tiles.length;
+    state.startTime = null;
+    state.isRunning = true;
+
+    console.log(
+      `[Parallax] Initialized with ${tiles.length} tiles, width: ${tileWidth}px, loop: 32s`,
+    );
+
+    // Start animation
+    state.animationId = requestAnimationFrame(animateInfiniteScroll);
+  };
+
+  // Check if tiles are loaded
+  const firstTile = tiles[0];
+  if (firstTile.complete && firstTile.naturalWidth > 0) {
+    initLayer();
+  } else {
+    firstTile.addEventListener('load', initLayer, { once: true });
+    firstTile.addEventListener('error', () => {
+      console.error('[Parallax] Failed to load tile image');
+    });
+  }
 };
 
 export const initMcAnimation = () => {
@@ -185,7 +148,7 @@ export const initMcAnimation = () => {
     '/assets/characters/run/izan_run0007.png',
   ];
 
-  // Preload images to prevent flickering
+  // Preload images
   frames.forEach((src) => {
     const img = new Image();
     img.src = src;
@@ -193,7 +156,7 @@ export const initMcAnimation = () => {
 
   let currentFrame = 0;
   let lastUpdateTime = 0;
-  const frameDuration = 100; // ms
+  const frameDuration = 100; // 10 FPS
 
   const animate = (time) => {
     if (!lastUpdateTime) lastUpdateTime = time;

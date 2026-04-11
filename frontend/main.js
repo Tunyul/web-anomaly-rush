@@ -5,8 +5,13 @@ import PortalCommandDeck from './components/PortalCommandDeck.vue';
 import PortalPageShell from './components/PortalPageShell.vue';
 import infoPageShells from './data/info-page-shells.js';
 import pageShells from './data/page-shells.js';
-import './animations/landing.js';
+import * as heroAnimations from './animations/landing.js';
 import './styles/portal-ui.css';
+
+// Expose hero animation functions to window for static HTML pages
+// This reference prevents Vite from tree-shaking the module
+window.initHeroParallax = heroAnimations.initParallax;
+window.initHeroMcAnimation = heroAnimations.initMcAnimation;
 
 const normalizeLanguage = (value) =>
   String(value || '')

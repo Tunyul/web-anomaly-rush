@@ -15,18 +15,10 @@
   pointer-events: none;
   opacity: 0.28;
   background:
-    url('/assets/hero/background/Cloud_2.png') top 10% left 6% / 220px auto no-repeat,
-    url('/assets/hero/background/Cloud_1.png') top 18% right 8% / 180px auto no-repeat,
-    url('/assets/hero/background/Mountain_3.png') bottom center / cover no-repeat,
-    url('/assets/hero/background/Hills_2.png') bottom center / cover no-repeat,
     linear-gradient(rgba(122, 194, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(122, 194, 255, 0.05) 1px, transparent 1px),
     radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.04), transparent 26%);
   background-size:
-    auto,
-    auto,
-    cover,
-    cover,
     38px 38px,
     38px 38px,
     auto;
@@ -82,7 +74,7 @@
 .hero-shell {
   min-height: clamp(620px, 78svh, 760px);
   border-color: #ffcc00;
-  background: #00aeef;
+  background: transparent;
   border-radius: 0 0 48px 48px;
   border-top: none;
   border-left: none;
@@ -153,16 +145,6 @@
   user-select: none;
   -webkit-user-drag: none;
   opacity: var(--layer-opacity, 1);
-}
-
-.hero-bg-tile--debug-red {
-  filter: brightness(0) saturate(100%) invert(17%) sepia(98%) saturate(7483%) hue-rotate(357deg)
-    brightness(102%) contrast(117%);
-}
-
-.hero-bg-tile--debug-blue {
-  filter: brightness(0) saturate(100%) invert(16%) sepia(100%) saturate(7489%) hue-rotate(229deg)
-    brightness(102%) contrast(109%);
 }
 
 .hero-shell--baseline {
@@ -1971,30 +1953,6 @@
   .status-chip-grid {
     grid-template-columns: 1fr;
   }
-}
-
-.hero-shell::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: min(38%, 260px);
-  background:
-    url('/assets/hero/background/Hills_1.png') bottom center / cover no-repeat,
-    url('/assets/hero/background/Mountain_2.png') bottom center / cover no-repeat;
-  opacity: 0.28;
-  pointer-events: none;
-}
-
-.hero-shell::after {
-  content: '';
-  position: absolute;
-  top: 8%;
-  right: 6%;
-  width: clamp(100px, 15vw, 180px);
-  height: clamp(52px, 8vw, 92px);
-  background: url('/assets/hero/background/Cloud_1.png') center / contain no-repeat;
-  opacity: 0.34;
-  pointer-events: none;
 }
 
 .hero-highlight-grid {
