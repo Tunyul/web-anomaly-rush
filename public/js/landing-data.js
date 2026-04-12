@@ -1,6 +1,6 @@
 window.landingData = {
   release: {
-    version: '1.6.0-beta.5',
+    version: '1.6.0-beta.6',
     date: '2026.04.10',
   },
   hero: {
