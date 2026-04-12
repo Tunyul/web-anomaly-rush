@@ -283,6 +283,28 @@ window.addEventListener('DOMContentLoaded', () => {
 
   bindNavigation();
 
+  // Footer toggle functionality
+  const footerToggleBtn = document.getElementById('footerToggle');
+  const footer = document.getElementById('landingFooter');
+  if (footerToggleBtn && footer) {
+    // Render footer content immediately
+    if (typeof window.renderSharedFooter === 'function') {
+      window.renderSharedFooter(footer);
+    }
+
+    footerToggleBtn.addEventListener('click', () => {
+      const isHidden = footer.style.display === 'none';
+      footer.style.display = isHidden ? 'block' : 'none';
+      footerToggleBtn.classList.toggle('active', isHidden);
+
+      if (isHidden) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    });
+  }
+
   window.addEventListener(
     'resize',
     () => {

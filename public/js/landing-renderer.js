@@ -356,4 +356,92 @@ window.renderLanding = () => {
   renderLiveCatalog();
   renderFooter();
   observeRevealItems();
+  initScrollSnapNavigation();
+};
+
+// ============================================
+// SCROLL SNAP NAVIGATION (Dots & Keyboard)
+// ============================================
+
+const initScrollSnapNavigation = () => {
+  const container = document.querySelector('.scroll-snap-container');
+  const sections = document.querySelectorAll('.snap-section:not([style*="display: none"])');
+  const dots = document.querySelectorAll('.nav-dot');
+
+  if (!container || sections.length === 0) return;
+
+  // Update active dot based on scroll position
+  const updateActiveDot = () => {
+    const containerRect = container.getBoundingClientRect();
+    const containerMidpoint = containerRect.top + containerRect.height / 2;
+
+    let activeIndex = 0;
+
+    sections.forEach((section, index) => {
+      const rect = section.getBoundingClientRect();
+      const sectionMidpoint = rect.top + rect.height / 2;
+
+      // Section is active if its midpoint is closest to container midpoint
+      if (Math.abs(sectionMidpoint - containerMidpoint) < rect.height / 2) {
+        activeIndex = index;
+      }
+    });
+
+    // Update dots
+    dots.forEach((dot, index) => {
+      if (index === activeIndex) {
+        dot.classList.add('active');
+      } else {
+        dot.classList.remove('active');
+      }
+    });
+  };
+
+  // Listen to scroll events
+  container.addEventListener('scroll', () => {
+    requestAnimationFrame(updateActiveDot);
+  });
+
+  // Click on dots to navigate
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const sectionIndex = parseInt(dot.dataset.section);
+      if (sections[sectionIndex]) {
+        sections[sectionIndex].scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Keyboard navigation (Arrow keys)
+  document.addEventListener('keydown', (e) => {
+    const currentActive = document.querySelector('.nav-dot.active');
+    let currentIndex = Array.from(dots).indexOf(currentActive);
+
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+      e.preventDefault();
+      const nextIndex = Math.min(currentIndex + 1, sections.length - 1);
+      if (sections[nextIndex]) {
+        sections[nextIndex].scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault();
+      const prevIndex = Math.max(currentIndex - 1, 0);
+      if (sections[prevIndex]) {
+        sections[prevIndex].scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      if (sections[0]) {
+        sections[0].scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      if (sections[sections.length - 1]) {
+        sections[sections.length - 1].scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  });
+
+  // Initial update
+  updateActiveDot();
 };

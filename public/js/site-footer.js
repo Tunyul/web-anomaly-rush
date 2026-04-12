@@ -52,7 +52,7 @@
         </div>
 
         <div class="site-footer-bottom">
-          <p>© 2026 Rakhasa Team. ${t('Seluruh hak cipta dilindungi.', 'All rights reserved.')}</p>
+          <p>© 2026 Wonder World Host Ltd. ${t('Seluruh hak cipta dilindungi.', 'All Rights Reserved.')}</p>
         </div>
       </div>
     `;
