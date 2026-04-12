@@ -1,0 +1,6 @@
+{
+  "asset": "badge-shield",
+  "prompt": "Generate UI badge icon: blue shield with white checkmark in center, security symbol, flat design with subtle gradient, transparent background, 256x256 PNG",
+  "save_as": "public/assets/ui/badge-shield.png",
+  "usage": "Official Store section - trust badges sidebar"
+}

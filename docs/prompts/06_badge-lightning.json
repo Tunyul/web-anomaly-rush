@@ -1,0 +1,6 @@
+{
+  "asset": "badge-lightning",
+  "prompt": "Generate UI badge icon: bright yellow lightning bolt, speed symbol, clean flat design, transparent background, 256x256 PNG",
+  "save_as": "public/assets/ui/badge-lightning.png",
+  "usage": "Official Store section - trust badges sidebar"
+}

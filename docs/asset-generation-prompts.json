@@ -1,0 +1,45 @@
+{
+  "project": "Anomaly Rush - Game Assets",
+  "instructions": "Copy prompt dari masing-masing asset satu per satu ke M365 Copilot",
+  "assets": {
+    "01_izan_hero": {
+      "prompt": "Generate anime-style game character: cute boy running, colorful arcade aesthetic, dynamic action pose, wearing adventure outfit, transparent background, high quality, 1024x1024 PNG",
+      "save_as": "public/assets/ui/izan-hero.png"
+    },
+    "02_coin_2x": {
+      "prompt": "Generate game UI icon: shiny gold coin with glowing '2x' text overlay, 3D cartoon style, metallic reflections, transparent background, 512x512 PNG",
+      "save_as": "public/assets/ui/coin-2x.png"
+    },
+    "03_trophy": {
+      "prompt": "Generate game UI icon: golden trophy cup with glowing aura, victory symbol, arcade game style, 3D render, transparent background, 512x512 PNG",
+      "save_as": "public/assets/ui/trophy.png"
+    },
+    "04_diamond_gem": {
+      "prompt": "Generate game currency icon: faceted blue diamond gem, glowing crystal, 3D render with sparkles, transparent background, 512x512 PNG",
+      "save_as": "public/assets/ui/diamond-gem.png"
+    },
+    "05_badge_shield": {
+      "prompt": "Generate UI badge icon: blue shield with white checkmark in center, security symbol, flat design with subtle gradient, transparent background, 256x256 PNG",
+      "save_as": "public/assets/ui/badge-shield.png"
+    },
+    "06_badge_lightning": {
+      "prompt": "Generate UI badge icon: bright yellow lightning bolt, speed symbol, clean flat design, transparent background, 256x256 PNG",
+      "save_as": "public/assets/ui/badge-lightning.png"
+    },
+    "07_badge_magnet": {
+      "prompt": "Generate UI badge icon: red horseshoe magnet with magnetic field lines, attraction symbol, cartoon style, transparent background, 256x256 PNG",
+      "save_as": "public/assets/ui/badge-magnet.png"
+    },
+    "08_game_logo": {
+      "prompt": "Generate game title art: 'ANOMALY RUSH' text, arcade font style, glowing neon effect, colorful gradient blue to yellow, dynamic energy lines, transparent background, 1920x1080 PNG",
+      "save_as": "public/assets/ui/game-logo.png"
+    }
+  },
+  "tips": [
+    "Copy prompt dari satu asset saja per chat",
+    "Pastikan background TRANSPARAN",
+    "Export sebagai PNG",
+    "Simpan ke folder: public/assets/ui/",
+    "Nama file harus persis seperti 'save_as'"
+  ]
+}

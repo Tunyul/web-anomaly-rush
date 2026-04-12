@@ -1,0 +1,6 @@
+{
+  "asset": "badge-magnet",
+  "prompt": "Generate UI badge icon: red horseshoe magnet with magnetic field lines, attraction symbol, cartoon style, transparent background, 256x256 PNG",
+  "save_as": "public/assets/ui/badge-magnet.png",
+  "usage": "Official Store section - trust badges sidebar"
+}

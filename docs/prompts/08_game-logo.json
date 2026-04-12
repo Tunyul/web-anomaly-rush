@@ -1,0 +1,6 @@
+{
+  "asset": "game-logo",
+  "prompt": "Generate game title art: 'ANOMALY RUSH' text, arcade font style, glowing neon effect, colorful gradient blue to yellow, dynamic energy lines, transparent background, 1920x1080 PNG",
+  "save_as": "public/assets/ui/game-logo.png",
+  "usage": "Hero section title replacement"
+}

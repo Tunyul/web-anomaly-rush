@@ -1,0 +1,12 @@
+{
+  "project": "Anomaly Rush",
+  "asset": "izan-hero",
+  "aspect_ratio": "1:1",
+  "style": "Simple cartoon 3D UI, glossy, thick outline, high readability",
+  "colors": ["#76D629", "#42A5F5", "#FFCA28", "#FFFFFF", "#000000"],
+  "prompt": "Game character 'Izan' from Anomaly Rush running game. Small cute cartoon boy: short messy brown hair, simple round face with big eyes, wearing light blue/teal t-shirt, yellow/orange pants, brown casual shoes. Character is RUNNING FACING RIGHT (moving left to right), dynamic mid-stride running pose, energetic expression looking forward. Behind him on the left side, a simple cartoon brainrot anomaly creature chasing: dark gray/black spiky round creature with glowing white eyes, scary but cute and family-friendly. Dynamic action scene with character escaping anomaly. TRUE TRANSPARENT background (alpha channel only, no checkerboard, no white/gray background). Simple 2D cartoon style, flat colors, thick black outlines, arcade runner aesthetic, clean readable silhouettes for both character and anomaly.",
+  "negative_prompt": "photorealistic, anime style, 3D rendering, detailed shading, messy layout, thin outlines, low contrast, checkerboard pattern, baked background, white background, gray background, oversized character, adult proportions, complex clothing, hoodie, headband, green jacket, white pants, blue sneakers, facing left, running backwards, dramatic lighting, dark colors, horror elements, gore, mature theme, realistic monster,",
+  "technical_notes": "CRITICAL: Request TRUE transparency with alpha channel. Do NOT bake checkerboard or white background into PNG. Character must have transparent background for overlay on website gradient.",
+  "save_as": "public/assets/ui/izan-hero.png",
+  "usage": "Hero section main illustration"
+}

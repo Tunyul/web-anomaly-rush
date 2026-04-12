@@ -1,0 +1,12 @@
+{
+  "project": "Anomaly Rush",
+  "asset": "coin-2x",
+  "aspect_ratio": "1:1",
+  "style": "Simple cartoon 3D UI, glossy, thick outline, high readability",
+  "colors": ["#76D629", "#42A5F5", "#FFCA28", "#FFFFFF", "#000000"],
+  "prompt": "Game UI icon for 'Anomaly Rush'. Shiny gold coin with glowing '2x' text overlay, 3D cartoon style, metallic reflections. Background: TRUE TRANSPARENT (alpha channel only, no checkerboard pattern, no white/gray background). Thick black outlines, bold simplified shapes, glossy highlights, premium game currency aesthetic.",
+  "negative_prompt": "photorealistic, cluttered, blurry, complex textures, thin outlines, low contrast, checkerboard pattern, baked background, white background",
+  "technical_notes": "CRITICAL: TRUE transparency with alpha channel. No checkerboard or white background baked into PNG.",
+  "save_as": "public/assets/ui/coin-2x.png",
+  "usage": "Game World section - coin lane card"
+}

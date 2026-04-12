@@ -1,0 +1,6 @@
+{
+  "asset": "trophy",
+  "prompt": "Generate game UI icon: golden trophy cup with glowing aura, victory symbol, arcade game style, 3D render, transparent background, 512x512 PNG",
+  "save_as": "public/assets/ui/trophy.png",
+  "usage": "Game World section - trophy lane card"
+}
