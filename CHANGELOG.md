@@ -5,6 +5,48 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.6.0-beta.6] - 2026-04-12
+
+This release introduces **wireframe mode** for the landing page, stripping all content and media assets to isolate structural layout for UI/UX architecture validation. The goal is to optimize spacing, grid alignment, responsive breakpoints, and visual hierarchy positions specifically for the target audience (children and teenagers) before reintroducing content.
+
+### Added
+
+- **Wireframe Placeholder System**: Created `.layout-placeholder` CSS class with dashed gold borders (`rgba(255, 204, 0, 0.4)`) and diagonal stripe pattern overlay for visual distinction of structural elements.
+- **Placeholder Dimensions**: Defined specific dimensions for all UI element types:
+  - Hero: character (420×480px), badge (200×36px), title (100%×72px), body (100%×60px), buttons (180×56px), store badges (160×48px)
+  - Section heads: label (180×32px), title (80%×56px), copy (90%×48px)
+  - Lane cards: icon (80×80px circle), title (70%×32px), body (90%×48px)
+  - Pack cards: image (100×100px circle), name (80%×28px), price (60%×32px), action (100%×48px)
+  - Trust sidebar: title (80%×32px), icon (24×24px), text (flex×20px)
+- **Content Hiding Rules**: Added CSS rules to hide all real content elements (text, images, icons) using `display: none !important` while preserving structural containers.
+
+### Changed
+
+- **Landing Renderer**: Modified `renderHeroSection()`, `renderPortalLanes()`, and `renderLiveCatalog()` functions to output placeholder divs instead of real content, maintaining all structural containers and grid layouts.
+- **Layout Spacing**: Optimized section spacing with `clamp(48px, 6vw, 80px)` between sections for generous, kid-friendly breathing room.
+- **Grid Layouts**: Refined responsive grid configurations:
+  - Portal lanes: `auto-fit` grid with `minmax(280px, 1fr)` for flexible card distribution
+  - Catalog layout: 2-column desktop (1fr + 320px sidebar), stacks to single column on tablet/mobile
+  - Trust sidebar: sticky positioning on desktop (top: 100px), moves above packs on mobile
+- **Responsive Breakpoints**: Validated and optimized breakpoints at 1120px (tablet), 980px (small tablet), 720px (mobile), 560px (small mobile).
+- **Visual Hierarchy**: Centered section heads with max-width 800px, maintained arcade-style chunky borders (4px solid #FFCC00) and rounded corners (32-40px).
+
+### Technical Details
+
+- Wireframe mode preserves background gradient layers for spatial context
+- All placeholder boxes use semi-transparent white background (`rgba(255, 255, 255, 0.08)`) with 2px dashed borders
+- Diagonal stripe pattern created with `repeating-linear-gradient` at 45deg angle
+- Unused sections (#signalSection, #updateSection, #ctaSection) remain hidden via `display: none`
+- Maintains progressive enhancement approach - HTML structure intact, JS rendering enhanced
+- No breaking changes to data layer or API contracts
+
+### Design Goals
+
+- **Target Audience Optimization**: Layout validated for children and teenagers with clean, concise structure
+- **Arcade Aesthetic**: Preserved playful, colorful design language with bright colors (#FFCC00 gold, #00AEEF blue)
+- **Mobile-First**: Ensured layout adapts cleanly across all device sizes
+- **Content-Agnostic Testing**: Isolated structural decisions from content distraction for pure UX validation
+
 ## [1.6.0-beta.5] - 2026-04-11
 
 This release replaces the heavy GSAP-based parallax system with a lightweight vanilla JS implementation for the hero hills layer. The goal is smoother performance, smaller bundle size, and easier maintenance while maintaining seamless infinite horizontal scroll.
