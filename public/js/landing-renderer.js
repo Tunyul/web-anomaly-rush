@@ -54,14 +54,39 @@ const renderHeroSection = () => {
     return;
   }
 
+  // TEMPORARY: Layout-only wireframe (no content)
   section.innerHTML = `
     <div class="container">
       <section class="hero-shell reveal" data-landing-section="hero">
+        <!-- Background layers preserved for layout context -->
+        <div class="hero-bg-gradient"></div>
+        <div class="hero-bg-animated"></div>
         <div class="hero-parallax-container" aria-hidden="true">
           ${HERO_PARALLAX_LAYERS.map(renderParallaxLayer).join('')}
         </div>
+            
         <div class="hero-layout">
-          <!-- Title and download buttons removed -->
+          <!-- Character area placeholder -->
+          <div class="hero-character-wrapper">
+            <div class="layout-placeholder hero-character-placeholder"></div>
+          </div>
+          
+          <!-- Content area placeholder -->
+          <div class="hero-content-right">
+            <div class="layout-placeholder badge-placeholder"></div>
+            <div class="layout-placeholder title-placeholder"></div>
+            <div class="layout-placeholder body-placeholder"></div>
+            
+            <div class="hero-actions">
+              <div class="layout-placeholder btn-placeholder primary"></div>
+              <div class="layout-placeholder btn-placeholder secondary"></div>
+            </div>
+            
+            <div class="store-badges-container">
+              <div class="layout-placeholder badge-img-placeholder"></div>
+              <div class="layout-placeholder badge-img-placeholder"></div>
+            </div>
+          </div>
         </div>
       </section>
     </div>
@@ -86,38 +111,27 @@ const renderPortalLanes = () => {
     return;
   }
 
+  // TEMPORARY: Layout-only wireframe (3 cards, no content)
   section.innerHTML = `
     <div class="container">
       <section class="content-shell reveal" data-landing-section="lanes">
-        ${renderSectionHead(laneData)}
+        <!-- Section head placeholder -->
+        <div class="section-head">
+          <div class="layout-placeholder section-label-placeholder"></div>
+          <div class="layout-placeholder section-title-placeholder"></div>
+          <div class="layout-placeholder section-copy-placeholder"></div>
+        </div>
+        
         <div class="lane-grid">
-          ${laneData.lanes
+          ${[1, 2, 3]
             .map(
-              (lane) => `
-                <article class="lane-card lane-card--${lane.accent}">
-                  <div class="lane-card-head">
-                    <div>
-                      <span class="lane-eyebrow">${localize(lane.eyebrow)}</span>
-                      <h3>${localize(lane.title)}</h3>
-                    </div>
-                    <span class="lane-icon"><i class="${lane.icon}" aria-hidden="true"></i></span>
-                  </div>
-                  <p>${localize(lane.body)}</p>
-                  <ul class="lane-points">
-                    ${lane.points
-                      .map(
-                        (point) => `
-                          <li>${localize(point)}</li>
-                        `,
-                      )
-                      .join('')}
-                  </ul>
-                  <a class="lane-link" href="${lane.action.href}">
-                    <span>${localize(lane.action.label)}</span>
-                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                  </a>
-                </article>
-              `,
+              () => `
+            <article class="lane-card">
+              <div class="layout-placeholder lane-icon-placeholder"></div>
+              <div class="layout-placeholder lane-title-placeholder"></div>
+              <div class="layout-placeholder lane-body-placeholder"></div>
+            </article>
+          `,
             )
             .join('')}
         </div>
@@ -134,85 +148,46 @@ const renderLiveCatalog = () => {
     return;
   }
 
+  // TEMPORARY: Layout-only wireframe (3 packs + sidebar, no content)
   section.innerHTML = `
     <div class="container">
       <section class="content-shell reveal" data-landing-section="catalog">
-        ${renderSectionHead(catalog)}
+        <!-- Section head placeholder -->
+        <div class="section-head">
+          <div class="layout-placeholder section-label-placeholder"></div>
+          <div class="layout-placeholder section-title-placeholder"></div>
+          <div class="layout-placeholder section-copy-placeholder"></div>
+        </div>
+        
         <div class="catalog-layout">
           <div class="live-pack-grid">
-            ${catalog.cards
+            ${[1, 2, 3]
               .map(
-                (pack) => `
-                  <article class="live-pack-card live-pack-card--${pack.accent}">
-                    <div class="live-pack-top">
-                      <div class="live-pack-heading">
-                        <span class="live-pack-art">
-                          <img src="/${pack.asset}" alt="${pack.display}" loading="lazy" decoding="async" />
-                        </span>
-                        <div>
-                          <span class="pack-state">${localize(catalog.liveLabel)}</span>
-                          <h3>${pack.display}</h3>
-                        </div>
-                      </div>
-                      <strong class="pack-price">${pack.price}</strong>
-                    </div>
-                    <p class="live-pack-body">${localize(pack.body)}</p>
-                    <div class="live-pack-stats">
-                      ${pack.stats
-                        .map(
-                          (stat) => `
-                            <div class="pack-stat">
-                              <span class="section-label">${localize(stat.label)}</span>
-                              <strong>${localize(stat.value)}</strong>
-                            </div>
-                          `,
-                        )
-                        .join('')}
-                    </div>
-                    <p class="pack-note">${localize(pack.note)}</p>
-                    <a class="hero-panel-link" href="/topup?sku=${pack.name}">
-                      <span>${getLanguage() === 'en' ? 'Open checkout' : 'Buka checkout'}</span>
-                      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                  </article>
-                `,
+                () => `
+              <article class="live-pack-card">
+                <div class="layout-placeholder pack-image-placeholder"></div>
+                <div class="layout-placeholder pack-name-placeholder"></div>
+                <div class="layout-placeholder pack-price-placeholder"></div>
+                <div class="layout-placeholder pack-action-placeholder"></div>
+              </article>
+            `,
               )
               .join('')}
           </div>
-          <aside class="roadmap-shell">
-            <div class="roadmap-head">
-              <div>
-                <span class="roadmap-kicker">${localize(catalog.sideLabel)}</span>
-                <h3>${getLanguage() === 'en' ? 'Official bundle lane' : 'Jalur bundle resmi'}</h3>
-              </div>
-              <span class="roadmap-state">${getLanguage() === 'en' ? 'Stage 1 live' : 'Stage 1 live'}</span>
-            </div>
-            <div class="roadmap-grid">
-              ${catalog.side
+          <aside class="trust-sidebar">
+            <div class="layout-placeholder sidebar-title-placeholder"></div>
+            <ul class="trust-list">
+              ${[1, 2, 3]
                 .map(
-                  (item) => `
-                    <article class="roadmap-card">
-                      <div class="roadmap-card-top">
-                        <span class="roadmap-icon">
-                          <img src="/${item.icon}" alt="${item.name}" loading="lazy" decoding="async" />
-                        </span>
-                        <div>
-                          <span class="roadmap-state">${localize(catalog.sideLabel)}</span>
-                          <h3>${item.name}</h3>
-                        </div>
-                      </div>
-                      <p>${localize(item.detail)}</p>
-                    </article>
-                  `,
+                  () => `
+                <li>
+                  <div class="layout-placeholder trust-icon-placeholder"></div>
+                  <div class="layout-placeholder trust-text-placeholder"></div>
+                </li>
+              `,
                 )
                 .join('')}
-            </div>
-            <div class="catalog-footer">
-              <p>${localize(catalog.footer.body)}</p>
-              <a class="btn btn-primary" href="${catalog.footer.action.href}">
-                ${localize(catalog.footer.action.label)}
-              </a>
-            </div>
+            </ul>
           </aside>
         </div>
       </section>
@@ -231,49 +206,32 @@ const renderOfficialFlow = () => {
   section.innerHTML = `
     <div class="container">
       <section class="content-shell reveal" data-landing-section="flow">
-        ${renderSectionHead(flow)}
+        <div class="section-head-placeholder">[OFFICIAL FLOW HEADER]</div>
         <div class="flow-layout">
           <div class="flow-step-grid">
             ${flow.steps
               .map(
                 (step) => `
-                  <article class="flow-step-card">
-                    <span class="flow-step-number">${step.number}</span>
-                    <h3>${localize(step.title)}</h3>
-                    <p>${localize(step.body)}</p>
+                  <article class="flow-step-card placeholder-step">
+                    <div class="step-number-placeholder">[${step.number}]</div>
+                    <div class="step-title-placeholder">[${localize(step.title)}]</div>
+                    <div class="step-body-placeholder">[${localize(step.body)}]</div>
                   </article>
                 `,
               )
               .join('')}
           </div>
-          <aside class="flow-status-panel">
-            <div class="flow-status-head">
-              <div>
-                <span class="flow-status-kicker">${getLanguage() === 'en' ? 'Visible order states' : 'State order terlihat'}</span>
-                <strong>${getLanguage() === 'en' ? 'Status stays explicit from create-order to settlement' : 'Status tetap eksplisit dari create-order sampai settlement'}</strong>
-              </div>
-            </div>
+          <aside class="flow-status-panel placeholder-status">
+            <div class="status-header-placeholder">[STATUS TRACKING PANEL]</div>
             <div class="status-chip-grid">
               ${flow.statuses
                 .map(
                   (status) => `
-                    <span class="status-chip status-chip--${status.key}">${localize(status.label)}</span>
+                    <span class="status-chip placeholder-chip">[${localize(status.label)}]</span>
                   `,
                 )
                 .join('')}
             </div>
-            <ul class="flow-note-list">
-              ${flow.notes
-                .map(
-                  (note) => `
-                    <li>
-                      <span class="hero-panel-dot" aria-hidden="true"></span>
-                      <span>${localize(note)}</span>
-                    </li>
-                  `,
-                )
-                .join('')}
-            </ul>
           </aside>
         </div>
       </section>
@@ -292,53 +250,20 @@ const renderUpdateHub = () => {
   section.innerHTML = `
     <div class="container">
       <section class="content-shell reveal" data-landing-section="update">
-        ${renderSectionHead(updateHub)}
+        <div class="section-head-placeholder">[UPDATE & TRUST HUB]</div>
         <div class="update-layout">
-          <article class="release-card">
-            <div class="release-card-top">
-              <span class="release-badge">${localize(updateHub.releaseCard.badge)}</span>
-              <span class="release-date">${window.landingData?.release?.date || ''}</span>
-            </div>
-            <h3>${localize(updateHub.releaseCard.title)}</h3>
-            <p>${localize(updateHub.releaseCard.body)}</p>
-            <strong class="release-version">${window.landingData?.release?.version || ''}</strong>
-            <div class="release-metrics">
-              ${updateHub.releaseCard.metrics
-                .map(
-                  (metric) => `
-                    <div class="release-metric">
-                      <span class="section-label">${localize(metric.label)}</span>
-                      <strong>${localize(metric.value)}</strong>
-                    </div>
-                  `,
-                )
-                .join('')}
-            </div>
+          <article class="release-card placeholder-release">
+            <div class="release-badge-placeholder">[RELEASE BADGE]</div>
+            <div class="release-title-placeholder">[Latest Update Title]</div>
+            <div class="release-metrics-placeholder">[Metrics Grid]</div>
           </article>
-          <div class="update-feed">
-            ${updateHub.updates
-              .map(
-                (update) => `
-                  <article class="update-card">
-                    <span class="update-tag">${localize(update.tag)}</span>
-                    <h3>${localize(update.title)}</h3>
-                    <p>${localize(update.body)}</p>
-                  </article>
-                `,
-              )
-              .join('')}
+          <div class="update-feed placeholder-feed">
+            <div class="feed-item-placeholder">[News Item 1]</div>
+            <div class="feed-item-placeholder">[News Item 2]</div>
           </div>
-          <div class="trust-grid">
-            ${updateHub.trustCards
-              .map(
-                (card) => `
-                  <article class="trust-card">
-                    <h3>${localize(card.title)}</h3>
-                    <p>${localize(card.body)}</p>
-                  </article>
-                `,
-              )
-              .join('')}
+          <div class="trust-grid placeholder-trust">
+            <div class="trust-item-placeholder">[Trust Card 1]</div>
+            <div class="trust-item-placeholder">[Trust Card 2]</div>
           </div>
         </div>
       </section>
@@ -356,15 +281,11 @@ const renderCtaSection = () => {
 
   section.innerHTML = `
     <div class="container">
-      <section class="cta-banner reveal" data-landing-section="cta">
-        <div class="cta-copy">
-          <span class="section-label">${localize(cta.kicker)}</span>
-          <h2>${localize(cta.title)}</h2>
-          <p>${localize(cta.body)}</p>
-        </div>
+      <section class="cta-banner reveal placeholder-cta" data-landing-section="cta">
+        <div class="cta-title-placeholder">[FINAL CTA BANNER]</div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="${cta.primary.href}">${localize(cta.primary.label)}</a>
-          <a class="btn btn-secondary" href="${cta.secondary.href}">${localize(cta.secondary.label)}</a>
+          <div class="btn-chunky placeholder-primary">[PRIMARY ACTION]</div>
+          <div class="btn-chunky placeholder-secondary">[SECONDARY ACTION]</div>
         </div>
       </section>
     </div>
@@ -423,6 +344,7 @@ const observeRevealItems = () => {
 };
 
 window.renderLanding = () => {
+  // Render only 3 essential sections for concise, kid-friendly layout
   renderHeroSection();
   if (window.initHeroParallax) {
     window.initHeroParallax();
@@ -432,9 +354,6 @@ window.renderLanding = () => {
   }
   renderPortalLanes();
   renderLiveCatalog();
-  renderOfficialFlow();
-  renderUpdateHub();
-  renderCtaSection();
   renderFooter();
   observeRevealItems();
 };
