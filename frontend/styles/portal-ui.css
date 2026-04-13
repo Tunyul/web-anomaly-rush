@@ -1,5 +1,19 @@
 @import 'tailwindcss';
 
+@layer base {
+  /* Remove vertical-align from block-level media elements to suppress CSS warnings */
+  img,
+  svg,
+  video,
+  canvas,
+  audio,
+  iframe,
+  embed,
+  object {
+    vertical-align: initial;
+  }
+}
+
 @source "../public/*.html";
 @source "../public/js/*.js";
 @source "../frontend/**/*.{js,vue,css}";

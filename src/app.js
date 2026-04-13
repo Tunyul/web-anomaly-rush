@@ -364,7 +364,13 @@ app.use('/api/v1/auth/register', authLimiter);
  *               $ref: '#/components/schemas/HealthResponse'
  */
 app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'ok', timestamp: new Date() });
+  res.status(200).json({
+    status: 'ok',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    environment: config.env,
+    version: require('../package.json').version,
+  });
 });
 
 /**

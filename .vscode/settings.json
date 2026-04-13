@@ -57,7 +57,7 @@
   "typescript.tsserver.watchOptions": {
     "watchFile": "useFsEventsOnParentDirectory",
     "watchDirectory": "dynamicPriorityPolling",
-    "fallbackPolling": "dynamicPriority",
+    "fallbackPolling": "priorityPollingInterval",
     "excludeDirectories": [
       "**/.git",
       "**/node_modules",
@@ -74,5 +74,7 @@
       "**/.trae"
     ]
   },
-  "npm.autoDetect": "off"
+  "npm.autoDetect": "off",
+  "css.lint.unknownAtRules": "ignore",
+  "css.lint.propertyIgnoredDueToDisplay": "ignore"
 }
