@@ -7,8 +7,9 @@
     "start": "node src/server.js",
     "build": "npm run build:ui",
     "build:ui": "vite build",
-    "dev": "node scripts/dev-with-live.js",
+    "dev": "nodemon src/server.js",
     "dev:server": "nodemon src/server.js",
+    "dev:vite": "vite serve",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -47,6 +48,9 @@
     "sync:vendor": "node scripts/sync-public-vendor.js",
     "postinstall": "npm run sync:vendor",
     "prepare": "husky"
+  },
+  "engines": {
+    "node": ">=22.0.0"
   },
   "keywords": [],
   "author": "",
@@ -102,9 +106,12 @@
     "@tailwindcss/vite": "^4.2.2",
     "@vitejs/plugin-vue": "^6.0.5",
     "chrome-devtools-mcp": "^0.20.3",
+    "concurrently": "^9.2.1",
+    "connect-livereload": "^0.6.1",
     "eslint": "^10.1.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
+    "livereload": "^0.10.3",
     "localtunnel": "^2.0.2",
     "nodemon": "^3.0.2",
     "prettier": "^3.8.1",

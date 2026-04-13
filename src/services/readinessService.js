@@ -2,7 +2,6 @@ const config = require('../config/env');
 const { sequelize } = require('../models');
 const { getMigrationStatus } = require('../db/migrator');
 const { getRateLimitStoreStatus } = require('../config/rateLimitStore');
-const { getTracingStatus } = require('../config/tracing');
 
 const buildCheck = (status, details = {}) => ({
   status,
@@ -20,22 +19,6 @@ const getMonitoringCheck = () =>
     : buildCheck('skipped', {
         provider: 'sentry',
       });
-
-const getTracingCheck = () => {
-  const status = getTracingStatus();
-
-  if (!status.enabled) {
-    return buildCheck('skipped', {
-      provider: 'opentelemetry',
-    });
-  }
-
-  return buildCheck('ok', {
-    provider: 'opentelemetry',
-    serviceName: status.serviceName,
-    exporterConfigured: status.exporterConfigured,
-  });
-};
 
 const getRateLimitCheck = () => {
   const status = getRateLimitStoreStatus();
@@ -67,7 +50,6 @@ const getReadinessReport = async () => {
   const checks = {
     config: getConfigCheck(),
     monitoring: getMonitoringCheck(),
-    tracing: getTracingCheck(),
     rateLimitStore: getRateLimitCheck(),
   };
 

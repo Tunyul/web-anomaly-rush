@@ -142,6 +142,10 @@ const config = {
   jwtExpiration: process.env.JWT_ACCESS_EXPIRY || process.env.JWT_EXPIRATION || '1h',
   jwtRefreshExpiration: process.env.JWT_REFRESH_EXPIRY || '7d',
   auth: {
+    jwtSecret: process.env.JWT_SECRET || '',
+    refreshTokenSecret: process.env.JWT_REFRESH_SECRET || process.env.JWT_SECRET || '',
+    accessTokenExpiry: process.env.JWT_ACCESS_EXPIRY || process.env.JWT_EXPIRATION || '1h',
+    refreshTokenExpiry: process.env.JWT_REFRESH_EXPIRY || '7d',
     refreshCookieName: process.env.AUTH_REFRESH_COOKIE_NAME || 'war_refresh',
     refreshCookiePath: process.env.AUTH_REFRESH_COOKIE_PATH || '/api/v1/auth',
     refreshCookieSameSite: process.env.AUTH_REFRESH_COOKIE_SAMESITE || 'lax',

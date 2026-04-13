@@ -1,7 +1,4 @@
 const packageJson = require('../../package.json');
-const { getLaunchScope } = require('../config/launchScope');
-const products = require('./products');
-const { getEngineSkuMapping } = require('./skuMapper');
 
 const CATALOG_VERSION = `${packageJson.version}-t03`;
 const DEFAULT_PAYMENT_METHODS = ['card', 'apple_pay', 'google_pay', 'bank_transfer'];
@@ -97,20 +94,7 @@ const parseList = (value) =>
     .map((item) => item.trim())
     .filter(Boolean);
 
-const getLaunchScopeSnapshot = () => {
-  const scope = getLaunchScope();
-
-  return {
-    currencies: scope.currencies?.length ? scope.currencies : ['IDR'],
-    paymentMethods: scope.paymentMethods?.length
-      ? scope.paymentMethods
-      : DEFAULT_PAYMENT_METHODS.slice(),
-    guestCheckoutEnabled: Boolean(scope.guestCheckoutEnabled),
-    uidVerificationRequired: Boolean(scope.uidVerificationRequired),
-  };
-};
-
-const getSupportedPaymentMethods = () => getLaunchScopeSnapshot().paymentMethods.slice();
+const getSupportedPaymentMethods = () => DEFAULT_PAYMENT_METHODS.slice();
 
 const getLiveProductIds = () => {
   const configured = parseList(process.env.LAUNCH_ACTIVE_PRODUCT_IDS || '');
@@ -177,8 +161,12 @@ const buildGrantSummary = (grant = {}) => {
 };
 
 const buildPublishedProduct = (product) => {
-  const mapping = getEngineSkuMapping(product.id, false);
-  const launchScope = getLaunchScopeSnapshot();
+  const launchScope = {
+    currencies: ['IDR'],
+    paymentMethods: DEFAULT_PAYMENT_METHODS,
+    guestCheckoutEnabled: false,
+    uidVerificationRequired: true,
+  };
   const currencyRule = getCurrencyRule(product.currency);
   const liveProductIds = getLiveProductIds();
   const primaryGrantAmount = getPrimaryGrantAmount(product.grant);
@@ -200,14 +188,9 @@ const buildPublishedProduct = (product) => {
       active_currencies: launchScope.currencies,
     },
     grant: {
-      type: mapping.type,
-      engine_sku: mapping.engineSku,
+      type: product.category === 'gems' ? 'gems' : 'bundle',
+      engine_sku: product.id,
       requested_amount: primaryGrantAmount,
-      base_amount: Number(mapping.baseAmount || primaryGrantAmount || 0),
-      live_bonus: Number(mapping.baseBonus || 0),
-      live_total_amount: Number(mapping.totalAmount || primaryGrantAmount || 0),
-      first_purchase_bonus: Number(mapping.firstTimeBonus || 0),
-      first_purchase_total_amount: Number(mapping.totalAmount || primaryGrantAmount || 0),
       first_purchase_enabled: false,
       unit_label: getGrantUnitLabel(mapping.type),
       coins: Number(product.grant?.coins || 0),

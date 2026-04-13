@@ -45,17 +45,26 @@ const animateInfiniteScroll = (timestamp) => {
   const elapsed = timestamp - state.startTime;
   const totalOffset = -(elapsed * speed);
 
-  // Apply transform to all tiles with wrap-around logic
+  // Apply transform to all tiles with wrap-around logic (Diagonal: Top-Right to Bottom-Left)
   state.tiles.forEach((tile, index) => {
     const baseX = index * state.tileWidth;
     let x = baseX + totalOffset;
+
+    // Diagonal movement: y moves at half the speed of x for a gentle slope
+    let y = totalOffset * 0.5;
 
     // Wrap tile when it goes off-screen to the left
     while (x < -state.tileWidth) {
       x += state.totalWidth;
     }
 
-    tile.style.transform = `translate3d(${x}px, 0, 0)`;
+    // Wrap tile vertically as well
+    const tileHeight = tile.getBoundingClientRect().height || state.tileWidth;
+    while (y < -tileHeight) {
+      y += tileHeight * state.tiles.length;
+    }
+
+    tile.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   });
 
   state.animationId = requestAnimationFrame(animateInfiniteScroll);
@@ -64,9 +73,8 @@ const animateInfiniteScroll = (timestamp) => {
 export const initParallax = () => {
   const heroShell = document.querySelector('.hero-shell');
   const parallaxContainer = heroShell?.querySelector('.hero-parallax-container');
-  const layer = parallaxContainer?.querySelector('.hero-bg-hills-1');
 
-  if (!heroShell || !parallaxContainer || !layer) {
+  if (!heroShell || !parallaxContainer) {
     console.warn('[Parallax] Required elements not found');
     return;
   }
@@ -77,60 +85,72 @@ export const initParallax = () => {
     return;
   }
 
-  // Get tiles
-  const tiles = Array.from(layer.querySelectorAll('.hero-bg-tile'));
-  if (tiles.length < 2) {
-    console.warn('[Parallax] Not enough tiles for infinite scroll');
-    return;
-  }
+  const layers = Array.from(parallaxContainer.querySelectorAll('.hero-bg-layer'));
 
-  // Wait for first tile to load to get dimensions
-  const initLayer = () => {
+  layers.forEach((layer) => {
+    const tiles = Array.from(layer.querySelectorAll('.hero-bg-tile'));
+    if (tiles.length < 2) return;
+
+    const speedMultiplier = parseFloat(layer.dataset.speed) || 0.5;
+
+    // Wait for first tile to load to get dimensions
+    const initLayer = () => {
+      const firstTile = tiles[0];
+      const tileWidth = firstTile.getBoundingClientRect().width;
+
+      if (!tileWidth) {
+        setTimeout(initLayer, 100);
+        return;
+      }
+
+      const state = getParallaxState();
+      // Note: For multi-layer, we might need a more complex state management
+      // For now, we'll just animate each layer independently or use a shared loop
+
+      tiles.forEach((tile, index) => {
+        tile.style.position = 'absolute';
+        tile.style.left = '0';
+        tile.style.bottom = '0';
+      });
+
+      // Start animation for this specific layer
+      let startTime = null;
+      const animateLayer = (timestamp) => {
+        if (!startTime) startTime = timestamp;
+        const elapsed = timestamp - startTime;
+
+        // Base speed calculation
+        const baseSpeed = tileWidth / 32000;
+        const totalOffset = -(elapsed * baseSpeed * speedMultiplier * 5); // Multiplier for visibility
+
+        tiles.forEach((tile, index) => {
+          const baseX = index * tileWidth;
+          let x = baseX + totalOffset;
+          let y = totalOffset * 0.5;
+
+          // Wrap X
+          while (x < -tileWidth) x += tileWidth * tiles.length;
+
+          // Wrap Y
+          const tileHeight = tile.getBoundingClientRect().height || tileWidth;
+          while (y < -tileHeight) y += tileHeight * tiles.length;
+
+          tile.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+
+        requestAnimationFrame(animateLayer);
+      };
+
+      requestAnimationFrame(animateLayer);
+    };
+
     const firstTile = tiles[0];
-    const tileWidth = firstTile.getBoundingClientRect().width;
-
-    if (!tileWidth) {
-      console.warn('[Parallax] Tile width not available, retrying...');
-      setTimeout(initLayer, 100);
-      return;
+    if (firstTile.complete && firstTile.naturalWidth > 0) {
+      initLayer();
+    } else {
+      firstTile.addEventListener('load', initLayer, { once: true });
     }
-
-    const state = getParallaxState();
-    cleanupParallax();
-
-    // Set initial horizontal positions for seamless tiling
-    tiles.forEach((tile, index) => {
-      tile.style.position = 'absolute';
-      tile.style.left = '0';
-      tile.style.bottom = '0';
-      // Store initial offset for each tile
-      tile.dataset.initialOffset = index * tileWidth;
-    });
-
-    state.tiles = tiles;
-    state.tileWidth = tileWidth;
-    state.totalWidth = tileWidth * tiles.length;
-    state.startTime = null;
-    state.isRunning = true;
-
-    console.log(
-      `[Parallax] Initialized with ${tiles.length} tiles, width: ${tileWidth}px, loop: 32s`,
-    );
-
-    // Start animation
-    state.animationId = requestAnimationFrame(animateInfiniteScroll);
-  };
-
-  // Check if tiles are loaded
-  const firstTile = tiles[0];
-  if (firstTile.complete && firstTile.naturalWidth > 0) {
-    initLayer();
-  } else {
-    firstTile.addEventListener('load', initLayer, { once: true });
-    firstTile.addEventListener('error', () => {
-      console.error('[Parallax] Failed to load tile image');
-    });
-  }
+  });
 };
 
 export const initMcAnimation = () => {
