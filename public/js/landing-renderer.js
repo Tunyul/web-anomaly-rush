@@ -346,11 +346,14 @@ const observeRevealItems = () => {
 window.renderLanding = () => {
   // Render only 3 essential sections for concise, kid-friendly layout
   renderHeroSection();
-  if (window.initHeroParallax) {
-    window.initHeroParallax();
-  }
-  if (window.initHeroMcAnimation) {
-    window.initHeroMcAnimation();
+  const heroExists = document.getElementById('heroSection');
+  if (heroExists) {
+    if (window.initHeroParallax) {
+      window.initHeroParallax();
+    }
+    if (window.initHeroMcAnimation) {
+      window.initHeroMcAnimation();
+    }
   }
   renderPortalLanes();
   renderLiveCatalog();

@@ -54,8 +54,13 @@
 
 html {
   scroll-behavior: smooth;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 212, 90, 0.78) rgba(8, 15, 24, 0.72);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overflow: hidden;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 html.i18n-pending body {
