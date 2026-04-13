@@ -9,6 +9,7 @@ const path = require('path');
 const fs = require('node:fs/promises');
 const i18next = require('./config/i18n');
 const i18nextMiddleware = require('i18next-http-middleware');
+const livereload = require('livereload');
 
 const config = require('./config/env');
 const logger = require('./config/logger');
@@ -19,12 +20,17 @@ const { attachRequestContext } = require('./middleware/requestContext');
 const { registerOpenApi } = require('./config/openapi');
 const { getReadinessReport } = require('./services/readinessService');
 
+// LiveReload middleware (must be before routes)
+let liveReloadMiddleware = null;
+if (config.env === 'development') {
+  const connectLivereload = require('connect-livereload');
+  liveReloadMiddleware = connectLivereload({ port: 35729 });
+}
+
 // Routes
 const authRoutes = require('./routes/authRoutes');
 const topupRoutes = require('./routes/topupRoutes');
 const userRoutes = require('./routes/userRoutes');
-const productRoutes = require('./routes/productRoutes');
-const publicRoutes = require('./routes/publicRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
@@ -33,7 +39,6 @@ const app = express();
 app.set('trust proxy', 1);
 
 const publicDir = path.join(__dirname, '../public');
-const liveReloadEnabled = config.env === 'development' && process.env.LIVE_RELOAD === '1';
 
 const pageRoutes = new Map([
   ['/', 'index.html'],
@@ -173,39 +178,6 @@ const formatHostForUrl = (hostname) => {
     : normalizedHost;
 };
 
-const buildLiveReloadSnippet = (hostname) =>
-  `\n<script src="http://${formatHostForUrl(hostname)}:35729/livereload.js?snipver=1"></script>\n`;
-
-const injectLiveReloadSnippet = (html, hostname) => {
-  if (!liveReloadEnabled) {
-    return html;
-  }
-
-  if (html.includes('/livereload.js?snipver=1')) {
-    return html;
-  }
-
-  const liveReloadSnippet = buildLiveReloadSnippet(hostname);
-
-  if (html.includes('</body>')) {
-    return html.replace('</body>', `${liveReloadSnippet}</body>`);
-  }
-
-  return `${html}${liveReloadSnippet}`;
-};
-
-const sendPage = async (req, res, fileName) => {
-  const filePath = path.join(publicDir, fileName);
-
-  if (!liveReloadEnabled) {
-    res.sendFile(filePath);
-    return;
-  }
-
-  const html = await fs.readFile(filePath, 'utf8');
-  res.type('html').send(injectLiveReloadSnippet(html, req.hostname));
-};
-
 // Security Middleware
 app.use(helmet(buildHelmetOptions()));
 app.use((req, res, next) => {
@@ -230,6 +202,11 @@ app.use(
 
 // I18n Middleware
 app.use(i18nextMiddleware.handle(i18next));
+
+// LiveReload (before routes)
+if (liveReloadMiddleware) {
+  app.use(liveReloadMiddleware);
+}
 
 // Normalize locale requests for browser clients (e.g., en-US to en)
 app.get('/locales/:lng/:file', (req, res, next) => {
@@ -267,22 +244,48 @@ legacyPageRedirects.forEach((targetPath, legacyPath) => {
 });
 
 pageRoutes.forEach((fileName, routePath) => {
-  app.get(routePath, async (req, res, next) => {
-    try {
-      await sendPage(req, res, fileName);
-    } catch (error) {
-      next(error);
+  app.get(routePath, (req, res) => {
+    const filePath = path.join(publicDir, fileName);
+    if (config.env === 'development') {
+      const fs = require('node:fs');
+      let html = fs.readFileSync(filePath, 'utf8');
+      if (html.includes('</body>')) {
+        html = html.replace(
+          '</body>',
+          '<script src="http://localhost:35729/livereload.js?snipver=1"></script></body>',
+        );
+      }
+      return res.send(html);
     }
+    res.sendFile(filePath);
   });
 });
 
-app.get('/orders/:id', async (req, res, next) => {
-  try {
-    await sendPage(req, res, 'order-detail.html');
-  } catch (error) {
-    next(error);
+app.get('/orders/:id', (req, res) => {
+  const filePath = path.join(publicDir, 'order-detail.html');
+  if (config.env === 'development') {
+    const fs = require('node:fs');
+    let html = fs.readFileSync(filePath, 'utf8');
+    if (html.includes('</body>')) {
+      html = html.replace(
+        '</body>',
+        '<script src="http://localhost:35729/livereload.js?snipver=1"></script></body>',
+      );
+    }
+    return res.send(html);
   }
+  res.sendFile(filePath);
 });
+
+// LiveReload server for development
+if (config.env === 'development') {
+  const liveReloadServer = livereload.createServer({
+    port: 35729,
+    exts: ['html', 'css', 'js', 'png', 'jpg', 'jpeg'],
+  });
+
+  liveReloadServer.watch(path.join(__dirname, '../public'));
+}
 
 // Static Files
 app.use(express.static(publicDir));
@@ -408,8 +411,6 @@ registerOpenApi(app);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/topup', topupRoutes);
 app.use('/api/v1/users', userRoutes);
-app.use('/api/v1/products', productRoutes);
-app.use('/api/v1/public', publicRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
 setupMonitoringErrorHandler(app);
