@@ -4,16 +4,7 @@
   --portal-nav-shell-top: rgba(78, 209, 250, 0.98);
   --portal-nav-shell-bottom: rgba(0, 174, 239, 0.99);
   --portal-nav-shell-border: #ffe26d;
-  --portal-nav-shell-shadow: rgba(10, 65, 107, 0.22);
-  --portal-nav-shell-depth: rgba(20, 101, 157, 0.96);
-  --portal-nav-cyan-top: #4ed1fa;
-  --portal-nav-cyan-bottom: #1f95de;
-  --portal-nav-gold-top: #ffe98f;
-  --portal-nav-gold-bottom: #ffb32b;
-  --portal-nav-purple-top: #b07cff;
-  --portal-nav-purple-bottom: #8147e6;
   --portal-nav-cream: #fff4c5;
-  --portal-nav-ink: #17334c;
 }
 
 .landing-nav,
@@ -207,32 +198,7 @@
   background: #ffd700;
 }
 
-.landing-nav .nav-link--secondary,
-.portal-nav .nav-link--secondary {
-  min-height: 46px;
-  padding: 0 20px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  background: rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  opacity: 1;
-  font-weight: 800;
-}
-
-.landing-nav .nav-link--secondary-start,
-.portal-nav .nav-link--secondary-start {
-  margin-left: 4px;
-}
-
-.landing-nav .nav-link--secondary:hover,
-.landing-nav .nav-link--secondary:focus-visible,
-.landing-nav .nav-link--secondary.active,
-.portal-nav .nav-link--secondary:hover,
-.portal-nav .nav-link--secondary:focus-visible,
-.portal-nav .nav-link--secondary.active {
-  border-color: rgba(255, 255, 255, 0.8);
-  background: rgba(255, 255, 255, 0.25);
-  color: #ffffff;
-}
+/* Secondary links removed - all primary links use nav-link--primary */
 
 .landing-nav .nav-link--account,
 .portal-nav .nav-link--account {
@@ -252,70 +218,6 @@
 .portal-nav .nav-link--account:focus-visible,
 .portal-nav .nav-link--account.active {
   background: #b06aff;
-}
-
-.landing-nav .language-selector,
-.portal-nav .language-selector {
-  position: relative;
-  display: inline-flex;
-  flex-shrink: 0;
-  margin-top: 4px;
-}
-
-.landing-nav .lang-btn,
-.portal-nav .lang-btn {
-  min-height: 46px;
-  padding: 0 16px;
-  gap: 10px;
-  border: 2px solid rgba(255, 226, 109, 0.56);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(51, 71, 100, 0.98), rgba(31, 41, 55, 0.98));
-  color: var(--portal-nav-cream);
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 900;
-}
-
-.landing-nav .lang-btn:hover,
-.landing-nav .lang-btn:focus-visible,
-.portal-nav .lang-btn:hover,
-.portal-nav .lang-btn:focus-visible {
-  border-color: rgba(255, 213, 74, 0.84);
-  transform: translateY(-1px);
-}
-
-.landing-nav .lang-flag,
-.portal-nav .lang-flag {
-  min-width: 1.95rem;
-  min-height: 1.95rem;
-  border-color: rgba(255, 244, 197, 0.24);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--portal-nav-cream);
-}
-
-.landing-nav .lang-dropdown,
-.portal-nav .lang-dropdown {
-  min-width: 196px;
-  border: 2px solid rgba(255, 226, 109, 0.58);
-  border-radius: 24px;
-  background:
-    radial-gradient(circle at top left, rgba(255, 255, 255, 0.16), transparent 34%),
-    linear-gradient(180deg, rgba(51, 71, 100, 0.98), rgba(31, 41, 55, 0.98));
-  z-index: 60;
-}
-
-.landing-nav .lang-option,
-.portal-nav .lang-option {
-  padding: 12px 16px;
-  font-family: var(--font-display);
-  font-weight: 800;
-}
-
-.landing-nav .lang-option:hover,
-.landing-nav .lang-option[aria-selected='true'],
-.portal-nav .lang-option:hover,
-.portal-nav .lang-option[aria-selected='true'] {
-  background: rgba(255, 213, 74, 0.14);
 }
 
 .mobile-menu-btn {
@@ -453,16 +355,6 @@
     padding-inline: 18px;
   }
 
-  .landing-nav .nav-link--secondary,
-  .portal-nav .nav-link--secondary {
-    min-height: 44px;
-    border-color: rgba(255, 255, 255, 0.08);
-    background: rgba(255, 255, 255, 0.04);
-    box-shadow: none;
-  }
-
-  .landing-nav .nav-link--secondary-start,
-  .portal-nav .nav-link--secondary-start,
   .landing-nav .nav-link--account,
   .portal-nav .nav-link--account {
     margin-left: 0;

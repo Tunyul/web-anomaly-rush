@@ -1,31 +1,20 @@
 const normalizeNavPath = (value) => {
   const path = String(value || '/').trim();
-
-  if (!path || path === '/') {
-    return '/';
-  }
-
+  if (!path || path === '/') return '/';
   return path.replace(/\/+$/, '') || '/';
 };
 
 const resolveNavLabel = (key, fallback) => {
-  if (typeof window.t === 'function') {
-    return window.t(key, fallback);
-  }
-
+  if (typeof window.t === 'function') return window.t(key, fallback);
   if (typeof window.getBootstrapTranslation === 'function') {
     return window.getBootstrapTranslation(key, fallback);
   }
-
   return fallback;
 };
 
 document.addEventListener('DOMContentLoaded', () => {
   const nav = document.querySelector('.landing-nav');
-
-  if (!nav) {
-    return;
-  }
+  if (!nav) return;
 
   nav.classList.add('portal-nav');
 
@@ -41,15 +30,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof window.__appLenis?.actualScroll === 'number') {
       return window.__appLenis.actualScroll;
     }
-
     return window.scrollY || window.pageYOffset || 0;
   };
 
   const setMenuOpen = (isOpen) => {
-    if (!toggleButton || !navLinks) {
-      return;
-    }
-
+    if (!toggleButton || !navLinks) return;
     navLinks.classList.toggle('active', isOpen);
     toggleButton.setAttribute('aria-expanded', String(isOpen));
     document.body.classList.toggle('nav-menu-open', isOpen);
@@ -62,74 +47,20 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const requestScrollState = () => {
-    if (scrollFrame) {
-      return;
-    }
-
+    if (scrollFrame) return;
     scrollFrame = window.requestAnimationFrame(() => {
       scrollFrame = null;
       updateScrollState();
     });
   };
 
-  const classifyLinks = () => {
-    if (!navLinks) {
-      return;
-    }
-
-    let secondaryStarted = false;
-
-    navLinks.querySelectorAll('a[href]').forEach((link) => {
-      link.classList.remove(
-        'nav-link',
-        'nav-link--primary',
-        'nav-link--secondary',
-        'nav-link--secondary-start',
-        'nav-link--topup',
-        'nav-link--account',
-      );
-
-      link.classList.add('nav-link');
-
-      if (link === authLink) {
-        link.classList.add('nav-link--account');
-        return;
-      }
-
-      const path = normalizeNavPath(new URL(link.href, window.location.origin).pathname);
-
-      if (path === '/' || path === '/update' || path === '/help') {
-        link.classList.add('nav-link--primary');
-        return;
-      }
-
-      if (path === '/topup') {
-        link.classList.add('nav-link--primary', 'nav-link--topup');
-        return;
-      }
-
-      link.classList.add('nav-link--secondary');
-
-      if (!secondaryStarted) {
-        link.classList.add('nav-link--secondary-start');
-        secondaryStarted = true;
-      }
-    });
-  };
-
   const syncActiveLinks = () => {
-    if (!navLinks) {
-      return;
-    }
-
+    if (!navLinks) return;
     const currentPath = normalizeNavPath(window.location.pathname);
 
     navLinks.querySelectorAll('a[href]').forEach((link) => {
       const href = link.getAttribute('href');
-
-      if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) {
-        return;
-      }
+      if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) return;
 
       const targetPath = normalizeNavPath(new URL(href, window.location.origin).pathname);
       const isActive =
@@ -138,7 +69,6 @@ document.addEventListener('DOMContentLoaded', () => {
           : currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
 
       link.classList.toggle('active', isActive);
-
       if (isActive) {
         link.setAttribute('aria-current', 'page');
       } else {
@@ -148,30 +78,23 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const applyAuthLinkState = (user) => {
-    if (!authLink) {
-      return;
-    }
-
+    if (!authLink) return;
     const hasUser = Boolean(user?.id);
     authLink.setAttribute('href', hasUser ? '/dashboard' : '/login');
     authLink.setAttribute('data-i18n', hasUser ? 'nav.dashboard' : 'nav.login');
     authLink.textContent = hasUser
       ? resolveNavLabel('nav.dashboard', 'Dashboard')
       : resolveNavLabel('nav.login', 'Masuk');
-
-    classifyLinks();
     syncActiveLinks();
   };
 
   const syncAuthLink = async () => {
     if (!authLink || !window.authSession) {
-      classifyLinks();
       syncActiveLinks();
       return;
     }
 
     let user = window.authSession.getUser?.() || null;
-
     if (
       !user &&
       window.authSession.hasSession?.() &&
@@ -184,10 +107,10 @@ document.addEventListener('DOMContentLoaded', () => {
         user = null;
       }
     }
-
     applyAuthLinkState(user);
   };
 
+  // Mobile menu handling
   if (toggleButton && navLinks) {
     setMenuOpen(false);
 
@@ -201,24 +124,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', (event) => {
-      if (!nav.contains(event.target)) {
-        closeMenu();
-      }
+      if (!nav.contains(event.target)) closeMenu();
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeMenu();
-      }
+      if (event.key === 'Escape') closeMenu();
     });
 
     if (desktopMedia) {
       const handleDesktopChange = (event) => {
-        if (event.matches) {
-          closeMenu();
-        }
+        if (event.matches) closeMenu();
       };
-
       if (typeof desktopMedia.addEventListener === 'function') {
         desktopMedia.addEventListener('change', handleDesktopChange);
       } else if (typeof desktopMedia.addListener === 'function') {
@@ -227,10 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Scroll handling
   window.addEventListener('scroll', requestScrollState, { passive: true });
   window.addEventListener('resize', requestScrollState, { passive: true });
   window.addEventListener('app:motion-scroll', requestScrollState);
 
+  // Auth state handling
   window.addEventListener('auth:changed', () => {
     void syncAuthLink();
   });
@@ -239,6 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     void syncAuthLink();
   });
 
+  // Initialize
   updateScrollState();
   void syncAuthLink();
 });
