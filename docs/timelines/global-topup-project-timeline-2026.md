@@ -324,13 +324,13 @@ Pekerjaan yang tercatat selesai pada working tree:
   `6 Apr 2026` dipakai untuk batch implementasi portal resmi stage 1 dan sinkronisasi runtime
   order atau katalog agar baseline user-facing benar-benar siap dipresentasikan.
 
-| Task                                  | Status    | Durasi aktif | Milestone                                                                             |
-| ------------------------------------- | --------- | ------------ | ------------------------------------------------------------------------------------- |
-| Stage-1 Official Portal Batch         | Completed | 1 hari aktif | Seluruh route minimum stage 1 hidup dan saling terhubung                              |
-| Catalog + Order Tracking Alignment    | Completed | 1 hari aktif | Tujuh SKU game live di runtime dan flow `/orders` + `/orders/:id` aktif               |
-| Professional Landing Upgrade Batch    | Completed | 1 hari aktif | Landing resmi dengan hero, features, testimonial, footer kontak, dan audit hijau      |
+| Task                                  | Status    | Durasi aktif | Milestone                                                                              |
+| ------------------------------------- | --------- | ------------ | -------------------------------------------------------------------------------------- |
+| Stage-1 Official Portal Batch         | Completed | 1 hari aktif | Seluruh route minimum stage 1 hidup dan saling terhubung                               |
+| Catalog + Order Tracking Alignment    | Completed | 1 hari aktif | Tujuh SKU game live di runtime dan flow `/orders` + `/orders/:id` aktif                |
+| Professional Landing Upgrade Batch    | Completed | 1 hari aktif | Landing resmi dengan hero, features, testimonial, footer kontak, dan audit hijau       |
 | Changelog + Timeline Sync Batch       | Completed | 1 hari aktif | Commit `a93af96` merapikan changelog dan timeline sesudah batch portal stage 1 selesai |
-| Validation + Browser Audit Sync Batch | Completed | 1 hari aktif | Build, lint, backend tests, smoke landing, dan audit browser ditutup tanpa bump versi |
+| Validation + Browser Audit Sync Batch | Completed | 1 hari aktif | Build, lint, backend tests, smoke landing, dan audit browser ditutup tanpa bump versi  |
 
 ## Sinkronisasi Realisasi 8 Apr 2026
 
@@ -478,8 +478,8 @@ Pekerjaan yang tercatat selesai pada working tree:
 | **4 Apr**  | Penyelesaian surface info page publik dan sinkronisasi changelog/timeline                                                   | quick nav/actions/matrix/FAQ/sidebar untuk help-legal, copy ID/EN lebih jelas, bug label status tertutup, marker beta.3 tetap    |
 | **5 Apr**  | Simplifikasi landing command deck, kompresi flow copy, dan sinkronisasi marker **1.6.0-beta.3**                             | UI command deck lebih ringan, headline hero lebih stabil, release marker aktif tetap sinkron lintas package/OpenAPI/locale/smoke |
 | **6 Apr**  | Implementasi portal resmi stage 1, migrasi 7 SKU game-source, order tracking, dan upgrade landing profesional               | route minimum hidup, order detail API aktif, landing branded lebih lengkap, verifikasi build/lint/test/audit tertutup            |
-| **8 Apr**  | Recovery workspace lokal tanpa commit branch kanonik                                                                         | checkpoint stash `1af7143` / `501f745`, tidak ada push, T04 auth belum bergerak                                                   |
-| **9 Apr**  | Divergensi hero antara Git Rakhasa dan branch lokal                                                                          | `origin/develop` maju ke `42ca21c`, lalu lokal menambah `8b2b455` dan `68bfc48` tanpa push atau tag resmi                       |
-| **10 Apr** | Audit histori, changelog, timeline, rewrite `develop`, dan parity tag                                                       | backup branch histori lama, normalisasi commit kanonik 6 Apr, normalisasi dokumen, dan retag `v1.6.0-beta.4` ke `42ca21c`      |
+| **8 Apr**  | Recovery workspace lokal tanpa commit branch kanonik                                                                        | checkpoint stash `1af7143` / `501f745`, tidak ada push, T04 auth belum bergerak                                                  |
+| **9 Apr**  | Divergensi hero antara Git Rakhasa dan branch lokal                                                                         | `origin/develop` maju ke `42ca21c`, lalu lokal menambah `8b2b455` dan `68bfc48` tanpa push atau tag resmi                        |
+| **10 Apr** | Audit histori, changelog, timeline, rewrite `develop`, dan parity tag                                                       | backup branch histori lama, normalisasi commit kanonik 6 Apr, normalisasi dokumen, dan retag `v1.6.0-beta.4` ke `42ca21c`        |
 
 **Versi:** pembaruan **28–30 Mar 2026** tetap berada di release **`1.5.0-beta.2`**. Marker baru **`1.5.0-beta.3`** dipotong pada **2 Apr 2026** dan tetap dipakai sampai sinkronisasi landing, help/legal, timeline, serta portal stage 1 pada **6 Apr 2026** tanpa bump versi tambahan.
