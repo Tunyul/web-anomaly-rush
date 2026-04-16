@@ -17,3 +17,9 @@ test-mcp.js
 output/imagegen/
 tmp/imagegen/
 __pycache__/
+.sixth/
+.spec/
+.spectral.yaml
+.vercelignore
+vercel.json
+CHANGELOG.md
