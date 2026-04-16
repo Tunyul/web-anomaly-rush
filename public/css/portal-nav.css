@@ -85,24 +85,14 @@
   background:
     radial-gradient(circle at 18% 14%, rgba(255, 255, 255, 0.26), transparent 24%),
     linear-gradient(180deg, var(--portal-nav-shell-top), var(--portal-nav-shell-bottom));
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.24),
-    0 10px 0 var(--portal-nav-shell-depth),
-    0 18px 28px var(--portal-nav-shell-shadow);
   text-decoration: none;
   flex-shrink: 0;
-  transition:
-    transform 0.14s ease,
-    box-shadow 0.14s ease;
+  transition: transform 0.14s ease;
 }
 
 .landing-brand:hover,
 .landing-brand:focus-visible {
   transform: translateY(-1px);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.28),
-    0 11px 0 rgba(20, 101, 157, 0.98),
-    0 20px 30px rgba(10, 65, 107, 0.24);
 }
 
 .landing-brand-mark {
@@ -112,22 +102,12 @@
   border-radius: 24px;
   border: 3px solid var(--portal-nav-shell-border);
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(221, 246, 255, 0.62));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.46),
-    0 6px 0 rgba(24, 103, 158, 0.94),
-    0 14px 24px rgba(10, 65, 107, 0.18);
-  transition:
-    transform 0.14s ease,
-    box-shadow 0.14s ease;
+  transition: transform 0.14s ease;
 }
 
 .landing-brand:hover .landing-brand-mark,
 .landing-brand:focus-visible .landing-brand-mark {
   transform: translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.48),
-    0 7px 0 rgba(24, 103, 158, 0.96),
-    0 16px 26px rgba(10, 65, 107, 0.2);
 }
 
 .landing-brand-copy {
@@ -164,21 +144,21 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
-  padding: 0 18px;
+  min-height: 56px;
+  padding: 0 24px;
   border-radius: 999px;
   text-decoration: none;
-  font-family: var(--font-display);
-  font-size: 1rem;
+  font-family: var(--font-brand);
+  font-size: 1.1rem;
   font-weight: 900;
   line-height: 1;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   transition:
-    transform 0.14s ease,
-    border-color 0.14s ease,
-    background-color 0.14s ease,
-    color 0.14s ease,
-    box-shadow 0.14s ease;
+    transform 0.1s ease,
+    border-color 0.1s ease,
+    background-color 0.1s ease,
+    color 0.1s ease,
+    box-shadow 0.1s ease;
 }
 
 .landing-nav .nav-link,
@@ -189,16 +169,13 @@
 
 .landing-nav .nav-link--primary,
 .portal-nav .nav-link--primary {
-  border: 2px solid rgba(255, 255, 255, 0.4);
-  background: linear-gradient(180deg, rgba(78, 209, 250, 0.98), rgba(31, 149, 222, 0.98));
+  border: 2px solid #ffffff;
+  background: #00aeef;
   color: #ffffff;
-  text-shadow:
-    0 2px 0 rgba(13, 60, 96, 0.4),
-    0 1px 2px rgba(0, 0, 0, 0.2);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.3),
-    0 6px 0 rgba(18, 104, 161, 0.96),
-    0 8px 16px rgba(10, 65, 107, 0.15);
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0 20px;
+  min-height: 46px;
 }
 
 .landing-nav .nav-link--primary:hover,
@@ -207,31 +184,18 @@
 .portal-nav .nav-link--primary:hover,
 .portal-nav .nav-link--primary:focus-visible,
 .portal-nav .nav-link--primary.active {
-  border-color: rgba(255, 213, 74, 0.95);
-  background: linear-gradient(180deg, rgba(104, 220, 255, 0.98), rgba(39, 168, 238, 0.98));
-  color: #ffffff;
-  text-shadow:
-    0 2px 0 rgba(13, 60, 96, 0.5),
-    0 1px 2px rgba(0, 0, 0, 0.25);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.35),
-    0 6px 0 rgba(19, 108, 167, 0.96),
-    0 10px 20px rgba(255, 213, 74, 0.2);
-  transform: translateY(-2px);
+  background: #00aeef;
 }
 
 .landing-nav .nav-link--topup,
 .portal-nav .nav-link--topup {
   color: #1f2937;
-  border: 3px solid #e0a800;
-  background: linear-gradient(180deg, #ffdd44 0%, #ffcc00 50%, #f5a623 100%);
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.5),
-    0 6px 0 #b37700,
-    0 8px 16px rgba(0, 0, 0, 0.2);
+  border: 2px solid #ffaa00;
+  background: #ffcc00;
   font-size: 1.05rem;
+  font-weight: 800;
   padding: 0 22px;
+  min-height: 46px;
 }
 
 .landing-nav .nav-link--topup:hover,
@@ -240,25 +204,18 @@
 .portal-nav .nav-link--topup:hover,
 .portal-nav .nav-link--topup:focus-visible,
 .portal-nav .nav-link--topup.active {
-  color: #1f2937;
-  border-color: #ffd700;
-  background: linear-gradient(180deg, #ffe44d 0%, #ffd700 50%, #ffb300 100%);
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.6),
-    0 6px 0 #b37700,
-    0 10px 20px rgba(255, 204, 0, 0.3);
-  transform: translateY(-2px);
+  background: #ffd700;
 }
 
 .landing-nav .nav-link--secondary,
 .portal-nav .nav-link--secondary {
-  min-height: 38px;
-  padding-inline: 10px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: rgba(240, 249, 255, 0.88);
-  box-shadow: none;
-  opacity: 0.9;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  opacity: 1;
+  font-weight: 800;
 }
 
 .landing-nav .nav-link--secondary-start,
@@ -272,20 +229,20 @@
 .portal-nav .nav-link--secondary:hover,
 .portal-nav .nav-link--secondary:focus-visible,
 .portal-nav .nav-link--secondary.active {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.12);
-  color: var(--portal-nav-cream);
-  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
 }
 
 .landing-nav .nav-link--account,
 .portal-nav .nav-link--account {
   margin-left: auto;
-  border: 2px solid rgba(85, 42, 166, 0.56);
-  background: linear-gradient(180deg, rgba(176, 124, 255, 0.98), rgba(129, 71, 230, 0.98));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 5px 0 rgba(88, 45, 157, 0.96);
+  border: 2px solid #a05aff;
+  background: #a05aff;
+  color: #ffffff;
+  font-weight: 800;
+  padding: 0 22px;
+  min-height: 46px;
 }
 
 .landing-nav .nav-link--account:hover,
@@ -294,11 +251,7 @@
 .portal-nav .nav-link--account:hover,
 .portal-nav .nav-link--account:focus-visible,
 .portal-nav .nav-link--account.active {
-  border-color: rgba(255, 213, 74, 0.84);
-  background: linear-gradient(180deg, rgba(193, 149, 255, 0.98), rgba(145, 88, 238, 0.98));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    0 5px 0 rgba(88, 45, 157, 0.96);
+  background: #b06aff;
 }
 
 .landing-nav .language-selector,
@@ -321,9 +274,6 @@
   font-family: var(--font-display);
   font-size: 0.96rem;
   font-weight: 900;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 5px 0 rgba(18, 28, 37, 0.96);
 }
 
 .landing-nav .lang-btn:hover,
@@ -351,7 +301,6 @@
   background:
     radial-gradient(circle at top left, rgba(255, 255, 255, 0.16), transparent 34%),
     linear-gradient(180deg, rgba(51, 71, 100, 0.98), rgba(31, 41, 55, 0.98));
-  box-shadow: 0 18px 32px rgba(10, 65, 107, 0.22);
   z-index: 60;
 }
 
@@ -380,9 +329,6 @@
   border-radius: 18px;
   background: linear-gradient(180deg, rgba(51, 71, 100, 0.98), rgba(31, 41, 55, 0.98));
   color: var(--portal-nav-cream);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 5px 0 rgba(18, 28, 37, 0.96);
   cursor: pointer;
   transition:
     transform 0.14s ease,
@@ -479,9 +425,6 @@
     background:
       radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 18%),
       linear-gradient(180deg, var(--portal-nav-shell-top), var(--portal-nav-shell-bottom));
-    box-shadow:
-      0 12px 0 rgba(12, 18, 26, 0.96),
-      0 24px 40px rgba(9, 17, 27, 0.3);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;

@@ -98,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const path = normalizeNavPath(new URL(link.href, window.location.origin).pathname);
 
-      if (path === '/' || path === '/update') {
+      if (path === '/' || path === '/update' || path === '/help') {
         link.classList.add('nav-link--primary');
         return;
       }
