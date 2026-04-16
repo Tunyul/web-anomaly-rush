@@ -36,7 +36,7 @@ const resolveActionClass = (tone) => {
 
 <template>
   <section
-    class="pps-shell relative isolate overflow-hidden rounded-[32px] border border-white/10 text-slate-100 backdrop-blur-xl"
+    class="hero-shell pps-shell relative isolate overflow-hidden rounded-[32px] border border-white/10 text-slate-100 backdrop-blur-xl"
     :class="
       shell.surface === 'embedded'
         ? 'pps-shell--embedded px-0 py-0 shadow-none'

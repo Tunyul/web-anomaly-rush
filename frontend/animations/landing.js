@@ -1,7 +1,11 @@
-// Simple infinite horizontal parallax for hero hills
-// Pure vanilla JS, no external dependencies, smooth 60fps
+// Diagonal parallax for the landing hero using a single GPU-friendly loop.
+// Motion direction: top-right to bottom-left.
 
 const PARALLAX_STATE_KEY = '__anomalyHeroParallax';
+const LOOP_DURATION_MS = 32000;
+const MAX_VERTICAL_TRAVEL_RATIO = 0.08;
+const HORIZONTAL_DIRECTION = -1;
+const VERTICAL_DIRECTION = 1;
 
 const getParallaxState = () => {
   if (!window[PARALLAX_STATE_KEY]) {
@@ -12,6 +16,12 @@ const getParallaxState = () => {
       tileWidth: 0,
       totalWidth: 0,
       isRunning: false,
+      reducedMotion: false,
+      resizeObserver: null,
+      shell: null,
+      container: null,
+      verticalTravel: 0,
+      speedMultiplier: 1,
     };
   }
   return window[PARALLAX_STATE_KEY];
@@ -23,16 +33,46 @@ const cleanupParallax = () => {
     cancelAnimationFrame(state.animationId);
     state.animationId = null;
   }
+  if (state.resizeObserver) {
+    state.resizeObserver.disconnect();
+    state.resizeObserver = null;
+  }
   state.isRunning = false;
   state.tiles = [];
   state.tileWidth = 0;
   state.totalWidth = 0;
+  state.container = null;
+  state.shell = null;
+  state.verticalTravel = 0;
+  state.speedMultiplier = 1;
+};
+
+const getWrappedOffset = (value, size) => {
+  if (!size) {
+    return 0;
+  }
+
+  const wrapped = value % size;
+  return wrapped < 0 ? wrapped + size : wrapped;
+};
+
+const measureVerticalTravel = (shell, layer) => {
+  if (!shell || !layer) {
+    return 0;
+  }
+
+  const shellRect = shell.getBoundingClientRect();
+  const layerRect = layer.getBoundingClientRect();
+  const topOverscan = Math.max(0, shellRect.top - layerRect.top);
+  const cappedTravel = shellRect.height * MAX_VERTICAL_TRAVEL_RATIO;
+
+  return Math.min(topOverscan, cappedTravel);
 };
 
 const animateInfiniteScroll = (timestamp) => {
   const state = getParallaxState();
 
-  if (!state.isRunning || !state.tiles.length) {
+  if (!state.isRunning || !state.tiles.length || state.totalWidth <= 0) {
     return;
   }
 
@@ -40,34 +80,47 @@ const animateInfiniteScroll = (timestamp) => {
     state.startTime = timestamp;
   }
 
-  // Calculate speed: pixels per millisecond
-  const speed = state.totalWidth / 32000; // 32s loop
   const elapsed = timestamp - state.startTime;
-  const totalOffset = -(elapsed * speed);
+  const baseSpeed = state.totalWidth / LOOP_DURATION_MS;
+  const travelX = elapsed * baseSpeed * state.speedMultiplier;
+  const wrappedX = getWrappedOffset(travelX, state.totalWidth);
+  const xOffset = wrappedX * HORIZONTAL_DIRECTION;
+  const loopProgress = wrappedX / state.totalWidth;
+  const yOffset = state.verticalTravel * loopProgress * VERTICAL_DIRECTION;
 
-  // Apply transform to all tiles with wrap-around logic (Diagonal: Top-Right to Bottom-Left)
   state.tiles.forEach((tile, index) => {
-    const baseX = index * state.tileWidth;
-    let x = baseX + totalOffset;
+    let x = index * state.tileWidth + xOffset;
 
-    // Diagonal movement: y moves at half the speed of x for a gentle slope
-    let y = totalOffset * 0.5;
-
-    // Wrap tile when it goes off-screen to the left
     while (x < -state.tileWidth) {
       x += state.totalWidth;
     }
 
-    // Wrap tile vertically as well
-    const tileHeight = tile.getBoundingClientRect().height || state.tileWidth;
-    while (y < -tileHeight) {
-      y += tileHeight * state.tiles.length;
-    }
-
-    tile.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    tile.style.transform = `translate3d(${x}px, ${yOffset}px, 0)`;
   });
 
   state.animationId = requestAnimationFrame(animateInfiniteScroll);
+};
+
+const observeContainerResize = (state) => {
+  if (!state.shell || !state.container) {
+    return;
+  }
+
+  state.resizeObserver = new ResizeObserver(() => {
+    const shellWidth = state.shell.getBoundingClientRect().width;
+    if (!shellWidth) {
+      return;
+    }
+
+    state.tileWidth = shellWidth;
+    state.totalWidth = shellWidth * state.tiles.length;
+    state.verticalTravel = measureVerticalTravel(state.shell, state.container);
+    state.tiles.forEach((tile) => {
+      tile.style.width = `${shellWidth}px`;
+    });
+  });
+
+  state.resizeObserver.observe(state.shell);
 };
 
 export const initParallax = () => {
@@ -79,82 +132,73 @@ export const initParallax = () => {
     return;
   }
 
-  // Check for reduced motion preference
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+  if (prefersReducedMotion?.matches) {
     console.warn('[Parallax] Reduced motion preference detected, skipping animation');
+    getParallaxState().reducedMotion = true;
     return;
   }
 
-  const layers = Array.from(parallaxContainer.querySelectorAll('.hero-bg-layer'));
+  const layer = parallaxContainer.querySelector('.hero-bg-layer');
+  const tiles = Array.from(layer?.querySelectorAll('.hero-bg-tile') || []);
+  const firstTile = tiles[0];
 
-  layers.forEach((layer) => {
-    const tiles = Array.from(layer.querySelectorAll('.hero-bg-tile'));
-    if (tiles.length < 2) return;
+  if (!layer || !firstTile || tiles.length < 2) {
+    console.warn('[Parallax] Required layer elements not found');
+    return;
+  }
 
-    const speedMultiplier = parseFloat(layer.dataset.speed) || 0.5;
+  const speedMultiplier = parseFloat(layer.dataset.speed) || 1;
 
-    // Wait for first tile to load to get dimensions
-    const initLayer = () => {
-      const firstTile = tiles[0];
-      const tileWidth = firstTile.getBoundingClientRect().width;
+  const initLayer = () => {
+    const shellWidth = heroShell.getBoundingClientRect().width || firstTile.offsetWidth || 1920;
 
-      if (!tileWidth) {
-        setTimeout(initLayer, 100);
-        return;
-      }
-
-      const state = getParallaxState();
-      // Note: For multi-layer, we might need a more complex state management
-      // For now, we'll just animate each layer independently or use a shared loop
-
-      tiles.forEach((tile, index) => {
-        tile.style.position = 'absolute';
-        tile.style.left = '0';
-        tile.style.bottom = '0';
-      });
-
-      // Start animation for this specific layer
-      let startTime = null;
-      const animateLayer = (timestamp) => {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-
-        // Base speed calculation
-        const baseSpeed = tileWidth / 32000;
-        const totalOffset = -(elapsed * baseSpeed * speedMultiplier * 5); // Multiplier for visibility
-
-        tiles.forEach((tile, index) => {
-          const baseX = index * tileWidth;
-          let x = baseX + totalOffset;
-          let y = totalOffset * 0.5;
-
-          // Wrap X
-          while (x < -tileWidth) x += tileWidth * tiles.length;
-
-          // Wrap Y
-          const tileHeight = tile.getBoundingClientRect().height || tileWidth;
-          while (y < -tileHeight) y += tileHeight * tiles.length;
-
-          tile.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-        });
-
-        requestAnimationFrame(animateLayer);
-      };
-
-      requestAnimationFrame(animateLayer);
-    };
-
-    const firstTile = tiles[0];
-    if (firstTile.complete && firstTile.naturalWidth > 0) {
-      initLayer();
-    } else {
-      firstTile.addEventListener('load', initLayer, { once: true });
+    if (shellWidth <= 0) {
+      setTimeout(initLayer, 100);
+      return;
     }
-  });
+
+    cleanupParallax();
+
+    const state = getParallaxState();
+    tiles.forEach((tile) => {
+      tile.style.position = 'absolute';
+      tile.style.left = '0';
+      tile.style.top = '0';
+      tile.style.width = `${shellWidth}px`;
+      tile.style.height = '100%';
+      tile.style.backgroundSize = 'cover';
+      tile.style.backgroundPosition = 'center';
+      tile.style.transformStyle = 'preserve-3d';
+      tile.style.willChange = 'transform';
+    });
+
+    state.tileWidth = shellWidth;
+    state.totalWidth = shellWidth * tiles.length;
+    state.tiles = [...tiles];
+    state.shell = heroShell;
+    state.container = layer;
+    state.verticalTravel = measureVerticalTravel(heroShell, layer);
+    state.speedMultiplier = speedMultiplier;
+    state.isRunning = true;
+    state.startTime = null;
+
+    observeContainerResize(state);
+    state.animationId = requestAnimationFrame(animateInfiniteScroll);
+  };
+
+  if (document.readyState === 'complete' || (firstTile.complete && firstTile.naturalWidth > 0)) {
+    initLayer();
+    return;
+  }
+
+  firstTile.addEventListener('load', initLayer, { once: true });
+  setTimeout(initLayer, 500);
 };
 
 export const initMcAnimation = () => {
   const mcElement = document.getElementById('heroMcAnimation');
+
   if (!mcElement) return;
 
   const frames = [
@@ -194,6 +238,6 @@ export const initMcAnimation = () => {
   requestAnimationFrame(animate);
 };
 
-// Expose to window for static JS files
 window.initHeroParallax = initParallax;
 window.initHeroMcAnimation = initMcAnimation;
+window.cleanupParallax = cleanupParallax;

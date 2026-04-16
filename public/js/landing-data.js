@@ -4,7 +4,7 @@ window.landingData = {
     date: '2026.04.10',
   },
   hero: {
-    image: 'assets/hero/background/Sky.png',
+    image: 'assets/background/bg-parallex-1.png',
     brand_image: 'assets/brand/title_game.png',
     character_image: 'assets/characters/run/izan_run0007.png',
     badge: { id: 'Official top up portal', en: 'Official top up portal' },
@@ -18,7 +18,7 @@ window.landingData = {
     },
     slides: [
       {
-        image: 'assets/hero/background/Sky.png',
+        image: 'assets/background/bg-parallex-1.png',
         tone: 'world',
         alt: { id: 'Anomaly Rush world sky', en: 'Anomaly Rush world sky' },
       },
@@ -238,7 +238,7 @@ window.landingData = {
     cards: [
       {
         accent: 'world',
-        image: 'assets/hero/background/Sky.png',
+        image: 'assets/background/bg-parallex-1.png',
         alt: { id: 'World preview', en: 'World preview' },
         icon: 'assets/icons/icon_trophy_128x128.png',
         eyebrow: { id: 'Hero identity', en: 'Hero identity' },

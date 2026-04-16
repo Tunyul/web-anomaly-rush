@@ -124,6 +124,9 @@ const mountUiUpgrades = () => {
   mountPortalUpgrade();
   mountInfoPageUpgrade();
   mountPageShells();
+  if (document.body.classList.contains('landing-page') && document.querySelector('.hero-shell')) {
+    window.initHeroParallax();
+  }
 };
 
 if (document.readyState === 'loading') {

@@ -67,6 +67,9 @@ html::-webkit-scrollbar {
   height: 100vh;
   overflow: hidden;
   background: transparent;
+  /* GPU-accelerated rendering for smooth animation */
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .hero-parallax-container {
@@ -82,12 +85,14 @@ html::-webkit-scrollbar {
   bottom: 0;
   left: 0;
   width: max-content;
-  height: 120%; /* Extra height for diagonal movement */
+  height: 126%;
   will-change: transform;
+  transform-style: preserve-3d;
+  contain: layout style paint;
 }
 
 .hero-bg-hills-2 {
-  bottom: -10%; /* Offset for depth */
+  bottom: -13%;
   opacity: 0.8;
   z-index: 1;
 }
@@ -95,27 +100,15 @@ html::-webkit-scrollbar {
 .hero-bg-tile {
   display: block;
   height: 100%;
-  width: auto;
-  object-fit: cover;
-}
-
-.hero-content {
-  text-align: center;
-  z-index: 2;
-  color: white;
-  padding: 2rem;
-}
-
-.hero-title {
-  font-family: var(--font-brand);
-  font-size: clamp(3rem, 8vw, 6rem);
-  text-shadow: 4px 4px 0px var(--outline);
-  margin: 0;
+  width: 100vw; /* Fallback width */
+  min-width: 100%;
+  background-size: cover;
+  background-position: center;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
 }
 
 .hero-subtitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.2rem, 3vw, 2rem);
   margin-top: 1rem;
   font-weight: 800;
 }
@@ -405,7 +398,29 @@ body {
   line-height: 1.6;
   color: var(--text-main);
   transition: opacity 0.18s ease;
-  background: #00aeef; /* Test livereload */
+  background: url('../assets/background/bg-parallex-1.png') repeat;
+  background-size: auto;
+  background-position: 0 0;
+}
+
+body.landing-page {
+  animation: landing-bg-scroll 32s linear infinite;
+}
+
+@keyframes landing-bg-scroll {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -1024px 1024px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.landing-page {
+    animation: none;
+  }
 }
 
 body.is-route-changing {

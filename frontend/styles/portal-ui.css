@@ -19,38 +19,38 @@
 @source "../frontend/**/*.{js,vue,css}";
 
 .pcd-shell {
-  --pcd-accent: #ffcc61;
-  --pcd-accent-soft: rgba(255, 204, 97, 0.16);
-  --pcd-accent-strong: rgba(255, 204, 97, 0.38);
-  --pcd-secondary: #53dfff;
-  --pcd-secondary-soft: rgba(83, 223, 255, 0.14);
-  --pcd-secondary-strong: rgba(83, 223, 255, 0.34);
+  --pcd-accent: #2196f3;
+  --pcd-accent-soft: rgba(33, 150, 243, 0.16);
+  --pcd-accent-strong: rgba(33, 150, 243, 0.38);
+  --pcd-secondary: #64b5f6;
+  --pcd-secondary-soft: rgba(100, 181, 246, 0.14);
+  --pcd-secondary-strong: rgba(100, 181, 246, 0.34);
   --pcd-border: rgba(8, 16, 25, 0.86);
   --pcd-ink: #f8fbff;
   --pcd-muted: rgba(226, 232, 240, 0.76);
   position: relative;
   isolation: isolate;
   border-color: var(--pcd-border);
-  background: linear-gradient(180deg, rgba(14, 23, 35, 0.98), rgba(8, 14, 22, 0.98));
+  background: linear-gradient(180deg, rgba(10, 50, 120, 0.98), rgba(5, 30, 80, 0.98));
   box-shadow: 0 20px 54px rgba(2, 8, 20, 0.28);
 }
 
 .pcd-shell[data-active-tab='account'] {
-  --pcd-accent: #9bef43;
-  --pcd-accent-soft: rgba(155, 239, 67, 0.16);
-  --pcd-accent-strong: rgba(155, 239, 67, 0.34);
-  --pcd-secondary: #58dbff;
-  --pcd-secondary-soft: rgba(88, 219, 255, 0.14);
-  --pcd-secondary-strong: rgba(88, 219, 255, 0.32);
+  --pcd-accent: #4caf50;
+  --pcd-accent-soft: rgba(76, 175, 80, 0.16);
+  --pcd-accent-strong: rgba(76, 175, 80, 0.34);
+  --pcd-secondary: #29b6f6;
+  --pcd-secondary-soft: rgba(41, 182, 246, 0.14);
+  --pcd-secondary-strong: rgba(41, 182, 246, 0.32);
 }
 
 .pcd-shell[data-active-tab='help'] {
-  --pcd-accent: #ff9768;
-  --pcd-accent-soft: rgba(255, 151, 104, 0.16);
-  --pcd-accent-strong: rgba(255, 151, 104, 0.34);
-  --pcd-secondary: #ffd369;
-  --pcd-secondary-soft: rgba(255, 211, 105, 0.12);
-  --pcd-secondary-strong: rgba(255, 211, 105, 0.28);
+  --pcd-accent: #ff6f00;
+  --pcd-accent-soft: rgba(255, 111, 0, 0.16);
+  --pcd-accent-strong: rgba(255, 111, 0, 0.34);
+  --pcd-secondary: #ffa726;
+  --pcd-secondary-soft: rgba(255, 167, 38, 0.12);
+  --pcd-secondary-strong: rgba(255, 167, 38, 0.28);
 }
 
 .pcd-shell::before {
@@ -162,7 +162,7 @@
   min-width: min(100%, 240px);
   background:
     radial-gradient(circle at top right, var(--pcd-secondary-soft), transparent 46%),
-    linear-gradient(180deg, rgba(9, 16, 25, 0.9), rgba(7, 12, 19, 0.8));
+    linear-gradient(180deg, rgba(5, 35, 75, 0.9), rgba(3, 25, 55, 0.8));
 }
 
 .pcd-header-note::before,
