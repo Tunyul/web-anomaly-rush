@@ -87,28 +87,28 @@
     </nav>
 
     <main class="snap-container">
-      <section class="snap-section section-hero wireframe">
+      <section class="snap-section section-hero wireframe" id="section-1">
         <div class="container">
           <h1>Hero Section (The World)</h1>
           <p>Character, Title, Primary CTAs</p>
         </div>
       </section>
 
-      <section class="snap-section section-updates wireframe">
+      <section class="snap-section section-updates wireframe" id="section-2">
         <div class="container">
           <h2>Live Ops & Updates</h2>
           <p>Latest News Cards</p>
         </div>
       </section>
 
-      <section class="snap-section section-commerce wireframe">
+      <section class="snap-section section-commerce wireframe" id="section-3">
         <div class="container">
           <h2>Featured Packs</h2>
           <p>Top-up Teaser & Bundles</p>
         </div>
       </section>
 
-      <section class="snap-section section-community wireframe">
+      <section class="snap-section section-community wireframe" id="section-4">
         <div class="container">
           <h2>Community & Trust</h2>
           <p>Social Links & Footer Info</p>
@@ -116,8 +116,23 @@
       </section>
     </main>
 
+    <!-- Fixed Navigation Buttons -->
+    <div class="snap-nav-wrapper">
+      <button
+        class="snap-nav-btn prev-btn"
+        aria-label="Scroll to previous section"
+        id="snapPrevBtn"
+      >
+        <i class="fa-solid fa-chevron-up"></i>
+      </button>
+      <button class="snap-nav-btn next-btn" aria-label="Scroll to next section" id="snapNextBtn">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+    </div>
+
     <script defer src="js/core/auth-session.js"></script>
     <script defer src="js/core/portal-nav.js"></script>
+    <script defer src="js/core/snap-nav.js"></script>
     <script defer src="ui/portal-ui.js"></script>
   </body>
 </html>

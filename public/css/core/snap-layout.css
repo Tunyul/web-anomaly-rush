@@ -4,17 +4,38 @@
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
+  padding-top: var(--portal-nav-offset);
+  box-sizing: border-box;
 }
 
 .snap-section {
-  height: 100vh;
+  min-height: 100vh;
   width: 100%;
   scroll-snap-align: start;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  border-bottom: 2px dashed rgba(255, 255, 255, 0.2);
+  box-sizing: border-box;
+  padding: 2rem;
+}
+
+/* Zig-zag layout: odd sections left, even sections right */
+.snap-section:nth-child(odd) {
+  justify-content: flex-start;
+}
+
+.snap-section:nth-child(even) {
+  justify-content: flex-end;
+}
+
+.snap-section .container {
+  max-width: 60%;
+  text-align: left;
+}
+
+.snap-section:nth-child(even) .container {
+  text-align: right;
 }
 
 /* Wireframe Styling */
@@ -23,6 +44,7 @@
   color: #fff4c5;
   font-family: var(--font-brand);
   text-align: center;
+  padding: 2rem;
 }
 
 .wireframe h1,
@@ -63,4 +85,75 @@
 .snap-container {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Navigation Buttons - Fixed Bottom Center */
+.snap-nav-wrapper {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  z-index: 999;
+}
+
+.snap-nav-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(31, 41, 55, 0.8);
+  border: 3px solid #fff4c5;
+  color: #fff4c5;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  opacity: 1;
+  transform: scale(1);
+}
+
+.snap-nav-btn:hover {
+  background: #fff4c5;
+  color: #1f2937;
+  transform: scale(1.1);
+}
+
+.snap-nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* Animation for button visibility transitions */
+.snap-nav-btn.prev-btn {
+  animation: slideInFromBottom 0.4s ease-out;
+}
+
+.snap-nav-btn.next-btn {
+  animation: slideInFromBottom 0.4s ease-out;
+}
+
+@keyframes slideInFromBottom {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Content Animation */
+.snap-section .container {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.snap-section.active .container {
+  opacity: 1;
+  transform: translateY(0);
 }
