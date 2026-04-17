@@ -6,18 +6,21 @@
   scroll-behavior: smooth;
   padding-top: var(--portal-nav-offset);
   box-sizing: border-box;
+  overscroll-behavior-y: contain;
 }
 
 .snap-section {
-  min-height: 100vh;
+  height: 100vh;
   width: 100%;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   box-sizing: border-box;
   padding: 2rem;
+  flex-shrink: 0;
 }
 
 /* Zig-zag layout: odd sections left, even sections right */
@@ -112,8 +115,14 @@
   align-items: center;
   justify-content: center;
   backdrop-filter: blur(4px);
-  opacity: 1;
-  transform: scale(1);
+}
+
+.snap-nav-btn.animate-in {
+  animation: slideInFromBottom 0.4s ease-out;
+}
+
+.snap-nav-btn.pulse {
+  animation: pulse 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .snap-nav-btn:hover {
@@ -126,15 +135,6 @@
   transform: scale(0.95);
 }
 
-/* Animation for button visibility transitions */
-.snap-nav-btn.prev-btn {
-  animation: slideInFromBottom 0.4s ease-out;
-}
-
-.snap-nav-btn.next-btn {
-  animation: slideInFromBottom 0.4s ease-out;
-}
-
 @keyframes slideInFromBottom {
   from {
     opacity: 0;
@@ -143,6 +143,18 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 

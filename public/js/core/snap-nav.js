@@ -26,26 +26,33 @@ document.addEventListener('DOMContentLoaded', () => {
     // Toggle Prev button
     if (prevBtn) {
       if (currentSection === 1) {
-        prevBtn.style.display = 'none';
-      } else if (prevBtn.style.display === 'none') {
+        if (prevBtn.style.display !== 'none') {
+          prevBtn.style.display = 'none';
+        }
+      } else {
         prevBtn.style.display = 'flex';
-        prevBtn.style.animation = 'none';
-        prevBtn.offsetHeight; // Trigger reflow
-        prevBtn.style.animation = 'slideInFromBottom 0.4s ease-out';
+        triggerAnimation(prevBtn);
       }
     }
 
     // Toggle Next button
     if (nextBtn) {
       if (currentSection === totalSections) {
-        nextBtn.style.display = 'none';
-      } else if (nextBtn.style.display === 'none') {
+        if (nextBtn.style.display !== 'none') {
+          nextBtn.style.display = 'none';
+        }
+      } else {
         nextBtn.style.display = 'flex';
-        nextBtn.style.animation = 'none';
-        nextBtn.offsetHeight; // Trigger reflow
-        nextBtn.style.animation = 'slideInFromBottom 0.4s ease-out';
+        triggerAnimation(nextBtn);
       }
     }
+  };
+
+  const triggerAnimation = (btn) => {
+    btn.classList.remove('animate-in', 'pulse');
+    void btn.offsetWidth; // Force reflow
+    // Always use slideInFromBottom for consistency
+    btn.classList.add('animate-in');
   };
 
   // Add active class to current section for content animation
@@ -83,13 +90,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Bounce animation for Next button on first section
   if (nextBtn && prevBtn) {
-    const bounceNext = () => {
-      const currentSection = Math.round(container.scrollTop / sectionHeight) + 1;
-      if (currentSection === 1 && nextBtn.style.display !== 'none') {
-        nextBtn.style.animation = 'bounce 2s infinite';
-      }
-    };
-
     // Add bounce keyframes dynamically
     const style = document.createElement('style');
     style.textContent = `
@@ -101,6 +101,16 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
     document.head.appendChild(style);
 
+    const bounceNext = () => {
+      const currentSection = Math.round(container.scrollTop / sectionHeight) + 1;
+      if (currentSection === 1 && nextBtn.style.display !== 'none') {
+        nextBtn.classList.remove('animate-in');
+        nextBtn.style.animation = 'bounce 2s infinite';
+      } else {
+        nextBtn.style.animation = '';
+      }
+    };
+
     bounceNext();
     if (container) {
       container.addEventListener('scroll', () => {
@@ -108,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (currentSection === 1) {
           bounceNext();
         } else {
-          nextBtn.style.animation = 'none';
+          nextBtn.style.animation = '';
         }
       });
     }
