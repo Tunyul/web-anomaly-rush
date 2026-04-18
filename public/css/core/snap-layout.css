@@ -265,6 +265,12 @@
   gap: 1.5rem;
 }
 
+.hero-title-img {
+  max-width: clamp(220px, 40vw, 350px);
+  height: auto;
+  display: block;
+}
+
 .hero-title {
   font-size: clamp(3rem, 8vw, 6rem);
   font-weight: 900;
@@ -331,17 +337,34 @@
   min-height: 400px;
 }
 
-.character-placeholder {
-  width: 350px;
-  height: 350px;
-  border: 3px dashed rgba(255, 255, 255, 0.3);
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.5);
-  font-size: 1.2rem;
-  font-weight: 700;
+.hero-character {
+  max-width: 100%;
+  max-height: 450px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  animation: idle-float 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes idle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.hero-character.running-away {
+  animation: none;
+  transition:
+    transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    opacity 0.6s ease;
+  transform: translateX(150vw) rotate(8deg);
+  opacity: 0;
 }
 
 /* Floating Elements */

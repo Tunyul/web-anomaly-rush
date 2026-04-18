@@ -26,14 +26,16 @@ Dokumen ini menyimpan:
 ### Arah Brand
 
 - web harus menjual game buatan sendiri sekaligus jalur top-up resmi game itu
-- tagline final belum dikunci per kalimat, tetapi arah tagline sudah jelas:
+- tagline final sudah dikunci per kalimat, tetapi arah tagline sudah jelas:
 - harus `SEO-friendly`
 - harus mudah dibaca secara global
-- harus menekankan `official game portal` dan `game top-up`
+- harus menekankan `official top-up portal`
+- harus list produk yang tersedia (diamonds, coins, skins, subscription)
+- harus fungsional dan jelas, bukan lore atau fantasy game
 
-Working tagline direction yang aman:
+Tagline yang dikunci:
 
-- `Official game portal and top-up center for Anomaly Rush`
+- `Official top-up portal for Anomaly Rush — get diamonds, coins, skins, and subscription passes.`
 
 ### Target Umur Dan Tone
 
