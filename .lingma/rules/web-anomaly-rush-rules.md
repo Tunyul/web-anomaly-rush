@@ -34,7 +34,8 @@ trigger: always_on
 ## 4. UI/UX Baseline (Locked)
 
 - **Theme**: Playful, colorful, high-contrast, cartoonish premium (arcade game + e-commerce). No SaaS or rigid fintech templates.
-- **Shapes**: Rounded corners (capsules). Buttons must be chunky/3D (bright highlight, dark shadow).
+- **Shapes**: Rounded corners (capsules).
+- **Design Style**: Flat design preferred. Avoid heavy box-shadows or text-shadows unless explicitly requested for specific interactive elements.
 - **Panels**:
   - _Dark Panel_: `#1F2937` with solid yellow/gold border for products.
   - _Jelly Panel_: Bright green gradient with thick orange/yellow border for info/modals.
@@ -44,7 +45,7 @@ trigger: always_on
   - Background/Header: `#00AEEF` (blue)
   - Accent: `#FF5722` (orange)
   - Dark Elements: `#1F2937`
-  - Text: White (#FFFFFF) with subtle shadows.
+  - Text: White (#FFFFFF).
 - **Typography**:
   - **Fredoka** for headings (variable weight 300-700).
   - **Nunito** for body (variable weight 200-1000).

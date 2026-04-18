@@ -48,7 +48,6 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-  overflow: hidden;
 }
 
 /* Hide Scrollbars Globally */
@@ -129,13 +128,11 @@ html::-webkit-scrollbar {
 .btn-primary {
   background-color: var(--primary);
   color: var(--text-dark);
-  box-shadow: 0 6px 0 var(--outline);
 }
 
 .btn-secondary {
   background-color: white;
   color: var(--secondary);
-  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
 }
 
 .btn-chunky:active {

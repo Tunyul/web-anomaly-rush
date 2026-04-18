@@ -48,6 +48,7 @@
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
+    <script defer src="js/core/language.js"></script>
   </head>
   <body class="landing-page with-portal-nav">
     <nav class="landing-nav portal-nav" aria-label="Primary">
@@ -88,18 +89,34 @@
 
     <main class="snap-container">
       <!-- Section 1: Hero -->
-      <section class="snap-section section-hero wireframe" id="section-1">
-        <div class="container">
+      <section class="snap-section section-hero" id="section-1">
+        <div class="hero-layout">
           <div class="hero-content">
-            <h1>ANOMALY RUSH</h1>
-            <p class="hero-tagline">Run Fast. Collect Gems. Beat The Clock!</p>
-            <div class="hero-cta-group">
-              <button class="btn-chunky btn-primary">Top Up Now</button>
-              <button class="btn-chunky btn-secondary">Download Game</button>
+            <h1 class="hero-title">[Game Title]</h1>
+            <p class="hero-tagline">[Game Tagline]</p>
+            <button class="btn-chunky btn-primary">[Primary CTA]</button>
+            <div class="store-badges">
+              <a href="#" class="store-badge" aria-label="Get it on Google Play">
+                <img
+                  src="assets/google/Google Play Badge guidelines/Get it on Google Play Badges/Digital/svg/GetItOnGooglePlay_Badge_Web_color_English.svg"
+                  alt="Get it on Google Play"
+                />
+              </a>
+              <a href="#" class="store-badge" aria-label="Download on the App Store">
+                <img
+                  src="assets/apple/Download-on-the-App-Store/US/Download_on_App_Store/Black_lockup/SVG/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg"
+                  alt="Download on the App Store"
+                />
+              </a>
             </div>
           </div>
-          <div class="hero-asset-placeholder">
-            <span>[Character/Parallax Asset]</span>
+          <div class="hero-character-zone">
+            <div class="character-placeholder">[Character Sprite]</div>
+            <div class="floating-elements">
+              <div class="float-item float-gem">[Gem Icon]</div>
+              <div class="float-item float-coin">[Coin Icon]</div>
+              <div class="float-item float-powerup">[Power-up Icon]</div>
+            </div>
           </div>
         </div>
       </section>

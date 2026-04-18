@@ -79,7 +79,11 @@ document.documentElement.lang = window.__preferredLanguage;
 
 if (window.__preferredLanguage !== 'id') {
   document.documentElement.classList.add(pendingLanguageRevealClass);
-  translationRevealTimer = window.setTimeout(finalizeTranslationBoot, 2500);
+  // Aggressive fallback: remove pending class after 1 second max
+  translationRevealTimer = window.setTimeout(() => {
+    console.warn('[i18n] Fallback timeout reached, removing i18n-pending class');
+    finalizeTranslationBoot();
+  }, 1000);
 }
 
 window.formatCurrency = function (value, currency = 'IDR') {
@@ -161,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 2. Initialize i18next
   if (typeof i18next !== 'undefined') {
+    console.log('[i18n] Starting i18next initialization...');
     i18next
       .use(i18nextHttpBackend)
       .use(i18nextBrowserLanguageDetector)
@@ -184,10 +189,11 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         function (err, _t) {
           if (err) {
-            console.error('i18next init error:', err);
+            console.error('[i18n] i18next init error:', err);
             finalizeTranslationBoot();
             return;
           }
+          console.log('[i18n] i18next initialized successfully, language:', i18next.language);
           updateContent();
           updateActiveLanguage(i18next.language);
           document.dispatchEvent(

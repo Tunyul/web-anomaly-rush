@@ -281,7 +281,7 @@ app.get('/orders/:id', (req, res) => {
 if (config.env === 'development') {
   const liveReloadServer = livereload.createServer({
     port: 35729,
-    exts: ['html', 'css', 'js', 'png', 'jpg', 'jpeg'],
+    exts: ['html', 'css', 'js', 'png', 'jpg', 'jpeg', 'svg'],
   });
 
   liveReloadServer.watch(path.join(__dirname, '../public'));
