@@ -65,7 +65,23 @@ Working tagline direction yang aman:
 
 ### Product System Yang Dikunci
 
-- store order resmi:
+### Top-Up Features (Web Only - Current Scope)
+
+Hanya 4 kategori produk yang tersedia di web top-up portal:
+
+1. `Diamond packs` — mata uang premium
+2. `Coins` — mata uang standar in-game
+3. `Skins` — item kosmetik
+4. `Subscription passes` — Portal Pass (monthly) dan Rift VIP
+
+**Catatan Penting:**
+
+- Tidak ada fitur lain selain 4 kategori di atas
+- Jangan referensi gameplay mechanics di copy web
+- Copy harus jelas dan fungsional, bukan lore atau fantasy game
+- Tagline dan CTA harus komunikasi produk yang tersedia
+
+### Store Order Resmi
 
 1. `diamond packs`
 2. `Portal Pass`
@@ -562,9 +578,9 @@ Sistem asset minimum:
 
 Kalau hanya mau mengunci minimum yang paling berpengaruh, yang harus ada dulu:
 
-1. tagline brand
+1. tagline brand (dikunci: "Official top-up portal for Anomaly Rush — get diamonds, coins, skins, and subscription passes.")
 2. fungsi `coins` dan `diamond`
-3. kategori store final
+3. kategori store final (dikunci: 4 produk saja — diamond packs, coins, skins, subscription)
 4. subscription benefit
 5. `no ads` model
 6. 3 dunia utama
