@@ -288,15 +288,25 @@
 /* Store Badges */
 .store-badges {
   display: flex;
-  gap: 1rem;
+  gap: clamp(0.75rem, 2vw, 1rem);
   flex-wrap: wrap;
-  margin-top: 1rem;
+  margin-top: clamp(0.75rem, 2vw, 1rem);
+  align-items: center;
 }
 
 .store-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(200px, 30vw, 260px);
+  height: clamp(55px, 8vw, 75px);
+  padding: 0.5rem 1rem;
   transition: all 0.2s ease;
   cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  line-height: 0;
+  box-sizing: border-box;
 }
 
 .store-badge:hover {
@@ -305,8 +315,8 @@
 }
 
 .store-badge img {
-  height: 60px;
-  width: auto;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
