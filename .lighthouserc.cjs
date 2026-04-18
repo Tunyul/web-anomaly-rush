@@ -1,16 +1,29 @@
 const { chromium } = require('@playwright/test');
 
-const lighthousePort = process.env.LHCI_PORT || '3200';
+const lighthousePort = process.env.LHCI_PORT || '3000';
 const lighthouseBaseUrl = `http://127.0.0.1:${lighthousePort}`;
-const useExistingServer = process.env.LHCI_USE_EXISTING_SERVER === '1';
+const useExistingServer =
+  process.env.LHCI_USE_EXISTING_SERVER === '1' || process.env.NODE_ENV === 'development';
+const deviceType = process.env.LHCI_DEVICE || 'desktop';
+
+const urls = [`${lighthouseBaseUrl}/`, `${lighthouseBaseUrl}/login`, `${lighthouseBaseUrl}/topup`];
+
+const isDesktop = deviceType === 'desktop';
 
 const collectConfig = {
-  url: [`${lighthouseBaseUrl}/`, `${lighthouseBaseUrl}/login`, `${lighthouseBaseUrl}/topup`],
+  url: urls,
   numberOfRuns: 1,
   settings: {
     chromePath: chromium.executablePath(),
     chromeFlags: '--headless=new --no-sandbox --disable-dev-shm-usage',
-    preset: 'desktop',
+    preset: isDesktop ? 'desktop' : 'perf',
+    emulatedFormFactor: deviceType,
+    throttling: isDesktop
+      ? { rttMs: 0, throughputKbps: 0, cpuSlowdownMultiplier: 1 }
+      : { rttMs: 150, throughputKbps: 1638.4, cpuSlowdownMultiplier: 4 },
+    screenEmulation: isDesktop
+      ? { width: 1350, height: 940, deviceScaleFactor: 1, mobile: false }
+      : { width: 412, height: 823, deviceScaleFactor: 1.75, mobile: true },
   },
 };
 
@@ -33,7 +46,7 @@ module.exports = {
     },
     upload: {
       target: 'filesystem',
-      outputDir: '.lighthouseci',
+      outputDir: `.lighthouseci-${deviceType}`,
       reportFilenamePattern: '%%PATHNAME%%-%%DATETIME%%-report.%%EXTENSION%%',
     },
   },
