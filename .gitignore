@@ -11,6 +11,9 @@ database.sqlite-*
 playwright-report/
 test-results/
 .lighthouseci/
+.lighthouseci-desktop/
+.lighthouseci-mobile/
+screenshots/
 logs/*.log
 test-mcp.js
 .venv-imagegen/
@@ -23,3 +26,11 @@ __pycache__/
 .vercelignore
 vercel.json
 CHANGELOG.md
+
+# Large asset files - keep only optimized SVGs in assets/icons/
+public/assets/apple/
+public/assets/google/
+public/assets/ui/badge-*.png
+section1-final-check.png
+section1-verify.js
+section1.js
