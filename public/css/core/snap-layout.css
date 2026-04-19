@@ -61,6 +61,29 @@
   opacity: 0.8;
 }
 
+/* Wireframe Mode for Section 1 */
+.section-hero.wireframe .hero-title-img,
+.section-hero.wireframe .hero-character,
+.section-hero.wireframe .float-item {
+  border: 2px dashed #fff4c5;
+  background: rgba(255, 244, 197, 0.1);
+}
+
+.section-hero.wireframe .hero-tagline {
+  border: 2px dashed #fff4c5;
+  padding: 0.5rem;
+}
+
+.section-hero.wireframe .btn-chunky {
+  border: 2px dashed #ffcc00;
+  background: transparent;
+  color: #ffcc00;
+}
+
+.section-hero.wireframe .store-badge img {
+  border: 2px dashed #fff4c5;
+}
+
 /* Section Specific Placeholders */
 .section-hero {
   background: transparent;
@@ -262,15 +285,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.2rem;
-  padding-bottom: 2rem;
+  gap: 0;
 }
 
 .hero-title-img {
   max-width: clamp(350px, 55vw, 520px);
   height: auto;
   display: block;
-  margin-top: 2rem;
+  margin-top: clamp(4rem, 8vh, 8rem);
 }
 
 .hero-title {
@@ -291,18 +313,18 @@
 /* Hero CTA Group */
 .hero-cta-group {
   display: flex;
-  gap: 1.5rem;
+  gap: 0;
   flex-wrap: wrap;
   align-items: center;
-  margin-top: 0.5rem;
+  margin-top: 0;
 }
 
 /* Store Badges */
 .store-badges {
   display: flex;
-  gap: clamp(0.75rem, 2vw, 1rem);
+  gap: 0;
   flex-wrap: wrap;
-  margin-top: clamp(0.75rem, 2vw, 1rem);
+  margin-top: 0;
   align-items: center;
 }
 
@@ -351,7 +373,7 @@
   height: auto;
   object-fit: contain;
   display: block;
-  transform: translate(8%, 5%);
+  transform: translate(8%, 30%);
   animation: idle-float 3s ease-in-out infinite;
   will-change: transform;
 }
@@ -360,7 +382,7 @@
 @media (max-width: 768px) {
   .hero-character {
     max-height: clamp(700px, 105vh, 1100px);
-    transform: translate(5%, 3%);
+    transform: translate(5%, 25%);
   }
 }
 
@@ -368,7 +390,7 @@
 @media (min-width: 769px) and (max-width: 1024px) {
   .hero-character {
     max-height: clamp(780px, 115vh, 1250px);
-    transform: translate(6%, 4%);
+    transform: translate(6%, 25%);
   }
 }
 
@@ -376,7 +398,7 @@
 @media (min-width: 1440px) {
   .hero-character {
     max-height: clamp(950px, 135vh, 1850px);
-    transform: translate(10%, 6%);
+    transform: translate(10%, 25%);
   }
 }
 
@@ -419,38 +441,39 @@
 }
 
 .float-gem {
-  top: 5%;
-  right: 5%;
+  top: 10%;
+  left: 15%;
   animation: float-random-1 4s ease-in-out infinite;
 }
 
 .float-coin {
-  bottom: 5%;
-  right: 8%;
+  bottom: 2%;
+  right: 15%;
   animation: float-random-2 5s ease-in-out infinite;
 }
 
 .float-powerup {
-  top: 40%;
-  left: 2%;
+  top: 60%;
+  right: 8%;
+  left: auto;
   animation: float-random-3 4.5s ease-in-out infinite;
 }
 
 .float-heart {
-  bottom: 8%;
-  left: 5%;
+  bottom: 5%;
+  left: 12%;
   animation: float-random-4 3.5s ease-in-out infinite;
 }
 
 .float-magnet {
-  top: 10%;
-  left: 3%;
+  bottom: 20%;
+  left: -12%;
   animation: float-random-5 5.5s ease-in-out infinite;
 }
 
 .float-trophy {
-  top: 5%;
-  left: 40%;
+  top: 10%;
+  left: -10%;
   animation: float-random-6 4.2s ease-in-out infinite;
 }
 
