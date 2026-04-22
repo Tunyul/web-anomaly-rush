@@ -23,6 +23,28 @@
     "subtitle": "Bertahan Hidup di Dunia Penuh Anomali!",
     "cta": "TOP UP SEKARANG"
   },
+  "section": {
+    "portalLanes": {
+      "title": "Jalur Portal",
+      "play": {
+        "title": "Mainkan Dunia",
+        "desc": "Jelajahi dunia anomali tanpa batas, kalahkan boss, dan kumpulkan hadiah."
+      },
+      "topup": {
+        "title": "Top Up Paket Live",
+        "desc": "Dapatkan berlian, koin, skin, dan pass subscription secara instan."
+      },
+      "track": {
+        "title": "Lacak Pesanan",
+        "desc": "Pantau status pembelianmu dan lihat riwayat pesanan."
+      },
+      "cta": {
+        "play": "Mulai Berlari",
+        "topup": "Buka Toko",
+        "track": "Lihat Pesanan"
+      }
+    }
+  },
   "news": {
     "title": "Berita & Event Terbaru",
     "event": "EVENT",

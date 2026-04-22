@@ -526,31 +526,34 @@
   margin-bottom: 2rem;
 }
 
-/* Update Cards */
-.update-cards-grid {
+/* Portal Lanes Grid */
+.portal-lanes-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-  margin-top: 1rem;
+  gap: 2rem;
+  margin-top: 2rem;
 }
 
-.update-card-placeholder {
-  background: rgba(255, 255, 255, 0.1);
-  border: 3px solid rgba(255, 255, 255, 0.3);
-  border-radius: 20px;
-  padding: 2rem;
-  min-height: 200px;
+/* Wireframe Mode - Lane Card Placeholders */
+.lane-card-placeholder {
+  border: 3px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  min-height: 320px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
   font-weight: 700;
+  font-size: 1.2rem;
+  background: transparent;
   transition: all 0.2s ease;
 }
 
-.update-card-placeholder:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.15);
+.lane-card-placeholder:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 /* Pack Cards */

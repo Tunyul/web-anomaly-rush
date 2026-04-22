@@ -358,12 +358,41 @@ Mock-up tidak:
 
 ## Sumber
 
+### Official Top-up Portals
+
+- KiosGamer: https://kiosgamer.co.id/
+- Allstar Union (The Ants): https://theants.allstarunion.com/en
 - Allstar Union Payment Platform: https://topup.allstarunion.com/Home?game_id=4&language=EN
-- Moonlight Blade M Webpay Top-up Guide: https://moonlightbladem.vnggames.com/en/news/guide/top-up-guide.html
-- Revelation Webpay Guide: https://revelation.vnggames.com/en/news/guide/how-to-top-up.html
-- HoYoverse payment issue guidance: https://support.hoyoverse.com/hc/en-us/articles/50333855778841-What-should-I-do-if-I-have-a-problem-with-my-in-game-purchase
-- NIKKE official site: https://nikke-en.com/indexm.html
-- Hollow Knight official site: https://www.hollowknight.com/
-- Ori and the Will of the Wisps official site: https://www.orithegame.com/
-- Cuphead official site: https://www.cupheadgame.com/
-- Dead Cells official site: https://dead-cells.com/
+- Moonlight Blade M Webpay: https://moonlightbladem.vnggames.com/en/news/guide/top-up-guide.html
+- Revelation Webpay: https://revelation.vnggames.com/en/news/guide/how-to-top-up.html
+
+### Game Publisher Sites
+
+- Supercell: https://supercell.com/en/
+- Century Games: https://www.centurygames.com/
+- RO Global: https://roglobal.com/
+- Lilith Games: https://www.lilith.com/
+- 37Games: https://37games.com/
+- HoYoverse Support: https://support.hoyoverse.com/hc/en-us/articles/50333855778841-What-should-I-do-if-I-have-a-problem-with-my-in-game-purchase
+
+### Casual & Party Games
+
+- Eggy Party: https://www.eggyparty.com/
+- Stumble Guys: https://www.stumbleguys.com/id
+- Candy Crush (King): https://www.king.com/game/candycrush
+- Monopoly GO: https://www.monopolygo.com/
+- Pudgy Party: https://pudgy.party/
+- Bombergrounds: https://www.bombergrounds.com/
+- Super Animal Royale: https://animalroyale.com/
+- Gang Beasts: https://gangbeasts.game/
+- Rubber Bandits: https://www.rubberbandits.game/
+- Rumble Club: https://www.rumbleclub.gg/
+- PK XD: https://playpkxd.com/
+
+### Platformer References
+
+- NIKKE: https://nikke-en.com/indexm.html
+- Hollow Knight: https://www.hollowknight.com/
+- Ori and the Will of the Wisps: https://www.orithegame.com/
+- Cuphead: https://www.cupheadgame.com/
+- Dead Cells: https://dead-cells.com/

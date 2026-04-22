@@ -23,6 +23,28 @@
     "subtitle": "Official game portal and top-up center for Anomaly Rush",
     "cta": "TOP UP NOW"
   },
+  "section": {
+    "portalLanes": {
+      "title": "Portal Lanes",
+      "play": {
+        "title": "Play the World",
+        "desc": "Explore endless anomaly worlds, defeat bosses, and collect rewards."
+      },
+      "topup": {
+        "title": "Top Up Live Packs",
+        "desc": "Get diamonds, coins, skins, and subscription passes instantly."
+      },
+      "track": {
+        "title": "Track Orders",
+        "desc": "Monitor your purchase status and view order history."
+      },
+      "cta": {
+        "play": "Start Running",
+        "topup": "Open Store",
+        "track": "View Orders"
+      }
+    }
+  },
   "news": {
     "title": "Latest News & Events",
     "event": "EVENT",
