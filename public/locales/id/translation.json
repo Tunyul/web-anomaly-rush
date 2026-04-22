@@ -25,7 +25,25 @@
   },
   "section": {
     "news": {
-      "title": "Berita Terbaru"
+      "title": "Berita Terbaru",
+      "readMore": "Baca Selengkapnya",
+      "cards": {
+        "1": {
+          "title": "Peluncuran Global Anomaly Rush",
+          "excerpt": "Penantian berakhir! Anomaly Rush kini tersedia di seluruh dunia. Download sekarang dan mulai petualanganmu.",
+          "date": "22 April 2026"
+        },
+        "2": {
+          "title": "Paket Top-Up Kini Tersedia",
+          "excerpt": "Dapatkan berlian, koin, dan bundle eksklusif dari toko resmi. Cepat dan aman.",
+          "date": "20 April 2026"
+        },
+        "3": {
+          "title": "Event Weekend Double Rewards",
+          "excerpt": "Main akhir pekan ini dan dapatkan double gems di semua mode game. Jangan lewatkan!",
+          "date": "18 April 2026"
+        }
+      }
     }
   },
   "news": {

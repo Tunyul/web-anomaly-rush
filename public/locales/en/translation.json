@@ -25,7 +25,25 @@
   },
   "section": {
     "news": {
-      "title": "Latest News"
+      "title": "Latest News",
+      "readMore": "Read More",
+      "cards": {
+        "1": {
+          "title": "Anomaly Rush Global Launch",
+          "excerpt": "The wait is over! Anomaly Rush is now available worldwide. Download now and start your adventure.",
+          "date": "April 22, 2026"
+        },
+        "2": {
+          "title": "Top-Up Packs Now Live",
+          "excerpt": "Get diamonds, coins, and exclusive bundles from the official store. Fast and secure.",
+          "date": "April 20, 2026"
+        },
+        "3": {
+          "title": "Weekend Double Rewards Event",
+          "excerpt": "Play this weekend and earn double gems on all game modes. Don't miss out!",
+          "date": "April 18, 2026"
+        }
+      }
     }
   },
   "news": {
