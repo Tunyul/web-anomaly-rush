@@ -154,14 +154,15 @@
 
 .landing-nav .nav-link,
 .portal-nav .nav-link {
-  color: #fff8dc;
-  text-shadow: 0 1px 0 rgba(13, 60, 96, 0.38);
+  color: #ffffff;
+  text-shadow: none;
+  background: transparent;
 }
 
 .landing-nav .nav-link--primary,
 .portal-nav .nav-link--primary {
-  border: 2px solid #ffffff;
-  background: #00aeef;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
   color: #ffffff;
   font-size: 1rem;
   font-weight: 800;
@@ -171,18 +172,29 @@
 
 .landing-nav .nav-link--primary:hover,
 .landing-nav .nav-link--primary:focus-visible,
-.landing-nav .nav-link--primary.active,
 .portal-nav .nav-link--primary:hover,
-.portal-nav .nav-link--primary:focus-visible,
+.portal-nav .nav-link--primary:focus-visible {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+  background: rgba(0, 196, 255, 0.3);
+}
+
+.landing-nav .nav-link--primary.active,
 .portal-nav .nav-link--primary.active {
-  background: #00aeef;
+  background: #00c4ff;
+  color: #ffffff;
+  font-weight: 900;
+  border: 2px solid #ffffff;
+  transform: scale(1.05);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .landing-nav .nav-link--topup,
 .portal-nav .nav-link--topup {
-  color: #1f2937;
-  border: 2px solid #ffaa00;
-  background: #ffcc00;
+  color: #ffcc00;
+  border: 2px solid #ffcc00;
+  background: transparent;
   font-size: 1.05rem;
   font-weight: 800;
   padding: 0 22px;
@@ -195,7 +207,8 @@
 .portal-nav .nav-link--topup:hover,
 .portal-nav .nav-link--topup:focus-visible,
 .portal-nav .nav-link--topup.active {
-  background: #ffd700;
+  background: rgba(255, 204, 0, 0.2);
+  color: #ffcc00;
 }
 
 /* Secondary links removed - all primary links use nav-link--primary */
