@@ -3,17 +3,35 @@
     "playwright": {
       "type": "stdio",
       "command": "node",
-      "args": ["./node_modules/@playwright/mcp/cli.js"]
+      "args": [
+        "./node_modules/@playwright/mcp/cli.js",
+        "--timeout-action=10000",
+        "--timeout-navigation=15000"
+      ],
+      "env": {
+        "START_MCP_TIMEOUT_MS": "120000",
+        "RUN_MCP_TIMEOUT_MS": "120000",
+        "PLAYWRIGHT_MCP_TIMEOUT_ACTION": "10000",
+        "PLAYWRIGHT_MCP_TIMEOUT_NAVIGATION": "15000"
+      }
     },
     "eslint": {
       "type": "stdio",
       "command": "node",
-      "args": ["./node_modules/@eslint/mcp/src/mcp-cli.js"]
+      "args": ["./node_modules/@eslint/mcp/src/mcp-cli.js"],
+      "env": {
+        "START_MCP_TIMEOUT_MS": "30000",
+        "RUN_MCP_TIMEOUT_MS": "60000"
+      }
     },
     "chrome-devtools": {
       "type": "stdio",
       "command": "node",
-      "args": ["./node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js"]
+      "args": ["./node_modules/chrome-devtools-mcp/build/src/bin/chrome-devtools-mcp.js"],
+      "env": {
+        "START_MCP_TIMEOUT_MS": "60000",
+        "RUN_MCP_TIMEOUT_MS": "120000"
+      }
     }
   }
 }

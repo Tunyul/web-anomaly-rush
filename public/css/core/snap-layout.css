@@ -536,8 +536,7 @@
 
 /* News Cards */
 .news-card {
-  border: 3px dashed rgba(255, 255, 255, 0.4);
-  border-radius: 24px;
+  border: none;
   overflow: hidden;
   background: transparent;
   transition: all 0.3s ease;
@@ -546,17 +545,14 @@
 }
 
 .news-card:hover {
-  border-color: rgba(255, 255, 255, 0.7);
   transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 /* News Card Image */
 .news-card-image {
   width: 100%;
-  height: 180px;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.1);
-  border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -564,7 +560,7 @@
 
 .news-card-image img {
   width: 100%;
-  height: 100%;
+  height: auto;
   object-fit: cover;
   display: block;
 }
@@ -575,6 +571,9 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  background: rgba(31, 41, 55, 0.6);
+  backdrop-filter: blur(10px);
+  border-radius: 0 0 24px 24px;
 }
 
 /* News Date */
