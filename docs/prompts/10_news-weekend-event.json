@@ -1,0 +1,13 @@
+{
+  "project": "Anomaly Rush",
+  "asset": "news-weekend-event",
+  "aspect_ratio": "3:2",
+  "dimensions": "1536x1024",
+  "style": "Simple cartoon 3D UI, glossy, thick outline, high readability, arcade game aesthetic",
+  "colors": ["#76D629", "#42A5F5", "#FFCA28", "#FF5722", "#FFFFFF", "#000000"],
+  "prompt": "Game news card illustration for 'Anomaly Rush' weekend double rewards event. Scene shows celebration and rewards: golden trophy (left-center), sparkling blue diamond gems raining/floating (top-right), large yellow '2x' multiplier badge (center), small cartoon character Izan (brown hair, blue shirt, yellow pants) jumping excitedly (right). Background: vibrant green to blue gradient (#76D629 to #42A5F5) with confetti particles and star sparkles. Composition: dynamic event announcement, energetic mood, rewards-focused. Simple 3D cartoon style, flat colors with glossy highlights, thick black outlines, high contrast, arcade game event aesthetic. NO text overlay, NO watermark, clean composition suitable for news card image area (1536x1024).",
+  "negative_prompt": "photorealistic, anime style, detailed shading, messy layout, thin outlines, low contrast, text, watermark, logo, signature, white background, transparent background, checkerboard pattern, oversized items, complex textures, dark colors, horror elements, realistic rewards, photograph, screenshot, mature theme",
+  "technical_notes": "CRITICAL: Solid background (green-blue gradient), NO transparency. Dimensions 1536x1024px (3:2 ratio). High quality PNG suitable for web display. Character Izan must match existing style (simple cartoon boy). Items must be clearly visible and recognizable.",
+  "save_as": "public/assets/news/news-weekend-event.png",
+  "usage": "Section 2 (Latest News) - Card 3: Weekend Double Rewards event image"
+}

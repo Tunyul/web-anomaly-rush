@@ -1,0 +1,13 @@
+{
+  "project": "Anomaly Rush",
+  "asset": "news-topup-packs",
+  "aspect_ratio": "3:2",
+  "dimensions": "1536x1024",
+  "style": "Simple cartoon 3D UI, glossy, thick outline, high readability, arcade game aesthetic",
+  "colors": ["#76D629", "#42A5F5", "#FFCA28", "#FF5722", "#FFFFFF", "#000000"],
+  "prompt": "Game news card illustration for 'Anomaly Rush' top-up store announcement. Scene shows premium game currency showcase: large faceted blue diamond gem (center), gold coin stack (left), colorful gift bundle box with ribbon (right). All items floating with subtle glow effects. Background: vibrant blue gradient (#00AEEF to #008CBA) with subtle game UI pattern elements (small icons, sparkles). Composition: product showcase style, balanced layout, eye-catching for news card. Simple 3D cartoon style, flat colors with glossy highlights, thick black outlines, high contrast, arcade e-commerce aesthetic. NO text overlay, NO watermark, clean composition suitable for news card image area (1536x1024).",
+  "negative_prompt": "photorealistic, anime style, detailed shading, messy layout, thin outlines, low contrast, text, watermark, logo, signature, white background, transparent background, checkerboard pattern, oversized items, complex textures, dark colors, horror elements, realistic products, photograph, screenshot",
+  "technical_notes": "CRITICAL: Solid background (blue gradient), NO transparency. Dimensions 1536x1024px (3:2 ratio). High quality PNG suitable for web display. Items must be clearly visible and recognizable as game currency/products.",
+  "save_as": "public/assets/news/news-topup-packs.png",
+  "usage": "Section 2 (Latest News) - Card 2: Top-Up Packs announcement image"
+}
