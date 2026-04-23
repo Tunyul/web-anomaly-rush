@@ -1,32 +1,11 @@
-const normalizeLanguageCode = (value) =>
-  String(value || '')
-    .trim()
-    .toLowerCase()
-    .split('-')[0] === 'id'
-    ? 'id'
-    : 'en';
+// Language feature DISABLED - Forced to Indonesian (id)
+const FORCE_LANGUAGE = 'id';
 
-const readCookieValue = (key) => {
-  const pattern = new RegExp(`(?:^|; )${key}=([^;]*)`);
-  const match = document.cookie.match(pattern);
-  return match ? decodeURIComponent(match[1]) : '';
-};
+const normalizeLanguageCode = (value) => FORCE_LANGUAGE;
 
-const readPersistedLanguage = () => {
-  try {
-    return (
-      new URLSearchParams(window.location.search).get('lng') ||
-      window.localStorage.getItem('i18nextLng') ||
-      window.localStorage.getItem('i18next') ||
-      readCookieValue('i18next') ||
-      document.documentElement.lang ||
-      navigator.language ||
-      'en'
-    );
-  } catch {
-    return document.documentElement.lang || navigator.language || 'en';
-  }
-};
+const readCookieValue = (key) => '';
+
+const readPersistedLanguage = () => FORCE_LANGUAGE;
 
 const bootstrapTranslations = {
   'nav.home': { id: 'Home', en: 'Home' },
@@ -74,10 +53,10 @@ window.getBootstrapTranslation = function (key, fallback) {
   return fallback || '';
 };
 
-window.__preferredLanguage = window.resolvePreferredLanguage();
-document.documentElement.lang = window.__preferredLanguage;
+window.__preferredLanguage = FORCE_LANGUAGE;
+document.documentElement.lang = FORCE_LANGUAGE;
 
-if (window.__preferredLanguage !== 'id') {
+if (false) {
   document.documentElement.classList.add(pendingLanguageRevealClass);
   // Aggressive fallback: remove pending class after 1 second max
   translationRevealTimer = window.setTimeout(() => {
@@ -163,8 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   setLanguageUiState(window.resolvePreferredLanguage());
 
-  // 2. Initialize i18next
-  if (typeof i18next !== 'undefined') {
+  // 2. Initialize i18next (DISABLED - forced Indonesian)
+  if (false && typeof i18next !== 'undefined') {
     console.log('[i18n] Starting i18next initialization...');
     i18next
       .use(i18nextHttpBackend)
@@ -332,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (typeof i18next === 'undefined') {
+  if (false) {
     finalizeTranslationBoot();
   }
 });

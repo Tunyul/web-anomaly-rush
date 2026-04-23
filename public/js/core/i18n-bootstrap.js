@@ -1,39 +1,19 @@
 (function () {
-  const normalizeLanguageCode = (value) =>
-    String(value || '')
-      .trim()
-      .toLowerCase()
-      .split('-')[0] === 'id'
-      ? 'id'
-      : 'en';
+  // Language feature DISABLED - Forced to Indonesian (id)
+  const BOOTSTRAP_FORCE_LANG = 'id';
 
-  const readCookieValue = (key) => {
-    const pattern = new RegExp(`(?:^|; )${key}=([^;]*)`);
-    const match = document.cookie.match(pattern);
-    return match ? decodeURIComponent(match[1]) : '';
-  };
+  const normalizeLanguageCode = (value) => BOOTSTRAP_FORCE_LANG;
 
-  const resolvePreferredLanguage = () => {
-    try {
-      return normalizeLanguageCode(
-        new URLSearchParams(window.location.search).get('lng') ||
-          window.localStorage.getItem('i18nextLng') ||
-          window.localStorage.getItem('i18next') ||
-          readCookieValue('i18next') ||
-          document.documentElement.lang ||
-          navigator.language ||
-          'id',
-      );
-    } catch {
-      return normalizeLanguageCode(document.documentElement.lang || navigator.language || 'id');
-    }
-  };
+  const readCookieValue = (key) => '';
 
-  const preferredLanguage = resolvePreferredLanguage();
-  window.__preferredLanguage = preferredLanguage;
-  document.documentElement.lang = preferredLanguage;
+  const resolvePreferredLanguage = () => BOOTSTRAP_FORCE_LANG;
 
-  if (preferredLanguage !== 'id') {
+  const preferredLanguage = BOOTSTRAP_FORCE_LANG;
+  window.__preferredLanguage = BOOTSTRAP_FORCE_LANG;
+  document.documentElement.lang = BOOTSTRAP_FORCE_LANG;
+
+  // i18n-pending class DISABLED - no longer needed
+  if (false) {
     document.documentElement.classList.add('i18n-pending');
   }
 })();

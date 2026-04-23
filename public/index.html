@@ -7,20 +7,20 @@
     <link rel="icon" type="image/png" href="assets/icon_apk.png" />
     <meta
       name="description"
-      content="Anomaly Rush official portal. Discover world updates, preview live packs, and enter the official top-up lane."
+      content="Portal resmi Anomaly Rush. Temukan update dunia, preview paket live, dan masuk ke jalur top-up resmi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Anomaly Rush" />
     <meta
       property="og:description"
-      content="Official portal for updates, live top-up access, and account-linked order tracking in Anomaly Rush."
+      content="Portal resmi untuk update, akses top-up live, dan tracking order terkait akun di Anomaly Rush."
     />
     <meta property="og:image" content="/assets/brand/title_game.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Anomaly Rush" />
     <meta
       name="twitter:description"
-      content="Official portal for updates, live top-up access, and account-linked order tracking in Anomaly Rush."
+      content="Portal resmi untuk update, akses top-up live, dan tracking order terkait akun di Anomaly Rush."
     />
     <meta name="twitter:image" content="/assets/brand/title_game.png" />
     <meta name="theme-color" content="#44d9ff" />
@@ -93,15 +93,15 @@
         <div class="hero-layout">
           <div class="hero-content">
             <img class="hero-title-img" src="assets/brand/title_game.png" alt="Anomaly Rush" />
-            <p class="hero-tagline">Top up diamonds, coins, skins & subscription passes.</p>
+            <p class="hero-tagline">Top up berlian, koin, skin & pass subscription.</p>
             <div class="hero-cta-group">
-              <button class="btn-chunky btn-primary">Top Up</button>
+              <button class="btn-chunky btn-primary" data-i18n="hero.cta">TOP UP SEKARANG</button>
               <div class="store-badges">
-                <a href="#" class="store-badge" aria-label="Get it on Google Play">
-                  <img src="assets/icons/google-play-badge.svg" alt="Get it on Google Play" />
+                <a href="#" class="store-badge" aria-label="Dapatkan di Google Play">
+                  <img src="assets/icons/google-play-badge.svg" alt="Dapatkan di Google Play" />
                 </a>
-                <a href="#" class="store-badge" aria-label="Download on the App Store">
-                  <img src="assets/icons/app-store-badge.svg" alt="Download on the App Store" />
+                <a href="#" class="store-badge" aria-label="Unduh di App Store">
+                  <img src="assets/icons/app-store-badge.svg" alt="Unduh di App Store" />
                 </a>
               </div>
             </div>
@@ -147,32 +147,47 @@
       <!-- Section 2: Latest News -->
       <section class="snap-section section-updates" id="section-2">
         <div class="container">
-          <h2 data-i18n="section.news.title">Latest News</h2>
+          <h2 data-i18n="section.news.title">Berita Terbaru</h2>
           <div class="news-grid">
             <article class="news-card">
-              <div class="news-card-image">[Image]</div>
+              <div class="news-card-image">
+                <img src="assets/news/news-launch.png" alt="Global Launch" />
+              </div>
               <div class="news-card-content">
-                <span class="news-date">[Date]</span>
-                <h3 class="news-title">[News Title 1]</h3>
-                <p class="news-excerpt">[Excerpt text]</p>
+                <span class="news-date" data-i18n="section.news.cards.1.date">22 April 2026</span>
+                <h3 class="news-title" data-i18n="section.news.cards.1.title">
+                  Peluncuran Global Anomaly Rush
+                </h3>
+                <p class="news-excerpt" data-i18n="section.news.cards.1.excerpt">
+                  Penantian berakhir! Anomaly Rush kini tersedia di seluruh dunia. Download sekarang
+                  dan mulai petualanganmu.
+                </p>
               </div>
             </article>
 
             <article class="news-card">
               <div class="news-card-image">[Image]</div>
               <div class="news-card-content">
-                <span class="news-date">[Date]</span>
-                <h3 class="news-title">[News Title 2]</h3>
-                <p class="news-excerpt">[Excerpt text]</p>
+                <span class="news-date" data-i18n="section.news.cards.2.date">20 April 2026</span>
+                <h3 class="news-title" data-i18n="section.news.cards.2.title">
+                  Paket Top-Up Kini Tersedia
+                </h3>
+                <p class="news-excerpt" data-i18n="section.news.cards.2.excerpt">
+                  Dapatkan berlian, koin, dan bundle eksklusif dari toko resmi. Cepat dan aman.
+                </p>
               </div>
             </article>
 
             <article class="news-card">
               <div class="news-card-image">[Image]</div>
               <div class="news-card-content">
-                <span class="news-date">[Date]</span>
-                <h3 class="news-title">[News Title 3]</h3>
-                <p class="news-excerpt">[Excerpt text]</p>
+                <span class="news-date" data-i18n="section.news.cards.3.date">18 April 2026</span>
+                <h3 class="news-title" data-i18n="section.news.cards.3.title">
+                  Event Weekend Double Rewards
+                </h3>
+                <p class="news-excerpt" data-i18n="section.news.cards.3.excerpt">
+                  Main akhir pekan ini dan dapatkan double gems di semua mode game. Jangan lewatkan!
+                </p>
               </div>
             </article>
           </div>
@@ -182,32 +197,34 @@
       <!-- Section 3: Commerce -->
       <section class="snap-section section-commerce" id="section-3">
         <div class="container">
-          <h2>Featured Packs</h2>
+          <h2 data-i18n="section.featured.title">Paket Unggulan</h2>
           <div class="pack-cards-grid">
-            <div class="pack-card-placeholder">[Starter Bundle]</div>
-            <div class="pack-card-placeholder">[Best Value]</div>
-            <div class="pack-card-placeholder">[Mega Pack]</div>
+            <div class="pack-card-placeholder">[Paket Pemula]</div>
+            <div class="pack-card-placeholder">[Nilai Terbaik]</div>
+            <div class="pack-card-placeholder">[Paket Mega]</div>
           </div>
-          <button class="btn-chunky btn-outline">View All Packs</button>
+          <button class="btn-chunky btn-outline" data-i18n="section.featured.viewAll">
+            Lihat Semua Paket
+          </button>
         </div>
       </section>
 
       <!-- Section 4: Community -->
       <section class="snap-section section-community" id="section-4">
         <div class="container">
-          <h2>Join The Community</h2>
+          <h2 data-i18n="section.community.title">Bergabung Dengan Komunitas</h2>
           <div class="social-links-row">
             <div class="social-icon-placeholder">[Discord]</div>
             <div class="social-icon-placeholder">[TikTok]</div>
             <div class="social-icon-placeholder">[Instagram]</div>
           </div>
           <div class="trust-badges-row">
-            <span class="badge-placeholder">[Official Top-up]</span>
-            <span class="badge-placeholder">[Secure Payment]</span>
+            <span class="badge-placeholder">[Top-up Resmi]</span>
+            <span class="badge-placeholder">[Pembayaran Aman]</span>
           </div>
           <footer class="mini-footer">
-            <a href="/privacy">Privacy Policy</a>
-            <a href="/support">Support</a>
+            <a href="/privacy" data-i18n="footer.privacy">Kebijakan Privasi</a>
+            <a href="/support" data-i18n="footer.support">Dukungan</a>
           </footer>
         </div>
       </section>
