@@ -1,31 +1,29 @@
+# Indexing optimization - exclude non-essential folders
 node_modules/
-.env
-.env.local
-.env.*.local
-.DS_Store
+.npm-cache/
+__pycache__/
+.venv-imagegen/
+
+# Build & dist outputs
 dist/
 coverage/
-.npm-cache/
-database.sqlite
-database.sqlite-*
+output/
+tmp/
+
+# Test & report artifacts
 playwright-report/
 test-results/
+e2e/
+
+# Lighthouse & audit reports
 .lighthouseci/
 .lighthouseci-desktop/
 .lighthouseci-mobile/
+
+# Screenshots & generated assets
 screenshots/
 logs/*.log
 test-mcp.js
-.venv-imagegen/
-output/imagegen/
-tmp/imagegen/
-__pycache__/
-.sixth/
-.spec/
-.spectral.yaml
-.vercelignore
-vercel.json
-CHANGELOG.md
 
 # Large asset files - keep only optimized SVGs in assets/icons/
 public/assets/apple/
@@ -34,3 +32,22 @@ public/assets/ui/badge-*.png
 section1-final-check.png
 section1-verify.js
 section1.js
+
+# Env & config
+.env
+.env.local
+.env.*.local
+.DS_Store
+database.sqlite
+database.sqlite-*
+
+# Dev tools & IDE
+.vscode/
+.husky/
+.lingma/
+.sixth/
+.spec/
+.spectral.yaml
+.vercelignore
+vercel.json
+CHANGELOG.md
