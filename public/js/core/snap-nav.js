@@ -6,6 +6,25 @@ document.addEventListener('DOMContentLoaded', () => {
   const sectionHeight = window.innerHeight;
   const totalSections = sections.length;
 
+  // Restore last viewed section from sessionStorage
+  const restoreSection = () => {
+    const savedSection = sessionStorage.getItem('lastViewedSection');
+    if (savedSection && container) {
+      const sectionIndex = parseInt(savedSection, 10);
+      if (sectionIndex > 1 && sectionIndex <= totalSections) {
+        container.scrollTo({
+          top: (sectionIndex - 1) * sectionHeight,
+          behavior: 'auto', // Instant scroll on page load
+        });
+        // Update active state immediately
+        setTimeout(() => {
+          updateButtons();
+          updateActiveSection();
+        }, 50);
+      }
+    }
+  };
+
   const scrollToSection = (direction) => {
     if (!container) return;
     const currentScroll = container.scrollTop;
@@ -82,10 +101,17 @@ document.addEventListener('DOMContentLoaded', () => {
     container.addEventListener('scroll', () => {
       updateButtons();
       updateActiveSection();
+
+      // Save current section to sessionStorage
+      const currentSection = Math.round(container.scrollTop / sectionHeight) + 1;
+      sessionStorage.setItem('lastViewedSection', currentSection.toString());
     });
     // Initial state
     updateButtons();
     updateActiveSection();
+
+    // Restore last viewed section after page load
+    restoreSection();
   }
 
   // Bounce animation for Next button on first section

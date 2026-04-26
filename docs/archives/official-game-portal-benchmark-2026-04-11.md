@@ -21,18 +21,25 @@ Dokumen ini menggantikan dan menyupersesi:
 
 ## Sumber Yang Diaudit
 
-- https://theants.allstarunion.com/en
-- https://www.stumbleguys.com/id
 - https://www.eggyparty.com/
+- https://www.stumbleguys.com/id
+- https://pmitoys.com/where-to-buy/stumble-guys-stores/
 - https://kiosgamer.co.id/
 - https://supercell.com/en/
 - https://www.centurygames.com/
 - https://roglobal.com/
 - https://www.lilith.com/
-- https://www.kurogames.com/
 - https://www.king.com/game/candycrush
 - https://37games.com/
 - https://www.monopolygo.com/
+- https://pudgy.party/
+- https://www.bombergrounds.com/
+- https://animalroyale.com/
+- https://gangbeasts.game/
+- https://www.rubberbandits.game/
+- https://www.rumbleclub.gg/
+- https://playpkxd.com/
+- https://theants.allstarunion.com/en
 
 ## Keputusan Arah
 
