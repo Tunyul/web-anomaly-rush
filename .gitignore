@@ -51,3 +51,4 @@ database.sqlite-*
 .vercelignore
 vercel.json
 CHANGELOG.md
+web-anomaly-rush.service
