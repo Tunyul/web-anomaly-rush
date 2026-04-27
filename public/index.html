@@ -148,32 +148,81 @@
       <section class="snap-section section-updates" id="section-2">
         <div class="container">
           <div class="section-2-layout">
-            <!-- Title: Full Width Top -->
-            <div class="news-headline">
-              <h2 class="news-title">News Update</h2>
-            </div>
-
-            <!-- Left: Izan News Announcer -->
-            <div class="section-2-animation-area">
+            <!-- Left: Izan MC Announcer Character -->
+            <div class="mc-announcer-zone">
               <img
                 src="/assets/ui/izan-news-announcer.png"
-                alt="Izan News Announcer"
-                class="izan-news-character"
+                alt="Izan - Your Anomaly Rush News Host"
+                class="mc-announcer-character"
                 loading="lazy"
               />
             </div>
 
-            <!-- Right: News Carousel -->
-            <div class="news-carousel-wrapper">
-              <div class="news-carousel-track" id="newsCarousel">
-                <div class="news-card-full">
-                  <img src="/assets/news/news-weekend-event.png" alt="Weekend Event" />
+            <!-- Right: Content Area -->
+            <div class="news-content-area">
+              <!-- Promotional Banner Carousel -->
+              <div class="promo-banner-carousel">
+                <div class="carousel-track" id="promoCarousel">
+                  <div class="carousel-slide">
+                    <img src="/assets/news/news-weekend-event.png" alt="Weekend Event" />
+                  </div>
+                  <div class="carousel-slide">
+                    <img src="/assets/news/news-topup-packs.png" alt="Top-up Packs" />
+                  </div>
+                  <div class="carousel-slide">
+                    <img src="/assets/news/news-launch.png" alt="Game Launch" />
+                  </div>
                 </div>
-                <div class="news-card-full">
-                  <img src="/assets/news/news-topup-packs.png" alt="Top-up Packs" />
+                <div class="carousel-indicators">
+                  <button class="carousel-dot active" data-slide="0"></button>
+                  <button class="carousel-dot" data-slide="1"></button>
+                  <button class="carousel-dot" data-slide="2"></button>
                 </div>
-                <div class="news-card-full">
-                  <img src="/assets/news/news-launch.png" alt="Game Launch" />
+              </div>
+
+              <!-- Tab Navigation -->
+              <div class="news-tabs">
+                <button class="news-tab active">Latest</button>
+                <button class="news-tab">Game Updates</button>
+                <button class="news-tab">Events</button>
+                <a href="/update" class="more-link">View All →</a>
+              </div>
+
+              <!-- News Grid -->
+              <div class="news-grid">
+                <!-- News Card 1 -->
+                <div class="news-item-card">
+                  <div class="news-item-image">
+                    <img src="/assets/news/news-weekend-event.png" alt="Weekend Special Event" />
+                  </div>
+                  <div class="news-item-content">
+                    <h4 class="news-item-title">Weekend Rush: Double Rewards Event Live Now</h4>
+                    <p class="news-item-date">April 23, 2026</p>
+                  </div>
+                </div>
+
+                <!-- News Card 2 -->
+                <div class="news-item-card">
+                  <div class="news-item-image">
+                    <img src="/assets/news/news-topup-packs.png" alt="New Top-up Bundles" />
+                  </div>
+                  <div class="news-item-content">
+                    <h4 class="news-item-title">New Bundle Packs: Save More with Premium Offers</h4>
+                    <p class="news-item-date">April 16, 2026</p>
+                  </div>
+                </div>
+
+                <!-- News Card 3 -->
+                <div class="news-item-card">
+                  <div class="news-item-image">
+                    <img src="/assets/news/news-launch.png" alt="System Maintenance" />
+                  </div>
+                  <div class="news-item-content">
+                    <h4 class="news-item-title">
+                      Scheduled Maintenance: Enhanced Server Performance
+                    </h4>
+                    <p class="news-item-date">March 26, 2026</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -236,5 +285,35 @@
     <script defer src="js/core/snap-nav.js?v=4"></script>
     <script defer src="js/core/news-carousel.js?v=1"></script>
     <script defer src="ui/portal-ui.js?v=2"></script>
+    <script>
+      // Promo Banner Carousel Auto-Slide
+      document.addEventListener('DOMContentLoaded', function () {
+        const track = document.getElementById('promoCarousel');
+        if (!track) return;
+
+        const slides = track.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function goToSlide(index) {
+          currentSlide = index;
+          track.style.transform = `translateX(-${currentSlide * 100}%)`;
+          dots.forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentSlide);
+          });
+        }
+
+        // Auto slide every 4 seconds
+        setInterval(() => {
+          goToSlide((currentSlide + 1) % totalSlides);
+        }, 4000);
+
+        // Click on dots
+        dots.forEach((dot, index) => {
+          dot.addEventListener('click', () => goToSlide(index));
+        });
+      });
+    </script>
   </body>
 </html>
