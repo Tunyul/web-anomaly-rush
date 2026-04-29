@@ -159,17 +159,17 @@
               <div class="mc-floating-elements">
                 <img
                   class="mc-float-item mc-float-bell"
-                  src="/assets/icons/web/Game UI floating icon for newsannouncement feature (1).png"
+                  src="/assets/icons/web/news-floating.png"
                   alt="Notification Bell"
                 />
                 <img
                   class="mc-float-item mc-float-speech"
-                  src="/assets/icons/web/Arcade game speech bubble icon with exclamation ma.png"
+                  src="/assets/icons/web/news-alert.png"
                   alt="Speech Bubble"
                 />
                 <img
                   class="mc-float-item mc-float-newspaper"
-                  src="/assets/icons/web/Arcade game newspaper icon for newsannouncement fe.png"
+                  src="/assets/icons/web/news-announcement.png"
                   alt="Newspaper Icon"
                 />
               </div>
@@ -273,15 +273,63 @@
       <!-- Section 3: Commerce -->
       <section class="snap-section section-commerce" id="section-3">
         <div class="container">
-          <h2 data-i18n="section.featured.title">Paket Unggulan</h2>
-          <div class="pack-cards-grid">
-            <div class="pack-card-placeholder">[Paket Pemula]</div>
-            <div class="pack-card-placeholder">[Nilai Terbaik]</div>
-            <div class="pack-card-placeholder">[Paket Mega]</div>
+          <div class="commerce-content">
+            <!-- Header -->
+            <div class="commerce-header">
+              <h2 data-i18n="section.featured.title">Paket Unggulan</h2>
+              <p class="commerce-subtitle">Top up berlian, koin, skin & pass subscription.</p>
+            </div>
+
+            <!-- Product Grid - Simple 3 Cards -->
+            <div class="product-grid-simple">
+              <!-- Card 1: Starter -->
+              <div class="product-card-simple">
+                <div class="card-icon">
+                  <img src="assets/products/diamond-1024x1024.png" alt="Diamond Pack" />
+                </div>
+                <h3 class="card-title">Starter Pack</h3>
+                <p class="card-desc">60 + 3 Diamonds</p>
+                <div class="card-price">Rp 5.050</div>
+                <button class="btn-chunky btn-primary card-btn" data-i18n="hero.cta">
+                  TOP UP SEKARANG
+                </button>
+              </div>
+
+              <!-- Card 2: Standard (Featured) -->
+              <div class="product-card-simple featured">
+                <div class="card-badge">BEST VALUE</div>
+                <div class="card-icon">
+                  <img src="assets/products/diamond-1024x1024.png" alt="Diamond Pack" />
+                </div>
+                <h3 class="card-title">Standard Pack</h3>
+                <p class="card-desc">300 + 24 Diamonds</p>
+                <div class="card-price">Rp 23.700</div>
+                <button class="btn-chunky btn-primary card-btn" data-i18n="hero.cta">
+                  TOP UP SEKARANG
+                </button>
+              </div>
+
+              <!-- Card 3: Premium -->
+              <div class="product-card-simple">
+                <div class="card-icon">
+                  <img src="assets/products/diamond-1024x1024.png" alt="Diamond Pack" />
+                </div>
+                <h3 class="card-title">Premium Pack</h3>
+                <p class="card-desc">1380 + 144 Diamonds</p>
+                <div class="card-price">Rp 109.850</div>
+                <button class="btn-chunky btn-primary card-btn" data-i18n="hero.cta">
+                  TOP UP SEKARANG
+                </button>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="commerce-cta">
+              <a href="/topup" class="btn-chunky btn-outline" data-i18n="section.featured.viewAll"
+                >Lihat Semua Paket</a
+              >
+            </div>
           </div>
-          <button class="btn-chunky btn-outline" data-i18n="section.featured.viewAll">
-            Lihat Semua Paket
-          </button>
         </div>
       </section>
 
