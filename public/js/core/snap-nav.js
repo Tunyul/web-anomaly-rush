@@ -86,6 +86,16 @@ document.addEventListener('DOMContentLoaded', () => {
         section.classList.remove('active');
       }
     });
+
+    // Show footer only on the last section (#section-4)
+    const footer = document.querySelector('.landing-footer');
+    if (footer) {
+      if (currentSection === totalSections) {
+        footer.classList.add('footer-active');
+      } else {
+        footer.classList.remove('footer-active');
+      }
+    }
   };
 
   if (nextBtn) {
