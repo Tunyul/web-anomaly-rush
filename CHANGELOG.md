@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0-beta.1] - 2026-04-30
+
+This release marks a significant milestone with the completion of the core landing page sections, enhanced visual identity, and improved repository structure.
+
+### Added
+
+- **Section 4 (Community)**: Fully implemented community section with Izan characters and social media integration.
+- **Floating Icons**: Dynamic animated icons for MC Announcer in Section 2.
+- **Image Carousel**: Auto-rotating featured news slider in Section 2.
+- **Responsive Testing**: Multi-viewport Playwright and Lighthouse CI infrastructure.
+
+### Changed
+
+- **Visual Identity**: Standardized arcade-style UI with consistent MC assets across all sections.
+- **Footer Layout**: Improved two-row composition with localized Indonesian content.
+- **News Layout**: Refined Section 2 with compact horizontal cards and glassmorphism effects.
+- **Repository Hygiene**: Cleaned up temporary scripts and optimized `.gitignore`.
+
+### Fixed
+
+- **Page Visibility**: Resolved `i18n-pending` state issues.
+- **MCP Stability**: Increased timeouts for reliable tool integration.
+- **Asset Consistency**: Renamed and standardized filenames for better maintainability.
+
 ## [1.6.0-beta.6] - 2026-04-30
 
 This release focuses on the Section 4 (Community) implementation, footer layout improvements, and repository maintenance.
