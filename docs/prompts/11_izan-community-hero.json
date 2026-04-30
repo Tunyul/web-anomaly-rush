@@ -1,0 +1,12 @@
+{
+  "project": "Anomaly Rush",
+  "asset": "izan-community-hero",
+  "aspect_ratio": "1:1",
+  "style": "Simple cartoon 3D UI, glossy, thick outline, high readability, consistent with 'izan-hero.png'",
+  "colors": ["#76D629", "#42A5F5", "#FFCA28", "#FFFFFF", "#000000"],
+  "prompt": "Game character 'Izan' from Anomaly Rush. Small cute cartoon boy: short messy brown hair, simple round face with big eyes, wearing light blue/teal t-shirt, yellow/orange pants, brown casual shoes. Character is STANDING and FACING FORWARD with a friendly, welcoming expression. He is holding a large smartphone or tablet in one hand, showing social media icons (chat bubble, heart, thumbs-up). The pose should be energetic and playful. Behind him, a small cute cartoon brainrot anomaly creature (dark gray/black spiky round creature with glowing white eyes) is playfully chasing or hovering near him, matching the style from Section 1 and Section 2. PLAIN WHITE BACKGROUND (solid white #FFFFFF, no transparency, no checkerboard). Simple 2D cartoon style, flat colors, thick black outlines, arcade runner aesthetic, clean readable silhouette. This asset will be used in the Community/Social Media section.",
+  "negative_prompt": "photorealistic, anime style, 3D rendering, detailed shading, messy layout, thin outlines, low contrast, transparent background, alpha channel, checkerboard pattern, baked background, gray background, oversized character, adult proportions, complex clothing, hoodie, headband, green jacket, white pants, blue sneakers, running pose, dramatic lighting, dark colors, horror elements, gore, mature theme, realistic monster,",
+  "technical_notes": "CRITICAL: Use SOLID WHITE BACKGROUND (#FFFFFF). Do NOT use transparency or alpha channel. Ensure consistency with the existing 'izan-hero.png' and 'izan-news-announcer.png' assets in terms of art style, line weight, and color palette. Include the anomaly creature as a companion element to match Section 1 and Section 2 style.",
+  "save_as": "public/assets/ui/izan-community-hero.png",
+  "usage": "Section 4 (Community) main illustration - Left side"
+}
