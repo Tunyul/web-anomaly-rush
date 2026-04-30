@@ -5,7 +5,919 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.6.0-beta.5] - 2026-04-10
+## [1.6.0-beta.6] - 2026-04-30
+
+This release focuses on the Section 4 (Community) implementation, footer layout improvements, and repository maintenance.
+
+<details>
+<summary>Task commit - <code>10b8848</code> - <code>chore: restore CHANGELOG.md with complete project history</code></summary>
+
+- Restored `CHANGELOG.md` from previous commit to preserve full project history.
+- Removed temporary screenshot files from the repository.
+
+</details>
+
+<details>
+<summary>Task commit - <code>b781103</code> - <code>refactor: improve footer layout composition and structure</code></summary>
+
+- Changed footer to a two-row layout: brand/logo left, nav links right (top row); copyright left, version right (bottom row).
+- Updated responsive breakpoints for better mobile presentation.
+- Reduced padding and gaps for a more compact design.
+
+</details>
+
+<details>
+<summary>Task commit - <code>44b56d2</code> - <code>feat: add new MC assets for Section 4 (Community)</code></summary>
+
+- Added `izan-community-hero.png` (left side) with smartphone prop.
+- Added `izan-community-announcer.png` (right side) with group chat prop.
+- Included generation prompts for consistency with other MC assets.
+
+</details>
+
+<details>
+<summary>Task commit - <code>f921b7a</code> - <code>refactor(section-4): improve community section layout and social cards</code></summary>
+
+- Increased MC character size and adjusted grid columns.
+- Resized social cards and centered them within the grid.
+- Enlarged social buttons and adjusted navigation button positioning.
+
+</details>
+
+<details>
+<summary>Task commit - <code>acbbe93</code> - <code>refactor: update section 4 MC assets to match hero and news sections</code></summary>
+
+- Standardized asset references in `index.html` for visual consistency across sections.
+
+</details>
+
+<details>
+<summary>Task commit - <code>5f54d47</code> - <code>chore: remove unused screenshots and finalize section 4 styling</code></summary>
+
+- Cleaned up development screenshots and finalized CSS for the site footer.
+- Refined snap navigation logic for footer interaction.
+
+</details>
+
+<details>
+<summary>Task commit - <code>ab804fe</code> - <code>refactor: simplify and localize section 4 community content</code></summary>
+
+- Translated headings and descriptions to Indonesian.
+- Applied glassmorphism effect to social cards and updated button styles to outline with hover fill.
+- Removed text shadows to maintain flat design consistency.
+
+</details>
+
+### Added
+
+- **Section 4 Assets**: Izan Community Hero and Announcer characters.
+- **Community Layout**: Social media cards with glassmorphism effects.
+
+### Changed
+
+- **Footer Structure**: Implemented a balanced two-row layout with localized content.
+- **Visual Consistency**: Standardized MC assets and flat design principles across all sections.
+
+## [1.6.0-beta.6] - 2026-04-29
+
+This release introduces floating icons for the MC announcer, refines the Section 2 news layout, and improves the Section 3 commerce grid.
+
+<details>
+<summary>Task commit - <code>795224b</code> - <code>feat: improve Section 3 commerce layout and rename Section 2 icon assets</code></summary>
+
+- Simplified Section 3 to a 3-card product grid (Starter/Standard/Premium).
+- Added smooth hover animations with cubic-bezier easing.
+- Renamed Section 2 floating icons to clean naming convention (`news-announcement.png`, `news-alert.png`, `news-floating.png`).
+
+</details>
+
+<details>
+<summary>Task commit - <code>b8e64e9</code> - <code>feat: add floating icons to Section 2 MC announcer</code></summary>
+
+- Added bell, speech bubble, and newspaper icons around the MC announcer character.
+- Implemented unique floating animations for each icon.
+
+</details>
+
+<details>
+<summary>Task commit - <code>5658f1a</code> - <code>feat: add floating icons for MC announcer in Section 2</code></summary>
+
+- Created `assets/icons/web/` directory for AI-generated web icons.
+- Positioned icons absolutely within the `mc-announcer-zone` container.
+
+</details>
+
+<details>
+<summary>Task commit - <code>6334c22</code> - <code>feat: revise section 2 news layout - compact cards and adjusted sizing</code></summary>
+
+- Converted news cards to horizontal layout (thumbnail + content side-by-side).
+- Added a 4th news card for a 2x2 grid.
+- Increased MC announcer character size and reduced banner carousel max-width.
+- Removed shadows from active tabs for flat design compliance.
+
+</details>
+
+### Added
+
+- **Floating Icons**: Notification bell, speech bubble, and newspaper icons for the MC announcer.
+
+### Changed
+
+- **Section 2 Layout**: Compact horizontal news cards and refined spacing.
+- **Section 3 Grid**: Streamlined product selection with enhanced hover effects.
+- **Asset Naming**: Standardized filenames for Section 2 UI elements.
+
+## [1.6.0-beta.6] - 2026-04-27
+
+This release redesigns Section 2 with an MC announcer, a full-width image carousel, and a refined 3-column news grid.
+
+<details>
+<summary>Task commit - <code>9514a2d</code> - <code>feat: redesign section 2 news layout with MC announcer and carousel</code></summary>
+
+- Added Izan MC announcer character on the left side with floating animation.
+- Replaced promotional text banner with a full-width image carousel (3 slides, auto-rotate every 4s).
+- Changed news grid from 2 columns to 3 columns in a single row.
+- Converted news cards to a vertical layout (image top, text bottom).
+- Increased MC announcer size and added vertical centering for the section.
+
+</details>
+
+<details>
+<summary>Task commit - <code>4f0c866</code> - <code>style(portal): finalize section 2 grid layout and scaling</code></summary>
+
+- Finalized Section 2 grid layout and scaling parameters.
+- Ensured consistent visual presentation across different viewport sizes.
+
+</details>
+
+<details>
+<summary>Task commit - <code>7ca55cb</code> - <code>chore: ignore local systemd service file</code></summary>
+
+- Updated `.gitignore` to exclude local systemd service files.
+
+</details>
+
+<details>
+<summary>Task commit - <code>ccb94a5</code> - <code>style(portal): revamp section 2 layout and news carousel</code></summary>
+
+- Revamped Section 2 layout structure and implemented the news carousel logic.
+- Improved visual hierarchy and spacing for the new design elements.
+
+</details>
+
+### Added
+
+- **MC Announcer**: Izan character integrated into the news section.
+- **Image Carousel**: Full-width auto-rotating slider for featured news.
+
+### Changed
+
+- **News Grid**: Shifted to a 3-column single-row layout.
+- **Card Layout**: Vertical orientation for better image prominence.
+
+## [1.6.0-beta.6] - 2026-04-26
+
+This release focuses on updating the Section 2 layout, implementing wireframe borders, and refining spacing.
+
+<details>
+<summary>Task commit - <code>5c20e72</code> - <code>feat: update section 2 layout, wireframe, and spacing</code></summary>
+
+- Added wireframe borders to Section 2 layout elements.
+- Removed all padding/margin from news-headline and title-box.
+- Simplified section-2-layout padding to use portal-nav-offset with 1rem top spacing.
+- Restored content inside wireframe containers (izan character, news carousel).
+- Added `news-carousel.js` script.
+
+</details>
+
+### Changed
+
+- **Wireframe Mode**: Applied dashed borders to Section 2 for structural visualization.
+- **Spacing**: Optimized padding and margins for cleaner alignment.
+
+## [1.6.0-beta.6] - 2026-04-25
+
+This release replaces Section 2 news content with wireframe placeholders and adjusts the MC Announcement character layout.
+
+<details>
+<summary>Task commit - <code>99bef65</code> - <code>feat(section-2): replace news content with wireframe placeholders</code></summary>
+
+- Converted Section 2 content area to wireframe design.
+- Replaced h2 title with `[Judul Berita]` placeholder box.
+- Added 3 wireframe line placeholders for content area.
+
+</details>
+
+<details>
+<summary>Task commit - <code>d58530b</code> - <code>fix(section-2): adjust MC Announcement character layout and sizing</code></summary>
+
+- Changed grid layout from fixed 450px to flexible 1fr 1fr.
+- Updated max-width from 100% to 130% for character scaling.
+- Replaced fixed max-height with responsive `clamp(850px, 130vh, 1700px)`.
+- Added wireframe border styling (2px dashed gold, 16px radius).
+
+</details>
+
+### Changed
+
+- **Wireframe Placeholders**: Implemented structural placeholders for future content.
+- **Character Sizing**: Enhanced responsiveness and scaling for the MC Announcer.
+
+## [1.6.0-beta.6] - 2026-04-24
+
+This release introduces the Izan News Announcer asset, cleans up unused files, and resolves Playwright MCP timeouts.
+
+<details>
+<summary>Task commit - <code>c9665cc</code> - <code>feat(ui): update section 2 announcer asset</code></summary>
+
+- Replaced previous placeholder with the new Izan News Announcer visual.
+- Renamed asset to `izan-news-announcer.png` for consistency.
+
+</details>
+
+<details>
+<summary>Task commit - <code>b36b890</code> - <code>chore: cleanup unused assets and update snap-layout styles</code></summary>
+
+- Removed AI-generated placeholder with spaces in filename.
+- Updated `snap-layout.css` styling.
+
+</details>
+
+<details>
+<summary>Task commit - <code>55aa21a</code> - <code>feat(assets): add Izan news announcer character for Section 2</code></summary>
+
+- Added `izan-news-announcer.png` featuring Izan with a megaphone and anomaly monster.
+- Maintained visual consistency with Section 1 arcade style.
+
+</details>
+
+<details>
+<summary>Task commit - <code>0004dea</code> - <code>fix: resolve Playwright MCP timeout and improve Section 2 news layout</code></summary>
+
+- Pinned Playwright MCP to stable version 0.0.62 to prevent timeout issues.
+- Added working directory and browser path to Playwright MCP configuration.
+- Optimized Section 2 news card layout and responsiveness.
+
+</details>
+
+### Added
+
+- **Izan Announcer**: New character asset for the news section.
+
+### Fixed
+
+- **MCP Timeout**: Resolved Playwright integration stability issues.
+- **Asset Cleanup**: Removed unused or improperly named files.
+
+## [1.6.0-beta.6] - 2026-04-23
+
+This release transitions the landing page to Indonesian, adds news card images, and optimizes MCP timeouts.
+
+<details>
+<summary>Task commit - <code>8ae2877</code> - <code>fix: optimize MCP timeouts and refactor Section 2 news card layout</code></summary>
+
+- Increased MCP server timeouts to prevent request timeout errors.
+- Updated Section 2 news cards with full-width images and no fixed height.
+- Removed dashed borders and added backdrop blur effect to content sections.
+
+</details>
+
+<details>
+<summary>Task commit - <code>bff43ce</code> - <code>feat: add news card images for section 2</code></summary>
+
+- Added `news-topup-packs.png` and `news-weekend-event.png` assets.
+- Integrated image placeholders into Section 2 news card structure.
+- Updated asset generation prompts for consistency.
+
+</details>
+
+<details>
+<summary>Task commit - <code>532dffd</code> - <code>feat: disable i18n and translate landing page to Indonesian</code></summary>
+
+- Disabled dynamic i18n loading in favor of static Indonesian text.
+- Translated all landing page content (Hero, News, Store badges) to Bahasa Indonesia.
+- Simplified `i18n-bootstrap.js` and `language.js` logic.
+
+</details>
+
+### Added
+
+- **News Images**: High-resolution assets for Section 2 news cards.
+- **Indonesian Content**: Full translation of landing page copy.
+
+### Changed
+
+- **MCP Configuration**: Increased timeouts for more stable tool integration.
+- **Card Layout**: Refactored Section 2 cards for better visual flow with images.
+
+### Fixed
+
+- **Request Timeouts**: Resolved MCP connection issues during development.
+
+## [1.6.0-beta.6] - 2026-04-22
+
+This release implements the Section 2 Latest News wireframe, refines navbar styling, and standardizes CTA button text.
+
+<details>
+<summary>Task commit - <code>3869a85</code> - <code>feat: implement Section 2 Latest News wireframe structure</code></summary>
+
+- Added 3 news cards with image, date, title, and excerpt placeholders.
+- Implemented CSS for news card grid layout with wireframe styling.
+- Added i18n translations for EN and ID locales with dummy news items.
+
+</details>
+
+<details>
+<summary>Task commit - <code>bec69ec</code> - <code>refactor: replace Section 2 Portal Lanes with Latest News wireframe</code></summary>
+
+- Changed Section 2 content from Portal Lanes to Latest News.
+- Updated i18n translations for EN (Latest News) and ID (Berita Terbaru).
+- Removed background gradient from `.section-updates` for transparency.
+
+</details>
+
+<details>
+<summary>Task commit - <code>5af36d8</code> - <code>docs: update reference links and implement Section 2 wireframe</code></summary>
+
+- Added 28 categorized reference links to technical design documentation.
+- Implemented Section 2 (Portal Lanes) wireframe mode with dashed borders.
+- Maintained grid layout structure for future implementation.
+
+</details>
+
+<details>
+<summary>Task commit - <code>c125914</code> - <code>feat: refine navbar and hero tagline styling</code></summary>
+
+- Navbar active state: solid blue background, white border, scale 1.05.
+- Hero tagline: adjusted to single line, raised position with negative margin.
+- Removed text-shadow for cleaner navbar appearance.
+
+</details>
+
+<details>
+<summary>Task commit - <code>726e8a4</code> - <code>feat: update navbar active state styling</code></summary>
+
+- Inactive links: transparent background, white border, solid white text.
+- Active link: solid blue (#00c4ff), white border, scale 1.05.
+- Top Up button: transparent with yellow border.
+
+</details>
+
+<details>
+<summary>Task commit - <code>c68da2d</code> - <code>feat: change primary CTA button text to Top Up</code></summary>
+
+- Replaced placeholder [Primary CTA] with "Top Up".
+- Aligns with website function as direct top-up portal.
+
+</details>
+
+<details>
+<summary>Task commit - <code>8187675</code> - <code>fix: adjust store badge size and remove wireframe border</code></summary>
+
+- Set fixed width 200px and height 68px for both store badges.
+- Changed object-fit to `contain` to prevent image cropping.
+- Removed yellow wireframe border from store badges.
+
+</details>
+
+### Added
+
+- **Section 2 Wireframe**: Latest News grid layout with 3 placeholder cards.
+- **Reference Docs**: 28 categorized links to official game portals and publisher sites.
+
+### Changed
+
+- **Navbar Styling**: Refined active/inactive states with solid blue highlights.
+- **CTA Button**: Updated primary button text to "Top Up".
+- **Store Badges**: Standardized sizing and removed wireframe borders.
+
+### Fixed
+
+- **Hero Tagline**: Adjusted positioning for better single-line readability.
+- **Badge Display**: Prevented image distortion by using `object-fit: contain`.
+
+## [1.6.0-beta.6] - 2026-04-20
+
+This release focuses on refining the hero section layout, enlarging the MC Izan character, and adding responsive testing infrastructure.
+
+<details>
+<summary>Task commit - <code>9e3d3c3</code> - <code>fix: restore page visibility by adding language.js and improve i18n fallback</code></summary>
+
+- Added missing `language.js` to fix stuck `i18n-pending` state.
+- Reduced i18n fallback timeout from 2.5s to 1s for faster rendering.
+- Added official Google Play & App Store badges from guidelines.
+
+</details>
+
+<details>
+<summary>Task commit - <code>f65d7a2</code> - <code>feat: add responsive testing infrastructure with multi-viewport Playwright and Lighthouse CI</code></summary>
+
+- Added desktop, tablet, and mobile viewport configurations.
+- Setup Lighthouse CI for automated performance audits.
+- Implemented responsive test specs with screenshots and assertions.
+
+</details>
+
+<details>
+<summary>Task commit - <code>c1de1d8</code> - <code>fix: standardize store badge sizing and responsiveness</code></summary>
+
+- Applied fluid sizing with `clamp()` for consistent scaling.
+- Switched to transparent SVG badges for better integration.
+
+</details>
+
+<details>
+<summary>Task commit - <code>676ecfb</code> - <code>chore: update gitignore to exclude large asset files and test artifacts</code></summary>
+
+- Excluded large Apple/Google asset directories (478MB total).
+- Ignored screenshot and Lighthouse CI report folders.
+
+</details>
+
+<details>
+<summary>Task commit - <code>4e4c948</code> - <code>fix: update tagline and document web top-up feature scope</code></summary>
+
+- Updated tagline to list actual products: diamonds, coins, skins, subscription.
+- Removed game lore references from web copy for functional clarity.
+
+</details>
+
+<details>
+<summary>Task commit - <code>650bd9e</code> - <code>feat: remove hero character scroll animation</code></summary>
+
+- Deleted `hero-character-parallax.js` and related coordination logic.
+- Simplified `snap-nav.js` to basic scroll behavior without blocking.
+
+</details>
+
+<details>
+<summary>Task commit - <code>65720ba</code> - <code>feat: enlarge MC Izan and adjust hero section layout</code></summary>
+
+- Increased MC size to 130% max-width and 130vh max-height on desktop.
+- Expanded character zone to 50% width with flex-end alignment.
+- Enlarged game title to `clamp(350px, 55vw, 520px)`.
+
+</details>
+
+<details>
+<summary>Task commit - <code>4c41a91</code> - <code>style: reposition hero icons to avoid MC overlap and improve layout</code></summary>
+
+- Adjusted floating icon positions to prevent visual conflict with MC.
+- Improved vertical spacing and alignment in the hero section.
+
+</details>
+
+<details>
+<summary>Task commit - <code>6795795</code> - <code>fix: adjust MC character position higher in hero section</code></summary>
+
+- Moved MC character upward to optimize composition and readability.
+- Refined CSS transforms for better cross-device consistency.
+
+</details>
+
+### Added
+
+- **Responsive Testing**: Multi-viewport Playwright and Lighthouse CI integration.
+- **Official Badges**: Standardized Google Play and App Store assets.
+
+### Changed
+
+- **Hero Layout**: Enlarged MC Izan and game title for stronger visual impact.
+- **Tagline**: Shifted from lore-based to product-focused messaging.
+- **Git Ignore**: Excluded large binary assets and generated reports.
+
+### Fixed
+
+- **Page Visibility**: Resolved `i18n-pending` stuck state by restoring `language.js`.
+- **Store Badges**: Standardized sizing and responsiveness for app store links.
+- **MC Positioning**: Fine-tuned character placement to avoid UI overlap.
+
+## [1.6.0-beta.6] - 2026-04-18
+
+This release focuses on refining the hero section layout, enlarging the MC Izan character, and adding responsive testing infrastructure.
+
+<details>
+<summary>Task commit - <code>9e3d3c3</code> - <code>fix: restore page visibility by adding language.js and improve i18n fallback</code></summary>
+
+- Added missing `language.js` to fix stuck `i18n-pending` state.
+- Reduced i18n fallback timeout from 2.5s to 1s for faster rendering.
+- Added official Google Play & App Store badges from guidelines.
+
+</details>
+
+<details>
+<summary>Task commit - <code>f65d7a2</code> - <code>feat: add responsive testing infrastructure with multi-viewport Playwright and Lighthouse CI</code></summary>
+
+- Added desktop, tablet, and mobile viewport configurations.
+- Setup Lighthouse CI for automated performance audits.
+- Implemented responsive test specs with screenshots and assertions.
+
+</details>
+
+<details>
+<summary>Task commit - <code>c1de1d8</code> - <code>fix: standardize store badge sizing and responsiveness</code></summary>
+
+- Applied fluid sizing with `clamp()` for consistent scaling.
+- Switched to transparent SVG badges for better integration.
+
+</details>
+
+<details>
+<summary>Task commit - <code>676ecfb</code> - <code>chore: update gitignore to exclude large asset files and test artifacts</code></summary>
+
+- Excluded large Apple/Google asset directories (478MB total).
+- Ignored screenshot and Lighthouse CI report folders.
+
+</details>
+
+<details>
+<summary>Task commit - <code>4e4c948</code> - <code>fix: update tagline and document web top-up feature scope</code></summary>
+
+- Updated tagline to list actual products: diamonds, coins, skins, subscription.
+- Removed game lore references from web copy for functional clarity.
+
+</details>
+
+<details>
+<summary>Task commit - <code>650bd9e</code> - <code>feat: remove hero character scroll animation</code></summary>
+
+- Deleted `hero-character-parallax.js` and related coordination logic.
+- Simplified `snap-nav.js` to basic scroll behavior without blocking.
+
+</details>
+
+<details>
+<summary>Task commit - <code>65720ba</code> - <code>feat: enlarge MC Izan and adjust hero section layout</code></summary>
+
+- Increased MC size to 130% max-width and 130vh max-height on desktop.
+- Expanded character zone to 50% width with flex-end alignment.
+- Enlarged game title to `clamp(350px, 55vw, 520px)`.
+
+</details>
+
+### Added
+
+- **Responsive Testing**: Multi-viewport Playwright and Lighthouse CI integration.
+- **Official Badges**: Standardized Google Play and App Store assets.
+
+### Changed
+
+- **Hero Layout**: Enlarged MC Izan and game title for stronger visual impact.
+- **Tagline**: Shifted from lore-based to product-focused messaging.
+- **Git Ignore**: Excluded large binary assets and generated reports.
+
+### Fixed
+
+- **Page Visibility**: Resolved `i18n-pending` stuck state by restoring `language.js`.
+- **Store Badges**: Standardized sizing and responsiveness for app store links.
+- **Scroll Animation**: Removed complex parallax coordination that blocked scrolling.
+- **Icon Overlap**: Repositioned floating elements to avoid character collision.
+
+## [1.6.0-beta.6] - 2026-04-17
+
+This release implements a 4-section scroll snap wireframe layout with arcade-style visual design and enhanced navigation animations.
+
+<details>
+<summary>Task commit - <code>bd14ff3</code> - <code>feat: add scroll snap wireframe layout</code></summary>
+
+- Implemented 4-section full-page scroll snap structure.
+- Added `snap-layout.css` with mandatory y-axis snapping.
+- Created wireframe placeholders for Hero, Updates, Commerce, and Community sections.
+
+</details>
+
+<details>
+<summary>Task commit - <code>865ff83</code> - <code>feat: enhance scroll snap navigation and add content animations</code></summary>
+
+- Moved navigation buttons to horizontal bottom-center layout.
+- Added slide-in animation for button appearance/disappearance.
+- Implemented fade-in and slide-up animations for section content.
+- Added zig-zag layout pattern (left-right alternating sections).
+
+</details>
+
+<details>
+<summary>Task commit - <code>1ced99a</code> - <code>fix: resolve scroll snap and button animation inconsistencies</code></summary>
+
+- Fixed multi-scroll requirement by adding `scroll-snap-stop: always`.
+- Ensured consistent slide-in animations for both prev and next buttons.
+- Resolved animation conflicts between inline styles and class-based animations.
+
+</details>
+
+<details>
+<summary>Task commit - <code>2484322</code> - <code>feat: add landing page skeleton and arcade-style mockup</code></summary>
+
+- Implemented hero section with chunky 3D buttons and parallax background support.
+- Created update cards, pack bundles, and social links placeholders.
+- Applied arcade-style visual design with rounded corners and bold shadows.
+- Removed Section 1 background to enable transparent parallax integration.
+
+</details>
+
+### Added
+
+- **Scroll Snap Wireframe**: 4-section full-page layout with mandatory axis snapping.
+- **Arcade Visual Style**: Chunky 3D buttons, bold shadows, and vibrant color palette.
+- **Zig-Zag Layout**: Alternating left-right content positioning for dynamic flow.
+- **Content Animations**: Fade-in and slide-up effects for section entry.
+
+### Changed
+
+- **Navigation Layout**: Moved controls to horizontal bottom-center position.
+- **Button Feedback**: Added bounce and pulse animations for tactile interaction.
+
+### Fixed
+
+- **Scroll Snapping**: Resolved issue requiring multiple scrolls to change sections.
+- **Animation Conflicts**: Fixed overlapping inline and class-based style transitions.
+
+## [1.6.0-beta.6] - 2026-04-16
+
+This release introduces a shared landing navbar, reorganizes the project structure for better maintainability, and removes unused documentation and configuration files.
+
+<details>
+<summary>Task commit - <code>c4cdabf</code> - <code>feat(landing): wire home shell and diagonal motion</code></summary>
+
+- Mounted frontend runtime from public index.
+- Attached hero shell parallax entrypoint.
+- Changed landing background motion to left-down diagonal.
+- Updated landing art references and rebuilt UI bundle.
+
+</details>
+
+<details>
+<summary>Task commit - <code>f31a793</code> - <code>feat(nav): add shared landing navbar</code></summary>
+
+- Added dedicated `portal-nav.css` and `portal-nav.js` for landing navigation.
+- Implemented responsive navbar with mobile menu support.
+
+</details>
+
+<details>
+<summary>Task commit - <code>b8c6144</code> - <code>fix: improve navbar UI consistency and remove duplicate styles</code></summary>
+
+- Removed box-shadow effects for cleaner flat design.
+- Standardized navbar styling across pages.
+
+</details>
+
+<details>
+<summary>Task commit - <code>a72c6b9</code> - <code>refactor(templates): remove language selector from admin and dashboard pages</code></summary>
+
+- Removed language selector dropdowns from admin, dashboard, and info pages.
+- Kept language switching functionality via other means.
+
+</details>
+
+<details>
+<summary>Task commit - <code>666e560</code> - <code>fix(navbar): unify button colors and fix Help button styling</code></summary>
+
+- Standardized all primary nav buttons to dark blue (#00aeef).
+- Fixed Help button appearing transparent by adding `/help` path to primary links.
+
+</details>
+
+<details>
+<summary>Task commit - <code>5aa75fa</code> - <code>refactor(navbar): clean up navbar code and remove unused classes</code></summary>
+
+- Removed `classifyLinks()` function in favor of static HTML classes.
+- Deleted unused CSS variables and dead code (reduced JS by 33%).
+
+</details>
+
+<details>
+<summary>Task commit - <code>dbe0949</code> - <code>chore: remove unnecessary files and documentation</code></summary>
+
+- Deleted unused `.sixth/`, `.spec/`, and Vercel configs.
+- Removed duplicate docs (DEPLOYMENT.md, SECURITY.md, etc.) reducing 2,800+ lines.
+
+</details>
+
+<details>
+<summary>Task commit - <code>45fd891</code> - <code>refactor: reorganize project structure and remove unused files</code></summary>
+
+- Organized `public/js` into `core/`, `features/`, `utils/` subdirectories.
+- Organized `public/css` into `core/`, `features/`, `legacy/` subdirectories.
+- Moved root docs to `docs/` folder and removed unused skills.
+- Truncated large log files and cleaned empty directories.
+
+</details>
+
+<details>
+<summary>Task commit - <code>2af0d1d</code> - <code>fix: correct asset paths in legacy CSS after reorganization</code></summary>
+
+- Fixed background image and font paths in `css/legacy/style.css`.
+- Ensured assets load correctly from new subdirectory structure.
+
+</details>
+
+### Added
+
+- **Shared Landing Navbar**: Dedicated navigation component with responsive mobile menu.
+- **Diagonal Motion**: Updated hero background animation to left-down diagonal movement.
+
+### Changed
+
+- **Project Structure**: Reorganized JS and CSS into logical subdirectories (`core`, `features`, `legacy`).
+- **Documentation Cleanup**: Removed 2,800+ lines of duplicate or unused documentation.
+- **Navbar Refinement**: Unified button colors and removed dynamic link classification.
+
+### Fixed
+
+- **Asset Paths**: Corrected broken background and font references after directory reorganization.
+- **Help Button**: Fixed transparency issue by properly classifying the `/help` route.
+
+## [1.6.0-beta.6] - 2026-04-13
+
+This release focuses on comprehensive project cleanup, dependency optimization, and restoring livereload for a smoother development workflow.
+
+<details>
+<summary>Task commit - <code>97e59be</code> - <code>chore: cleanup unused files and streamline project structure</code></summary>
+
+- Removed `.npm-cache` directory (182MB) and legacy `.trae/skills`.
+- Deleted test artifacts, debug screenshots, and generated output files.
+- Added payment method icons (Visa, Mastercard, PayPal).
+
+</details>
+
+<details>
+<summary>Task commit - <code>783590c</code> - <code>refactor: remove redundant dependencies and optimize dev workflow</code></summary>
+
+- Removed 34 unused packages including `livereload`, `sass`, and `mysql2` (~15MB reduction).
+- Simplified dev server from 3 processes to 2 (nodemon + Vite HMR).
+- Enhanced `/health` endpoint with uptime, environment, and version info.
+
+</details>
+
+<details>
+<summary>Task commit - <code>1d86b90</code> - <code>fix(livereload): restore auto-refresh for development mode</code></summary>
+
+- Re-enabled livereload script injection for HTML routes during development.
+- Restored browser auto-refresh functionality for CSS and HTML changes.
+
+</details>
+
+<details>
+<summary>Task commit - <code>0464e7e</code> - <code>refactor: comprehensive project cleanup and livereload integration</code></summary>
+
+- Removed deprecated landing page, old tests, and unused scripts (5700+ lines deleted).
+- Integrated livereload middleware for automatic browser refreshes.
+- Cleaned up dead code in controllers, routes, and utility functions.
+- Updated UI components and removed legacy portal navigation styles.
+
+</details>
+
+### Added
+
+- **Payment Icons**: Added official Visa, Mastercard, and PayPal SVG icons.
+- **Health Endpoint**: Enhanced `/health` route with detailed system status.
+- **Visual Verification**: Added Lingma command for visual regression testing.
+
+### Changed
+
+- **Dependency Cleanup**: Reduced dependency tree by 34 packages for faster installs.
+- **Dev Workflow**: Simplified `npm run dev` to use only nodemon and Vite HMR.
+- **Project Structure**: Removed 5700+ lines of deprecated code and legacy files.
+- **CSS Architecture**: Moved to Tailwind-based styling, removing legacy Sass compilation.
+
+### Fixed
+
+- **Livereload**: Restored auto-refresh functionality that was lost during previous refactoring.
+- **Vertical Align Warnings**: Suppressed CSS base layer warnings in the build output.
+
+## [1.6.0-beta.6] - 2026-04-12
+
+This release introduces a wireframe mode for layout validation, implements a scroll-snap navigation system, and adds comprehensive production environment configurations.
+
+<details>
+<summary>Task commit - <code>d446912</code> - <code>chore(release): bump version to 1.6.0-beta.6</code></summary>
+
+- Updated version across package.json, openapi.js, and landing-data.js.
+- Prepared codebase for wireframe mode feature release.
+
+</details>
+
+<details>
+<summary>Task commit - <code>d571a8d</code> - <code>feat(landing): implement wireframe mode for layout validation</code></summary>
+
+- Stripped all content and media assets to isolate structural layout.
+- Added wireframe placeholder system with dashed gold borders and diagonal stripe patterns.
+- Optimized section spacing with `clamp(48px, 6vw, 80px)` for better breathing room.
+- Validated responsive breakpoints at 1120px, 980px, 720px, and 560px.
+- Targeted UI/UX validation for children and teenagers audience.
+
+</details>
+
+<details>
+<summary>Task commit - <code>8e65b0b</code> - <code>docs(changelog): add 1.6.0-beta.6 release notes</code></summary>
+
+- Documented wireframe mode implementation details and design goals.
+- Listed all responsive breakpoint optimizations and technical specifications.
+
+</details>
+
+<details>
+<summary>Task commit - <code>f48029f</code> - <code>chore(build): rebuild portal-ui.css with Tailwind v4.2.2</code></summary>
+
+- Auto-generated CSS rebuild from Vite/Tailwind build process.
+- Updated minified Tailwind utilities and custom component styles.
+
+</details>
+
+<details>
+<summary>Task commit - <code>06107ca</code> - <code>feat(config): add production environment and development automation configs</code></summary>
+
+- Added `.env.production.example` with comprehensive production settings.
+- Created specialized agents and commands for development automation.
+- Implemented database reset, top-up flow testing, and deployment validation commands.
+- Established project rules, security standards, and architecture patterns.
+
+</details>
+
+<details>
+<summary>Task commit - <code>9db5c8a</code> - <code>feat(landing): implement scroll snap navigation system</code></summary>
+
+- Added scroll snap container with smooth scrolling behavior.
+- Implemented navigation dots with active state indicators and animations.
+- Added keyboard navigation support with arrow keys and page controls.
+- Created footer toggle button with smooth expand/collapse functionality.
+- Converted landing page to dynamic content loading shell.
+
+</details>
+
+### Added
+
+- **Wireframe Mode**: Content-agnostic layout validation system with placeholder dimensions.
+- **Scroll Snap Navigation**: Native CSS scroll-snap with navigation dots and keyboard controls.
+- **Production Configs**: Comprehensive `.env.production.example` with JWT, DB, and payment settings.
+- **Dev Automation**: Specialized commands for migration, testing, and deployment validation.
+
+### Changed
+
+- **Landing Structure**: Converted to empty shell with dynamic content loading.
+- **Footer Positioning**: Fixed bottom positioning with scrollable content area.
+- **Copyright Update**: Changed from Rakhasa Team to Wonder World Host Ltd.
+- **Responsive Layout**: Optimized grid configurations for portal lanes and catalog.
+
+### Technical Details
+
+- Wireframe placeholders use semi-transparent white background with 2px dashed borders.
+- Diagonal stripe pattern via `repeating-linear-gradient` at 45deg.
+- Scroll snap sections aligned to full viewport height.
+- Hidden default browser scrollbar across all browsers.
+
+## [1.6.0-beta.5] - 2026-04-11
+
+This release focuses on optimizing the landing hero performance by replacing GSAP with a lightweight vanilla JavaScript implementation and updating the portal's visual design based on official game benchmark analysis.
+
+<details>
+<summary>Task commit - <code>8136abf</code> - <code>docs: add official game portal benchmark analysis</code></summary>
+
+- Added comprehensive benchmark document analyzing 12 official game portals.
+- Established visual direction towards a playful, mobile-first official portal.
+- Consolidated previous reference analyses into one source of truth.
+
+</details>
+
+<details>
+<summary>Task commit - <code>4711704</code> - <code>feat(portal): update landing and portal pages with new design and content</code></summary>
+
+- Replaced old hero slider with new portal UI components.
+- Updated landing page structure to include lanes, signal, update, and CTA sections.
+- Removed outdated reference documents and legacy hero slider script.
+- Adjusted browser audit and e2e tests to match new landing structure.
+
+</details>
+
+<details>
+<summary>Task commit - <code>aa2e973</code> - <code>refactor(hero): replace GSAP parallax with lightweight vanilla JS</code></summary>
+
+- Removed GSAP + ScrollTrigger dependency from hero animation.
+- Implemented pure vanilla JS infinite horizontal scroll with tile recycling.
+- Increased tile count from 3 to 5 for seamless loop.
+- Achieved 45% bundle size reduction (248KB → 135KB).
+- Respects `prefers-reduced-motion` media query.
+
+</details>
+
+### Added
+
+- **Official Game Portal Benchmark**: Comprehensive analysis of 12 official game portals to guide visual direction.
+- **Vanilla JS Parallax**: Custom infinite scroll implementation replacing heavy GSAP library.
+
+### Changed
+
+- **Portal Design**: Updated landing and portal pages with new visual style and content structure.
+- **Performance Optimization**: Reduced bundle size by 45% through dependency removal.
+- **Hero Animation**: Switched to GPU-accelerated transforms with constant 32-second loop speed.
+
+### Fixed
+
+- **Memory Leaks**: Added proper cleanup on reinitialization to prevent memory leaks in hero animation.
+- **Visual Gaps**: Eliminated visible gaps or jumps in infinite scroll through improved tile recycling.
+
+## [1.6.0-beta.4] - 2026-04-10
 
 This release stabilizes the landing hero parallax after the `1.6.0-beta.4` hero refresh. The
 goal of this cut is narrower than the previous hero redesign: keep the stripped download-first
