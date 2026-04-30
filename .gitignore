@@ -24,10 +24,6 @@ e2e/
 screenshots/
 logs/*.log
 test-mcp.js
-check-*.js
-section4*.png
-social-cards*.png
-temp_*.js
 
 # Large asset files - keep only optimized SVGs in assets/icons/
 public/assets/apple/
