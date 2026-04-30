@@ -8,7 +8,7 @@ const options = {
     openapi: '3.0.3',
     info: {
       title: 'Web Anomaly Rush API',
-      version: '1.6.0-beta.6',
+      version: '1.7.0-beta.1',
       description:
         'API docs for auth, Game UID verification, top-up flow, and supporting endpoints.',
     },
