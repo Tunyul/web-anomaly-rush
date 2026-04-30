@@ -7,8 +7,8 @@
 
   const getFooterMarkup = () => {
     return `
-      <div class="container">
-        <div class="site-footer-minimal">
+      <div class="site-footer-minimal">
+        <div class="site-footer-top-row">
           <a href="/" class="site-footer-brand" aria-label="Anomaly Rush home">
             <span class="site-footer-brand-mark">
               <img src="assets/icon_apk.png" alt="Anomaly Rush" />
@@ -24,10 +24,11 @@
             <a href="/terms">${t('Syarat', 'Terms')}</a>
             <a href="/privacy">${t('Privasi', 'Privacy')}</a>
           </div>
-
-          <div class="site-footer-bottom-compact">
-            <p>© 2026 Wonder World Host Ltd.</p>
-          </div>
+        </div>
+        
+        <div class="site-footer-bottom-row">
+          <span>© 2026 Wonder World Host Ltd.</span>
+          <span>v1.0.0</span>
         </div>
       </div>
     `;
