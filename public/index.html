@@ -44,6 +44,7 @@
     <link rel="stylesheet" href="css/legacy/style.css?v=1.1" />
     <link rel="stylesheet" href="css/core/portal-nav.css?v=1.3" />
     <link rel="stylesheet" href="css/core/snap-layout.css?v=1.4" />
+    <link rel="stylesheet" href="css/core/site-footer.css" />
 
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
@@ -335,9 +336,99 @@
 
       <!-- Section 4: Community -->
       <section class="snap-section section-community" id="section-4">
-        <!-- Content cleared -->
+        <div class="community-layout">
+          <!-- MC Zone Left -->
+          <div class="mc-zone-left">
+            <img
+              src="/assets/characters/izan_run_hero.png"
+              alt="Izan Character"
+              class="mc-character-img"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Center Content -->
+          <div class="community-content-wrapper">
+            <div class="community-header">
+              <h2 data-i18n="section.community.title">Komunitas</h2>
+              <p class="community-subtitle" data-i18n="section.community.subtitle">
+                Ikuti kami di media sosial untuk info terbaru.
+              </p>
+            </div>
+
+            <!-- Social Links Grid -->
+            <div class="community-grid">
+              <a href="#" class="social-card" target="_blank" rel="noopener">
+                <div class="social-icon discord">
+                  <i class="fa-brands fa-discord"></i>
+                </div>
+                <h3>Discord</h3>
+                <p>Ngobrol langsung & ikut event seru.</p>
+                <span class="social-link-btn">Gabung</span>
+              </a>
+
+              <a href="#" class="social-card" target="_blank" rel="noopener">
+                <div class="social-icon twitter">
+                  <i class="fa-brands fa-x-twitter"></i>
+                </div>
+                <h3>Twitter / X</h3>
+                <p>Update game & pengumuman resmi.</p>
+                <span class="social-link-btn">Ikuti</span>
+              </a>
+
+              <a href="#" class="social-card" target="_blank" rel="noopener">
+                <div class="social-icon youtube">
+                  <i class="fa-brands fa-youtube"></i>
+                </div>
+                <h3>YouTube</h3>
+                <p>Trailer, tips, & behind the scenes.</p>
+                <span class="social-link-btn">Subscribe</span>
+              </a>
+
+              <a href="#" class="social-card" target="_blank" rel="noopener">
+                <div class="social-icon instagram">
+                  <i class="fa-brands fa-instagram"></i>
+                </div>
+                <h3>Instagram</h3>
+                <p>Seni karakter & momen komunitas.</p>
+                <span class="social-link-btn">Ikuti</span>
+              </a>
+
+              <a href="#" class="social-card" target="_blank" rel="noopener">
+                <div class="social-icon tiktok">
+                  <i class="fa-brands fa-tiktok"></i>
+                </div>
+                <h3>TikTok</h3>
+                <p>Klip pendek & tantangan viral.</p>
+                <span class="social-link-btn">Tonton</span>
+              </a>
+
+              <a href="#" class="social-card" target="_blank" rel="noopener">
+                <div class="social-icon reddit">
+                  <i class="fa-brands fa-reddit-alien"></i>
+                </div>
+                <h3>Reddit</h3>
+                <p>Diskusi strategi & berbagi build.</p>
+                <span class="social-link-btn">Kunjungi</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- MC Zone Right -->
+          <div class="mc-zone-right">
+            <img
+              src="/assets/characters/izan_run_hero.png"
+              alt="Izan Character"
+              class="mc-character-img"
+              loading="lazy"
+            />
+          </div>
+        </div>
       </section>
     </main>
+
+    <!-- Fixed Footer -->
+    <footer class="landing-footer" data-shared-footer></footer>
 
     <!-- Fixed Navigation Buttons -->
     <div class="snap-nav-wrapper">
@@ -357,7 +448,7 @@
     <script defer src="js/core/portal-nav.js?v=2"></script>
     <script defer src="js/core/snap-nav.js?v=4"></script>
     <script defer src="js/core/news-carousel.js?v=1"></script>
-    <script defer src="ui/portal-ui.js?v=2"></script>
+    <script defer src="js/core/site-footer.js"></script>
     <script>
       // Promo Banner Carousel Auto-Slide
       document.addEventListener('DOMContentLoaded', function () {
