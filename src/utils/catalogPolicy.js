@@ -13,6 +13,73 @@ const DEFAULT_LIVE_PRODUCT_IDS = [
 ];
 const PAYMENT_PROVIDER = 'airwallex';
 
+// Product catalog from ShopCatalog.gd / TOPUP_PRODUCT_LIST.md
+const products = [
+  {
+    id: 'gems_small',
+    name: 'Gems Small Pack',
+    category: 'gems',
+    price: 15000,
+    currency: 'IDR',
+    icon_class: 'fa-gem',
+    grant: { gems: 100 },
+  },
+  {
+    id: 'gems_standard',
+    name: 'Gems Standard Pack',
+    category: 'gems',
+    price: 45000,
+    currency: 'IDR',
+    icon_class: 'fa-gem',
+    grant: { gems: 330 },
+  },
+  {
+    id: 'gems_big',
+    name: 'Gems Big Pack',
+    category: 'gems',
+    price: 99000,
+    currency: 'IDR',
+    icon_class: 'fa-gem',
+    grant: { gems: 950 },
+  },
+  {
+    id: 'gems_mega',
+    name: 'Gems Mega Pack',
+    category: 'gems',
+    price: 199000,
+    currency: 'IDR',
+    icon_class: 'fa-gem',
+    grant: { gems: 2500 },
+  },
+  {
+    id: 'starter_bundle',
+    name: 'Starter Bundle',
+    category: 'bundle',
+    price: 29000,
+    currency: 'IDR',
+    icon_class: 'fa-box',
+    grant: { coins: 1000, gems: 100 },
+  },
+  {
+    id: 'progress_bundle',
+    name: 'Progress Bundle',
+    category: 'bundle',
+    price: 59000,
+    currency: 'IDR',
+    icon_class: 'fa-box',
+    grant: { coins: 2500, gems: 250 },
+  },
+  {
+    id: 'cosmetic_bundle',
+    name: 'Cosmetic Bundle',
+    category: 'bundle',
+    price: 49000,
+    currency: 'IDR',
+    icon_class: 'fa-box',
+    grant: { coins: 1500, gems: 200 },
+  },
+];
+
 const CURRENCY_RULES = Object.freeze({
   IDR: Object.freeze({
     code: 'IDR',
@@ -192,7 +259,7 @@ const buildPublishedProduct = (product) => {
       engine_sku: product.id,
       requested_amount: primaryGrantAmount,
       first_purchase_enabled: false,
-      unit_label: getGrantUnitLabel(mapping.type),
+      unit_label: getGrantUnitLabel(product.category),
       coins: Number(product.grant?.coins || 0),
       gems: Number(product.grant?.gems || 0),
       powerups: getPowerups(product.grant),

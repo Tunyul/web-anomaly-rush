@@ -3,6 +3,7 @@ const router = express.Router();
 const topupController = require('../controllers/topupController');
 const { verifyToken } = require('../middleware/auth');
 const { topupCreateOrderValidation, topupSimulateValidation } = require('../middleware/validation');
+const { getPublishedCatalog } = require('../utils/catalogPolicy');
 
 // Endpoint untuk User membuat order (Butuh Login)
 /**
@@ -131,5 +132,15 @@ router.get('/order/:order_id', verifyToken, topupController.getOrder);
  *               $ref: '#/components/schemas/ErrorResponse'
  */
 router.post('/webhook', topupController.handleWebhook);
+
+// GET /api/v1/products - Expose product catalog to frontend
+router.get('/products', (req, res) => {
+  const catalog = getPublishedCatalog({ includeRoadmap: false });
+  res.json({
+    success: true,
+    data: catalog,
+    count: catalog.length,
+  });
+});
 
 module.exports = router;

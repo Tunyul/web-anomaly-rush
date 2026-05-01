@@ -176,13 +176,14 @@ async function fetchProducts() {
   }
 
   try {
-    const response = await fetch(`${API_URL}/products`);
+    const response = await fetch(`${API_URL}/topup/products`);
 
     if (!response.ok) {
       throw new Error('Failed to fetch products');
     }
 
-    state.products = await response.json();
+    const result = await response.json();
+    state.products = result.data || [];
 
     if (grid) {
       grid.style.opacity = '1';
