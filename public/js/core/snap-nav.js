@@ -28,13 +28,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const scrollToSection = (direction) => {
     if (!container) return;
     const currentScroll = container.scrollTop;
+    const currentSection = Math.round(currentScroll / sectionHeight) + 1;
     const targetScroll =
       direction === 'next' ? currentScroll + sectionHeight : currentScroll - sectionHeight;
 
-    container.scrollTo({
-      top: targetScroll,
-      behavior: 'smooth',
-    });
+    // If scrolling up from Section 4, hide footer
+    const footer = document.querySelector('.landing-footer');
+    if (direction === 'prev' && currentSection === 4 && footer) {
+      footer.classList.remove('footer-active');
+    }
+
+    performScroll(targetScroll);
+  };
+
+  const performScroll = (targetScroll) => {
+    // Custom smooth scroll with easing
+    const duration = 400;
+    const startTime = performance.now();
+    const startScroll = container.scrollTop;
+    const distance = targetScroll - startScroll;
+
+    const easeInOutCubic = (t) => {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    };
+
+    const animateScroll = (currentTime) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const easedProgress = easeInOutCubic(progress);
+
+      container.scrollTop = startScroll + distance * easedProgress;
+
+      if (progress < 1) {
+        requestAnimationFrame(animateScroll);
+      }
+    };
+
+    requestAnimationFrame(animateScroll);
   };
 
   // Update button visibility with animation
@@ -90,9 +120,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Show footer only on the last section (#section-4)
     const footer = document.querySelector('.landing-footer');
     if (footer) {
-      if (currentSection === totalSections) {
+      const shouldBeActive = currentSection === totalSections;
+      const isActive = footer.classList.contains('footer-active');
+
+      // Only toggle if state changed to avoid redundant animations
+      if (shouldBeActive && !isActive) {
         footer.classList.add('footer-active');
-      } else {
+      } else if (!shouldBeActive && isActive) {
         footer.classList.remove('footer-active');
       }
     }
@@ -107,15 +141,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Listen to scroll events to update buttons and sections
-  if (container) {
-    container.addEventListener('scroll', () => {
-      updateButtons();
-      updateActiveSection();
+  let isScrollingProgrammatically = false;
+  let footerHidingTimeout = null;
 
-      // Save current section to sessionStorage
-      const currentSection = Math.round(container.scrollTop / sectionHeight) + 1;
-      sessionStorage.setItem('lastViewedSection', currentSection.toString());
-    });
+  if (container) {
+    let lastSection = Math.round(container.scrollTop / sectionHeight) + 1;
+
+    container.addEventListener(
+      'scroll',
+      () => {
+        const currentSection = Math.round(container.scrollTop / sectionHeight) + 1;
+
+        // Hide footer when leaving Section 4
+        if (lastSection === 4 && currentSection !== 4) {
+          const footer = document.querySelector('.landing-footer');
+          if (footer && footer.classList.contains('footer-active')) {
+            footer.classList.remove('footer-active');
+          }
+        }
+
+        lastSection = currentSection;
+
+        updateButtons();
+        updateActiveSection();
+
+        // Save current section to sessionStorage
+        sessionStorage.setItem('lastViewedSection', currentSection.toString());
+      },
+      { passive: true },
+    );
+
     // Initial state
     updateButtons();
     updateActiveSection();
