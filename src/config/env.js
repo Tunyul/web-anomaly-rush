@@ -224,6 +224,8 @@ const config = {
     exporterHeaders: parseKeyValuePairs(process.env.OTEL_EXPORTER_OTLP_HEADERS),
     tracesSampleRatio: parseProbability(process.env.OTEL_TRACES_SAMPLE_RATIO, 1),
   },
+  supportEmail: process.env.SUPPORT_EMAIL || '',
+  supportHours: process.env.SUPPORT_HOURS || '',
 };
 
 if (config.env === 'production') {

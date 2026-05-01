@@ -243,6 +243,30 @@ body.landing-page {
   }
 }
 
+/* Help Page Animated Background */
+body.info-page--help {
+  background: url('../../assets/background/bg-help-parallax.png') repeat;
+  background-size: auto;
+  background-position: 0 0;
+  animation: help-bg-scroll 32s linear infinite;
+}
+
+@keyframes help-bg-scroll {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -1024px 1024px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.info-page--help {
+    animation: none;
+  }
+}
+
 body.is-route-changing {
   cursor: progress;
 }

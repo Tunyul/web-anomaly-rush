@@ -33,6 +33,24 @@ const topupRoutes = require('./routes/topupRoutes');
 const userRoutes = require('./routes/userRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
+// Mock launch scope data for info pages
+const launchScopeData = {
+  launchScope: {
+    primaryMarket: 'id',
+    activeMarkets: ['id'],
+    currencies: ['IDR'],
+    paymentMethods: ['card', 'apple_pay', 'google_pay', 'bank_transfer'],
+    games: ['anomaly_rush'],
+    guestCheckoutEnabled: false,
+    uidVerificationRequired: true,
+    legalStatus: 'active',
+    ownerDecisionPending: false,
+    supportChannel: 'email',
+    supportHours: config.supportHours || '24/7',
+    supportEmail: config.supportEmail || 'support@anomalyrush.com',
+  },
+};
+
 const app = express();
 
 // Trust the first proxy hop to ensure rate limiters correctly identify client IPs instead of the reverse proxy's IP
@@ -412,6 +430,11 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/topup', topupRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/admin', adminRoutes);
+
+// Public endpoints
+app.get('/api/v1/public/launch-scope', (req, res) => {
+  res.json(launchScopeData);
+});
 
 setupMonitoringErrorHandler(app);
 

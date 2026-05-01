@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0-beta.2] - 2026-05-01
+
+This release focuses on QA audit fixes for the /topup and /help pages, including product catalog integration, API endpoint corrections, and visual enhancements with animated backgrounds.
+
+### Added
+
+- **Product Catalog Endpoint**: Added `GET /api/v1/topup/products` to expose the static product catalog to the frontend.
+- **Launch Scope Mock**: Implemented mock endpoint `GET /api/v1/public/launch-scope` to support info page sidebar data.
+- **Help Page Background**: Integrated seamless tileable background pattern (`bg-help-parallax.png`) with infinite diagonal scroll animation for the /help page.
+- **Support Config**: Added `SUPPORT_EMAIL` and `SUPPORT_HOURS` to environment configuration.
+
+### Changed
+
+- **Top-up Product Loading**: Fixed frontend API call in `topup.js` to use correct backend route `/api/v1/topup/products`.
+- **Catalog Policy**: Populated `catalogPolicy.js` with 7 official products from `TOPUP_PRODUCT_LIST.md` and fixed variable reference typo.
+- **Info Page Styling**: Updated `style.css` to apply animated background specifically to `body.info-page--help`.
+
+### Fixed
+
+- **404 Product Error**: Resolved "Paket top-up gagal dimuat" error caused by incorrect API URL mapping.
+- **Response Parsing**: Corrected frontend logic to extract `result.data` from API response wrapper.
+- **Sidebar Data**: Fixed missing launch scope data causing console errors on /help and other info pages.
+- **Placeholder Text**: Replaced hardcoded placeholder support details with dynamic values from `.env`.
+
 ## [1.7.0-beta.1] - 2026-05-01
 
 This release enhances the landing page navigation with scroll-based active state detection, improved section transition animations, and cleaner URL handling.
