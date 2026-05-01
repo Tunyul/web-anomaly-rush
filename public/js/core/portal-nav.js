@@ -63,10 +63,47 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) return;
 
       const targetPath = normalizeNavPath(new URL(href, window.location.origin).pathname);
-      const isActive =
-        targetPath === '/'
-          ? currentPath === '/'
-          : currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+
+      // Shared scroll container logic
+      const scrollContainer = document.querySelector('.snap-container') || window;
+      const containerRect =
+        scrollContainer === window
+          ? { top: 0, height: window.innerHeight }
+          : scrollContainer.getBoundingClientRect();
+      const containerHeight = containerRect.height;
+
+      // Check for hash links on root path
+      const isHashLink = href.includes('#') && currentPath === '/';
+      let isActive = false;
+
+      if (isHashLink) {
+        const hash = href.split('#')[1];
+        const section = document.getElementById(hash);
+        if (section) {
+          const sectionRect = section.getBoundingClientRect();
+          const relativeTop = sectionRect.top - containerRect.top;
+          const relativeBottom = sectionRect.bottom - containerRect.top;
+
+          // Consider active if section is mostly in view within the container
+          isActive = relativeTop <= containerHeight / 2 && relativeBottom >= containerHeight / 2;
+        }
+      } else {
+        // For root path, only mark Home active if we are at the very top (Section 1)
+        if (currentPath === '/') {
+          const section1 = document.getElementById('section-1');
+          if (section1) {
+            const sectionRect = section1.getBoundingClientRect();
+            const relativeTop = sectionRect.top - containerRect.top;
+
+            // Only active if Section 1 is mostly in view
+            isActive = relativeTop >= -100 && relativeTop <= containerHeight / 2;
+          } else {
+            isActive = true; // Fallback if section-1 doesn't exist
+          }
+        } else {
+          isActive = currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
+        }
+      }
 
       link.classList.toggle('active', isActive);
       if (isActive) {
@@ -144,7 +181,18 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Scroll handling
-  window.addEventListener('scroll', requestScrollState, { passive: true });
+  const handleScroll = () => {
+    requestScrollState();
+    syncActiveLinks();
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+
+  // Also listen to snap-container scroll if it exists
+  const snapContainer = document.querySelector('.snap-container');
+  if (snapContainer) {
+    snapContainer.addEventListener('scroll', handleScroll, { passive: true });
+  }
   window.addEventListener('resize', requestScrollState, { passive: true });
   window.addEventListener('app:motion-scroll', requestScrollState);
 

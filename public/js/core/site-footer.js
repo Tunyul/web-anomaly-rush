@@ -28,7 +28,7 @@
         
         <div class="site-footer-bottom-row">
           <span>© 2026 Wonder World Host Ltd.</span>
-          <span>v1.0.0</span>
+          <span>v1.7.0-beta.1</span>
         </div>
       </div>
     `;

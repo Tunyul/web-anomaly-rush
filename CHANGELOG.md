@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0-beta.1] - 2026-05-01
+
+This release enhances the landing page navigation with scroll-based active state detection and improved user experience.
+
+### Added
+
+- **Scroll-Based Active State**: Navbar links now automatically highlight based on the visible section in the viewport.
+- **Hash Navigation**: 'Update' link now smoothly scrolls to Section 2 without leaving the landing page.
+
+### Changed
+
+- **Navbar Logic**: Refined `portal-nav.js` to handle snap-container scroll events for accurate active state tracking.
+- **Home Link Behavior**: 'Home' link only remains active when Section 1 (Hero) is primarily in view.
+
+### Fixed
+
+- **Variable Scoping**: Resolved `ReferenceError` in `portal-nav.js` by optimizing scroll container logic.
+
 ## [1.7.0-beta.1] - 2026-04-30
 
 This release marks a significant milestone with the completion of the core landing page sections, enhanced visual identity, and improved repository structure.
