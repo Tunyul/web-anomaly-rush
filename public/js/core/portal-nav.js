@@ -63,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!href || href.startsWith('mailto:') || href.startsWith('tel:')) return;
 
       const targetPath = normalizeNavPath(new URL(href, window.location.origin).pathname);
+      const navSection = link.getAttribute('data-nav-section');
 
       // Shared scroll container logic
       const scrollContainer = document.querySelector('.snap-container') || window;
@@ -72,13 +73,13 @@ document.addEventListener('DOMContentLoaded', () => {
           : scrollContainer.getBoundingClientRect();
       const containerHeight = containerRect.height;
 
-      // Check for hash links on root path
-      const isHashLink = href.includes('#') && currentPath === '/';
+      // Check for section navigation links on root path
+      const isSectionLink = navSection && currentPath === '/';
       let isActive = false;
 
-      if (isHashLink) {
-        const hash = href.split('#')[1];
-        const section = document.getElementById(hash);
+      if (isSectionLink) {
+        const sectionId = `section-${navSection}`;
+        const section = document.getElementById(sectionId);
         if (section) {
           const sectionRect = section.getBoundingClientRect();
           const relativeTop = sectionRect.top - containerRect.top;
@@ -200,6 +201,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const snapContainer = document.querySelector('.snap-container');
   if (snapContainer) {
     snapContainer.addEventListener('scroll', handleScroll, { passive: true });
+  }
+
+  // Handle section navigation links (prevent URL hash change)
+  if (navLinks) {
+    navLinks.querySelectorAll('a[data-nav-section]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const sectionNum = link.getAttribute('data-nav-section');
+        const sectionId = `section-${sectionNum}`;
+        const section = document.getElementById(sectionId);
+        if (section && snapContainer) {
+          snapContainer.scrollTo({ top: section.offsetTop, behavior: 'smooth' });
+        }
+      });
+    });
   }
   window.addEventListener('resize', requestScrollState, { passive: true });
   window.addEventListener('app:motion-scroll', requestScrollState);

@@ -7,12 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.7.0-beta.1] - 2026-05-01
 
-This release enhances the landing page navigation with scroll-based active state detection and improved section transition animations.
+This release enhances the landing page navigation with scroll-based active state detection, improved section transition animations, and cleaner URL handling.
 
 ### Added
 
 - **Scroll-Based Active State**: Navbar links now automatically highlight based on the visible section in the viewport.
-- **Hash Navigation**: 'Update' link now smoothly scrolls to Section 2 without leaving the landing page.
+- **Section Navigation**: 'Update' link smoothly scrolls to Section 2 without changing browser URL.
 
 ### Changed
 
@@ -21,6 +21,7 @@ This release enhances the landing page navigation with scroll-based active state
 - **Footer Animation**: Optimized footer transition timing from 0.4s to 0.15s for smoother appearance/disappearance.
 - **Scroll Duration**: Reduced custom scroll animation duration from 600ms to 400ms for faster section transitions.
 - **Footer Hide Logic**: Simplified footer hide behavior to trigger on section change detection instead of wheel event interception.
+- **URL Handling**: Replaced hash-based navigation (#section-2) with data attribute approach to keep URL clean at root path (/).
 
 ### Fixed
 
@@ -28,6 +29,7 @@ This release enhances the landing page navigation with scroll-based active state
 - **Multiple Active Buttons**: Fixed issue where both Home and Update buttons were active simultaneously on Section 2.
 - **Scroll Bounce**: Eliminated bounce-back effect when scrolling from Section 4 to Section 3 by removing wheel event interception.
 - **Button vs Scroll Consistency**: Unified animation behavior between navigation buttons and manual scroll/wheel interactions.
+- **URL Hash Pollution**: Prevented browser from appending #section-2 to URL when clicking Update navbar link.
 
 ## [1.7.0-beta.1] - 2026-04-30
 
