@@ -88,19 +88,27 @@ document.addEventListener('DOMContentLoaded', () => {
           isActive = relativeTop <= containerHeight / 2 && relativeBottom >= containerHeight / 2;
         }
       } else {
-        // For root path, only mark Home active if we are at the very top (Section 1)
-        if (currentPath === '/') {
-          const section1 = document.getElementById('section-1');
-          if (section1) {
-            const sectionRect = section1.getBoundingClientRect();
-            const relativeTop = sectionRect.top - containerRect.top;
-
-            // Only active if Section 1 is mostly in view
-            isActive = relativeTop >= -100 && relativeTop <= containerHeight / 2;
+        // For non-hash links
+        if (targetPath === '/') {
+          // Home link: active at root path EXCEPT when Section 2 is in view
+          if (currentPath !== '/') {
+            isActive = false;
           } else {
-            isActive = true; // Fallback if section-1 doesn't exist
+            const section2 = document.getElementById('section-2');
+            if (section2) {
+              const sectionRect = section2.getBoundingClientRect();
+              const relativeTop = sectionRect.top - containerRect.top;
+              const relativeBottom = sectionRect.bottom - containerRect.top;
+              // Home inactive if Section 2 is mostly visible
+              const section2InView =
+                relativeTop <= containerHeight / 2 && relativeBottom >= containerHeight / 2;
+              isActive = !section2InView;
+            } else {
+              isActive = true; // Fallback
+            }
           }
         } else {
+          // Other links (/topup, /help): only active if current path matches
           isActive = currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
         }
       }
