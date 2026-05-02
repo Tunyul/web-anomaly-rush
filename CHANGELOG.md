@@ -5,9 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.7.0-beta.2] - 2026-05-01
+## [1.7.0-beta.2] - 2026-05-02
 
-This release focuses on QA audit fixes for the /topup and /help pages, including product catalog integration, API endpoint corrections, and visual enhancements with animated backgrounds.
+This release focuses on QA audit fixes for the /topup and /help pages, including product catalog integration, API endpoint corrections, navbar consistency updates, and visual enhancements with animated backgrounds.
 
 ### Added
 
@@ -21,6 +21,7 @@ This release focuses on QA audit fixes for the /topup and /help pages, including
 - **Top-up Product Loading**: Fixed frontend API call in `topup.js` to use correct backend route `/api/v1/topup/products`.
 - **Catalog Policy**: Populated `catalogPolicy.js` with 7 official products from `TOPUP_PRODUCT_LIST.md` and fixed variable reference typo.
 - **Info Page Styling**: Updated `style.css` to apply animated background specifically to `body.info-page--help`.
+- **Navbar Consistency**: Synchronized navigation bar structure and CSS classes across `help.html` and `index.html` for unified UI behavior.
 
 ### Fixed
 
