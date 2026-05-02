@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.7.0-beta.2] - 2026-05-02
 
-This release focuses on QA audit fixes for the /topup and /help pages, including product catalog integration, API endpoint corrections, navbar consistency updates, and visual enhancements with animated backgrounds.
+This release focuses on QA audit fixes for the /topup and /help pages, including product catalog integration, API endpoint corrections, navbar consistency updates, visual enhancements with animated backgrounds, and Help page cleanup.
 
 ### Added
 
@@ -22,6 +22,8 @@ This release focuses on QA audit fixes for the /topup and /help pages, including
 - **Catalog Policy**: Populated `catalogPolicy.js` with 7 official products from `TOPUP_PRODUCT_LIST.md` and fixed variable reference typo.
 - **Info Page Styling**: Updated `style.css` to apply animated background specifically to `body.info-page--help`.
 - **Navbar Consistency**: Synchronized navigation bar structure and CSS classes across `help.html` and `index.html` for unified UI behavior.
+- **Help Page Content**: Removed all legacy content from `help.html` body as part of the Info Page Shell refactoring.
+- **Background Asset Sync**: Resized `bg-help-parallax.png` from 1254x1254px to 1024x1024px to match the CSS animation travel distance and prevent visual reset/jump every ~32 seconds.
 
 ### Fixed
 
@@ -29,6 +31,7 @@ This release focuses on QA audit fixes for the /topup and /help pages, including
 - **Response Parsing**: Corrected frontend logic to extract `result.data` from API response wrapper.
 - **Sidebar Data**: Fixed missing launch scope data causing console errors on /help and other info pages.
 - **Placeholder Text**: Replaced hardcoded placeholder support details with dynamic values from `.env`.
+- **Animation Reset**: Fixed the visual jump in Help page background animation by synchronizing image dimensions (1024px) with the keyframe travel distance (-1024px).
 
 ## [1.7.0-beta.1] - 2026-05-01
 

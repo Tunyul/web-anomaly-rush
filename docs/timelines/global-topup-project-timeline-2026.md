@@ -483,3 +483,20 @@ Pekerjaan yang tercatat selesai pada working tree:
 | **10 Apr** | Audit histori, changelog, timeline, rewrite `develop`, dan parity tag                                                       | backup branch histori lama, normalisasi commit kanonik 6 Apr, normalisasi dokumen, dan retag `v1.6.0-beta.4` ke `42ca21c`        |
 
 **Versi:** pembaruan **28–30 Mar 2026** tetap berada di release **`1.5.0-beta.2`**. Marker baru **`1.5.0-beta.3`** dipotong pada **2 Apr 2026** dan tetap dipakai sampai sinkronisasi landing, help/legal, timeline, serta portal stage 1 pada **6 Apr 2026** tanpa bump versi tambahan.
+
+## Sinkronisasi Realisasi 2 Mei 2026
+
+Pekerjaan yang tercatat selesai pada working tree:
+
+- Halaman Help dibersihkan dari seluruh konten dan hanya menyisakan judul "Pusat Bantuan".
+- Script console log ditambahkan ke [help.html](../public/help.html) untuk melacak posisi background setiap detik dengan penghitung waktu.
+- Background Help ([bg-help-parallax.png](../public/assets/background/bg-help-parallax.png)) diresize dari 1254x1254 menjadi 1024x1024 agar sinkron dengan jarak animasi CSS (1024px), menghilangkan efek lompatan/reset visual yang terjadi setiap 32 detik.
+- Analisis komparatif dilakukan untuk membandingkan behavior animasi background antara halaman Home (`bg-parallex-1.png` 1024x1024) dan Help (`bg-help-parallax.png` 1254x1254), mengidentifikasi ketidaksesuaian ukuran gambar sebagai akar masalah reset visual.
+- Versi tetap di **`1.7.0-beta.1`** tanpa bump marker baru.
+
+| Task                             | Status    | Durasi aktif | Milestone                                                                         |
+| -------------------------------- | --------- | ------------ | --------------------------------------------------------------------------------- |
+| Help Page Content Cleanup        | Completed | 1 hari aktif | Seluruh konten Help dihapus, menyisakan hanya judul dan pesan placeholder         |
+| Background Animation Debug       | Completed | 1 hari aktif | Console log tracking posisi background dengan penghitung detik                    |
+| Help Background Resize & Sync    | Completed | 1 hari aktif | Resize gambar Help ke 1024x1024, eliminasi lompatan visual reset animasi          |
+| Home vs Help Background Analysis | Completed | 1 hari aktif | Identifikasi root cause reset visual: mismatch ukuran gambar vs jarak animasi CSS |
