@@ -85,6 +85,11 @@ const legacyPageRedirects = new Map([
   ['/orders.html', '/orders'],
   ['/admin.html', '/admin'],
   ['/mock-checkout.html', '/mock-checkout'],
+  ['/help.html', '/help'],
+  ['/support.html', '/support'],
+  ['/terms.html', '/terms'],
+  ['/privacy.html', '/privacy'],
+  ['/refund.html', '/refund'],
 ]);
 
 const getQueryString = (req) => {
