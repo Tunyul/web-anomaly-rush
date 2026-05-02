@@ -36,17 +36,18 @@
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
-  <body class="info-page--help help-page with-portal-nav">
-    <!-- Navigation -->
+  <body
+    class="info-page info-page--help with-portal-nav"
+    data-info-page="help"
+    data-info-layout-version="2026-04-info-v1"
+  >
+    <div class="info-overlay"></div>
     <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
-        <a href="/" class="landing-brand">
-          <img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
-          <div class="landing-brand-copy">
-            <strong>ANOMALY RUSH</strong>
-          </div>
-        </a>
-
+        <a href="/" class="landing-brand"
+          ><img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
+        >
         <div class="nav-links" id="portalNavHelp">
           <a href="/" class="active nav-link nav-link--primary" data-i18n="nav.home">Home</a>
           <a
@@ -67,7 +68,6 @@
             >Masuk</a
           >
         </div>
-
         <button
           class="mobile-menu-btn"
           type="button"
@@ -81,227 +81,38 @@
     </nav>
 
     <main class="help-main help-page-scrollable">
-      <!-- Section 1: Hero with MC Character -->
+      <!-- Section 1: Hero -->
       <section class="help-hero">
         <div class="container">
           <div class="help-hero-layout">
-            <!-- Left: MC Character Zone -->
-            <div class="help-mc-zone">
-              <img
-                src="/assets/ui/izan-news-announcer.png"
-                alt="Izan - Your Help Guide"
-                class="help-mc-character"
-                loading="lazy"
-              />
-              <div class="help-floating-elements">
-                <img
-                  class="help-float-item help-float-question"
-                  src="/assets/icons/web/news-alert.png"
-                  alt="Question Mark"
-                />
-                <img
-                  class="help-float-item help-float-lightbulb"
-                  src="/assets/icons/web/news-floating.png"
-                  alt="Light Bulb"
-                />
-                <img
-                  class="help-float-item help-float-book"
-                  src="/assets/icons/web/news-announcement.png"
-                  alt="Guide Book"
-                />
-              </div>
-            </div>
-
-            <!-- Right: Content Zone -->
-            <div class="help-content-zone">
-              <h1 class="help-title">Pusat Bantuan</h1>
-              <p class="help-subtitle">Ada pertanyaan? Kami siap membantu!</p>
-
-              <!-- Search Bar -->
-              <div class="help-search-wrapper">
-                <div class="help-search-box">
-                  <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                  <input
-                    type="text"
-                    class="help-search-input"
-                    placeholder="Cari bantuan... (contoh: top up, akun, bug)"
-                  />
-                  <button class="help-search-btn" type="button">Cari</button>
-                </div>
-              </div>
-
-              <!-- Quick Links -->
-              <div class="help-quick-links">
-                <span class="quick-label">Populer:</span>
-                <a href="#" class="quick-link">Cara Top Up</a>
-                <a href="#" class="quick-link">Lupa Password</a>
-                <a href="#" class="quick-link">Item Tidak Masuk</a>
-              </div>
-            </div>
+            <div class="help-mc-zone"></div>
+            <div class="help-content-zone"></div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Help Categories Grid -->
+      <!-- Section 2: Categories -->
       <section class="help-categories">
         <div class="container">
-          <h2 class="categories-title">Kategori Bantuan</h2>
-          <p class="categories-subtitle">Pilih topik yang ingin kamu ketahui</p>
-
-          <div class="help-categories-grid">
-            <!-- Category 1: Account & Login -->
-            <a href="#account" class="help-category-card">
-              <div class="category-icon">
-                <i class="fa-solid fa-user-circle"></i>
-              </div>
-              <h3 class="category-title">Akun & Login</h3>
-              <p class="category-desc">Buat akun, reset password, verifikasi UID</p>
-              <span class="category-count">5 artikel</span>
-            </a>
-
-            <!-- Category 2: Top-up & Payment -->
-            <a href="#topup" class="help-category-card featured">
-              <div class="category-badge">POPULER</div>
-              <div class="category-icon">
-                <i class="fa-solid fa-gem"></i>
-              </div>
-              <h3 class="category-title">Top Up & Pembayaran</h3>
-              <p class="category-desc">Cara beli diamond, masalah pembayaran, refund</p>
-              <span class="category-count">8 artikel</span>
-            </a>
-
-            <!-- Category 3: Gameplay -->
-            <a href="#gameplay" class="help-category-card">
-              <div class="category-icon">
-                <i class="fa-solid fa-gamepad"></i>
-              </div>
-              <h3 class="category-title">Gameplay</h3>
-              <p class="category-desc">Cara main, fitur game, tips & trik</p>
-              <span class="category-count">6 artikel</span>
-            </a>
-
-            <!-- Category 4: Technical Support -->
-            <a href="#technical" class="help-category-card">
-              <div class="category-icon">
-                <i class="fa-solid fa-bug"></i>
-              </div>
-              <h3 class="category-title">Bug & Masalah Teknis</h3>
-              <p class="category-desc">Lapor bug, crash, lag, error koneksi</p>
-              <span class="category-count">4 artikel</span>
-            </a>
-
-            <!-- Category 5: Fair Play & Safety -->
-            <a href="#safety" class="help-category-card">
-              <div class="category-icon">
-                <i class="fa-solid fa-shield-halved"></i>
-              </div>
-              <h3 class="category-title">Fair Play & Keamanan</h3>
-              <p class="category-desc">Aturan main aman, report cheater, banned</p>
-              <span class="category-count">3 artikel</span>
-            </a>
-
-            <!-- Category 6: Community & Events -->
-            <a href="#community" class="help-category-card">
-              <div class="category-icon">
-                <i class="fa-solid fa-users"></i>
-              </div>
-              <h3 class="category-title">Komunitas & Event</h3>
-              <p class="category-desc">Join Discord, event spesial, reward codes</p>
-              <span class="category-count">4 artikel</span>
-            </a>
-          </div>
+          <div class="help-categories-grid"></div>
         </div>
       </section>
 
       <!-- Section 3: Popular Articles -->
       <section class="help-popular-articles">
         <div class="container">
-          <h2 class="popular-title">Artikel Populer</h2>
-          <p class="popular-subtitle">Pertanyaan yang sering ditanyakan</p>
-
-          <div class="popular-articles-list">
-            <a href="#" class="popular-article-item">
-              <i class="fa-solid fa-circle-question article-icon"></i>
-              <div class="article-content">
-                <h4 class="article-title">Bagaimana cara top up diamond?</h4>
-                <p class="article-excerpt">Panduan lengkap membeli diamond melalui website resmi</p>
-              </div>
-              <i class="fa-solid fa-chevron-right article-arrow"></i>
-            </a>
-
-            <a href="#" class="popular-article-item">
-              <i class="fa-solid fa-circle-question article-icon"></i>
-              <div class="article-content">
-                <h4 class="article-title">Diamond sudah bayar tapi belum masuk?</h4>
-                <p class="article-excerpt">
-                  Solusi jika pembayaran sukses tapi item belum diterima
-                </p>
-              </div>
-              <i class="fa-solid fa-chevron-right article-arrow"></i>
-            </a>
-
-            <a href="#" class="popular-article-item">
-              <i class="fa-solid fa-circle-question article-icon"></i>
-              <div class="article-content">
-                <h4 class="article-title">Cara verifikasi UID player</h4>
-                <p class="article-excerpt">Langkah-langkah verifikasi akun untuk keamanan top up</p>
-              </div>
-              <i class="fa-solid fa-chevron-right article-arrow"></i>
-            </a>
-
-            <a href="#" class="popular-article-item">
-              <i class="fa-solid fa-circle-question article-icon"></i>
-              <div class="article-content">
-                <h4 class="article-title">Lupa password, bagaimana cara reset?</h4>
-                <p class="article-excerpt">Reset password melalui email atau nomor HP terdaftar</p>
-              </div>
-              <i class="fa-solid fa-chevron-right article-arrow"></i>
-            </a>
-
-            <a href="#" class="popular-article-item">
-              <i class="fa-solid fa-circle-question article-icon"></i>
-              <div class="article-content">
-                <h4 class="article-title">Cara lapor bug atau cheater</h4>
-                <p class="article-excerpt">Formulir pelaporan bug dan pemain yang curang</p>
-              </div>
-              <i class="fa-solid fa-chevron-right article-arrow"></i>
-            </a>
-          </div>
+          <div class="popular-articles-list"></div>
         </div>
       </section>
 
-      <!-- Section 4: Contact Support CTA -->
+      <!-- Section 4: Contact CTA -->
       <section class="help-contact-cta">
         <div class="container">
-          <div class="contact-cta-box">
-            <div class="contact-cta-content">
-              <h2 class="contact-title">Masih butuh bantuan?</h2>
-              <p class="contact-desc">
-                Tim support kami siap membantu 24/7. Kirim tiket dan kami akan merespons secepatnya.
-              </p>
-              <a href="#" class="btn-chunky btn-primary contact-btn">
-                <i class="fa-solid fa-paper-plane"></i>
-                Hubungi Support
-              </a>
-            </div>
-            <div class="contact-cta-decoration">
-              <img
-                src="/assets/characters/izan_run_hero.png"
-                alt="Izan Running"
-                class="contact-character"
-              />
-            </div>
-          </div>
+          <div class="contact-cta-box"></div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
     <footer class="landing-footer" data-shared-footer></footer>
-
-    <!-- Scripts -->
-    <script defer src="js/core/auth-session.js?v=2"></script>
-    <script defer src="js/core/portal-nav.js?v=2"></script>
-    <script defer src="js/core/site-footer.js"></script>
   </body>
 </html>

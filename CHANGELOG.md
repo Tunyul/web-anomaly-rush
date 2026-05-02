@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0-beta.3] - 2026-05-02
+
+This release focuses on Help page skeleton wireframe implementation with transparent backgrounds, infinite parallax scrolling, and empty section layout structure.
+
+### Added
+
+- **Help Page Skeleton Layout**: Created 4 empty sections (Hero, Categories, Popular Articles, Contact CTA) with wireframe structure.
+- **Infinite Parallax Background**: Implemented continuous 30-second loop animation for help page background using `repeat-y` and CSS keyframes.
+- **Transparent Skeleton Borders**: Added dashed border placeholders with `rgba(255, 255, 255, 0.3)` for all sections.
+- **Section Labels**: Added text labels for each section ("Categories Grid", "Popular Articles List", "Contact CTA Box") with `rgba(255, 255, 255, 0.5)` opacity.
+
+### Changed
+
+- **CSS File**: Switched help.html from `info-page.css` to `help-page.css` for proper styling.
+- **Background Transparency**: Removed all solid background colors from sections (`#ffffff`, `#f8f9fa`) to make them fully transparent.
+- **Section Min-Height**: Added minimum heights to ensure scrollability (Hero: 500px, Categories: 500px, Articles: 400px, Contact: 400px).
+- **Contact CTA Box**: Removed gradient background and box-shadow, replaced with transparent dashed border.
+
+### Fixed
+
+- **Scroll Functionality**: Enabled page scrolling by adding `min-height` to all sections (previously empty sections prevented scroll).
+- **Background Visibility**: Ensured parallax background is visible through transparent section containers.
+
 ## [1.7.0-beta.2] - 2026-05-02
 
 This release focuses on Help page improvements including CSS error fixes, parallax background integration, scroll functionality enhancements, QA audit fixes for /topup and /help pages, product catalog integration, API endpoint corrections, navbar consistency updates, visual enhancements with animated backgrounds, and Help page cleanup.
