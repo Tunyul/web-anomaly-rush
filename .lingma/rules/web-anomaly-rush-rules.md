@@ -14,6 +14,7 @@ trigger: always_on
 
 - **Terminal Reuse**: Do not open new terminals for short tasks. Use `target_terminal` with an `idle: true` ID.
 - **Limit Terminals**: Max 2-3 terminals (1 long-running `npm run dev`, 1-2 for tests/lint).
+- **Sequential Commands**: Execute terminal commands ONE AT A TIME. NEVER run multiple commands simultaneously or chained together.
 - **No Secrets**: Never write or display API keys, tokens, or signature secrets.
 - **Dependencies First**: Run `npm install` if a command fails due to missing modules.
 

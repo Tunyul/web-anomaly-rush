@@ -6,13 +6,17 @@
       "args": [
         "./node_modules/@playwright/mcp/cli.js",
         "--timeout-action=10000",
-        "--timeout-navigation=15000"
+        "--timeout-navigation=15000",
+        "--config=./playwright-mcp.config.json"
       ],
       "env": {
         "START_MCP_TIMEOUT_MS": "120000",
         "RUN_MCP_TIMEOUT_MS": "120000",
         "PLAYWRIGHT_MCP_TIMEOUT_ACTION": "10000",
-        "PLAYWRIGHT_MCP_TIMEOUT_NAVIGATION": "15000"
+        "PLAYWRIGHT_MCP_TIMEOUT_NAVIGATION": "15000",
+        "PLAYWRIGHT_HEADLESS": "false",
+        "DISPLAY": ":0",
+        "PLAYWRIGHT_CHROMIUM_LAUNCH_ARGS": "--enable-gpu-rasterization,--enable-zero-copy,--enable-native-gpu-memory-buffers"
       }
     },
     "eslint": {

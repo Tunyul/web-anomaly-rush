@@ -13,6 +13,7 @@ Dokumen ini adalah acuan utama untuk setiap AI agent yang bekerja di repo `web-a
 - **WAJIB REUSE TERMINAL ID**: Trae Agent tidak boleh membuka terminal baru untuk setiap command atau task singkat.
 - Selalu baca blok `<available_terminal>` dan set parameter `target_terminal` ke ID terminal yang sedang `idle: true` saat memanggil tool `RunCommand`.
 - Batasi penggunaan terminal maksimal 2-3 saja (1 untuk long-running seperti `npm run dev`, 1-2 lainnya untuk test/lint/build bergantian).
+- **SEQUENTIAL COMMANDS**: Jalankan command terminal SATU PER SATU. DILARANG menjalankan multiple commands sekaligus atau digabung dengan && atau ;.
 - Jangan ubah arsitektur besar tanpa kebutuhan langsung pada task.
 - Jangan menulis atau menampilkan secret (API key, token, signature secret).
 
