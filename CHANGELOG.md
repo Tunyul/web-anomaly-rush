@@ -7,31 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.7.0-beta.2] - 2026-05-02
 
-This release focuses on QA audit fixes for the /topup and /help pages, including product catalog integration, API endpoint corrections, navbar consistency updates, visual enhancements with animated backgrounds, and Help page cleanup.
+This release focuses on Help page improvements including CSS error fixes, parallax background integration, scroll functionality enhancements, QA audit fixes for /topup and /help pages, product catalog integration, API endpoint corrections, navbar consistency updates, visual enhancements with animated backgrounds, and Help page cleanup.
+
+### Fixed
+
+- **CSS Color Error**: Fixed invalid hex color `#00aef` to `#00AEEF` throughout `help-page.css` (8 occurrences).
+- **404 Product Error**: Resolved "Paket top-up gagal dimuat" error caused by incorrect API URL mapping.
+- **Response Parsing**: Corrected frontend logic to extract `result.data` from API response wrapper.
+- **Sidebar Data**: Fixed missing launch scope data causing console errors on /help and other info pages.
+- **Placeholder Text**: Replaced hardcoded placeholder support details with dynamic values from `.env`.
+- **Animation Reset**: Fixed the visual jump in Help page background animation by synchronizing image dimensions (1024px) with the keyframe travel distance (-1024px).
 
 ### Added
 
+- **Help Page Parallax Background**: Integrated `bg-help-parallax.png` as fixed parallax background using CSS pseudo-element `::before` for proper layer separation.
+- **Scroll Functionality**: Added `.help-page-scrollable` class to enable proper scrolling behavior on Help page.
 - **Product Catalog Endpoint**: Added `GET /api/v1/topup/products` to expose the static product catalog to the frontend.
 - **Launch Scope Mock**: Implemented mock endpoint `GET /api/v1/public/launch-scope` to support info page sidebar data.
-- **Help Page Background**: Integrated seamless tileable background pattern (`bg-help-parallax.png`) with infinite diagonal scroll animation for the /help page.
 - **Support Config**: Added `SUPPORT_EMAIL` and `SUPPORT_HOURS` to environment configuration.
 
 ### Changed
 
+- **Background Implementation**: Moved background from `body` to `::before` pseudo-element with `z-index: -1` to prevent content overlay issues.
+- **Help Page Structure**: Updated `help.html` main container to include `.help-page-scrollable` class for better scroll control.
 - **Top-up Product Loading**: Fixed frontend API call in `topup.js` to use correct backend route `/api/v1/topup/products`.
 - **Catalog Policy**: Populated `catalogPolicy.js` with 7 official products from `TOPUP_PRODUCT_LIST.md` and fixed variable reference typo.
 - **Info Page Styling**: Updated `style.css` to apply animated background specifically to `body.info-page--help`.
 - **Navbar Consistency**: Synchronized navigation bar structure and CSS classes across `help.html` and `index.html` for unified UI behavior.
 - **Help Page Content**: Removed all legacy content from `help.html` body as part of the Info Page Shell refactoring.
 - **Background Asset Sync**: Resized `bg-help-parallax.png` from 1254x1254px to 1024x1024px to match the CSS animation travel distance and prevent visual reset/jump every ~32 seconds.
-
-### Fixed
-
-- **404 Product Error**: Resolved "Paket top-up gagal dimuat" error caused by incorrect API URL mapping.
-- **Response Parsing**: Corrected frontend logic to extract `result.data` from API response wrapper.
-- **Sidebar Data**: Fixed missing launch scope data causing console errors on /help and other info pages.
-- **Placeholder Text**: Replaced hardcoded placeholder support details with dynamic values from `.env`.
-- **Animation Reset**: Fixed the visual jump in Help page background animation by synchronizing image dimensions (1024px) with the keyframe travel distance (-1024px).
 
 ## [1.7.0-beta.1] - 2026-05-01
 
