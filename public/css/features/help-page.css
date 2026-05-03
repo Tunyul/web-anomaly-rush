@@ -30,8 +30,17 @@
 .help-page-scrollable {
   position: relative;
   z-index: 1;
-  overflow-y: auto;
   min-height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: none;
+}
+
+/* Fix scroll bounce on desktop */
+@media (min-width: 769px) {
+  .help-page-scrollable {
+    height: 100vh;
+    overflow-y: auto;
+  }
 }
 
 /* Hero Section */

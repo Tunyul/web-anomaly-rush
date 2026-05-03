@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.0-beta.3] - 2026-05-03
+
+This release focuses on Help page UI fixes including navbar active state correction and scroll bounce elimination.
+
+### Fixed
+
+- **Help Navbar Active State**: Moved `active` class from "Home" to "Help" button in `help.html` navigation bar.
+- **Help Page Scroll Bounce**: Added `overscroll-behavior: none` and fixed container height to `100vh` on desktop to prevent scroll bounce effect.
+
 ## [1.7.0-beta.3] - 2026-05-02
 
 This release focuses on Help page skeleton wireframe implementation with transparent backgrounds, infinite parallax scrolling, and empty section layout structure.
