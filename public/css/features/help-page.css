@@ -1,5 +1,63 @@
 /* Help Page Styles */
 
+/* Navbar Wireframe */
+.navbar-wireframe {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 106px;
+  background: rgba(30, 30, 50, 0.3);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
+  z-index: 100;
+}
+
+.portal-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-wireframe-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand-placeholder {
+  width: 240px;
+  height: 60px;
+  border: 2px dashed rgba(255, 204, 0, 0.5);
+  border-radius: 16px;
+  background: transparent;
+}
+
+.navbar-links-placeholder {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav-link-placeholder {
+  width: 80px;
+  height: 36px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: transparent;
+}
+
+.navbar-auth-placeholder {
+  width: 100px;
+  height: 44px;
+  border: 2px dashed rgba(150, 241, 62, 0.5);
+  border-radius: 22px;
+  background: transparent;
+}
+
 .help-page {
   min-height: 100vh;
   position: relative;
@@ -11,7 +69,7 @@
   min-height: 100vh;
   overflow-y: auto;
   overscroll-behavior: none;
-  clip-path: inset(106px 0 0 0);
+  margin-top: 106px;
 }
 
 /* Fix scroll bounce on desktop */
@@ -58,6 +116,7 @@
   .help-page-scrollable {
     height: 100vh;
     overflow-y: auto;
+    margin-top: 106px;
   }
 
   .help-page-scrollable .landing-footer {
@@ -84,7 +143,7 @@
 
 /* Hero Section */
 .help-hero {
-  padding: 106px 0 60px;
+  padding: 140px 0 60px;
   min-height: 500px;
   border: 3px dashed rgba(255, 255, 255, 0.3);
   border-radius: 24px;

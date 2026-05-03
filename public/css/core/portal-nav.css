@@ -266,10 +266,6 @@
   overflow: hidden;
 }
 
-.with-portal-nav > main {
-  padding-top: var(--portal-nav-offset);
-}
-
 .with-portal-nav > .page-shell {
   padding-top: calc(var(--portal-nav-offset) + 4px);
 }
