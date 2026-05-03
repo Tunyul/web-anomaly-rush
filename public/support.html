@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/info-page.css" />
+    <link rel="stylesheet" href="css/features/support-page.css" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
@@ -37,11 +37,11 @@
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
   <body
-    class="info-page with-portal-nav"
+    class="support-page with-portal-nav"
     data-info-page="support"
-    data-info-layout-version="2026-04-info-v1"
+    data-info-layout-version="2026-05-support-skeleton-v1"
   >
-    <div class="info-overlay"></div>
+    <div class="support-overlay"></div>
     <nav class="landing-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
         <a href="/" class="landing-brand"
@@ -66,182 +66,175 @@
         </button>
       </div>
     </nav>
-    <div class="container page-shell">
-      <div data-vue-info-hero>
-        <header class="page-header info-hero">
-          <div class="info-hero-main">
-            <div class="info-hero-summary">
-              <p class="page-kicker">Dukungan</p>
-              <h1 class="page-title">Bantuan Transaksi</h1>
-              <p class="info-hero-copy">
-                Gunakan halaman ini untuk masalah order, pembayaran, grant, atau akses akun.
-              </p>
-              <div class="info-pill-row" aria-label="Area dukungan utama">
-                <span class="info-pill"><i class="fa-solid fa-credit-card"></i>Pembayaran</span>
-                <span class="info-pill"><i class="fa-solid fa-gift"></i>Grant</span>
-                <span class="info-pill"><i class="fa-solid fa-user-shield"></i>Akses akun</span>
+
+    <main class="support-page-scrollable">
+      <!-- Section 1: Hero -->
+      <section class="support-hero">
+        <div class="container">
+          <div class="support-hero-layout">
+            <!-- Left: MC Character Zone -->
+            <div class="support-mc-zone">
+              <div class="support-mc-character-placeholder"></div>
+              <div class="support-floating-icons">
+                <div class="floating-icon floating-icon-1"></div>
+                <div class="floating-icon floating-icon-2"></div>
+                <div class="floating-icon floating-icon-3"></div>
+              </div>
+            </div>
+
+            <!-- Right: Content Zone -->
+            <div class="support-content-zone">
+              <h1 class="support-title skeleton skeleton-title"></h1>
+              <p class="support-subtitle skeleton skeleton-subtitle"></p>
+              <div class="support-search-wrapper">
+                <div class="support-search-box skeleton-search-bar"></div>
               </div>
             </div>
           </div>
-          <aside class="panel-dark info-hero-status">
-            <span class="section-label">Kontak Bantuan</span>
-            <strong data-launch-decision-status>Status Saat Ini</strong>
-            <p>
-              Mohon siapkan Order ID dan bukti pembayaran agar kami dapat membantu Anda dengan lebih
-              cepat.
-            </p>
-            <div class="info-status-grid">
-              <div class="info-status-item">
-                <span>Email</span>
-                <span data-launch-support-email>Belum tersedia</span>
+        </div>
+      </section>
+
+      <!-- Section 2: Support Categories -->
+      <section class="support-categories">
+        <div class="container">
+          <h2 class="categories-title skeleton skeleton-section-title"></h2>
+          <p class="categories-subtitle skeleton skeleton-section-subtitle"></p>
+
+          <div class="support-categories-grid">
+            <!-- Category Card 1: Payment Issues -->
+            <a href="#" class="support-category-card skeleton-card">
+              <div class="category-icon-placeholder"></div>
+              <h3 class="category-title skeleton skeleton-category-title"></h3>
+              <p class="category-desc skeleton skeleton-category-desc"></p>
+              <span class="category-count skeleton skeleton-category-count"></span>
+            </a>
+
+            <!-- Category Card 2: Grant Problems -->
+            <a href="#" class="support-category-card skeleton-card">
+              <div class="category-icon-placeholder"></div>
+              <h3 class="category-title skeleton skeleton-category-title"></h3>
+              <p class="category-desc skeleton skeleton-category-desc"></p>
+              <span class="category-count skeleton skeleton-category-count"></span>
+            </a>
+
+            <!-- Category Card 3: Account Access -->
+            <a href="#" class="support-category-card skeleton-card">
+              <div class="category-icon-placeholder"></div>
+              <h3 class="category-title skeleton skeleton-category-title"></h3>
+              <p class="category-desc skeleton skeleton-category-desc"></p>
+              <span class="category-count skeleton skeleton-category-count"></span>
+            </a>
+
+            <!-- Category Card 4: Order History -->
+            <a href="#" class="support-category-card skeleton-card">
+              <div class="category-icon-placeholder"></div>
+              <h3 class="category-title skeleton skeleton-category-title"></h3>
+              <p class="category-desc skeleton skeleton-category-desc"></p>
+              <span class="category-count skeleton skeleton-category-count"></span>
+            </a>
+
+            <!-- Category Card 5: Duplicate Charge -->
+            <a href="#" class="support-category-card skeleton-card">
+              <div class="category-icon-placeholder"></div>
+              <h3 class="category-title skeleton skeleton-category-title"></h3>
+              <p class="category-desc skeleton skeleton-category-desc"></p>
+              <span class="category-count skeleton skeleton-category-count"></span>
+            </a>
+
+            <!-- Category Card 6: Technical Issues -->
+            <a href="#" class="support-category-card skeleton-card">
+              <div class="category-icon-placeholder"></div>
+              <h3 class="category-title skeleton skeleton-category-title"></h3>
+              <p class="category-desc skeleton skeleton-category-desc"></p>
+              <span class="category-count skeleton skeleton-category-count"></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Recent Tickets -->
+      <section class="support-recent-tickets">
+        <div class="container">
+          <h2 class="recent-title skeleton skeleton-section-title"></h2>
+          <p class="recent-subtitle skeleton skeleton-section-subtitle"></p>
+
+          <div class="recent-tickets-list">
+            <!-- Ticket Item 1 -->
+            <a href="#" class="recent-ticket-item skeleton-article">
+              <i class="fa-solid fa-circle-question ticket-icon"></i>
+              <div class="ticket-content">
+                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
+                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
               </div>
-              <div class="info-status-item">
-                <span>Jam</span>
-                <strong data-launch-support-hours>Belum tersedia</strong>
+              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
+            </a>
+
+            <!-- Ticket Item 2 -->
+            <a href="#" class="recent-ticket-item skeleton-article">
+              <i class="fa-solid fa-circle-question ticket-icon"></i>
+              <div class="ticket-content">
+                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
+                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
               </div>
-            </div>
-          </aside>
-        </header>
-      </div>
-      <div class="status-banner status-warning">
-        Kirim laporan bila Anda punya order ID dan bukti yang sesuai.
-      </div>
-      <div class="info-layout">
-        <main class="info-content">
-          <nav class="info-quick-nav" data-info-quick-nav aria-label="Navigasi bagian">
-            <a href="#handled-cases" class="info-quick-nav-link">Ditangani</a>
-            <a href="#out-of-scope" class="info-quick-nav-link">Di luar cakupan</a>
-            <a href="#evidence" class="info-quick-nav-link">Bukti</a>
-            <a href="#decision-matrix" class="info-quick-nav-link">Matriks</a>
-            <a href="#faq" class="info-quick-nav-link">FAQ</a>
-          </nav>
-          <section class="info-action-grid" data-info-action-grid>
-            <div class="info-action-head">
-              <strong>Aksi cepat support</strong>
-              <p>Pilih jalur tercepat untuk kasus Anda.</p>
-            </div>
-            <div class="info-action-links">
-              <a class="info-action-link is-primary" href="/dashboard">
-                <span>Buka Dashboard</span>
+              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
+            </a>
+
+            <!-- Ticket Item 3 -->
+            <a href="#" class="recent-ticket-item skeleton-article">
+              <i class="fa-solid fa-circle-question ticket-icon"></i>
+              <div class="ticket-content">
+                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
+                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
+              </div>
+              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
+            </a>
+
+            <!-- Ticket Item 4 -->
+            <a href="#" class="recent-ticket-item skeleton-article">
+              <i class="fa-solid fa-circle-question ticket-icon"></i>
+              <div class="ticket-content">
+                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
+                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
+              </div>
+              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
+            </a>
+
+            <!-- Ticket Item 5 -->
+            <a href="#" class="recent-ticket-item skeleton-article">
+              <i class="fa-solid fa-circle-question ticket-icon"></i>
+              <div class="ticket-content">
+                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
+                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
+              </div>
+              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Submit Ticket CTA -->
+      <section class="support-submit-cta">
+        <div class="container">
+          <div class="submit-cta-box">
+            <!-- Left: Content -->
+            <div class="submit-cta-content">
+              <h2 class="submit-title skeleton skeleton-contact-title"></h2>
+              <p class="submit-desc skeleton skeleton-contact-desc"></p>
+              <a href="#" class="submit-btn skeleton-btn">
+                <i class="fa-solid fa-headset"></i>
+                <span>Ajukan Tiket Baru</span>
               </a>
-              <a class="info-action-link is-warning" href="/topup"><span>Buka Top Up</span></a>
-              <a class="info-action-link" href="/help"><span>Buka Help</span></a>
             </div>
-          </section>
-          <section class="panel-dark info-card" id="handled-cases">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Bantuan Kami</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-life-ring"></i></span>
-                <h2>Hal yang bisa kami bantu</h2>
-              </div>
-              <p class="info-card-lead">
-                Kami dapat membantu Anda jika kendala berkaitan dengan data order dan pembayaran.
-              </p>
+
+            <!-- Right: Mascot/Monster Illustration Zone -->
+            <div class="submit-cta-decoration">
+              <div class="submit-character-placeholder"></div>
             </div>
-            <ul class="info-bullet-list">
-              <li>
-                Pembayaran telah berhasil, namun item belum masuk atau status order tidak berubah
-              </li>
-              <li>
-                Terdapat ketidaksesuaian pada nominal, receipt, atau metode pembayaran yang
-                digunakan
-              </li>
-              <li>
-                Terjadi pengisian ganda (duplicate charge) atau selisih hasil pengiriman yang dapat
-                dibuktikan
-              </li>
-              <li>Anda tidak dapat melihat riwayat order yang seharusnya terdaftar di akun Anda</li>
-            </ul>
-          </section>
-          <section class="panel-dark info-card" id="out-of-scope">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Di Luar Cakupan</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-ban"></i></span>
-                <h2>Hal yang tidak dapat kami tangani</h2>
-              </div>
-              <p class="info-card-lead">
-                Hal ini bertujuan agar tim dukungan kami tetap fokus pada penyelesaian transaksi
-                web.
-              </p>
-            </div>
-            <ul class="info-bullet-list">
-              <li>Bug gameplay, balancing, event, quest, atau progres di dalam game</li>
-              <li>Masalah ban, moderasi, atau sengketa antar komunitas</li>
-              <li>Permintaan refund karena berubah pikiran setelah order diproses dengan benar</li>
-              <li>Laporan kendala tanpa menyertakan Order ID atau bukti pembayaran yang sah</li>
-            </ul>
-          </section>
-          <section class="panel-dark info-card" id="evidence">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Persiapan Data</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-file-lines"></i></span>
-                <h2>Mohon lampirkan data berikut:</h2>
-              </div>
-              <p class="info-card-lead">
-                Tanpa data ini, kami tidak memiliki dasar untuk menelusuri transaksi Anda.
-              </p>
-            </div>
-            <ul class="info-bullet-list">
-              <li>Order ID, Game UID, nominal, mata uang, dan waktu transaksi</li>
-              <li>Bukti pembayaran yang sah atau tangkapan layar status checkout</li>
-              <li>Penjelasan singkat mengenai kendala yang Anda alami</li>
-              <li>Jika item masuk sebagian, mohon tuliskan detail yang sudah Anda terima</li>
-            </ul>
-          </section>
-          <section
-            class="panel-dark info-card"
-            id="decision-matrix"
-            data-info-decision-matrix
-            hidden
-          ></section>
-          <section class="panel-dark info-card" id="faq" data-info-faq hidden></section>
-        </main>
-        <aside class="info-sidebar" data-vue-info-sidebar>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Layanan aktif</span>
-            <div class="scope-summary">
-              <div class="scope-summary-item">
-                <span>Market</span>
-                <strong data-launch-primary-market>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Mata uang</span>
-                <strong data-launch-currencies>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Pembayaran</span>
-                <strong data-launch-payment-methods>Belum tersedia</strong>
-              </div>
-            </div>
-          </section>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Status layanan</span>
-            <div class="scope-summary">
-              <div class="scope-summary-item">
-                <span>Channel</span>
-                <strong data-launch-support-channel>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Legal</span>
-                <strong data-launch-legal-status>Belum tersedia</strong>
-              </div>
-            </div>
-          </section>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Halaman terkait</span>
-            <div class="info-link-list">
-              <a href="/help">Bantuan</a>
-              <a href="/terms">Ketentuan</a>
-              <a href="/privacy">Privasi</a>
-              <a href="/refund">Refund</a>
-            </div>
-          </section>
-        </aside>
-      </div>
-    </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
     <footer class="landing-footer" data-shared-footer></footer>
     <script defer src="js/core/landing-data.js"></script>
     <script defer src="vendor/lenis/lenis.min.js"></script>

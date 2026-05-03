@@ -37,6 +37,7 @@
   const mountFooter = (container) => {
     if (!container) return;
     container.innerHTML = getFooterMarkup();
+    container.classList.add('footer-active');
   };
 
   if (typeof window !== 'undefined') {

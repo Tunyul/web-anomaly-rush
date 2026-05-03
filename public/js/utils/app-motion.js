@@ -36,8 +36,18 @@
     return document.body.classList.contains('landing-page') && pathname !== '/';
   };
 
+  const hasCustomScrollContainer = () => {
+    return (
+      document.querySelector('.help-page-scrollable') ||
+      document.querySelector('.support-page-scrollable')
+    );
+  };
+
   const canUseLenis = () =>
-    typeof window.Lenis === 'function' && !reducedMotionQuery.matches && !isLandingDeepLinkRoute();
+    typeof window.Lenis === 'function' &&
+    !reducedMotionQuery.matches &&
+    !isLandingDeepLinkRoute() &&
+    !hasCustomScrollContainer();
 
   const canPrefetchDocuments = () => {
     const connection = navigator.connection;

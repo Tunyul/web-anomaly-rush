@@ -7,12 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [1.7.0-beta.3] - 2026-05-03
 
-This release focuses on Help page UI fixes including navbar active state correction and scroll bounce elimination.
+This release focuses on Help page UI fixes including navbar active state correction, scroll bounce elimination, wheel scroll functionality restoration, footer visibility and positioning fix, and complete skeleton/wireframe layout redesign with decorative elements. Support page skeleton implementation also added.
+
+### Added
+
+- **Support Page Skeleton Layout**: Complete HTML structure for support page matching help page pattern with 4 sections (Hero, Support Categories, Recent Tickets, Submit Ticket CTA).
+- **Support Categories Grid**: 6 skeleton cards (Payment Issues, Grant Problems, Account Access, Order History, Duplicate Charge, Technical Issues) with icon placeholders.
+- **Recent Tickets List**: 5 skeleton items replacing popular articles with ticket-specific icons and navigation arrows.
+- **Submit Ticket CTA**: 2-column layout with content left and mascot/monster illustration zone right.
+- **Support Page CSS**: Created `public/css/features/support-page.css` with class name refactoring (help-* → support-*).
+- **Screenshot Automation**: Created `scripts/audit/support-screenshots.js` for desktop and mobile screenshot capture.
+- **Help Page Skeleton Layout Redesign**: Complete HTML structure update for 4 sections (Hero, Categories, Popular Articles, Contact CTA) with wireframe placeholders.
+- **MC Character Zone**: Left column hero section with character placeholder (280x380px) and floating icons animation.
+- **Category Grid Cards**: 6 skeleton cards with icon placeholders, title/description/count badges, hover effects.
+- **Popular Articles List**: 5 skeleton items with FontAwesome icons, title/excerpt, arrow indicators, hover animations.
+- **Contact CTA Section**: 2-column layout with content left and mascot/monster illustration zone right.
+- **Floating Icons Animation**: 3 animated floating icons with different positions and delays in hero section.
+- **Skeleton CSS Patterns**: Comprehensive skeleton styles for all elements (titles, descriptions, buttons, cards, articles).
+- **Layout Documentation**: Created `docs/help-page-layout-docs.md` for continuity and AI agent recovery.
+
+### Changed
+
+- **Support Page CSS Refactoring**: Batch class name replacement using sed commands (1000+ lines) to maintain consistency with help page pattern.
+- **Hero Section Structure**: Redesigned from simple grid to MC character zone + content zone with search bar and quick links placeholders.
+- **Categories Grid**: Updated from basic grid to card-based layout with icon placeholders and count badges.
+- **Articles List**: Enhanced from simple list to detailed items with icons, excerpts, and arrow navigation indicators.
+- **Contact CTA**: Transformed from single column to 2-column layout with decorative character zone.
+- **CSS Architecture**: Added extensive skeleton pattern classes (.skeleton-card, .skeleton-article, .skeleton-btn, etc.).
 
 ### Fixed
 
+- **Help Page Wheel Scroll Functionality**: Disabled Lenis smooth scroll library for help and support pages by adding `hasCustomScrollContainer()` detection in `app-motion.js`. Native wheel scroll now works properly on `.help-page-scrollable` container.
+- **Footer Visibility Bug**: Added `footer-active` class injection in `site-footer.js` after HTML rendering. Footer was hidden due to `opacity: 0` and `visibility: hidden` default styles.
+- **Footer Position Fix**: Changed footer from `position: fixed` to `position: relative` in help page CSS. Footer now appears at the bottom of page content instead of floating at viewport bottom.
+- **Footer Styling Override**: Added transparent background, dashed top border, and responsive layout (mobile column → desktop row) for footer in help page.
 - **Help Navbar Active State**: Moved `active` class from "Home" to "Help" button in `help.html` navigation bar.
-- **Help Page Scroll Bounce**: Added `overscroll-behavior: none` and fixed container height to `100vh` on desktop to prevent scroll bounce effect.
+- **Help Page Scroll Container**: Restored `height: 100vh` and `overflow-y: auto` for `.help-page-scrollable` after footer position fix removed it accidentally.
 
 ## [1.7.0-beta.3] - 2026-05-02
 
