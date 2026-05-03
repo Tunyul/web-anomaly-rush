@@ -24,13 +24,16 @@
   width: 100%;
   transform: none;
   margin-top: 40px;
+  background: #111827;
+  border-top: none;
+  padding: 10px 0;
 }
 
 /* Footer styling untuk help page */
 .help-page-scrollable .landing-footer {
-  background: transparent;
-  border-top: 3px dashed rgba(255, 255, 255, 0.3);
-  padding: 24px 20px;
+  background: #111827;
+  border-top: none;
+  padding: 10px 0;
   color: #94a3b8;
 }
 
@@ -38,7 +41,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
 }
 
 .help-page-scrollable .landing-footer a {
@@ -58,7 +61,7 @@
   }
 
   .help-page-scrollable .landing-footer {
-    padding: 32px 40px;
+    padding: 10px 0;
   }
 
   .help-page-scrollable .landing-footer .site-footer-top-row {
@@ -76,8 +79,6 @@
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
-    padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
   }
 }
 
