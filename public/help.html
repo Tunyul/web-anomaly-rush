@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/help-page.css" />
+    <link rel="stylesheet" href="css/features/help-page.css?v=11" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
@@ -40,7 +40,7 @@
     <script defer src="js/utils/app-motion.js"></script>
     <script defer src="js/core/auth-session.js"></script>
     <script defer src="js/core/language.js"></script>
-    <script defer src="js/core/portal-nav.js"></script>
+    <script defer src="js/core/portal-nav.js?v=4"></script>
     <script defer src="js/core/site-footer.js"></script>
     <script type="module" src="/ui/portal-ui.js"></script>
     <script defer src="js/features/info-page.js"></script>
@@ -93,196 +93,11 @@
 
     <main class="help-main help-page-scrollable">
       <div class="help-content-wrapper">
-        <!-- Section 1: Hero -->
-        <section class="help-hero">
-          <div class="container">
-            <div class="help-hero-layout">
-              <!-- Left: MC Character Zone -->
-              <div class="help-mc-zone">
-                <div class="help-mc-character-placeholder"></div>
-                <div class="help-floating-icons">
-                  <div class="floating-icon floating-icon-1"></div>
-                  <div class="floating-icon floating-icon-2"></div>
-                  <div class="floating-icon floating-icon-3"></div>
-                </div>
-              </div>
-
-              <!-- Right: Content Zone -->
-              <div class="help-content-zone">
-                <h1 class="help-title skeleton skeleton-title"></h1>
-                <p class="help-subtitle skeleton skeleton-subtitle"></p>
-
-                <!-- Search Bar -->
-                <div class="help-search-wrapper">
-                  <div class="help-search-box">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input
-                      type="text"
-                      class="help-search-input"
-                      placeholder="Cari bantuan..."
-                      disabled
-                    />
-                    <button class="help-search-btn" disabled>Cari</button>
-                  </div>
-                </div>
-
-                <!-- Quick Links -->
-                <div class="help-quick-links">
-                  <span class="quick-label">Populer:</span>
-                  <a href="#" class="quick-link skeleton-link">Top Up Gagal</a>
-                  <a href="#" class="quick-link skeleton-link">Verifikasi UID</a>
-                  <a href="#" class="quick-link skeleton-link">Refund</a>
-                </div>
-              </div>
-            </div>
+        <div class="container">
+          <div class="wireframe-container">
+            <!-- Wireframe content placeholder -->
           </div>
-        </section>
-
-        <!-- Section 2: Categories -->
-        <section class="help-categories">
-          <div class="container">
-            <h2 class="categories-title skeleton skeleton-section-title"></h2>
-            <p class="categories-subtitle skeleton skeleton-section-subtitle"></p>
-
-            <div class="help-categories-grid">
-              <!-- Category Card 1 -->
-              <a href="#" class="help-category-card skeleton-card">
-                <div class="category-icon-placeholder"></div>
-                <h3 class="category-title skeleton skeleton-category-title"></h3>
-                <p class="category-desc skeleton skeleton-category-desc"></p>
-                <span class="category-count skeleton skeleton-category-count"></span>
-              </a>
-
-              <!-- Category Card 2 -->
-              <a href="#" class="help-category-card skeleton-card">
-                <div class="category-icon-placeholder"></div>
-                <h3 class="category-title skeleton skeleton-category-title"></h3>
-                <p class="category-desc skeleton skeleton-category-desc"></p>
-                <span class="category-count skeleton skeleton-category-count"></span>
-              </a>
-
-              <!-- Category Card 3 -->
-              <a href="#" class="help-category-card skeleton-card">
-                <div class="category-icon-placeholder"></div>
-                <h3 class="category-title skeleton skeleton-category-title"></h3>
-                <p class="category-desc skeleton skeleton-category-desc"></p>
-                <span class="category-count skeleton skeleton-category-count"></span>
-              </a>
-
-              <!-- Category Card 4 -->
-              <a href="#" class="help-category-card skeleton-card">
-                <div class="category-icon-placeholder"></div>
-                <h3 class="category-title skeleton skeleton-category-title"></h3>
-                <p class="category-desc skeleton skeleton-category-desc"></p>
-                <span class="category-count skeleton skeleton-category-count"></span>
-              </a>
-
-              <!-- Category Card 5 -->
-              <a href="#" class="help-category-card skeleton-card">
-                <div class="category-icon-placeholder"></div>
-                <h3 class="category-title skeleton skeleton-category-title"></h3>
-                <p class="category-desc skeleton skeleton-category-desc"></p>
-                <span class="category-count skeleton skeleton-category-count"></span>
-              </a>
-
-              <!-- Category Card 6 -->
-              <a href="#" class="help-category-card skeleton-card featured">
-                <span class="category-badge">Populer</span>
-                <div class="category-icon-placeholder"></div>
-                <h3 class="category-title skeleton skeleton-category-title"></h3>
-                <p class="category-desc skeleton skeleton-category-desc"></p>
-                <span class="category-count skeleton skeleton-category-count"></span>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 3: Popular Articles -->
-        <section class="help-popular-articles">
-          <div class="container">
-            <h2 class="popular-title skeleton skeleton-section-title"></h2>
-            <p class="popular-subtitle skeleton skeleton-section-subtitle"></p>
-
-            <div class="popular-articles-list">
-              <!-- Article Item 1 -->
-              <a href="#" class="popular-article-item skeleton-article">
-                <i class="fa-solid fa-circle-question article-icon"></i>
-                <div class="article-content">
-                  <h3 class="article-title skeleton skeleton-article-title"></h3>
-                  <p class="article-excerpt skeleton skeleton-article-excerpt"></p>
-                </div>
-                <i class="fa-solid fa-chevron-right article-arrow"></i>
-              </a>
-
-              <!-- Article Item 2 -->
-              <a href="#" class="popular-article-item skeleton-article">
-                <i class="fa-solid fa-circle-question article-icon"></i>
-                <div class="article-content">
-                  <h3 class="article-title skeleton skeleton-article-title"></h3>
-                  <p class="article-excerpt skeleton skeleton-article-excerpt"></p>
-                </div>
-                <i class="fa-solid fa-chevron-right article-arrow"></i>
-              </a>
-
-              <!-- Article Item 3 -->
-              <a href="#" class="popular-article-item skeleton-article">
-                <i class="fa-solid fa-circle-question article-icon"></i>
-                <div class="article-content">
-                  <h3 class="article-title skeleton skeleton-article-title"></h3>
-                  <p class="article-excerpt skeleton skeleton-article-excerpt"></p>
-                </div>
-                <i class="fa-solid fa-chevron-right article-arrow"></i>
-              </a>
-
-              <!-- Article Item 4 -->
-              <a href="#" class="popular-article-item skeleton-article">
-                <i class="fa-solid fa-circle-question article-icon"></i>
-                <div class="article-content">
-                  <h3 class="article-title skeleton skeleton-article-title"></h3>
-                  <p class="article-excerpt skeleton skeleton-article-excerpt"></p>
-                </div>
-                <i class="fa-solid fa-chevron-right article-arrow"></i>
-              </a>
-
-              <!-- Article Item 5 -->
-              <a href="#" class="popular-article-item skeleton-article">
-                <i class="fa-solid fa-circle-question article-icon"></i>
-                <div class="article-content">
-                  <h3 class="article-title skeleton skeleton-article-title"></h3>
-                  <p class="article-excerpt skeleton skeleton-article-excerpt"></p>
-                </div>
-                <i class="fa-solid fa-chevron-right article-arrow"></i>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- Section 4: Contact CTA -->
-        <section class="help-contact-cta">
-          <div class="container">
-            <div class="contact-cta-box">
-              <!-- Left: Content -->
-              <div class="contact-cta-content">
-                <h2 class="contact-title skeleton skeleton-contact-title"></h2>
-                <p class="contact-desc skeleton skeleton-contact-desc"></p>
-                <a href="#" class="contact-btn skeleton-btn">
-                  <i class="fa-solid fa-headset"></i>
-                  <span>Hubungi Support</span>
-                </a>
-              </div>
-
-              <!-- Right: Mascot/Monster Illustration Zone -->
-              <div class="contact-cta-decoration">
-                <div class="contact-character-placeholder"></div>
-                <div class="floating-help-icons">
-                  <div class="floating-icon floating-icon-chat"></div>
-                  <div class="floating-icon floating-icon-email"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
+        </div>
         <footer class="landing-footer" data-shared-footer></footer>
       </div>
     </main>
