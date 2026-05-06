@@ -126,7 +126,7 @@
   flex-direction: column;
 }
 
-.portal-nav.has-overlap ~ main .wireframe-container {
+.portal-nav.has-overlap ~ main .help-hero {
   clip-path: inset(0 0 0 0);
 }
 

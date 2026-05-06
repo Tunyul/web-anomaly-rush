@@ -210,27 +210,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Check overlap on scroll
     const checkOverlap = () => {
-      const wireframeContainer = document.querySelector('.wireframe-container');
-      if (!wireframeContainer) return;
+      const firstSection = document.querySelector('.help-hero');
+      if (!firstSection) return;
 
       const containerRect = helpScrollable.getBoundingClientRect();
-      const wireframeRect = wireframeContainer.getBoundingClientRect();
+      const sectionRect = firstSection.getBoundingClientRect();
 
       // Calculate position relative to scroll container
-      const relativeTop = wireframeRect.top - containerRect.top;
+      const relativeTop = sectionRect.top - containerRect.top;
       const navbarHeight = 106;
       const bufferSpace = 20; // Jarak antara konten dan navbar
 
-      // If wireframe container is near the top (within navbar height + buffer)
+      // If section is near the top (within navbar height + buffer)
       if (relativeTop <= navbarHeight + bufferSpace && relativeTop > -100) {
         nav.classList.add('has-overlap');
 
         // Dynamic clip-path: clip the portion that goes behind navbar + buffer
         const clipAmount = Math.max(0, navbarHeight + bufferSpace - relativeTop);
-        wireframeContainer.style.clipPath = `inset(${clipAmount}px 0 0 0)`;
+        firstSection.style.clipPath = `inset(${clipAmount}px 0 0 0)`;
       } else {
         nav.classList.remove('has-overlap');
-        wireframeContainer.style.clipPath = 'inset(0 0 0 0)';
+        firstSection.style.clipPath = 'inset(0 0 0 0)';
       }
     };
 
