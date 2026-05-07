@@ -208,29 +208,38 @@ document.addEventListener('DOMContentLoaded', () => {
   if (helpScrollable) {
     helpScrollable.addEventListener('scroll', handleScroll, { passive: true });
 
-    // Check overlap on scroll
+    // Check overlap on scroll for ALL sections
     const checkOverlap = () => {
-      const firstSection = document.querySelector('.help-hero');
-      if (!firstSection) return;
+      const sections = document.querySelectorAll('.help-content-wrapper > .container > section');
+      if (!sections.length) return;
 
       const containerRect = helpScrollable.getBoundingClientRect();
-      const sectionRect = firstSection.getBoundingClientRect();
-
-      // Calculate position relative to scroll container
-      const relativeTop = sectionRect.top - containerRect.top;
       const navbarHeight = 106;
       const bufferSpace = 20; // Jarak antara konten dan navbar
 
-      // If section is near the top (within navbar height + buffer)
-      if (relativeTop <= navbarHeight + bufferSpace && relativeTop > -100) {
-        nav.classList.add('has-overlap');
+      sections.forEach((section) => {
+        const sectionRect = section.getBoundingClientRect();
+        // Calculate position relative to scroll container
+        const relativeTop = sectionRect.top - containerRect.top;
 
-        // Dynamic clip-path: clip the portion that goes behind navbar + buffer
-        const clipAmount = Math.max(0, navbarHeight + bufferSpace - relativeTop);
-        firstSection.style.clipPath = `inset(${clipAmount}px 0 0 0)`;
-      } else {
+        // If section is near the top (within navbar height + buffer)
+        if (relativeTop < navbarHeight + bufferSpace && relativeTop + sectionRect.height > 0) {
+          nav.classList.add('has-overlap');
+
+          // Dynamic clip-path: clip the portion that goes behind navbar + buffer
+          const clipAmount = Math.max(0, navbarHeight + bufferSpace - relativeTop);
+          section.style.clipPath = `inset(${clipAmount}px 0 0 0)`;
+        } else {
+          section.style.clipPath = 'inset(0 0 0 0)';
+        }
+      });
+
+      // Remove has-overlap if no section is currently clipped
+      const isAnyClipped = Array.from(sections).some(
+        (s) => s.style.clipPath && s.style.clipPath !== 'inset(0 0 0 0)',
+      );
+      if (!isAnyClipped) {
         nav.classList.remove('has-overlap');
-        firstSection.style.clipPath = 'inset(0 0 0 0)';
       }
     };
 

@@ -167,7 +167,6 @@ html {
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  overflow: hidden;
 }
 
 html::-webkit-scrollbar {
