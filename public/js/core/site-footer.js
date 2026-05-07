@@ -34,10 +34,12 @@
     `;
   };
 
-  const mountFooter = (container) => {
+  const mountFooter = (container, autoActivate = true) => {
     if (!container) return;
     container.innerHTML = getFooterMarkup();
-    container.classList.add('footer-active');
+    if (autoActivate) {
+      container.classList.add('footer-active');
+    }
   };
 
   if (typeof window !== 'undefined') {
@@ -46,7 +48,13 @@
     document.addEventListener('DOMContentLoaded', () => {
       const footerElement = document.querySelector('[data-shared-footer]');
       if (footerElement && !window.renderLanding) {
-        mountFooter(footerElement);
+        // Check if page has snap-container (home) or help-page-scrollable
+        const isSnapPage = document.querySelector('.snap-container') !== null;
+        const isHelpPage = document.querySelector('.help-page-scrollable') !== null;
+
+        // Auto-activate only for pages without custom scroll controller
+        const shouldAutoActivate = !isSnapPage && !isHelpPage;
+        mountFooter(footerElement, shouldAutoActivate);
       }
     });
   }
