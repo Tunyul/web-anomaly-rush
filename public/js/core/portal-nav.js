@@ -210,7 +210,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Check overlap on scroll for ALL sections
     const checkOverlap = () => {
-      const sections = document.querySelectorAll('.help-content-wrapper > .container > section');
+      const wrapperClass = helpScrollable.classList.contains('support-page-scrollable')
+        ? '.support-content-wrapper'
+        : '.help-content-wrapper';
+      const sections = document.querySelectorAll(`${wrapperClass} > .container > section`);
       if (!sections.length) return;
 
       const containerRect = helpScrollable.getBoundingClientRect();
