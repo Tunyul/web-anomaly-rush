@@ -9,7 +9,7 @@
       name="description"
       content="Dukungan order Anomaly Rush untuk masalah pembayaran, grant, receipt, dan akses akun."
     />
-    <meta name="theme-color" content="#8e59ef" />
+    <meta name="theme-color" content="#96f13e" />
     <script src="js/core/i18n-bootstrap.js"></script>
     <link
       rel="preload"
@@ -29,32 +29,60 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/support-page.css" />
+    <link rel="stylesheet" href="css/features/support-page.css?v=12" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
+    <script defer src="js/core/landing-data.js"></script>
+    <script defer src="vendor/lenis/lenis.min.js"></script>
+    <script defer src="js/utils/app-motion.js"></script>
+    <script defer src="js/core/auth-session.js"></script>
+    <script defer src="js/core/language.js"></script>
+    <script defer src="js/core/portal-nav.js?v=5"></script>
+    <script defer src="js/core/site-footer.js"></script>
+    <script defer src="js/core/help-footer-controller.js"></script>
+    <script type="module" src="/ui/portal-ui.js"></script>
+    <script defer src="js/features/info-page.js"></script>
   </head>
   <body
-    class="support-page with-portal-nav"
+    class="info-page info-page--support with-portal-nav"
     data-info-page="support"
     data-info-layout-version="2026-05-support-skeleton-v1"
   >
-    <div class="support-overlay"></div>
-    <nav class="landing-nav" aria-label="Primary">
+    <div class="info-overlay"></div>
+
+    <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
         <a href="/" class="landing-brand"
           ><img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
           <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
         >
         <div class="nav-links" id="portalNavSupport">
-          <a href="/" data-i18n="nav.home">Home</a
-          ><a href="/update" data-i18n="nav.updates">Update</a
-          ><a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a
-          ><a href="/help" data-i18n="nav.help">Help</a
-          ><a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
+          <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
+          <a
+            href="/"
+            class="nav-link nav-link--primary"
+            data-nav-section="2"
+            data-i18n="nav.updates"
+            >Update</a
+          >
+          <a
+            href="/topup"
+            class="highlight nav-link nav-link--primary nav-link--topup"
+            data-i18n="nav.topup"
+            >Top Up</a
+          >
+          <a href="/help" class="nav-link nav-link--primary" data-i18n="nav.help">Help</a>
+          <a href="/support" class="active nav-link nav-link--primary" data-i18n="nav.support"
+            >Support</a
+          >
+          <a href="/login" class="nav-auth-link nav-link nav-link--account" data-i18n="nav.login"
+            >Masuk</a
+          >
         </div>
+
         <button
           class="mobile-menu-btn"
           type="button"
@@ -67,183 +95,148 @@
       </div>
     </nav>
 
-    <main class="support-page-scrollable">
-      <!-- Section 1: Hero -->
-      <section class="support-hero">
+    <main class="support-main support-page-scrollable">
+      <div class="support-content-wrapper">
         <div class="container">
-          <div class="support-hero-layout">
-            <!-- Left: MC Character Zone -->
-            <div class="support-mc-zone">
-              <div class="support-mc-character-placeholder"></div>
-              <div class="support-floating-icons">
-                <div class="floating-icon floating-icon-1"></div>
-                <div class="floating-icon floating-icon-2"></div>
-                <div class="floating-icon floating-icon-3"></div>
+          <!-- Hero Section -->
+          <section class="support-hero">
+            <div class="support-hero-layout">
+              <div class="support-mc-zone">
+                <div class="support-mc-character-placeholder"></div>
+                <div class="support-floating-icons">
+                  <div class="floating-icon floating-icon-1"></div>
+                  <div class="floating-icon floating-icon-2"></div>
+                  <div class="floating-icon floating-icon-3"></div>
+                </div>
+              </div>
+              <div class="support-content-zone">
+                <div class="skeleton skeleton-title"></div>
+                <div class="skeleton skeleton-subtitle"></div>
+                <div class="skeleton skeleton-search-bar"></div>
+                <div class="help-quick-links">
+                  <div class="skeleton skeleton-quick-label"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                </div>
               </div>
             </div>
+          </section>
 
-            <!-- Right: Content Zone -->
-            <div class="support-content-zone">
-              <h1 class="support-title skeleton skeleton-title"></h1>
-              <p class="support-subtitle skeleton skeleton-subtitle"></p>
-              <div class="support-search-wrapper">
-                <div class="support-search-box skeleton-search-bar"></div>
+          <!-- Categories Section -->
+          <section class="support-categories">
+            <div class="skeleton skeleton-section-title"></div>
+            <div class="skeleton skeleton-section-subtitle"></div>
+            <div class="support-categories-grid">
+              <div class="support-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-badge"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="support-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="support-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="support-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="support-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="support-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <!-- Section 2: Support Categories -->
-      <section class="support-categories">
-        <div class="container">
-          <h2 class="categories-title skeleton skeleton-section-title"></h2>
-          <p class="categories-subtitle skeleton skeleton-section-subtitle"></p>
-
-          <div class="support-categories-grid">
-            <!-- Category Card 1: Payment Issues -->
-            <a href="#" class="support-category-card skeleton-card">
-              <div class="category-icon-placeholder"></div>
-              <h3 class="category-title skeleton skeleton-category-title"></h3>
-              <p class="category-desc skeleton skeleton-category-desc"></p>
-              <span class="category-count skeleton skeleton-category-count"></span>
-            </a>
-
-            <!-- Category Card 2: Grant Problems -->
-            <a href="#" class="support-category-card skeleton-card">
-              <div class="category-icon-placeholder"></div>
-              <h3 class="category-title skeleton skeleton-category-title"></h3>
-              <p class="category-desc skeleton skeleton-category-desc"></p>
-              <span class="category-count skeleton skeleton-category-count"></span>
-            </a>
-
-            <!-- Category Card 3: Account Access -->
-            <a href="#" class="support-category-card skeleton-card">
-              <div class="category-icon-placeholder"></div>
-              <h3 class="category-title skeleton skeleton-category-title"></h3>
-              <p class="category-desc skeleton skeleton-category-desc"></p>
-              <span class="category-count skeleton skeleton-category-count"></span>
-            </a>
-
-            <!-- Category Card 4: Order History -->
-            <a href="#" class="support-category-card skeleton-card">
-              <div class="category-icon-placeholder"></div>
-              <h3 class="category-title skeleton skeleton-category-title"></h3>
-              <p class="category-desc skeleton skeleton-category-desc"></p>
-              <span class="category-count skeleton skeleton-category-count"></span>
-            </a>
-
-            <!-- Category Card 5: Duplicate Charge -->
-            <a href="#" class="support-category-card skeleton-card">
-              <div class="category-icon-placeholder"></div>
-              <h3 class="category-title skeleton skeleton-category-title"></h3>
-              <p class="category-desc skeleton skeleton-category-desc"></p>
-              <span class="category-count skeleton skeleton-category-count"></span>
-            </a>
-
-            <!-- Category Card 6: Technical Issues -->
-            <a href="#" class="support-category-card skeleton-card">
-              <div class="category-icon-placeholder"></div>
-              <h3 class="category-title skeleton skeleton-category-title"></h3>
-              <p class="category-desc skeleton skeleton-category-desc"></p>
-              <span class="category-count skeleton skeleton-category-count"></span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 3: Recent Tickets -->
-      <section class="support-recent-tickets">
-        <div class="container">
-          <h2 class="recent-title skeleton skeleton-section-title"></h2>
-          <p class="recent-subtitle skeleton skeleton-section-subtitle"></p>
-
-          <div class="recent-tickets-list">
-            <!-- Ticket Item 1 -->
-            <a href="#" class="recent-ticket-item skeleton-article">
-              <i class="fa-solid fa-circle-question ticket-icon"></i>
-              <div class="ticket-content">
-                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
-                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
+          <!-- Recent Tickets Section -->
+          <section class="support-recent-tickets">
+            <div class="skeleton skeleton-section-title"></div>
+            <div class="skeleton skeleton-section-subtitle"></div>
+            <div class="recent-tickets-list">
+              <div class="recent-ticket-item skeleton-article">
+                <i class="ticket-icon fa-solid fa-circle-question"></i>
+                <div class="ticket-content">
+                  <div class="skeleton skeleton-article-title"></div>
+                  <div class="skeleton skeleton-article-excerpt"></div>
+                </div>
+                <i class="ticket-arrow fa-solid fa-chevron-right"></i>
               </div>
-              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
-            </a>
-
-            <!-- Ticket Item 2 -->
-            <a href="#" class="recent-ticket-item skeleton-article">
-              <i class="fa-solid fa-circle-question ticket-icon"></i>
-              <div class="ticket-content">
-                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
-                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
+              <div class="recent-ticket-item skeleton-article">
+                <i class="ticket-icon fa-solid fa-circle-question"></i>
+                <div class="ticket-content">
+                  <div class="skeleton skeleton-article-title"></div>
+                  <div class="skeleton skeleton-article-excerpt"></div>
+                </div>
+                <i class="ticket-arrow fa-solid fa-chevron-right"></i>
               </div>
-              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
-            </a>
-
-            <!-- Ticket Item 3 -->
-            <a href="#" class="recent-ticket-item skeleton-article">
-              <i class="fa-solid fa-circle-question ticket-icon"></i>
-              <div class="ticket-content">
-                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
-                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
+              <div class="recent-ticket-item skeleton-article">
+                <i class="ticket-icon fa-solid fa-circle-question"></i>
+                <div class="ticket-content">
+                  <div class="skeleton skeleton-article-title"></div>
+                  <div class="skeleton skeleton-article-excerpt"></div>
+                </div>
+                <i class="ticket-arrow fa-solid fa-chevron-right"></i>
               </div>
-              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
-            </a>
-
-            <!-- Ticket Item 4 -->
-            <a href="#" class="recent-ticket-item skeleton-article">
-              <i class="fa-solid fa-circle-question ticket-icon"></i>
-              <div class="ticket-content">
-                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
-                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
+              <div class="recent-ticket-item skeleton-article">
+                <i class="ticket-icon fa-solid fa-circle-question"></i>
+                <div class="ticket-content">
+                  <div class="skeleton skeleton-article-title"></div>
+                  <div class="skeleton skeleton-article-excerpt"></div>
+                </div>
+                <i class="ticket-arrow fa-solid fa-chevron-right"></i>
               </div>
-              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
-            </a>
-
-            <!-- Ticket Item 5 -->
-            <a href="#" class="recent-ticket-item skeleton-article">
-              <i class="fa-solid fa-circle-question ticket-icon"></i>
-              <div class="ticket-content">
-                <h3 class="ticket-title skeleton skeleton-article-title"></h3>
-                <p class="ticket-excerpt skeleton skeleton-article-excerpt"></p>
+              <div class="recent-ticket-item skeleton-article">
+                <i class="ticket-icon fa-solid fa-circle-question"></i>
+                <div class="ticket-content">
+                  <div class="skeleton skeleton-article-title"></div>
+                  <div class="skeleton skeleton-article-excerpt"></div>
+                </div>
+                <i class="ticket-arrow fa-solid fa-chevron-right"></i>
               </div>
-              <i class="fa-solid fa-chevron-right ticket-arrow"></i>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Section 4: Submit Ticket CTA -->
-      <section class="support-submit-cta">
-        <div class="container">
-          <div class="submit-cta-box">
-            <!-- Left: Content -->
-            <div class="submit-cta-content">
-              <h2 class="submit-title skeleton skeleton-contact-title"></h2>
-              <p class="submit-desc skeleton skeleton-contact-desc"></p>
-              <a href="#" class="submit-btn skeleton-btn">
-                <i class="fa-solid fa-headset"></i>
-                <span>Ajukan Tiket Baru</span>
-              </a>
             </div>
+          </section>
 
-            <!-- Right: Mascot/Monster Illustration Zone -->
-            <div class="submit-cta-decoration">
-              <div class="submit-character-placeholder"></div>
+          <!-- Submit Ticket CTA Section -->
+          <section class="support-submit-cta">
+            <div class="submit-cta-box">
+              <div class="submit-cta-content">
+                <div class="skeleton skeleton-contact-title"></div>
+                <div class="skeleton skeleton-contact-desc"></div>
+                <a href="#" class="submit-btn skeleton-btn">
+                  <i class="fa-solid fa-headset"></i>
+                  <span>Ajukan Tiket Baru</span>
+                </a>
+              </div>
+              <div class="submit-cta-decoration">
+                <div class="submit-character-placeholder"></div>
+              </div>
             </div>
-          </div>
+          </section>
         </div>
-      </section>
+        <footer class="landing-footer skeleton-footer" data-shared-footer>
+          <div class="skeleton skeleton-footer-content"></div>
+        </footer>
+      </div>
     </main>
-
-    <footer class="landing-footer" data-shared-footer></footer>
-    <script defer src="js/core/landing-data.js"></script>
-    <script defer src="vendor/lenis/lenis.min.js"></script>
-    <script defer src="js/utils/app-motion.js"></script>
-    <script defer src="js/core/auth-session.js"></script>
-    <script defer src="js/core/language.js"></script>
-    <script defer src="js/core/portal-nav.js"></script>
-    <script defer src="js/core/site-footer.js"></script>
-    <script type="module" src="/ui/portal-ui.js"></script>
-    <script defer src="js/features/info-page.js"></script>
   </body>
 </html>

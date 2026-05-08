@@ -21,6 +21,7 @@
           <div class="footer-nav-links-compact">
             <a href="/topup">${t('Top Up', 'Top Up')}</a>
             <a href="/help">${t('Bantuan', 'Help')}</a>
+            <a href="/support">${t('Dukungan', 'Support')}</a>
             <a href="/terms">${t('Syarat', 'Terms')}</a>
             <a href="/privacy">${t('Privasi', 'Privacy')}</a>
           </div>
