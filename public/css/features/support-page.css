@@ -16,10 +16,20 @@
 }
 
 body.info-page--support {
-  background: url('../../assets/background/bg-help-parallax.png') repeat;
+  background: url('../../assets/background/bg-support-parallax.png') repeat;
   background-size: auto;
   background-position: 0 0;
-  animation: help-bg-scroll 32s linear infinite;
+  animation: support-bg-scroll 32s linear infinite;
+}
+
+@keyframes support-bg-scroll {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: -1696px 927px;
+  }
 }
 
 .support-page-scrollable {
