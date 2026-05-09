@@ -1,5 +1,65 @@
 /* Support Page Styles */
 
+/* Navbar Wireframe */
+.navbar-wireframe {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 106px;
+  background: rgba(30, 30, 50, 0.3);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
+  z-index: 100;
+}
+
+.portal-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.navbar-wireframe-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand-placeholder {
+  width: 240px;
+  height: 60px;
+  border: 2px dashed rgba(255, 204, 0, 0.5);
+  border-radius: 16px;
+  background: transparent;
+}
+
+.navbar-links-placeholder {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav-link-placeholder {
+  width: 80px;
+  height: 36px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: transparent;
+}
+
+.navbar-auth-placeholder {
+  width: 100px;
+  height: 44px;
+  border: 2px dashed rgba(150, 241, 62, 0.5);
+  border-radius: 22px;
+  background: transparent;
+}
+
 .support-page {
   min-height: 100vh;
   position: relative;
@@ -753,6 +813,34 @@ body.info-page--support {
 
 .skeleton-btn i {
   font-size: 1.3rem;
+}
+
+@media (min-width: 769px) {
+  .support-page-scrollable {
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .support-page-scrollable .landing-footer {
+    padding: 10px 0;
+  }
+
+  .support-page-scrollable .landing-footer .site-footer-top-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .support-page-scrollable .landing-footer .site-footer-bottom-row {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
 }
 
 /* Responsive */

@@ -1,0 +1,777 @@
+/* Terms Page Styles */
+
+/* Navbar Wireframe */
+.navbar-wireframe {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 106px;
+  background: rgba(30, 30, 50, 0.3);
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
+  z-index: 100;
+}
+
+.portal-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+}
+
+.navbar-wireframe-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand-placeholder {
+  width: 240px;
+  height: 60px;
+  border: 2px dashed rgba(255, 204, 0, 0.5);
+  border-radius: 16px;
+  background: transparent;
+}
+
+.navbar-links-placeholder {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.nav-link-placeholder {
+  width: 80px;
+  height: 36px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: transparent;
+}
+
+.navbar-auth-placeholder {
+  width: 100px;
+  height: 44px;
+  border: 2px dashed rgba(150, 241, 62, 0.5);
+  border-radius: 22px;
+  background: transparent;
+}
+
+.terms-page {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Override global html/body height for terms page */
+body.info-page--terms {
+  height: auto !important;
+  overflow: visible !important;
+  background: url('../../assets/background/bg-help-parallax.png') repeat;
+  background-size: auto;
+  background-position: 0 0;
+  animation: terms-bg-scroll 32s linear infinite;
+}
+
+@keyframes terms-bg-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -1024px 1024px;
+  }
+}
+
+.terms-page-scrollable {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: none;
+}
+
+/* Fix scroll bounce on desktop */
+/* Override footer position untuk terms page */
+.terms-page-scrollable .landing-footer {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  transform: none;
+  margin-top: 40px;
+  background: #111827;
+  border-top: none;
+  padding: 10px 0;
+}
+
+/* Footer styling untuk terms page */
+.terms-page-scrollable .landing-footer {
+  background: #111827;
+  border-top: none;
+  padding: 10px 0;
+  color: #94a3b8;
+  margin-top: auto;
+}
+
+.terms-page-scrollable .landing-footer .site-footer-minimal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.terms-page-scrollable .landing-footer a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.terms-page-scrollable .landing-footer a:hover {
+  color: #ffcc00;
+}
+
+.terms-page-scrollable .container {
+  padding-top: 20px;
+}
+
+/* Smooth fade when content approaches navbar */
+.terms-content-wrapper {
+  padding-top: 106px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hero Section */
+.terms-hero {
+  padding: 140px 0 60px;
+  min-height: 500px;
+}
+
+.terms-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.terms-mc-zone {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.terms-mc-character-placeholder {
+  width: 280px;
+  height: 380px;
+  border: 3px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: transparent;
+  position: relative;
+}
+
+.terms-mc-character-placeholder::before {
+  content: 'MC Character';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.2rem;
+}
+
+.terms-floating-icons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-icon {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: transparent;
+  animation: floatTerms 3s ease-in-out infinite;
+}
+
+.floating-icon-1 {
+  top: 10%;
+  right: 15%;
+  animation-delay: 0s;
+}
+
+.floating-icon-2 {
+  bottom: 25%;
+  left: 10%;
+  animation-delay: 1s;
+}
+
+.floating-icon-3 {
+  top: 45%;
+  left: 20%;
+  animation-delay: 2s;
+}
+
+@keyframes floatTerms {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.terms-content-zone {
+  text-align: left;
+  min-height: 300px;
+  position: relative;
+}
+
+.terms-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: skeletonLoading 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeletonLoading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-title {
+  width: 60%;
+  height: 48px;
+  margin-bottom: 16px;
+}
+
+.skeleton-subtitle {
+  width: 40%;
+  height: 24px;
+  margin-bottom: 32px;
+}
+
+.skeleton-section-title {
+  width: 50%;
+  height: 40px;
+  margin: 0 auto 8px;
+}
+
+.skeleton-section-subtitle {
+  width: 35%;
+  height: 20px;
+  margin: 0 auto 40px;
+}
+
+.skeleton-category-title {
+  width: 80%;
+  height: 24px;
+  margin: 16px auto 8px;
+}
+
+.skeleton-category-desc {
+  width: 90%;
+  height: 16px;
+  margin: 0 auto 12px;
+}
+
+.skeleton-article-title {
+  width: 70%;
+  height: 20px;
+  margin-bottom: 8px;
+}
+
+.skeleton-article-excerpt {
+  width: 90%;
+  height: 16px;
+}
+
+.skeleton-contact-title {
+  width: 60%;
+  height: 36px;
+  margin-bottom: 12px;
+}
+
+.skeleton-contact-desc {
+  width: 80%;
+  height: 20px;
+  margin-bottom: 24px;
+}
+
+.terms-subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: #666;
+  margin: 0 0 32px;
+}
+
+/* Skeleton Search Bar */
+.skeleton-search-bar {
+  height: 56px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+
+/* Quick Links */
+.terms-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.quick-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.95rem;
+  color: #666;
+  font-weight: 600;
+}
+
+.quick-link {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  color: #00aeef;
+  text-decoration: none;
+  padding: 6px 14px;
+  background: transparent;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+}
+
+.quick-link:hover {
+  background: rgba(0, 174, 239, 0.15);
+  color: #008cba;
+}
+
+/* Categories Section */
+.terms-categories {
+  padding: 60px 0;
+  min-height: 500px;
+}
+
+.categories-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #1a1a1a;
+  text-align: center;
+  margin: 0 0 8px;
+}
+
+.categories-subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  color: #666;
+  text-align: center;
+  margin: 0 0 40px;
+}
+
+.terms-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  min-height: 400px;
+}
+
+.terms-categories-grid::before {
+  content: none;
+}
+
+/* Category Card Skeleton */
+.skeleton-card {
+  position: relative;
+  background: transparent;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 280px;
+}
+
+.skeleton-card:hover {
+  border-color: rgba(255, 215, 0, 0.5);
+  transform: translateY(-4px);
+  background: transparent;
+}
+
+.category-icon-placeholder {
+  width: 64px;
+  height: 64px;
+  border: 3px dashed rgba(0, 174, 239, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.category-icon-placeholder::before {
+  content: '?';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(0, 174, 239, 0.5);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Skeleton Category Elements */
+.skeleton-category-title {
+  height: 22px;
+  width: 70%;
+  margin: 0 auto 8px;
+  border-radius: 8px;
+}
+
+.skeleton-category-desc {
+  height: 14px;
+  width: 90%;
+  margin: 0 auto 12px;
+  border-radius: 6px;
+}
+
+.skeleton-category-count {
+  display: inline-block;
+  height: 24px;
+  min-width: 60px;
+  padding: 0 12px;
+  border-radius: 12px;
+}
+
+/* Content Cards Section */
+.terms-content-cards {
+  padding: 60px 0;
+  min-height: 400px;
+}
+
+.content-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+  min-height: 300px;
+  position: relative;
+}
+
+/* Card Item Skeleton */
+.skeleton-card-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.skeleton-card-item:hover {
+  border-color: rgba(255, 215, 0, 0.5);
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+.card-header-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card-icon-placeholder {
+  width: 48px;
+  height: 48px;
+  border: 3px dashed rgba(0, 174, 239, 0.4);
+  border-radius: 12px;
+  background: transparent;
+}
+
+.skeleton-card-title {
+  height: 28px;
+  width: 60%;
+  border-radius: 8px;
+}
+
+.skeleton-card-lead {
+  height: 18px;
+  width: 80%;
+  border-radius: 6px;
+}
+
+.skeleton-bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.skeleton-bullet-item {
+  height: 16px;
+  width: 85%;
+  border-radius: 6px;
+  margin-left: 24px;
+}
+
+/* Contact CTA Section */
+.terms-contact-cta {
+  padding: 60px 0 80px;
+  min-height: 400px;
+}
+
+.contact-cta-box {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+  border-radius: 24px;
+  padding: 48px;
+  min-height: 300px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.contact-cta-box::before {
+  content: 'Contact CTA Box';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+}
+
+.contact-cta-content {
+  color: white;
+}
+
+.contact-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+
+.contact-desc {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0 0 24px;
+  opacity: 0.95;
+}
+
+/* Skeleton Contact Elements */
+.skeleton-contact-title {
+  height: 36px;
+  max-width: 80%;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+.skeleton-contact-desc {
+  height: 18px;
+  max-width: 90%;
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.contact-btn i {
+  display: block;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #ffd700, #ffb700);
+  color: #1a1a1a;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 32px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  box-shadow: 0 4px 0 #cc9900;
+  transition: all 0.2s ease;
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #cc9900;
+}
+
+.contact-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 0 #cc9900;
+}
+
+.contact-cta-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contact Character Placeholder (Skeleton) */
+.contact-character-placeholder {
+  width: 200px;
+  height: 280px;
+  border: 3px dashed rgba(255, 87, 34, 0.4);
+  border-radius: 20px;
+  background: transparent;
+  position: relative;
+}
+
+.contact-character-placeholder::before {
+  content: 'Monster/Mascot';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 87, 34, 0.5);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* Skeleton Button for Contact CTA */
+.skeleton-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border: 2px dashed rgba(255, 204, 0, 0.5);
+  border-radius: 50px;
+  background: transparent;
+  color: rgba(255, 204, 0, 0.7);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.skeleton-btn:hover {
+  border-color: rgba(255, 204, 0, 0.8);
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+.skeleton-btn i {
+  font-size: 1.3rem;
+}
+
+.skeleton-footer {
+  padding: 20px 0;
+  background: #111827;
+}
+
+.skeleton-footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 40px;
+  border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .terms-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .terms-mc-zone {
+    order: -1;
+  }
+
+  .terms-mc-character {
+    max-width: 280px;
+  }
+
+  .terms-content-zone {
+    text-align: center;
+  }
+
+  .terms-quick-links {
+    justify-content: center;
+  }
+
+  .terms-categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-cta-box {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .contact-cta-decoration {
+    order: -1;
+  }
+
+  .contact-character {
+    max-width: 200px;
+  }
+}
+
+@media (min-width: 769px) {
+  .terms-page-scrollable {
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .terms-page-scrollable .landing-footer {
+    padding: 10px 0;
+  }
+
+  .terms-page-scrollable .landing-footer .site-footer-top-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .terms-page-scrollable .landing-footer .site-footer-bottom-row {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}

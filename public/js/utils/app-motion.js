@@ -153,6 +153,17 @@
       return;
     }
 
+    // Disable Lenis for info pages with custom scroll containers
+    const isInfoPage = document.body.classList.contains('info-page');
+    const hasCustomScroll = document.querySelector(
+      '.terms-page-scrollable, .help-page-scrollable, .support-page-scrollable',
+    );
+
+    if (isInfoPage && hasCustomScroll) {
+      destroyLenis();
+      return;
+    }
+
     if (motionState.lenis) {
       motionState.lenis.resize();
       return;

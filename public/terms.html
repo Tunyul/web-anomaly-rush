@@ -29,33 +29,57 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/info-page.css" />
+    <link rel="stylesheet" href="css/features/terms-page.css?v=1" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
+    <script defer src="js/core/landing-data.js"></script>
+    <script defer src="vendor/lenis/lenis.min.js"></script>
+    <script defer src="js/utils/app-motion.js"></script>
+    <script defer src="js/core/auth-session.js"></script>
+    <script defer src="js/core/language.js"></script>
+    <script defer src="js/core/portal-nav.js?v=5"></script>
+    <script defer src="js/core/site-footer.js"></script>
+    <script defer src="js/core/help-footer-controller.js"></script>
+    <script type="module" src="/ui/portal-ui.js"></script>
+    <script defer src="js/features/info-page.js"></script>
   </head>
   <body
-    class="info-page with-portal-nav"
+    class="info-page info-page--terms with-portal-nav"
     data-info-page="terms"
-    data-info-layout-version="2026-04-info-v1"
+    data-info-layout-version="2026-05-terms-skeleton-v1"
   >
     <div class="info-overlay"></div>
 
-    <nav class="landing-nav" aria-label="Primary">
+    <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
-        <a href="/" class="landing-brand">
-          <img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
-          <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div>
-        </a>
+        <a href="/" class="landing-brand"
+          ><img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
+        >
         <div class="nav-links" id="portalNavTerms">
-          <a href="/" data-i18n="nav.home">Home</a>
-          <a href="/update" data-i18n="nav.updates">Update</a>
-          <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
-          <a href="/help" data-i18n="nav.help">Help</a>
-          <a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
+          <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
+          <a
+            href="/"
+            class="nav-link nav-link--primary"
+            data-nav-section="2"
+            data-i18n="nav.updates"
+            >Update</a
+          >
+          <a
+            href="/topup"
+            class="highlight nav-link nav-link--primary nav-link--topup"
+            data-i18n="nav.topup"
+            >Top Up</a
+          >
+          <a href="/help" class="nav-link nav-link--primary" data-i18n="nav.help">Help</a>
+          <a href="/login" class="nav-auth-link nav-link nav-link--account" data-i18n="nav.login"
+            >Masuk</a
+          >
         </div>
+
         <button
           class="mobile-menu-btn"
           type="button"
@@ -68,200 +92,152 @@
       </div>
     </nav>
 
-    <div class="container page-shell">
-      <div data-vue-info-hero>
-        <header class="page-header info-hero">
-          <div class="info-hero-main">
-            <div class="info-hero-summary">
-              <p class="page-kicker">Aturan layanan</p>
-              <h1 class="page-title">Ketentuan Layanan</h1>
-              <p class="info-hero-copy">Aturan singkat untuk akun, UID, checkout, dan bantuan.</p>
-              <div class="info-pill-row" aria-label="Aturan utama layanan">
-                <span class="info-pill"
-                  ><i class="fa-solid fa-right-to-bracket"></i>Login wajib</span
-                >
-                <span class="info-pill"><i class="fa-solid fa-id-card"></i>UID wajib</span>
-                <span class="info-pill"><i class="fa-solid fa-shield"></i>Metode resmi</span>
+    <main class="terms-main terms-page-scrollable">
+      <div class="terms-content-wrapper">
+        <div class="container">
+          <!-- Hero Section -->
+          <section class="terms-hero">
+            <div class="terms-hero-layout">
+              <div class="terms-mc-zone">
+                <div class="terms-mc-character-placeholder"></div>
+                <div class="terms-floating-icons">
+                  <div class="floating-icon floating-icon-1"></div>
+                  <div class="floating-icon floating-icon-2"></div>
+                  <div class="floating-icon floating-icon-3"></div>
+                </div>
+              </div>
+              <div class="terms-content-zone">
+                <div class="skeleton skeleton-title"></div>
+                <div class="skeleton skeleton-subtitle"></div>
+                <div class="skeleton skeleton-search-bar"></div>
+                <div class="terms-quick-links">
+                  <div class="skeleton skeleton-quick-label"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                </div>
               </div>
             </div>
-          </div>
-          <aside class="panel-dark info-hero-status">
-            <span class="section-label">Aturan saat ini</span>
-            <strong data-launch-decision-status>Info saat ini</strong>
-            <p>
-              Checkout dipakai hanya oleh akun web yang valid dan UID yang sudah lolos verifikasi.
-            </p>
-            <div class="info-status-grid">
-              <div class="info-status-item">
-                <span>UID</span>
-                <strong data-launch-uid-verification>Wajib</strong>
+          </section>
+
+          <!-- Categories Section -->
+          <section class="terms-categories">
+            <div class="skeleton skeleton-section-title"></div>
+            <div class="skeleton skeleton-section-subtitle"></div>
+            <div class="terms-categories-grid">
+              <div class="terms-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-badge"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
               </div>
-              <div class="info-status-item">
-                <span>Guest checkout</span>
-                <strong data-launch-guest-checkout>Login wajib</strong>
+              <div class="terms-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="terms-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="terms-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="terms-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="terms-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
               </div>
             </div>
-          </aside>
-        </header>
+          </section>
+
+          <!-- Content Cards Section -->
+          <section class="terms-content-cards">
+            <div class="skeleton skeleton-section-title"></div>
+            <div class="skeleton skeleton-section-subtitle"></div>
+            <div class="content-cards-list">
+              <div class="skeleton-card-item">
+                <div class="card-header-skeleton">
+                  <div class="card-icon-placeholder"></div>
+                  <div class="skeleton skeleton-card-title"></div>
+                  <div class="skeleton skeleton-card-lead"></div>
+                </div>
+                <div class="skeleton-bullet-list">
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                </div>
+              </div>
+              <div class="skeleton-card-item">
+                <div class="card-header-skeleton">
+                  <div class="card-icon-placeholder"></div>
+                  <div class="skeleton skeleton-card-title"></div>
+                  <div class="skeleton skeleton-card-lead"></div>
+                </div>
+                <div class="skeleton-bullet-list">
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                </div>
+              </div>
+              <div class="skeleton-card-item">
+                <div class="card-header-skeleton">
+                  <div class="card-icon-placeholder"></div>
+                  <div class="skeleton skeleton-card-title"></div>
+                  <div class="skeleton skeleton-card-lead"></div>
+                </div>
+                <div class="skeleton-bullet-list">
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                  <div class="skeleton skeleton-bullet-item"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contact CTA Section -->
+          <section class="terms-contact-cta">
+            <div class="contact-cta-box">
+              <div class="contact-cta-content">
+                <div class="skeleton skeleton-contact-title"></div>
+                <div class="skeleton skeleton-contact-desc"></div>
+                <div class="contact-methods-skeleton">
+                  <div class="skeleton skeleton-contact-icon"></div>
+                  <div class="skeleton skeleton-contact-icon"></div>
+                  <div class="skeleton skeleton-contact-icon"></div>
+                </div>
+                <a href="#" class="skeleton-btn">
+                  <i class="fa-solid fa-headset"></i>
+                  Hubungi Support
+                </a>
+              </div>
+              <div class="contact-cta-decoration">
+                <div class="contact-character-placeholder"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <footer class="landing-footer skeleton-footer" data-shared-footer>
+          <div class="skeleton skeleton-footer-content"></div>
+        </footer>
       </div>
-
-      <div class="status-banner status-warning">
-        Sebelum bayar, pastikan Anda login dan UID sudah terverifikasi.
-      </div>
-
-      <div class="info-layout">
-        <main class="info-content">
-          <nav class="info-quick-nav" data-info-quick-nav aria-label="Navigasi bagian">
-            <a href="#service-scope" class="info-quick-nav-link">Cakupan</a>
-            <a href="#user-obligations" class="info-quick-nav-link">Kewajiban</a>
-            <a href="#order-review" class="info-quick-nav-link">Aturan order</a>
-            <a href="#decision-matrix" class="info-quick-nav-link">Matriks</a>
-            <a href="#faq" class="info-quick-nav-link">FAQ</a>
-          </nav>
-          <section class="info-action-grid" data-info-action-grid>
-            <div class="info-action-head">
-              <strong>Aksi cepat ketentuan</strong>
-              <p>Buka kebijakan terkait untuk cek aturan lebih cepat.</p>
-            </div>
-            <div class="info-action-links">
-              <a class="info-action-link" href="/privacy"><span>Baca Privasi</span></a>
-              <a class="info-action-link is-warning" href="/refund"><span>Baca Refund</span></a>
-              <a class="info-action-link is-primary" href="/help"><span>Buka Help</span></a>
-            </div>
-          </section>
-          <section class="panel-dark info-card" id="service-scope">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Cakupan layanan</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-layer-group"></i></span>
-                <h2>Apa yang dicakup portal</h2>
-              </div>
-              <p class="info-card-lead">
-                Cakupan ini harus sama dengan fitur yang benar-benar aktif di web.
-              </p>
-            </div>
-            <ul class="info-bullet-list">
-              <li>
-                portal dipakai untuk login akun web, verifikasi Game UID, dan membuat order top-up
-                resmi
-              </li>
-              <li>
-                layanan mengikuti game, market, currency, dan metode pembayaran yang sedang aktif
-              </li>
-              <li>checkout hanya boleh dipakai untuk akun dan UID yang valid</li>
-              <li>fitur di luar order web tidak termasuk dalam cakupan halaman ini</li>
-            </ul>
-          </section>
-
-          <section class="panel-dark info-card" id="user-obligations">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Aturan akun</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-scale-balanced"></i></span>
-                <h2>Kewajiban pengguna</h2>
-              </div>
-              <p class="info-card-lead">
-                Order yang sah dimulai dari data akun dan target UID yang benar.
-              </p>
-            </div>
-            <ul class="info-bullet-list">
-              <li>
-                jaga akses akun web dan pastikan UID yang dipakai memang berada dalam kontrol Anda
-              </li>
-              <li>jangan gunakan portal untuk tes charge, abuse payment, atau bypass verifikasi</li>
-              <li>
-                portal dapat menahan atau membatalkan order sebelum settlement bila data target
-                tidak aman
-              </li>
-              <li>support portal hanya menangani order, payment, grant, dan akses akun</li>
-            </ul>
-          </section>
-
-          <section class="panel-dark info-card" id="order-review">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Aturan order</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-receipt"></i></span>
-                <h2>Payment, grant, dan review</h2>
-              </div>
-              <p class="info-card-lead">
-                Pembayaran yang berhasil tetap tunduk pada validasi order dan hasil fulfillment.
-              </p>
-            </div>
-            <ul class="info-bullet-list">
-              <li>
-                order mengikuti katalog, nominal, currency, dan UID yang aktif saat checkout dimulai
-              </li>
-              <li>grant hanya diproses setelah payment dan target order lolos pengecekan</li>
-              <li>
-                order dapat masuk review manual bila ada mismatch, duplicate charge, atau risiko
-                lain
-              </li>
-              <li>refund mengikuti halaman Refund Policy dan tidak menjadi hak otomatis</li>
-            </ul>
-          </section>
-          <section
-            class="panel-dark info-card"
-            id="decision-matrix"
-            data-info-decision-matrix
-            hidden
-          ></section>
-          <section class="panel-dark info-card" id="faq" data-info-faq hidden></section>
-        </main>
-        <aside class="info-sidebar" data-vue-info-sidebar>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Layanan aktif</span>
-            <div class="scope-summary">
-              <div class="scope-summary-item">
-                <span>Market</span>
-                <strong data-launch-primary-market>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Mata uang</span>
-                <strong data-launch-currencies>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Pembayaran</span>
-                <strong data-launch-payment-methods>Belum tersedia</strong>
-              </div>
-            </div>
-          </section>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Kontak</span>
-            <div class="scope-summary">
-              <div class="scope-summary-item">
-                <span>Email</span>
-                <a data-launch-support-email>Belum tersedia</a>
-              </div>
-              <div class="scope-summary-item">
-                <span>Channel</span>
-                <strong data-launch-support-channel>Belum tersedia</strong>
-              </div>
-            </div>
-          </section>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Halaman terkait</span>
-            <div class="info-link-list">
-              <a href="/privacy">Privasi</a>
-              <a href="/refund">Refund</a>
-              <a href="/help">Bantuan</a>
-              <a href="/support">Support</a>
-            </div>
-          </section>
-        </aside>
-      </div>
-    </div>
-
-    <footer class="landing-footer" data-shared-footer></footer>
-
-    <script defer src="js/core/landing-data.js"></script>
-    <script defer src="vendor/lenis/lenis.min.js"></script>
-    <script defer src="js/utils/app-motion.js"></script>
-    <script defer src="js/core/auth-session.js"></script>
-    <script defer src="js/core/language.js"></script>
-    <script defer src="js/core/portal-nav.js"></script>
-    <script defer src="js/core/site-footer.js"></script>
-    <script type="module" src="/ui/portal-ui.js"></script>
-    <script defer src="js/features/info-page.js"></script>
+    </main>
   </body>
 </html>
