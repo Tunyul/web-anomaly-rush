@@ -24,6 +24,7 @@
             <a href="/support">${t('Dukungan', 'Support')}</a>
             <a href="/terms">${t('Syarat', 'Terms')}</a>
             <a href="/privacy">${t('Privasi', 'Privacy')}</a>
+            <a href="/refund">${t('Refund', 'Refund')}</a>
           </div>
         </div>
         

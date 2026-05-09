@@ -207,9 +207,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const helpScrollable = document.querySelector('.help-page-scrollable');
   const termsScrollable = document.querySelector('.terms-page-scrollable');
   const privacyScrollable = document.querySelector('.privacy-page-scrollable');
+  const refundScrollable = document.querySelector('.refund-page-scrollable');
   const supportScrollable = document.querySelector('.support-page-scrollable');
   const scrollableContainer =
-    helpScrollable || termsScrollable || privacyScrollable || supportScrollable;
+    helpScrollable || termsScrollable || privacyScrollable || refundScrollable || supportScrollable;
 
   if (scrollableContainer) {
     scrollableContainer.addEventListener('scroll', handleScroll, { passive: true });
@@ -223,6 +224,8 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapperClass = '.terms-content-wrapper';
       } else if (scrollableContainer.classList.contains('privacy-page-scrollable')) {
         wrapperClass = '.privacy-content-wrapper';
+      } else if (scrollableContainer.classList.contains('refund-page-scrollable')) {
+        wrapperClass = '.refund-content-wrapper';
       } else {
         wrapperClass = '.help-content-wrapper';
       }

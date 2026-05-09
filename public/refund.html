@@ -7,9 +7,9 @@
     <link rel="icon" type="image/png" href="assets/icon_apk.png" />
     <meta
       name="description"
-      content="Kebijakan refund Anomaly Rush untuk review order, bukti pembayaran, dan kecocokan hasil top-up."
+      content="Kebijakan refund Anomaly Rush tentang eligibility, proses pengembalian dana, timeline, dan metode refund."
     />
-    <meta name="theme-color" content="#ffb300" />
+    <meta name="theme-color" content="#FF5722" />
     <script src="js/core/i18n-bootstrap.js"></script>
     <link
       rel="preload"
@@ -29,32 +29,57 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/info-page.css" />
+    <link rel="stylesheet" href="css/features/refund-page.css?v=1" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
+    <script defer src="js/core/landing-data.js"></script>
+    <script defer src="vendor/lenis/lenis.min.js"></script>
+    <script defer src="js/utils/app-motion.js"></script>
+    <script defer src="js/core/auth-session.js"></script>
+    <script defer src="js/core/language.js"></script>
+    <script defer src="js/core/portal-nav.js?v=5"></script>
+    <script defer src="js/core/site-footer.js"></script>
+    <script defer src="js/core/help-footer-controller.js"></script>
+    <script type="module" src="/ui/portal-ui.js"></script>
+    <script defer src="js/features/info-page.js"></script>
   </head>
   <body
-    class="info-page with-portal-nav"
+    class="info-page info-page--refund with-portal-nav"
     data-info-page="refund"
-    data-info-layout-version="2026-04-info-v1"
+    data-info-layout-version="2026-05-refund-skeleton-v1"
   >
     <div class="info-overlay"></div>
-    <nav class="landing-nav" aria-label="Primary">
+
+    <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
         <a href="/" class="landing-brand"
           ><img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
           <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
         >
         <div class="nav-links" id="portalNavRefund">
-          <a href="/" data-i18n="nav.home">Home</a
-          ><a href="/update" data-i18n="nav.updates">Update</a
-          ><a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a
-          ><a href="/help" data-i18n="nav.help">Help</a
-          ><a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
+          <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
+          <a
+            href="/"
+            class="nav-link nav-link--primary"
+            data-nav-section="2"
+            data-i18n="nav.updates"
+            >Update</a
+          >
+          <a
+            href="/topup"
+            class="highlight nav-link nav-link--primary nav-link--topup"
+            data-i18n="nav.topup"
+            >Top Up</a
+          >
+          <a href="/help" class="nav-link nav-link--primary" data-i18n="nav.help">Help</a>
+          <a href="/login" class="nav-auth-link nav-link nav-link--account" data-i18n="nav.login"
+            >Masuk</a
+          >
         </div>
+
         <button
           class="mobile-menu-btn"
           type="button"
@@ -66,180 +91,193 @@
         </button>
       </div>
     </nav>
-    <div class="container page-shell">
-      <div data-vue-info-hero>
-        <header class="page-header info-hero">
-          <div class="info-hero-main">
-            <div class="info-hero-summary">
-              <p class="page-kicker">Refund</p>
-              <h1 class="page-title">Kebijakan Refund</h1>
-              <p class="info-hero-copy">
-                Refund tidak otomatis. Klaim diputuskan dari bukti dan hasil review.
-              </p>
-              <div class="info-pill-row" aria-label="Fokus review refund">
-                <span class="info-pill"><i class="fa-solid fa-clipboard-check"></i>Review</span>
-                <span class="info-pill"><i class="fa-solid fa-credit-card"></i>Payment</span>
-                <span class="info-pill"><i class="fa-solid fa-gift"></i>Grant</span>
+
+    <main class="refund-main refund-page-scrollable">
+      <div class="refund-content-wrapper">
+        <div class="container">
+          <!-- Hero Section -->
+          <section class="refund-hero">
+            <div class="refund-hero-layout">
+              <div class="refund-mc-zone">
+                <div class="refund-mc-character-placeholder"></div>
+                <div class="refund-floating-icons">
+                  <div class="floating-icon floating-icon-1"></div>
+                  <div class="floating-icon floating-icon-2"></div>
+                  <div class="floating-icon floating-icon-3"></div>
+                </div>
+              </div>
+              <div class="refund-content-zone">
+                <div class="skeleton skeleton-title"></div>
+                <div class="skeleton skeleton-subtitle"></div>
+                <div class="skeleton skeleton-search-bar"></div>
+                <div class="refund-quick-links">
+                  <div class="skeleton skeleton-quick-label"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                </div>
               </div>
             </div>
-          </div>
-          <aside class="panel-dark info-hero-status">
-            <span class="section-label">Review order</span>
-            <strong data-launch-decision-status>Info saat ini</strong>
-            <p>
-              Order yang sudah dibayar tetap bisa diperiksa bila hasil pembayaran dan grant tidak
-              sinkron.
-            </p>
-            <div class="info-status-grid">
-              <div class="info-status-item">
-                <span>Support</span>
-                <strong data-launch-support-channel>Belum tersedia</strong>
+          </section>
+
+          <!-- Categories Section -->
+          <section class="refund-categories">
+            <div class="skeleton skeleton-section-title"></div>
+            <div class="skeleton skeleton-section-subtitle"></div>
+            <div class="refund-categories-grid">
+              <div class="refund-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-badge"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
               </div>
-              <div class="info-status-item">
-                <span>Pembayaran</span>
-                <strong data-launch-payment-methods>Belum tersedia</strong>
+              <div class="refund-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="refund-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="refund-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="refund-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
+              </div>
+              <div class="refund-category-card skeleton-card">
+                <div class="category-icon-placeholder"></div>
+                <div class="skeleton skeleton-category-title"></div>
+                <div class="skeleton skeleton-category-desc"></div>
+                <div class="skeleton skeleton-category-count"></div>
               </div>
             </div>
-          </aside>
-        </header>
+          </section>
+
+          <!-- Key Refund Points Section -->
+          <section class="refund-key-points">
+            <div class="skeleton skeleton-section-title"></div>
+            <div class="skeleton skeleton-section-subtitle"></div>
+            <div class="key-points-list">
+              <div class="key-point-item skeleton-point">
+                <div class="point-icon-placeholder"></div>
+                <div class="point-content">
+                  <div class="skeleton skeleton-point-title"></div>
+                  <div class="skeleton skeleton-point-desc"></div>
+                </div>
+              </div>
+              <div class="key-point-item skeleton-point">
+                <div class="point-icon-placeholder"></div>
+                <div class="point-content">
+                  <div class="skeleton skeleton-point-title"></div>
+                  <div class="skeleton skeleton-point-desc"></div>
+                </div>
+              </div>
+              <div class="key-point-item skeleton-point">
+                <div class="point-icon-placeholder"></div>
+                <div class="point-content">
+                  <div class="skeleton skeleton-point-title"></div>
+                  <div class="skeleton skeleton-point-desc"></div>
+                </div>
+              </div>
+              <div class="key-point-item skeleton-point">
+                <div class="point-icon-placeholder"></div>
+                <div class="point-content">
+                  <div class="skeleton skeleton-point-title"></div>
+                  <div class="skeleton skeleton-point-desc"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Refund Policy Sections -->
+          <section class="refund-policy-sections">
+            <div class="skeleton skeleton-section-title"></div>
+            <div class="skeleton skeleton-section-subtitle"></div>
+            <div class="policy-sections-grid">
+              <div class="policy-card skeleton-policy-card">
+                <div class="policy-icon-placeholder"></div>
+                <div class="skeleton skeleton-policy-title"></div>
+                <div class="skeleton skeleton-policy-desc"></div>
+                <div class="skeleton skeleton-policy-link"></div>
+              </div>
+              <div class="policy-card skeleton-policy-card">
+                <div class="policy-icon-placeholder"></div>
+                <div class="skeleton skeleton-policy-title"></div>
+                <div class="skeleton skeleton-policy-desc"></div>
+                <div class="skeleton skeleton-policy-link"></div>
+              </div>
+              <div class="policy-card skeleton-policy-card">
+                <div class="policy-icon-placeholder"></div>
+                <div class="skeleton skeleton-policy-title"></div>
+                <div class="skeleton skeleton-policy-desc"></div>
+                <div class="skeleton skeleton-policy-link"></div>
+              </div>
+              <div class="policy-card skeleton-policy-card">
+                <div class="policy-icon-placeholder"></div>
+                <div class="skeleton skeleton-policy-title"></div>
+                <div class="skeleton skeleton-policy-desc"></div>
+                <div class="skeleton skeleton-policy-link"></div>
+              </div>
+              <div class="policy-card skeleton-policy-card">
+                <div class="policy-icon-placeholder"></div>
+                <div class="skeleton skeleton-policy-title"></div>
+                <div class="skeleton skeleton-policy-desc"></div>
+                <div class="skeleton skeleton-policy-link"></div>
+              </div>
+              <div class="policy-card skeleton-policy-card">
+                <div class="policy-icon-placeholder"></div>
+                <div class="skeleton skeleton-policy-title"></div>
+                <div class="skeleton skeleton-policy-desc"></div>
+                <div class="skeleton skeleton-policy-link"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Last Updated Section -->
+          <section class="refund-last-updated">
+            <div class="last-updated-box">
+              <div class="skeleton skeleton-updated-label"></div>
+              <div class="skeleton skeleton-updated-date"></div>
+              <div class="skeleton skeleton-acceptance-text"></div>
+            </div>
+          </section>
+          <section class="refund-contact-cta">
+            <div class="contact-cta-box">
+              <div class="contact-cta-content">
+                <div class="skeleton skeleton-contact-title"></div>
+                <div class="skeleton skeleton-contact-desc"></div>
+                <div class="contact-methods-skeleton">
+                  <div class="skeleton skeleton-contact-icon"></div>
+                  <div class="skeleton skeleton-contact-icon"></div>
+                  <div class="skeleton skeleton-contact-icon"></div>
+                </div>
+                <a href="#" class="skeleton-btn">
+                  <i class="fa-solid fa-headset"></i>
+                  Hubungi Support
+                </a>
+              </div>
+              <div class="contact-cta-decoration">
+                <div class="contact-character-placeholder"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+        <footer class="landing-footer skeleton-footer" data-shared-footer>
+          <div class="skeleton skeleton-footer-content"></div>
+        </footer>
       </div>
-      <div class="status-banner status-warning">
-        Refund bisa dipertimbangkan jika ada mismatch, error, atau kewajiban hukum.
-      </div>
-      <div class="info-layout">
-        <main class="info-content">
-          <nav class="info-quick-nav" data-info-quick-nav aria-label="Navigasi bagian">
-            <a href="#review-principles" class="info-quick-nav-link">Prinsip</a>
-            <a href="#reviewable-cases" class="info-quick-nav-link">Kasus</a>
-            <a href="#claim-evidence" class="info-quick-nav-link">Bukti</a>
-            <a href="#decision-matrix" class="info-quick-nav-link">Matriks</a>
-            <a href="#faq" class="info-quick-nav-link">FAQ</a>
-          </nav>
-          <section class="info-action-grid" data-info-action-grid>
-            <div class="info-action-head">
-              <strong>Aksi cepat refund</strong>
-              <p>Pilih jalur review sesuai jenis masalahnya.</p>
-            </div>
-            <div class="info-action-links">
-              <a class="info-action-link is-primary" href="/support"><span>Buka Support</span></a>
-              <a class="info-action-link" href="/terms"><span>Baca Ketentuan</span></a>
-              <a class="info-action-link is-warning" href="/help"><span>Buka Help</span></a>
-            </div>
-          </section>
-          <section class="panel-dark info-card" id="review-principles">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Prinsip review</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-rotate-left"></i></span>
-                <h2>Aturan dasar refund</h2>
-              </div>
-              <p class="info-card-lead">
-                Fokus utamanya adalah akurasi grant dan pencegahan penyalahgunaan.
-              </p>
-            </div>
-            <ul class="info-bullet-list">
-              <li>
-                refund adalah pengecualian, bukan hasil default setiap order yang sudah dibayar
-              </li>
-              <li>
-                semua klaim refund atau reversal masuk pengecekan manual dengan bukti yang jelas
-              </li>
-              <li>order yang sudah berhasil diproses ke UID yang benar normalnya dianggap final</li>
-              <li>kewajiban hukum atau kesalahan fulfillment dapat mengubah hasil review</li>
-            </ul>
-          </section>
-          <section class="panel-dark info-card" id="reviewable-cases">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Kasus yang bisa ditinjau</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-file-circle-check"></i></span>
-                <h2>Kapan refund atau koreksi bisa dipertimbangkan</h2>
-              </div>
-              <p class="info-card-lead">Kasus ini menyentuh uang, settlement, atau hasil grant.</p>
-            </div>
-            <ul class="info-bullet-list">
-              <li>payment berhasil tetapi grant gagal, tertahan, atau tidak bisa diverifikasi</li>
-              <li>duplicate charge yang tidak menghasilkan grant yang setara</li>
-              <li>provider error atau pembatalan yang meninggalkan mismatch pada order</li>
-              <li>dispute atau kewajiban hukum yang mewajibkan tindakan lanjutan</li>
-            </ul>
-          </section>
-          <section class="panel-dark info-card" id="claim-evidence">
-            <div class="info-card-head">
-              <span class="info-card-eyebrow">Data yang harus dikirim</span>
-              <div class="info-card-title-row">
-                <span class="info-card-icon"><i class="fa-solid fa-envelope-open-text"></i></span>
-                <h2>Bukti untuk proses review</h2>
-              </div>
-              <p class="info-card-lead">Tanpa bukti, klaim tidak bisa diprioritaskan.</p>
-            </div>
-            <ul class="info-bullet-list">
-              <li>order ID, Game UID, waktu transaksi, nominal, currency, dan bukti payment</li>
-              <li>
-                jelaskan hasil yang diterima: belum masuk, dobel charge, atau status tidak sinkron
-              </li>
-              <li>
-                review dapat berakhir sebagai reject, koreksi grant, refund, atau eskalasi lanjutan
-              </li>
-              <li>klaim karena berubah pikiran setelah order berjalan normal umumnya ditolak</li>
-            </ul>
-          </section>
-          <section
-            class="panel-dark info-card"
-            id="decision-matrix"
-            data-info-decision-matrix
-            hidden
-          ></section>
-          <section class="panel-dark info-card" id="faq" data-info-faq hidden></section>
-        </main>
-        <aside class="info-sidebar" data-vue-info-sidebar>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Kontak</span>
-            <div class="scope-summary">
-              <div class="scope-summary-item">
-                <span>Channel</span>
-                <strong data-launch-support-channel>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Jam</span>
-                <strong data-launch-support-hours>Belum tersedia</strong>
-              </div>
-            </div>
-          </section>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Layanan aktif</span>
-            <div class="scope-summary">
-              <div class="scope-summary-item">
-                <span>Market</span>
-                <strong data-launch-primary-market>Belum tersedia</strong>
-              </div>
-              <div class="scope-summary-item">
-                <span>Game</span>
-                <strong data-launch-games>Belum tersedia</strong>
-              </div>
-            </div>
-          </section>
-          <section class="panel-dark info-side-card">
-            <span class="section-label">Halaman terkait</span>
-            <div class="info-link-list">
-              <a href="/terms">Ketentuan</a>
-              <a href="/privacy">Privasi</a>
-              <a href="/help">Bantuan</a>
-              <a href="/support">Support</a>
-            </div>
-          </section>
-        </aside>
-      </div>
-    </div>
-    <footer class="landing-footer" data-shared-footer></footer>
-    <script defer src="js/core/landing-data.js"></script>
-    <script defer src="vendor/lenis/lenis.min.js"></script>
-    <script defer src="js/utils/app-motion.js"></script>
-    <script defer src="js/core/auth-session.js"></script>
-    <script defer src="js/core/language.js"></script>
-    <script defer src="js/core/portal-nav.js"></script>
-    <script defer src="js/core/site-footer.js"></script>
-    <script type="module" src="/ui/portal-ui.js"></script>
-    <script defer src="js/features/info-page.js"></script>
+    </main>
   </body>
 </html>
