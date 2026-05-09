@@ -206,9 +206,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Listen to help-page-scrollable container
   const helpScrollable = document.querySelector('.help-page-scrollable');
   const termsScrollable = document.querySelector('.terms-page-scrollable');
+  const privacyScrollable = document.querySelector('.privacy-page-scrollable');
   const supportScrollable = document.querySelector('.support-page-scrollable');
-  const scrollableContainer = helpScrollable || termsScrollable || supportScrollable;
-  
+  const scrollableContainer =
+    helpScrollable || termsScrollable || privacyScrollable || supportScrollable;
+
   if (scrollableContainer) {
     scrollableContainer.addEventListener('scroll', handleScroll, { passive: true });
 
@@ -219,10 +221,12 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapperClass = '.support-content-wrapper';
       } else if (scrollableContainer.classList.contains('terms-page-scrollable')) {
         wrapperClass = '.terms-content-wrapper';
+      } else if (scrollableContainer.classList.contains('privacy-page-scrollable')) {
+        wrapperClass = '.privacy-content-wrapper';
       } else {
         wrapperClass = '.help-content-wrapper';
       }
-      
+
       const sections = document.querySelectorAll(`${wrapperClass} > .container > section`);
       if (!sections.length) return;
 
