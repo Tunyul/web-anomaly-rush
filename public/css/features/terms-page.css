@@ -145,6 +145,10 @@ body.info-page--terms {
   flex-direction: column;
 }
 
+.portal-nav.has-overlap ~ main .terms-hero {
+  clip-path: inset(0 0 0 0);
+}
+
 /* Hero Section */
 .terms-hero {
   padding: 140px 0 60px;

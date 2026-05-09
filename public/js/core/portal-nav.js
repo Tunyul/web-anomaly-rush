@@ -205,18 +205,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Listen to help-page-scrollable container
   const helpScrollable = document.querySelector('.help-page-scrollable');
-  if (helpScrollable) {
-    helpScrollable.addEventListener('scroll', handleScroll, { passive: true });
+  const termsScrollable = document.querySelector('.terms-page-scrollable');
+  const supportScrollable = document.querySelector('.support-page-scrollable');
+  const scrollableContainer = helpScrollable || termsScrollable || supportScrollable;
+  
+  if (scrollableContainer) {
+    scrollableContainer.addEventListener('scroll', handleScroll, { passive: true });
 
     // Check overlap on scroll for ALL sections
     const checkOverlap = () => {
-      const wrapperClass = helpScrollable.classList.contains('support-page-scrollable')
-        ? '.support-content-wrapper'
-        : '.help-content-wrapper';
+      let wrapperClass;
+      if (scrollableContainer.classList.contains('support-page-scrollable')) {
+        wrapperClass = '.support-content-wrapper';
+      } else if (scrollableContainer.classList.contains('terms-page-scrollable')) {
+        wrapperClass = '.terms-content-wrapper';
+      } else {
+        wrapperClass = '.help-content-wrapper';
+      }
+      
       const sections = document.querySelectorAll(`${wrapperClass} > .container > section`);
       if (!sections.length) return;
 
-      const containerRect = helpScrollable.getBoundingClientRect();
+      const containerRect = scrollableContainer.getBoundingClientRect();
       const navbarHeight = 106;
       const bufferSpace = 20; // Jarak antara konten dan navbar
 
@@ -246,7 +256,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    helpScrollable.addEventListener('scroll', checkOverlap, { passive: true });
+    scrollableContainer.addEventListener('scroll', checkOverlap, { passive: true });
     // Initial check
     checkOverlap();
   }
