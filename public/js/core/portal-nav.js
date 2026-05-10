@@ -323,4 +323,21 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize
   updateScrollState();
   void syncAuthLink();
+
+  // Highlight active sidebar link based on current page
+  const highlightActiveSidebarLink = () => {
+    const currentPath = window.location.pathname;
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+
+    sidebarLinks.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (href && currentPath.includes(href.replace('.html', ''))) {
+        link.classList.add('is-current');
+      } else {
+        link.classList.remove('is-current');
+      }
+    });
+  };
+
+  highlightActiveSidebarLink();
 });

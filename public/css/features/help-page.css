@@ -198,6 +198,13 @@
   color: #ffcc00;
 }
 
+.sidebar-link.is-current {
+  background: rgba(255, 204, 0, 0.15);
+  border-color: #ffcc00;
+  color: #ffcc00;
+  font-weight: 700;
+}
+
 .skeleton-sidebar-item {
   height: 48px;
   width: 100%;
