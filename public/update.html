@@ -29,10 +29,9 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/help-page.css?v=12" />
+    <link rel="stylesheet" href="css/features/update-page.css?v=20" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
-
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
@@ -43,26 +42,24 @@
     <script defer src="js/core/language.js"></script>
     <script defer src="js/core/portal-nav.js?v=5"></script>
     <script defer src="js/core/site-footer.js"></script>
-    <script defer src="js/core/help-footer-controller.js"></script>
+    <script defer src="js/core/update-footer-controller.js"></script>
     <script type="module" src="/ui/portal-ui.js"></script>
     <script defer src="js/features/info-page.js"></script>
   </head>
   <body
-    class="info-page info-page--blog with-portal-nav"
-    data-info-page="blog"
+    class="info-page info-page--help with-portal-nav"
+    data-info-page="help"
     data-info-layout-version="2026-04-info-v1"
   >
     <div class="info-overlay"></div>
+
     <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
-        <a href="/" class="landing-brand">
-          <img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
-          <div class="landing-brand-copy">
-            <strong>ANOMALY RUSH</strong>
-          </div>
-        </a>
-
-        <div class="nav-links" id="portalNavBlog">
+        <a href="/" class="landing-brand"
+          ><img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
+        >
+        <div class="nav-links" id="portalNavHelp">
           <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
           <a
             href="/"
@@ -77,7 +74,7 @@
             data-i18n="nav.topup"
             >Top Up</a
           >
-          <a href="/help" class="nav-link nav-link--primary" data-i18n="nav.help">Help</a>
+          <a href="/help" class="active nav-link nav-link--primary" data-i18n="nav.help">Help</a>
           <a href="/login" class="nav-auth-link nav-link nav-link--account" data-i18n="nav.login"
             >Masuk</a
           >
@@ -87,7 +84,7 @@
           class="mobile-menu-btn"
           type="button"
           aria-label="Toggle menu"
-          aria-controls="portalNavBlog"
+          aria-controls="portalNavHelp"
           aria-expanded="false"
         >
           <i class="fa-solid fa-bars"></i>
@@ -228,26 +225,44 @@
 
           <!-- Sidebar Area -->
           <aside class="help-sidebar">
+            <!-- Recent Posts Widget -->
             <div class="sidebar-card skeleton-sidebar-card">
               <div class="skeleton skeleton-sidebar-title"></div>
-              <nav class="sidebar-links">
-                <a href="/support.html" class="sidebar-link">
-                  <i class="fa-solid fa-headset"></i>
-                  Support
-                </a>
-                <a href="/terms.html" class="sidebar-link">
-                  <i class="fa-solid fa-file-contract"></i>
-                  Terms of Service
-                </a>
-                <a href="/privacy.html" class="sidebar-link">
-                  <i class="fa-solid fa-shield-halved"></i>
-                  Privacy Policy
-                </a>
-                <a href="/refund.html" class="sidebar-link">
-                  <i class="fa-solid fa-money-bill-wave"></i>
-                  Refund Policy
-                </a>
-              </nav>
+              <div class="recent-posts-list">
+                <div class="skeleton-post-item">
+                  <div class="skeleton skeleton-post-thumb"></div>
+                  <div class="skeleton-post-info">
+                    <div class="skeleton skeleton-post-title"></div>
+                    <div class="skeleton skeleton-post-date"></div>
+                  </div>
+                </div>
+                <div class="skeleton-post-item">
+                  <div class="skeleton skeleton-post-thumb"></div>
+                  <div class="skeleton-post-info">
+                    <div class="skeleton skeleton-post-title"></div>
+                    <div class="skeleton skeleton-post-date"></div>
+                  </div>
+                </div>
+                <div class="skeleton-post-item">
+                  <div class="skeleton skeleton-post-thumb"></div>
+                  <div class="skeleton-post-info">
+                    <div class="skeleton skeleton-post-title"></div>
+                    <div class="skeleton skeleton-post-date"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Categories Widget -->
+            <div class="sidebar-card skeleton-sidebar-card">
+              <div class="skeleton skeleton-sidebar-title"></div>
+              <div class="categories-list">
+                <div class="skeleton skeleton-category-item"></div>
+                <div class="skeleton skeleton-category-item"></div>
+                <div class="skeleton skeleton-category-item"></div>
+                <div class="skeleton skeleton-category-item"></div>
+                <div class="skeleton skeleton-category-item"></div>
+              </div>
             </div>
           </aside>
         </div>

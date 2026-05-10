@@ -7,9 +7,11 @@
 }
 
 .blog-page-scrollable {
+  position: relative;
+  z-index: 1;
   height: 100vh;
   overflow-y: auto;
-  scroll-behavior: smooth;
+  overscroll-behavior: none;
 }
 
 /* Override info-page styles for blog */
@@ -45,6 +47,56 @@ body.info-page--blog .info-overlay {
   min-height: 100%;
   display: flex;
   flex-direction: column;
+}
+
+/* Blog container padding */
+.blog-page-scrollable .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Blog footer position */
+.blog-page-scrollable .landing-footer {
+  position: relative !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  transform: none !important;
+  margin-top: auto;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  background: #111827 !important;
+  border-top: none !important;
+  padding: 10px 0 !important;
+  color: #94a3b8 !important;
+}
+
+.blog-page-scrollable .landing-footer .site-footer-minimal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.blog-page-scrollable .landing-footer a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.blog-page-scrollable .landing-footer a:hover {
+  color: #ffcc00;
+}
+
+.blog-page-scrollable .container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 /* Skeleton Animation */
@@ -667,11 +719,12 @@ body.info-page--blog .info-overlay {
 /* Sidebar Styles - Match Help Page */
 .blog-sidebar {
   position: sticky;
-  top: 126px;
+  top: 140px;
   z-index: 50;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
+  align-self: start;
 }
 
 .sidebar-card {
