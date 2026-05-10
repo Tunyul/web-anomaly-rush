@@ -229,7 +229,14 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapperClass = '.help-content-wrapper';
       }
 
-      const sections = document.querySelectorAll(`${wrapperClass} > .container > section`);
+      let sections;
+      if (wrapperClass === '.help-content-wrapper') {
+        // Help page: all sections inside wrapper (different structure from other pages)
+        sections = document.querySelectorAll('.help-content-wrapper section');
+      } else {
+        // Other pages: direct child sections
+        sections = document.querySelectorAll(`${wrapperClass} > .container > section`);
+      }
       if (!sections.length) return;
 
       const containerRect = scrollableContainer.getBoundingClientRect();
