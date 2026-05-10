@@ -230,9 +230,15 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       let sections;
-      if (wrapperClass === '.help-content-wrapper') {
-        // Help page: all sections inside wrapper (different structure from other pages)
-        sections = document.querySelectorAll('.help-content-wrapper section');
+      if (
+        wrapperClass === '.help-content-wrapper' ||
+        wrapperClass === '.support-content-wrapper' ||
+        wrapperClass === '.terms-content-wrapper' ||
+        wrapperClass === '.privacy-content-wrapper' ||
+        wrapperClass === '.refund-content-wrapper'
+      ) {
+        // Help, Support, Terms, Privacy & Refund pages: all sections inside wrapper (different structure from other pages)
+        sections = document.querySelectorAll(`${wrapperClass} section`);
       } else {
         // Other pages: direct child sections
         sections = document.querySelectorAll(`${wrapperClass} > .container > section`);

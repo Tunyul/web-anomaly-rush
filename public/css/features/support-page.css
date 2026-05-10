@@ -141,8 +141,91 @@ body.info-page--support {
   color: #ffcc00;
 }
 
-.support-page-scrollable .container {
-  padding-top: 20px;
+/* Support Grid Layout */
+.support-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+.support-main-content {
+  min-width: 0; /* Prevent overflow */
+}
+
+/* Sidebar Styles */
+.support-sidebar {
+  position: sticky;
+  top: 126px; /* Navbar height + some spacing */
+  z-index: 50;
+}
+
+.sidebar-card {
+  background: #1f2937;
+  border: 3px solid #ffcc00;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.skeleton-sidebar-card {
+  min-height: 300px;
+  border: 3px dashed rgba(255, 255, 255, 0.3);
+  background: transparent;
+  box-shadow: none;
+}
+
+.skeleton-sidebar-title {
+  width: 70%;
+  height: 24px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar-link {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid transparent;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 204, 0, 0.1);
+  border-color: #ffcc00;
+  color: #ffcc00;
+}
+
+.skeleton-sidebar-item {
+  height: 48px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+@media (max-width: 1024px) {
+  .support-grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .support-sidebar {
+    position: relative;
+    top: 0;
+    order: -1;
+    margin-bottom: 40px;
+  }
 }
 
 /* Smooth fade when content approaches navbar */
@@ -696,12 +779,12 @@ body.info-page--support {
 }
 
 /* Contact CTA Section */
-.support-submit-cta {
-  padding: 40px 0 60px;
-  min-height: 220px;
+.support-contact-cta {
+  padding: 0 0 20px;
+  min-height: 400px;
 }
 
-.submit-cta-box {
+.contact-cta-box {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 40px;
@@ -713,7 +796,7 @@ body.info-page--support {
   position: relative;
 }
 
-.submit-cta-box::before {
+.contact-cta-box::before {
   content: 'Contact CTA Box';
   display: flex;
   align-items: center;
@@ -728,8 +811,20 @@ body.info-page--support {
   font-size: 1.5rem;
 }
 
-.submit-cta-content {
+.contact-cta-content {
   color: white;
+}
+
+.contact-methods-skeleton {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.skeleton-contact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
 }
 
 .submit-btn i {
@@ -760,10 +855,31 @@ body.info-page--support {
   transform: translateY(0);
 }
 
-.submit-cta-decoration {
+.contact-cta-decoration {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.contact-character-placeholder {
+  width: 200px;
+  height: 280px;
+  border: 3px dashed rgba(255, 87, 34, 0.4);
+  border-radius: 20px;
+  background: transparent;
+  position: relative;
+}
+
+.contact-character-placeholder::before {
+  content: 'Monster/Mascot';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 87, 34, 0.5);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  text-align: center;
 }
 
 /* Contact Character Placeholder (Skeleton) */
@@ -890,7 +1006,7 @@ body.info-page--support {
     text-align: center;
   }
 
-  .submit-cta-decoration {
+  .contact-cta-decoration {
     order: -1;
   }
 
