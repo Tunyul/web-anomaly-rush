@@ -53,9 +53,10 @@
         // Check if page has snap-container (home) or help-page-scrollable
         const isSnapPage = document.querySelector('.snap-container') !== null;
         const isHelpPage = document.querySelector('.help-page-scrollable') !== null;
+        const isBlogPage = document.querySelector('.blog-page-scrollable') !== null;
 
         // Auto-activate only for pages without custom scroll controller
-        const shouldAutoActivate = !isSnapPage && !isHelpPage;
+        const shouldAutoActivate = !isSnapPage && !isHelpPage && !isBlogPage;
         mountFooter(footerElement, shouldAutoActivate);
       }
     });

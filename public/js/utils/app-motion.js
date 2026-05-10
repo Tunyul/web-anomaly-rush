@@ -160,7 +160,7 @@
     // Disable Lenis for info pages with custom scroll containers
     const isInfoPage = document.body.classList.contains('info-page');
     const hasCustomScroll = document.querySelector(
-      '.terms-page-scrollable, .privacy-page-scrollable, .refund-page-scrollable, .help-page-scrollable, .support-page-scrollable',
+      '.terms-page-scrollable, .privacy-page-scrollable, .refund-page-scrollable, .help-page-scrollable, .support-page-scrollable, .blog-page-scrollable',
     );
 
     if (isInfoPage && hasCustomScroll) {

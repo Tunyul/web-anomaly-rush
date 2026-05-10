@@ -63,7 +63,7 @@ const pageRoutes = new Map([
   ['/jalur', 'index.html'],
   ['/anomali', 'index.html'],
   ['/sorotan', 'index.html'],
-  ['/update', 'index.html'],
+  ['/update', 'update.html'],
   ['/login', 'login.html'],
   ['/topup', 'topup.html'],
   ['/dashboard', 'dashboard.html'],
