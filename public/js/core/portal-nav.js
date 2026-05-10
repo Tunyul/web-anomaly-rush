@@ -91,19 +91,18 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         // For non-hash links
         if (targetPath === '/') {
-          // Home link: active at root path EXCEPT when Section 2 is in view
+          // Home link: active at root path ONLY when Section 1 is mostly visible
           if (currentPath !== '/') {
             isActive = false;
           } else {
-            const section2 = document.getElementById('section-2');
-            if (section2) {
-              const sectionRect = section2.getBoundingClientRect();
+            const section1 = document.getElementById('section-1');
+            if (section1) {
+              const sectionRect = section1.getBoundingClientRect();
               const relativeTop = sectionRect.top - containerRect.top;
               const relativeBottom = sectionRect.bottom - containerRect.top;
-              // Home inactive if Section 2 is mostly visible
-              const section2InView =
+              // Home active if Section 1 is mostly visible
+              isActive =
                 relativeTop <= containerHeight / 2 && relativeBottom >= containerHeight / 2;
-              isActive = !section2InView;
             } else {
               isActive = true; // Fallback
             }
@@ -274,8 +273,22 @@ document.addEventListener('DOMContentLoaded', () => {
       link.addEventListener('click', (e) => {
         e.preventDefault();
         const sectionNum = link.getAttribute('data-nav-section');
+
+        // If not on home page, navigate to home root without hash
+        if (window.location.pathname !== '/') {
+          // Store target section in sessionStorage before navigating
+          sessionStorage.setItem('navTargetSection', sectionNum);
+          // Clear lastViewedSection to prevent conflict with restore logic
+          sessionStorage.removeItem('lastViewedSection');
+          window.location.href = '/';
+          return;
+        }
+
+        // If already on home page, scroll to the specific section
         const sectionId = `section-${sectionNum}`;
         const section = document.getElementById(sectionId);
+        const snapContainer = document.querySelector('.snap-container');
+
         if (section && snapContainer) {
           snapContainer.scrollTo({ top: section.offsetTop, behavior: 'smooth' });
         }

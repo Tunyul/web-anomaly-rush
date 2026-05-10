@@ -8,19 +8,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Restore last viewed section from sessionStorage
   const restoreSection = () => {
-    const savedSection = sessionStorage.getItem('lastViewedSection');
-    if (savedSection && container) {
-      const sectionIndex = parseInt(savedSection, 10);
-      if (sectionIndex > 1 && sectionIndex <= totalSections) {
+    // Check for navigation target first (from navbar clicks)
+    const navTarget = sessionStorage.getItem('navTargetSection');
+    if (navTarget) {
+      const targetIndex = parseInt(navTarget, 10);
+      sessionStorage.removeItem('navTargetSection'); // Clear after use
+
+      if (targetIndex >= 1 && targetIndex <= totalSections) {
         container.scrollTo({
-          top: (sectionIndex - 1) * sectionHeight,
-          behavior: 'auto', // Instant scroll on page load
+          top: (targetIndex - 1) * sectionHeight,
+          behavior: 'auto',
         });
-        // Update active state immediately
         setTimeout(() => {
           updateButtons();
           updateActiveSection();
         }, 50);
+        return;
       }
     }
   };
@@ -75,9 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Toggle Prev button
     if (prevBtn) {
       if (currentSection === 1) {
-        if (prevBtn.style.display !== 'none') {
-          prevBtn.style.display = 'none';
-        }
+        prevBtn.style.display = 'none';
       } else {
         prevBtn.style.display = 'flex';
         triggerAnimation(prevBtn);
@@ -87,9 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Toggle Next button
     if (nextBtn) {
       if (currentSection === totalSections) {
-        if (nextBtn.style.display !== 'none') {
-          nextBtn.style.display = 'none';
-        }
+        nextBtn.style.display = 'none';
       } else {
         nextBtn.style.display = 'flex';
         triggerAnimation(nextBtn);
@@ -164,9 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         updateButtons();
         updateActiveSection();
-
-        // Save current section to sessionStorage
-        sessionStorage.setItem('lastViewedSection', currentSection.toString());
       },
       { passive: true },
     );

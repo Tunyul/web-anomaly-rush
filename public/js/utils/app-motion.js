@@ -39,7 +39,11 @@
   const hasCustomScrollContainer = () => {
     return (
       document.querySelector('.help-page-scrollable') ||
-      document.querySelector('.support-page-scrollable')
+      document.querySelector('.support-page-scrollable') ||
+      document.querySelector('.terms-page-scrollable') ||
+      document.querySelector('.privacy-page-scrollable') ||
+      document.querySelector('.refund-page-scrollable') ||
+      document.querySelector('.snap-container')
     );
   };
 
