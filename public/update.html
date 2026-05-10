@@ -28,12 +28,11 @@
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css" />
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
-    <link rel="stylesheet" href="css/core/portal-nav.css?v=1.3" />
-    <link rel="stylesheet" href="css/core/snap-layout.css?v=1.4" />
-
-    <link rel="stylesheet" href="css/features/blog-page.css?v=1" />
+    <link rel="stylesheet" href="css/core/portal-nav.css" />
+    <link rel="stylesheet" href="css/features/help-page.css?v=12" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
+
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
@@ -42,7 +41,7 @@
     <script defer src="js/utils/app-motion.js"></script>
     <script defer src="js/core/auth-session.js"></script>
     <script defer src="js/core/language.js"></script>
-
+    <script defer src="js/core/portal-nav.js?v=5"></script>
     <script defer src="js/core/site-footer.js"></script>
     <script defer src="js/core/help-footer-controller.js"></script>
     <script type="module" src="/ui/portal-ui.js"></script>
@@ -53,6 +52,7 @@
     data-info-page="blog"
     data-info-layout-version="2026-04-info-v1"
   >
+    <div class="info-overlay"></div>
     <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
         <a href="/" class="landing-brand">
@@ -64,7 +64,11 @@
 
         <div class="nav-links" id="portalNavBlog">
           <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
-          <a href="/update" class="active nav-link nav-link--primary" data-i18n="nav.updates"
+          <a
+            href="/"
+            class="nav-link nav-link--primary"
+            data-nav-section="2"
+            data-i18n="nav.updates"
             >Update</a
           >
           <a
@@ -91,186 +95,165 @@
       </div>
     </nav>
 
-    <main class="blog-main blog-page-scrollable">
-      <div class="blog-content-wrapper">
-        <!-- Hero Section -->
-        <section class="blog-hero">
-          <div class="container blog-hero-layout">
-            <div class="blog-mc-zone">
-              <div class="blog-mc-character-placeholder"></div>
-              <div class="blog-floating-icons">
-                <div class="floating-icon floating-icon-1"></div>
-                <div class="floating-icon floating-icon-2"></div>
-                <div class="floating-icon floating-icon-3"></div>
+    <main class="help-main help-page-scrollable">
+      <div class="help-content-wrapper">
+        <!-- Hero Section (Full Width) -->
+        <section class="help-hero help-overlap-section">
+          <div class="container">
+            <div class="help-hero-layout">
+              <div class="help-mc-zone">
+                <div class="help-mc-character-placeholder"></div>
+                <div class="help-floating-icons">
+                  <div class="floating-icon floating-icon-1"></div>
+                  <div class="floating-icon floating-icon-2"></div>
+                  <div class="floating-icon floating-icon-3"></div>
+                </div>
               </div>
-            </div>
-            <div class="blog-content-zone">
-              <div class="skeleton skeleton-title"></div>
-              <div class="skeleton skeleton-subtitle"></div>
-              <div class="skeleton skeleton-search-bar"></div>
-              <div class="blog-quick-links">
-                <div class="skeleton skeleton-quick-label"></div>
-                <div class="skeleton skeleton-quick-link"></div>
-                <div class="skeleton skeleton-quick-link"></div>
-                <div class="skeleton skeleton-quick-link"></div>
+              <div class="help-content-zone">
+                <div class="skeleton skeleton-title"></div>
+                <div class="skeleton skeleton-subtitle"></div>
+                <div class="skeleton skeleton-search-bar"></div>
+                <div class="help-quick-links">
+                  <div class="skeleton skeleton-quick-label"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                  <div class="skeleton skeleton-quick-link"></div>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- Main Content Grid -->
-        <div class="container blog-grid-container">
-          <div class="blog-main-content">
-            <!-- Featured Post -->
-            <section class="blog-featured">
+        <div class="container help-grid-container">
+          <!-- Main Content Area -->
+          <div class="help-main-content">
+            <!-- Categories Section -->
+            <section class="help-categories">
               <div class="skeleton skeleton-section-title"></div>
               <div class="skeleton skeleton-section-subtitle"></div>
-
-              <article class="blog-post-card featured skeleton-card">
-                <div class="post-image skeleton-image"></div>
-                <div class="post-content">
+              <div class="help-categories-grid">
+                <div class="help-category-card skeleton-card">
+                  <div class="category-icon-placeholder"></div>
                   <div class="skeleton skeleton-badge"></div>
-                  <div class="skeleton skeleton-post-title"></div>
-                  <div class="skeleton skeleton-post-date"></div>
-                  <div class="skeleton skeleton-post-excerpt"></div>
-                  <div class="skeleton skeleton-read-more-btn"></div>
+                  <div class="skeleton skeleton-category-title"></div>
+                  <div class="skeleton skeleton-category-desc"></div>
+                  <div class="skeleton skeleton-category-count"></div>
                 </div>
-              </article>
+                <div class="help-category-card skeleton-card">
+                  <div class="category-icon-placeholder"></div>
+                  <div class="skeleton skeleton-category-title"></div>
+                  <div class="skeleton skeleton-category-desc"></div>
+                  <div class="skeleton skeleton-category-count"></div>
+                </div>
+                <div class="help-category-card skeleton-card">
+                  <div class="category-icon-placeholder"></div>
+                  <div class="skeleton skeleton-category-title"></div>
+                  <div class="skeleton skeleton-category-desc"></div>
+                  <div class="skeleton skeleton-category-count"></div>
+                </div>
+                <div class="help-category-card skeleton-card">
+                  <div class="category-icon-placeholder"></div>
+                  <div class="skeleton skeleton-category-title"></div>
+                  <div class="skeleton skeleton-category-desc"></div>
+                  <div class="skeleton skeleton-category-count"></div>
+                </div>
+                <div class="help-category-card skeleton-card">
+                  <div class="category-icon-placeholder"></div>
+                  <div class="skeleton skeleton-category-title"></div>
+                  <div class="skeleton skeleton-category-desc"></div>
+                  <div class="skeleton skeleton-category-count"></div>
+                </div>
+                <div class="help-category-card skeleton-card">
+                  <div class="category-icon-placeholder"></div>
+                  <div class="skeleton skeleton-category-title"></div>
+                  <div class="skeleton skeleton-category-desc"></div>
+                  <div class="skeleton skeleton-category-count"></div>
+                </div>
+              </div>
             </section>
 
-            <!-- Image Slider Section -->
-            <section class="blog-image-slider">
+            <!-- Popular Articles Section -->
+            <section class="help-popular-articles">
               <div class="skeleton skeleton-section-title"></div>
               <div class="skeleton skeleton-section-subtitle"></div>
-
-              <div class="slider-container">
-                <div class="slider-track">
-                  <div class="slide skeleton-slide active">
-                    <div class="slide-image skeleton-image"></div>
-                    <div class="slide-content">
-                      <div class="skeleton skeleton-slide-title"></div>
-                      <div class="skeleton skeleton-slide-desc"></div>
-                    </div>
+              <div class="popular-articles-list">
+                <div class="popular-article-item skeleton-article">
+                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <div class="article-content">
+                    <div class="skeleton skeleton-article-title"></div>
+                    <div class="skeleton skeleton-article-excerpt"></div>
+                    <div class="skeleton skeleton-article-meta"></div>
                   </div>
-                  <div class="slide skeleton-slide">
-                    <div class="slide-image skeleton-image"></div>
-                    <div class="slide-content">
-                      <div class="skeleton skeleton-slide-title"></div>
-                      <div class="skeleton skeleton-slide-desc"></div>
-                    </div>
-                  </div>
-                  <div class="slide skeleton-slide">
-                    <div class="slide-image skeleton-image"></div>
-                    <div class="slide-content">
-                      <div class="skeleton skeleton-slide-title"></div>
-                      <div class="skeleton skeleton-slide-desc"></div>
-                    </div>
-                  </div>
+                  <i class="article-arrow fa-solid fa-chevron-right"></i>
                 </div>
-                <div class="slider-controls">
-                  <button class="slider-btn slider-btn-prev skeleton-slider-btn">
-                    <i class="fa-solid fa-chevron-left"></i>
-                  </button>
-                  <button class="slider-btn slider-btn-next skeleton-slider-btn">
-                    <i class="fa-solid fa-chevron-right"></i>
-                  </button>
+                <div class="popular-article-item skeleton-article">
+                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <div class="article-content">
+                    <div class="skeleton skeleton-article-title"></div>
+                    <div class="skeleton skeleton-article-excerpt"></div>
+                    <div class="skeleton skeleton-article-meta"></div>
+                  </div>
+                  <i class="article-arrow fa-solid fa-chevron-right"></i>
                 </div>
-                <div class="slider-dots">
-                  <div class="slider-dot active"></div>
-                  <div class="slider-dot"></div>
-                  <div class="slider-dot"></div>
+                <div class="popular-article-item skeleton-article">
+                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <div class="article-content">
+                    <div class="skeleton skeleton-article-title"></div>
+                    <div class="skeleton skeleton-article-excerpt"></div>
+                    <div class="skeleton skeleton-article-meta"></div>
+                  </div>
+                  <i class="article-arrow fa-solid fa-chevron-right"></i>
                 </div>
-              </div>
-            </section>
-
-            <!-- Filter Tabs -->
-            <section class="blog-filter-tabs">
-              <div class="filter-tabs-skeleton">
-                <div class="skeleton skeleton-filter-tab active"></div>
-                <div class="skeleton skeleton-filter-tab"></div>
-                <div class="skeleton skeleton-filter-tab"></div>
-                <div class="skeleton skeleton-filter-tab"></div>
-              </div>
-            </section>
-
-            <!-- Posts Grid -->
-            <section class="blog-posts-grid">
-              <div class="skeleton skeleton-section-title"></div>
-              <div class="skeleton skeleton-section-subtitle"></div>
-
-              <div class="posts-grid">
-                <!-- Post 1 -->
-                <article class="blog-post-card skeleton-card">
-                  <div class="post-image skeleton-image"></div>
-                  <div class="post-content">
-                    <div class="skeleton skeleton-badge"></div>
-                    <div class="skeleton skeleton-post-title"></div>
-                    <div class="skeleton skeleton-post-date"></div>
-                    <div class="skeleton skeleton-post-excerpt"></div>
-                    <div class="skeleton skeleton-read-more-btn"></div>
+                <div class="popular-article-item skeleton-article">
+                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <div class="article-content">
+                    <div class="skeleton skeleton-article-title"></div>
+                    <div class="skeleton skeleton-article-excerpt"></div>
+                    <div class="skeleton skeleton-article-meta"></div>
                   </div>
-                </article>
-
-                <!-- Post 2 -->
-                <article class="blog-post-card skeleton-card">
-                  <div class="post-image skeleton-image"></div>
-                  <div class="post-content">
-                    <div class="skeleton skeleton-badge"></div>
-                    <div class="skeleton skeleton-post-title"></div>
-                    <div class="skeleton skeleton-post-date"></div>
-                    <div class="skeleton skeleton-post-excerpt"></div>
-                    <div class="skeleton skeleton-read-more-btn"></div>
+                  <i class="article-arrow fa-solid fa-chevron-right"></i>
+                </div>
+                <div class="popular-article-item skeleton-article">
+                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <div class="article-content">
+                    <div class="skeleton skeleton-article-title"></div>
+                    <div class="skeleton skeleton-article-excerpt"></div>
+                    <div class="skeleton skeleton-article-meta"></div>
                   </div>
-                </article>
-
-                <!-- Post 3 -->
-                <article class="blog-post-card skeleton-card">
-                  <div class="post-image skeleton-image"></div>
-                  <div class="post-content">
-                    <div class="skeleton skeleton-badge"></div>
-                    <div class="skeleton skeleton-post-title"></div>
-                    <div class="skeleton skeleton-post-date"></div>
-                    <div class="skeleton skeleton-post-excerpt"></div>
-                    <div class="skeleton skeleton-read-more-btn"></div>
-                  </div>
-                </article>
-              </div>
-
-              <div class="load-more-container">
-                <div class="skeleton skeleton-load-more-btn"></div>
+                  <i class="article-arrow fa-solid fa-chevron-right"></i>
+                </div>
               </div>
             </section>
           </div>
 
-          <!-- Sidebar -->
-          <aside class="blog-sidebar">
-            <!-- Recent Posts -->
+          <!-- Sidebar Area -->
+          <aside class="help-sidebar">
             <div class="sidebar-card skeleton-sidebar-card">
               <div class="skeleton skeleton-sidebar-title"></div>
-              <ul class="sidebar-links recent-posts-skeleton">
-                <li><div class="skeleton skeleton-recent-post"></div></li>
-                <li><div class="skeleton skeleton-recent-post"></div></li>
-                <li><div class="skeleton skeleton-recent-post"></div></li>
-                <li><div class="skeleton skeleton-recent-post"></div></li>
-              </ul>
-            </div>
-
-            <!-- Categories -->
-            <div class="sidebar-card skeleton-sidebar-card">
-              <div class="skeleton skeleton-sidebar-title"></div>
-              <ul class="sidebar-links">
-                <li><div class="skeleton skeleton-sidebar-item"></div></li>
-                <li><div class="skeleton skeleton-sidebar-item"></div></li>
-                <li><div class="skeleton skeleton-sidebar-item"></div></li>
-                <li><div class="skeleton skeleton-sidebar-item"></div></li>
-                <li><div class="skeleton skeleton-sidebar-item"></div></li>
-              </ul>
+              <nav class="sidebar-links">
+                <a href="/support.html" class="sidebar-link">
+                  <i class="fa-solid fa-headset"></i>
+                  Support
+                </a>
+                <a href="/terms.html" class="sidebar-link">
+                  <i class="fa-solid fa-file-contract"></i>
+                  Terms of Service
+                </a>
+                <a href="/privacy.html" class="sidebar-link">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  Privacy Policy
+                </a>
+                <a href="/refund.html" class="sidebar-link">
+                  <i class="fa-solid fa-money-bill-wave"></i>
+                  Refund Policy
+                </a>
+              </nav>
             </div>
           </aside>
         </div>
 
-        <!-- Contact CTA Section -->
-        <section class="blog-contact-cta">
+        <!-- Contact CTA Section (Full Width) -->
+        <section class="help-contact-cta">
           <div class="container">
             <div class="contact-cta-box">
               <div class="contact-cta-content">
@@ -286,10 +269,16 @@
                   Hubungi Support
                 </a>
               </div>
-              <div class="contact-character-placeholder"></div>
+              <div class="contact-cta-decoration">
+                <div class="contact-character-placeholder"></div>
+              </div>
             </div>
           </div>
         </section>
+
+        <footer class="landing-footer skeleton-footer" data-shared-footer>
+          <div class="skeleton skeleton-footer-content"></div>
+        </footer>
       </div>
     </main>
   </body>

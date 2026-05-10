@@ -243,7 +243,8 @@ body.landing-page {
 }
 
 /* Help Page Animated Background */
-body.info-page--help {
+body.info-page--help,
+body.info-page--blog {
   background: url('../../assets/background/bg-help-parallax.png') repeat;
   background-size: auto;
   background-position: 0 0;

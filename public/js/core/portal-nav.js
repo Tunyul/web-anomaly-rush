@@ -208,8 +208,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const privacyScrollable = document.querySelector('.privacy-page-scrollable');
   const refundScrollable = document.querySelector('.refund-page-scrollable');
   const supportScrollable = document.querySelector('.support-page-scrollable');
+  const blogScrollable = document.querySelector('.blog-page-scrollable');
   const scrollableContainer =
-    helpScrollable || termsScrollable || privacyScrollable || refundScrollable || supportScrollable;
+    helpScrollable ||
+    termsScrollable ||
+    privacyScrollable ||
+    refundScrollable ||
+    supportScrollable ||
+    blogScrollable;
 
   if (scrollableContainer) {
     scrollableContainer.addEventListener('scroll', handleScroll, { passive: true });
@@ -225,6 +231,8 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapperClass = '.privacy-content-wrapper';
       } else if (scrollableContainer.classList.contains('refund-page-scrollable')) {
         wrapperClass = '.refund-content-wrapper';
+      } else if (scrollableContainer.classList.contains('blog-page-scrollable')) {
+        wrapperClass = '.blog-content-wrapper';
       } else {
         wrapperClass = '.help-content-wrapper';
       }
@@ -235,9 +243,10 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapperClass === '.support-content-wrapper' ||
         wrapperClass === '.terms-content-wrapper' ||
         wrapperClass === '.privacy-content-wrapper' ||
-        wrapperClass === '.refund-content-wrapper'
+        wrapperClass === '.refund-content-wrapper' ||
+        wrapperClass === '.blog-content-wrapper'
       ) {
-        // Help, Support, Terms, Privacy & Refund pages: all sections inside wrapper (different structure from other pages)
+        // Help, Support, Terms, Privacy, Refund & Blog pages: all sections inside wrapper (different structure from other pages)
         sections = document.querySelectorAll(`${wrapperClass} section`);
       } else {
         // Other pages: direct child sections

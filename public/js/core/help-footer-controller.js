@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const scrollContainer = document.querySelector('.help-page-scrollable');
+  const scrollContainer = document.querySelector('.help-page-scrollable, .blog-page-scrollable');
   const footer = document.querySelector('.landing-footer[data-shared-footer]');
 
   if (!scrollContainer || !footer) {

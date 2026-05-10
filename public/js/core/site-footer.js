@@ -55,9 +55,14 @@
         const isHelpPage = document.querySelector('.help-page-scrollable') !== null;
         const isBlogPage = document.querySelector('.blog-page-scrollable') !== null;
 
+        // Always mount footer content, but only auto-activate for non-scroll-controlled pages
+        mountFooter(footerElement, false);
+
         // Auto-activate only for pages without custom scroll controller
         const shouldAutoActivate = !isSnapPage && !isHelpPage && !isBlogPage;
-        mountFooter(footerElement, shouldAutoActivate);
+        if (shouldAutoActivate) {
+          footerElement.classList.add('footer-active');
+        }
       }
     });
   }

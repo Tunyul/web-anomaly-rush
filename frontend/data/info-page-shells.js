@@ -380,6 +380,74 @@ const infoPageShells = {
       },
     ],
   },
+  blog: {
+    hero: {
+      kicker: 'Update',
+      title: 'Blog & Updates',
+      copy: 'Berita terbaru, patch notes, event, dan pengumuman resmi Anomaly Rush.',
+      pills: [
+        { icon: 'fa-solid fa-newspaper', label: 'Berita' },
+        { icon: 'fa-solid fa-calendar', label: 'Event' },
+        { icon: 'fa-solid fa-wrench', label: 'Patch Notes' },
+      ],
+      status: {
+        label: 'Info Update',
+        summary: 'Update aktif',
+        summaryAttr: 'data-launch-decision-status',
+        copy: 'Ikuti channel resmi untuk info terbaru seputar gameplay, balance, dan event komunitas.',
+        items: [
+          {
+            label: 'Versi',
+            value: 'Belum tersedia',
+            attr: 'data-launch-game-version',
+            tag: 'strong',
+          },
+          {
+            label: 'Update Terakhir',
+            value: 'Belum tersedia',
+            attr: 'data-launch-last-update',
+            tag: 'strong',
+          },
+        ],
+      },
+    },
+    sidebar: [
+      {
+        type: 'chips',
+        title: 'Kategori',
+        containerAttr: 'data-launch-chip-list',
+        chips: ['Gameplay', 'Event', 'Balance', 'Bugfix', 'Community'],
+      },
+      {
+        type: 'summary',
+        title: 'Status',
+        items: [
+          {
+            label: 'Versi',
+            value: 'Belum tersedia',
+            attr: 'data-launch-game-version',
+            tag: 'strong',
+          },
+          {
+            label: 'Update',
+            value: 'Belum tersedia',
+            attr: 'data-launch-last-update',
+            tag: 'strong',
+          },
+        ],
+      },
+      {
+        type: 'links',
+        title: 'Halaman terkait',
+        links: [
+          { href: '/help', label: 'Bantuan' },
+          { href: '/support', label: 'Support' },
+          { href: '/terms', label: 'Ketentuan' },
+          { href: '/privacy', label: 'Privasi' },
+        ],
+      },
+    ],
+  },
 };
 
 export default infoPageShells;
