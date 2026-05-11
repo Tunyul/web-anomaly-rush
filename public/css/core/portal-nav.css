@@ -216,8 +216,8 @@
 .landing-nav .nav-link--account,
 .portal-nav .nav-link--account {
   margin-left: auto;
-  border: 1px solid #ffffff;
-  background: #a05aff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: transparent;
   color: #ffffff;
   font-weight: 800;
   padding: 0 22px;
@@ -226,11 +226,16 @@
 
 .landing-nav .nav-link--account:hover,
 .landing-nav .nav-link--account:focus-visible,
-.landing-nav .nav-link--account.active,
 .portal-nav .nav-link--account:hover,
-.portal-nav .nav-link--account:focus-visible,
+.portal-nav .nav-link--account:focus-visible {
+  background: rgba(160, 90, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.landing-nav .nav-link--account.active,
 .portal-nav .nav-link--account.active {
-  background: #b06aff;
+  background: #a05aff;
+  border: 1px solid #ffffff;
 }
 
 .mobile-menu-btn {
