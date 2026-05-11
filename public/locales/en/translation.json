@@ -1255,5 +1255,41 @@
   },
   "success": {
     "login": "Login successful"
+  },
+  "blogPage": {
+    "hero": {
+      "title": "Blog & Updates",
+      "subtitle": "Latest news, patch notes, events, and official Anomaly Rush announcements.",
+      "pills": ["News", "Events", "Patch Notes"]
+    },
+    "featured": {
+      "label": "Featured Post",
+      "readMore": "Read More"
+    },
+    "slider": {
+      "prevLabel": "Previous slide",
+      "nextLabel": "Next slide",
+      "goToSlide": "Go to slide"
+    },
+    "filterTabs": {
+      "all": "All",
+      "gameplay": "Gameplay",
+      "event": "Event",
+      "patchNotes": "Patch Notes"
+    },
+    "postsGrid": {
+      "loadMore": "Load More"
+    },
+    "sidebar": {
+      "recentPosts": "Recent Posts",
+      "categories": "Categories",
+      "status": "Status",
+      "relatedPages": "Related pages"
+    },
+    "contactCta": {
+      "title": "Need Help?",
+      "description": "Our support team is ready to assist you with questions or technical issues.",
+      "button": "Contact Support"
+    }
   }
 }

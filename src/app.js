@@ -313,6 +313,11 @@ if (config.env === 'development') {
 // Static Files
 app.use(express.static(publicDir));
 
+// Clean URL routes for info pages (serve .html files without extension)
+app.get('/update', (req, res) => {
+  res.sendFile(path.join(publicDir, 'update.html'));
+});
+
 // Logging
 if (config.env !== 'test') {
   morgan.token('request-id', (req) => req.requestId || '-');

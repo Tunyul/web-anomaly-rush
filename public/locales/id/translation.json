@@ -1255,5 +1255,41 @@
   },
   "success": {
     "login": "Login berhasil"
+  },
+  "blogPage": {
+    "hero": {
+      "title": "Blog & Updates",
+      "subtitle": "Berita terbaru, patch notes, event, dan pengumuman resmi Anomaly Rush.",
+      "pills": ["Berita", "Event", "Patch Notes"]
+    },
+    "featured": {
+      "label": "Featured Post",
+      "readMore": "Read More"
+    },
+    "slider": {
+      "prevLabel": "Previous slide",
+      "nextLabel": "Next slide",
+      "goToSlide": "Go to slide"
+    },
+    "filterTabs": {
+      "all": "All",
+      "gameplay": "Gameplay",
+      "event": "Event",
+      "patchNotes": "Patch Notes"
+    },
+    "postsGrid": {
+      "loadMore": "Load More"
+    },
+    "sidebar": {
+      "recentPosts": "Recent Posts",
+      "categories": "Categories",
+      "status": "Status",
+      "relatedPages": "Halaman terkait"
+    },
+    "contactCta": {
+      "title": "Butuh Bantuan?",
+      "description": "Tim support kami siap membantu Anda dengan pertanyaan atau masalah teknis.",
+      "button": "Hubungi Support"
+    }
   }
 }

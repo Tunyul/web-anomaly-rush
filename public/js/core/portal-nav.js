@@ -1,6 +1,8 @@
 const normalizeNavPath = (value) => {
-  const path = String(value || '/').trim();
+  let path = String(value || '/').trim();
   if (!path || path === '/') return '/';
+  // Remove .html extension for clean URL matching
+  path = path.replace(/\.html$/, '');
   return path.replace(/\/+$/, '') || '/';
 };
 

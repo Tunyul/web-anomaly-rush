@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const scrollContainer = document.querySelector('.help-page-scrollable, .blog-page-scrollable');
   const footer = document.querySelector('.landing-footer[data-shared-footer]');
-  const sidebar = document.querySelector('.help-sidebar');
+  const sidebar = document.querySelector('.help-sidebar, .blog-sidebar');
   const firstCard = sidebar?.querySelector('.sidebar-card:first-child');
 
   if (!scrollContainer || !footer) {
