@@ -354,8 +354,7 @@
 
 /* Hero Section */
 .blog-hero {
-  padding: 170px 0 90px;
-  min-height: 580px;
+  min-height: 500px;
 }
 
 .blog-hero-layout {
