@@ -34,7 +34,163 @@
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <style>
       .auth-page {
-        background: url('assets/background/bg-parallex-1.png') repeat;
+        background: url('assets/background/bg-help-parallax.png') repeat;
+        background-size: auto;
+        background-position: 0 0;
+        animation: authParallaxBg 32s linear infinite;
+      }
+
+      @keyframes authParallaxBg {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: -1024px 1024px;
+        }
+      }
+
+      .auth-main {
+        min-height: calc(100vh - var(--portal-nav-offset, 122px) - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+      }
+
+      .auth-container {
+        width: 100% !important;
+        max-width: 480px !important;
+        margin: 0 auto !important;
+        padding: 0 20px !important;
+        box-sizing: border-box !important;
+      }
+
+      .auth-container .auth-card,
+      div.auth-card {
+        background: rgba(31, 41, 55, 0.95) !important;
+        border: 3px solid #ffe26d !important;
+        border-radius: 32px !important;
+        padding: 40px 32px !important;
+        backdrop-filter: blur(10px) !important;
+        width: 100% !important;
+        min-width: 320px !important;
+        max-width: 480px !important;
+        min-height: 500px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        box-sizing: border-box !important;
+      }
+
+      /* Skeleton Base */
+      .skeleton {
+        background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+        background-size: 200% 100%;
+        animation: skeletonLoading 1.5s ease-in-out infinite;
+        display: block;
+      }
+
+      @keyframes skeletonLoading {
+        0% {
+          background-position: 200% 0;
+        }
+        100% {
+          background-position: -200% 0;
+        }
+      }
+
+      .skeleton-title {
+        height: 48px;
+        width: 70%;
+        margin: 0 auto 16px;
+        border-radius: 12px;
+      }
+
+      .skeleton-subtitle {
+        height: 20px;
+        width: 85%;
+        margin: 0 auto 32px;
+        border-radius: 8px;
+      }
+
+      .auth-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .skeleton-label {
+        height: 18px;
+        width: 40%;
+        border-radius: 6px;
+        margin-bottom: 4px;
+      }
+
+      .skeleton-input {
+        height: 52px;
+        width: 100% !important;
+        flex: 0 0 auto !important;
+        border-radius: 12px;
+        background: rgba(55, 65, 81, 0.6);
+      }
+
+      .skeleton-checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 8px 0;
+      }
+
+      .skeleton-checkbox {
+        height: 20px;
+        width: 20px;
+        border-radius: 6px;
+        flex-shrink: 0;
+      }
+
+      .skeleton-checkbox-label {
+        height: 16px;
+        width: 35%;
+        border-radius: 6px;
+      }
+
+      .skeleton-button {
+        height: 56px;
+        width: 100% !important;
+        flex: 0 0 auto !important;
+        border-radius: 16px;
+        margin-top: 12px;
+        background: rgba(255, 204, 0, 0.6);
+      }
+
+      .auth-links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 226, 109, 0.2);
+      }
+
+      .skeleton-link {
+        height: 16px;
+        width: 45%;
+        border-radius: 6px;
+      }
+
+      .skeleton-divider-text {
+        height: 14px;
+        width: 25%;
+        border-radius: 6px;
+        margin: 8px 0;
       }
     </style>
   </head>
@@ -77,8 +233,44 @@
       </div>
     </nav>
 
-    <main id="mainContent">
-      <!-- Content placeholder - will be populated from help.html structure -->
+    <main id="mainContent" class="auth-main">
+      <div class="auth-container">
+        <!-- Login Card Skeleton -->
+        <div class="auth-card skeleton-card">
+          <div class="skeleton skeleton-title"></div>
+          <div class="skeleton skeleton-subtitle"></div>
+
+          <div class="auth-form">
+            <!-- Email/Username Field -->
+            <div class="form-group">
+              <div class="skeleton skeleton-label"></div>
+              <div class="skeleton skeleton-input"></div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+              <div class="skeleton skeleton-label"></div>
+              <div class="skeleton skeleton-input"></div>
+            </div>
+
+            <!-- Remember Me Checkbox -->
+            <div class="skeleton-checkbox-group">
+              <div class="skeleton skeleton-checkbox"></div>
+              <div class="skeleton skeleton-checkbox-label"></div>
+            </div>
+
+            <!-- Login Button -->
+            <div class="skeleton skeleton-button"></div>
+          </div>
+
+          <!-- Links Section -->
+          <div class="auth-links">
+            <div class="skeleton skeleton-divider-text"></div>
+            <div class="skeleton skeleton-link"></div>
+            <div class="skeleton skeleton-link"></div>
+          </div>
+        </div>
+      </div>
     </main>
 
     <footer class="landing-footer skeleton-footer" data-shared-footer>
