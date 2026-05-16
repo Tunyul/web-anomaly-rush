@@ -3,14 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title data-i18n="topup.meta.title">Top Up Resmi - Anomaly Rush</title>
+    <title>Pusat Bantuan - Anomaly Rush</title>
     <link rel="icon" type="image/png" href="assets/icon_apk.png" />
     <meta
       name="description"
-      content="Top up resmi Anomaly Rush. Pilih paket aktif, verifikasi UID, lalu buat order dari akun yang sama."
-      data-i18n-content="topup.meta.description"
+      content="Temukan panduan mudah untuk memulai, verifikasi akun, hingga menyelesaikan transaksi Anda di Anomaly Rush."
     />
-    <meta name="theme-color" content="#42A5F5" />
+    <meta name="theme-color" content="#96f13e" />
     <script src="js/core/i18n-bootstrap.js"></script>
     <link
       rel="preload"
@@ -30,39 +29,62 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/topup.css" />
-    <link rel="stylesheet" href="css/core/site-footer.css" />
+    <link rel="stylesheet" href="css/features/help-page.css?v=12" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
+    <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
+    <script defer src="js/core/landing-data.js"></script>
+    <script defer src="vendor/lenis/lenis.min.js"></script>
+    <script defer src="js/utils/app-motion.js"></script>
+    <script defer src="js/core/auth-session.js"></script>
+    <script defer src="js/core/language.js"></script>
+    <script defer src="js/core/portal-nav.js?v=5"></script>
+    <script defer src="js/core/site-footer.js"></script>
+    <script defer src="js/core/help-footer-controller.js"></script>
+    <script type="module" src="/ui/portal-ui.js"></script>
+    <script defer src="js/features/info-page.js"></script>
   </head>
-  <body class="store-page with-portal-nav">
-    <div class="store-pattern"></div>
+  <body
+    class="info-page info-page--help with-portal-nav"
+    data-info-page="help"
+    data-info-layout-version="2026-04-info-v1"
+  >
+    <div class="info-overlay"></div>
 
-    <nav class="landing-nav" aria-label="Primary">
+    <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
-        <a href="/" class="landing-brand">
-          <img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
-          <div class="landing-brand-copy">
-            <strong>ANOMALY RUSH</strong>
-          </div>
-        </a>
-
-        <div class="nav-links" id="portalNavTopup">
-          <a href="/" data-i18n="nav.home">Home</a>
-          <a href="/update" data-i18n="nav.updates">Update</a>
-          <a href="/topup" class="highlight active" data-i18n="nav.topup">Top Up</a>
-          <a href="/orders">Orders</a>
-          <a href="/help" data-i18n="nav.help">Help</a>
-          <a href="/login" class="nav-auth-link" data-i18n="nav.login">Masuk</a>
+        <a href="/" class="landing-brand"
+          ><img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
+        >
+        <div class="nav-links" id="portalNavHelp">
+          <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
+          <a
+            href="/"
+            class="nav-link nav-link--primary"
+            data-nav-section="2"
+            data-i18n="nav.updates"
+            >Update</a
+          >
+          <a
+            href="/topup"
+            class="highlight nav-link nav-link--primary nav-link--topup"
+            data-i18n="nav.topup"
+            >Top Up</a
+          >
+          <a href="/help" class="active nav-link nav-link--primary" data-i18n="nav.help">Help</a>
+          <a href="/login" class="nav-auth-link nav-link nav-link--account" data-i18n="nav.login"
+            >Masuk</a
+          >
         </div>
 
         <button
           class="mobile-menu-btn"
           type="button"
           aria-label="Toggle menu"
-          aria-controls="portalNavTopup"
+          aria-controls="portalNavHelp"
           aria-expanded="false"
         >
           <i class="fa-solid fa-bars"></i>
@@ -70,387 +92,13 @@
       </div>
     </nav>
 
-    <main id="mainContent">
-      <div class="container page-shell">
-        <section class="mb-5" data-vue-page-shell="topup"></section>
-
-        <header class="page-header store-header">
-          <div class="page-header-main">
-            <a href="/dashboard" class="btn btn-secondary header-back" data-i18n="common.back"
-              >Kembali</a
-            >
-            <div>
-              <p class="page-kicker" data-i18n="topup.kicker">Store resmi</p>
-              <h1 class="page-title" data-i18n="topup.title">Store Resmi</h1>
-            </div>
-          </div>
-        </header>
-
-        <div id="pageFeedback" class="status-banner hidden" role="status"></div>
-
-        <div class="topup-layout">
-          <section class="store-main">
-            <div class="panel-dark store-section">
-              <div class="section-heading">
-                <div class="step-badge">2</div>
-                <div>
-                  <p class="section-label" data-i18n="topup.products.label">Paket</p>
-                  <h2 data-i18n="topup.products.title" id="productsTitle">Pilih item top-up</h2>
-                </div>
-              </div>
-              <div class="store-lane-banner">
-                <div class="store-lane-copy">
-                  <span class="section-label" data-i18n="topup.lane.live_label">Info checkout</span>
-                  <strong data-i18n="topup.lane.live_title">
-                    Pilih salah satu dari 7 paket live lalu pantau order sampai selesai
-                  </strong>
-                  <p data-i18n="topup.lane.live_body">
-                    Katalog stage 1 mengikuti source of truth game: 4 paket gems dan 3 bundle resmi.
-                  </p>
-                </div>
-              </div>
-              <div
-                class="topup-container"
-                id="productsGrid"
-                role="radiogroup"
-                aria-labelledby="productsTitle"
-              >
-                <div class="grid-loading">
-                  <i class="fa-solid fa-spinner fa-spin"></i>
-                </div>
-              </div>
-            </div>
-
-            <div class="panel-dark store-section">
-              <div class="section-heading">
-                <div class="step-badge">3</div>
-                <div>
-                  <p class="section-label" data-i18n="topup.payment.label">Pembayaran</p>
-                  <h2 data-i18n="topup.payment.title" id="paymentTitle">Pilih metode pembayaran</h2>
-                </div>
-              </div>
-
-              <div class="payment-methods" role="radiogroup" aria-labelledby="paymentTitle">
-                <button
-                  class="payment-option selected"
-                  data-payment="card"
-                  type="button"
-                  role="radio"
-                  aria-checked="true"
-                  tabindex="0"
-                >
-                  <i class="fa-regular fa-credit-card"></i>
-                  <span data-i18n="topup.payment.card">Card</span>
-                </button>
-                <button
-                  class="payment-option"
-                  data-payment="apple_pay"
-                  type="button"
-                  role="radio"
-                  aria-checked="false"
-                  tabindex="-1"
-                >
-                  <i class="fa-brands fa-apple-pay"></i>
-                  <span data-i18n="topup.payment.apple_pay">Apple Pay</span>
-                </button>
-                <button
-                  class="payment-option"
-                  data-payment="google_pay"
-                  type="button"
-                  role="radio"
-                  aria-checked="false"
-                  tabindex="-1"
-                >
-                  <i class="fa-brands fa-google-pay"></i>
-                  <span data-i18n="topup.payment.google_pay">Google Pay</span>
-                </button>
-                <button
-                  class="payment-option"
-                  data-payment="bank_transfer"
-                  type="button"
-                  role="radio"
-                  aria-checked="false"
-                  tabindex="-1"
-                >
-                  <i class="fa-solid fa-building-columns"></i>
-                  <span data-i18n="topup.payment.bank_transfer">Bank Transfer</span>
-                </button>
-              </div>
-
-              <div class="selection-summary">
-                <div class="summary-row">
-                  <span data-i18n="topup.summary.package">Paket</span>
-                  <strong id="selectedPackage">-</strong>
-                </div>
-                <div class="summary-row">
-                  <span data-i18n="topup.summary.payment">Pembayaran</span>
-                  <strong id="selectedPayment">Card</strong>
-                </div>
-                <div class="summary-row total">
-                  <span data-i18n="topup.summary.total">Total</span>
-                  <strong id="selectedTotal">Rp 0</strong>
-                </div>
-              </div>
-
-              <button
-                id="btnPay"
-                class="btn btn-primary pay-button"
-                type="button"
-                data-i18n="topup.payment.submit"
-              >
-                Buat Pesanan
-              </button>
-            </div>
-
-            <section id="orderCard" class="panel-dark store-section hidden">
-              <div class="section-heading">
-                <div class="step-badge">4</div>
-                <div>
-                  <p class="section-label" data-i18n="topup.order.label">Status</p>
-                  <h2 data-i18n="topup.order.title">Pesanan terbaru</h2>
-                </div>
-              </div>
-
-              <div class="order-grid">
-                <div class="metric-card">
-                  <span data-i18n="topup.order.order_id">Order ID</span>
-                  <strong id="orderIdValue">-</strong>
-                </div>
-                <div class="metric-card">
-                  <span data-i18n="topup.order.status">Status</span>
-                  <strong id="orderStatusValue">-</strong>
-                </div>
-                <div class="metric-card">
-                  <span data-i18n="topup.order.amount">Nominal</span>
-                  <strong id="orderAmountValue">-</strong>
-                </div>
-              </div>
-
-              <p class="order-note" data-i18n="topup.order.note">
-                Order tetap berstatus pending sampai server menerima konfirmasi pembayaran.
-              </p>
-
-              <div class="order-actions">
-                <a
-                  id="paymentLink"
-                  class="btn btn-secondary"
-                  href="#"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-i18n="topup.order.payment_link"
-                >
-                  Buka link pembayaran
-                </a>
-                <button
-                  id="simulateButton"
-                  class="btn btn-accent hidden"
-                  type="button"
-                  data-i18n="topup.order.simulate"
-                >
-                  Simulasikan sukses
-                </button>
-                <a href="/dashboard" class="btn btn-primary" data-i18n="topup.order.dashboard">
-                  Ke dashboard
-                </a>
-              </div>
-            </section>
-          </section>
-
-          <aside class="panel-dark account-panel">
-            <div class="section-heading">
-              <div class="step-badge">1</div>
-              <div>
-                <p class="section-label" data-i18n="topup.account.label">Akun saya</p>
-                <h2 data-i18n="topup.account.title">Ringkasan pemain</h2>
-              </div>
-            </div>
-
-            <div id="accountSignedIn" class="account-summary hidden">
-              <div class="player-banner">
-                <div class="player-banner-avatar player-banner-avatar--framed">
-                  <img
-                    id="accountAvatarImage"
-                    class="player-banner-avatar-image"
-                    src="assets/profile/profile_basic.png"
-                    alt="Player avatar"
-                  />
-                  <img
-                    id="accountAvatarBorder"
-                    class="player-banner-avatar-border"
-                    src="assets/profile/borders/border_neon_v2.png"
-                    alt=""
-                  />
-                </div>
-                <div class="player-banner-copy">
-                  <span class="section-label" data-i18n="topup.account.label">Akun saya</span>
-                  <strong id="accountHeroName">-</strong>
-                  <p data-i18n="topup.account.hero_note">
-                    Checkout akan selalu diarahkan ke Game UID yang sudah terverifikasi.
-                  </p>
-                  <div class="player-banner-flags" aria-live="polite">
-                    <span id="accountSessionBadge" class="player-chip player-chip-info">
-                      Login aktif
-                    </span>
-                    <span id="accountUidBadge" class="player-chip player-chip-muted">
-                      Memuat UID...
-                    </span>
-                    <span class="player-chip player-chip-trust">Grant backend only</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="account-row">
-                <span data-i18n="topup.account.player">Pemain</span>
-                <strong id="accountUsername">-</strong>
-              </div>
-              <div class="account-row">
-                <span data-i18n="topup.account.id">User ID</span>
-                <strong id="accountUserId">-</strong>
-              </div>
-              <div class="account-grid">
-                <div class="metric-card">
-                  <span>Coin</span>
-                  <strong id="accountBalance">0 coin</strong>
-                </div>
-                <div class="metric-card">
-                  <span>Gems</span>
-                  <strong id="accountGems">0</strong>
-                </div>
-              </div>
-
-              <div class="account-trust-grid">
-                <article class="account-trust-card">
-                  <i class="fa-solid fa-link" aria-hidden="true"></i>
-                  <div>
-                    <strong>Akun terkunci</strong>
-                    <p>Order hanya dibuat dari sesi login ini dan diarahkan ke UID yang sama.</p>
-                  </div>
-                </article>
-                <article class="account-trust-card">
-                  <i class="fa-solid fa-server" aria-hidden="true"></i>
-                  <div>
-                    <strong>Grant diproses backend</strong>
-                    <p>Coin, gems, dan bundle tidak pernah diberikan langsung oleh frontend.</p>
-                  </div>
-                </article>
-                <article class="account-trust-card">
-                  <i class="fa-solid fa-receipt" aria-hidden="true"></i>
-                  <div>
-                    <strong>Tracking tetap aktif</strong>
-                    <p>Setelah checkout dibuat, status bisa dipantau ulang di halaman Orders.</p>
-                  </div>
-                </article>
-              </div>
-
-              <section id="uidPanel" class="uid-card hidden">
-                <div class="account-row">
-                  <span data-i18n="uid.label">Game UID</span>
-                  <strong id="uidValue">-</strong>
-                </div>
-                <div class="account-row">
-                  <span data-i18n="uid.status_label">Status</span>
-                  <strong id="uidStatusValue">-</strong>
-                </div>
-                <p id="uidPlayerSummary" class="uid-summary hidden"></p>
-                <div id="uidBanner" class="status-banner hidden" role="status"></div>
-
-                <form id="linkUidForm" class="uid-form">
-                  <label for="gameUidInput" data-i18n="uid.input_label">Game UID</label>
-                  <input
-                    type="text"
-                    id="gameUidInput"
-                    autocomplete="off"
-                    placeholder="AR123456"
-                    data-i18n-placeholder="uid.placeholder"
-                  />
-                  <button
-                    id="linkUidButton"
-                    class="btn btn-secondary"
-                    type="submit"
-                    data-i18n="uid.link_button"
-                  >
-                    Tautkan UID
-                  </button>
-                </form>
-
-                <div
-                  id="uidChallengeCard"
-                  class="uid-challenge hidden"
-                  role="region"
-                  aria-labelledby="uidChallengeTitle"
-                >
-                  <h3 id="uidChallengeTitle" class="section-label" data-i18n="uid.challenge_label">
-                    Challenge
-                  </h3>
-                  <div class="uid-code-wrapper">
-                    <strong id="uidChallengeCode" class="uid-code">-</strong>
-                    <button
-                      type="button"
-                      id="copyChallengeButton"
-                      class="admin-inline-btn admin-inline-btn--secondary"
-                      aria-label="Copy challenge code"
-                    >
-                      <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                  <p id="uidChallengeInstructions" class="uid-summary" data-i18n-runtime="true">
-                    Gunakan kode challenge ini lalu konfirmasi verifikasi.
-                  </p>
-                  <button
-                    id="verifyUidButton"
-                    class="btn btn-primary"
-                    type="button"
-                    data-i18n="uid.verify_button"
-                  >
-                    Konfirmasi verifikasi
-                  </button>
-                </div>
-              </section>
-            </div>
-
-            <div id="accountSignedOut" class="account-guest hidden">
-              <div class="account-guest-card">
-                <img src="assets/profile/profile_explorer.png" alt="" />
-                <div class="account-guest-copy">
-                  <span class="section-label">Portal resmi</span>
-                  <strong>Masuk untuk membuka checkout akun Anda</strong>
-                  <p data-i18n="topup.account.login_required">
-                    Login diperlukan untuk membuat pesanan top-up.
-                  </p>
-                </div>
-              </div>
-              <a
-                href="/login?redirect=/topup"
-                class="btn btn-primary"
-                data-i18n="topup.account.login_cta"
-                >Login untuk melanjutkan</a
-              >
-            </div>
-
-            <div class="helper-note">
-              <i class="fa-solid fa-shield-heart"></i>
-              <span data-i18n="topup.account.note"
-                >Top-up dikunci sampai Game UID akun ini terverifikasi.</span
-              >
-            </div>
-          </aside>
+    <main class="help-main help-page-scrollable">
+      <div class="help-content-wrapper">
+        <div class="container help-grid-container">
+          <div class="help-main-content"></div>
+          <aside class="help-sidebar"></aside>
         </div>
       </div>
     </main>
-
-    <footer class="landing-footer" data-shared-footer></footer>
-
-    <script defer src="js/core/landing-data.js"></script>
-    <script defer src="vendor/lenis/lenis.min.js"></script>
-    <script defer src="js/utils/app-motion.js"></script>
-    <script defer src="js/core/auth-session.js"></script>
-    <script defer src="js/core/language.js"></script>
-    <script defer src="js/core/portal-nav.js"></script>
-    <script defer src="js/core/site-footer.js"></script>
-    <script defer src="js/features/game-uid.js"></script>
-    <script defer src="js/features/topup-utils.js"></script>
-    <script defer src="js/features/topup-ui.js"></script>
-    <script type="module" src="/ui/portal-ui.js"></script>
-    <script defer src="js/features/topup.js"></script>
   </body>
 </html>

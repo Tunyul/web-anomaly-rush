@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <style>
       .auth-page {
+        background-color: #1f2937; /* Fallback color */
         background: url('assets/background/bg-help-parallax.png') repeat;
         background-size: auto;
         background-position: 0 0;
@@ -192,6 +193,173 @@
         border-radius: 6px;
         margin: 8px 0;
       }
+
+      /* ===== RESPONSIVE MEDIA QUERIES ===== */
+
+      /* Very Small Phones (< 375px) */
+      @media (max-width: 374px) {
+        .auth-main {
+          padding: 24px 16px;
+        }
+
+        .auth-container {
+          padding: 0 16px !important;
+        }
+
+        .auth-container .auth-card,
+        div.auth-card {
+          padding: 24px 16px !important;
+          min-height: 450px !important;
+        }
+
+        .skeleton-title {
+          height: 40px;
+        }
+
+        .skeleton-subtitle {
+          height: 18px;
+          margin-bottom: 24px;
+        }
+
+        .skeleton-label {
+          height: 16px;
+        }
+
+        .skeleton-input {
+          height: 48px;
+        }
+
+        .skeleton-button {
+          height: 52px;
+        }
+
+        .skeleton-checkbox {
+          height: 18px;
+          width: 18px;
+        }
+
+        .skeleton-checkbox-label {
+          height: 14px;
+        }
+
+        .auth-links {
+          margin-top: 20px;
+          padding-top: 20px;
+          gap: 10px;
+        }
+
+        .skeleton-link {
+          height: 14px;
+        }
+
+        .skeleton-divider-text {
+          height: 12px;
+        }
+      }
+
+      /* Tablets and Desktop (≥ 768px) */
+      @media (min-width: 768px) {
+        .auth-main {
+          padding: 60px 20px;
+        }
+
+        .auth-container .auth-card,
+        div.auth-card {
+          padding: 48px 40px !important;
+        }
+      }
+
+      /* Reduce Motion for Accessibility */
+      @media (prefers-reduced-motion: reduce) {
+        .auth-page {
+          animation: none;
+        }
+
+        .skeleton {
+          animation: none;
+          background: #374151;
+        }
+      }
+
+      /* ===== ACCESSIBILITY: FOCUS STATES (Phase 2 Preparation) ===== */
+
+      /* Future form elements focus states - will be used when actual inputs are added */
+      .auth-form input:focus-visible,
+      .auth-form select:focus-visible,
+      .auth-form textarea:focus-visible {
+        outline: 3px solid #00aeef;
+        outline-offset: 2px;
+        border-radius: 12px;
+      }
+
+      .auth-form button:focus-visible {
+        outline: 3px solid #ffffff;
+        outline-offset: 2px;
+        border-radius: 16px;
+      }
+
+      .auth-links a:focus-visible {
+        outline: 2px solid #ffcc00;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      /* High contrast mode support */
+      @media (prefers-contrast: high) {
+        .auth-card {
+          border-width: 4px !important;
+        }
+
+        .skeleton {
+          background: #000000;
+        }
+      }
+
+      /* ===== VISUAL POLISH: STAGGERED ANIMATIONS ===== */
+
+      /* Staggered animation delays for natural loading sequence */
+      .skeleton-title {
+        animation-delay: 0s;
+      }
+      .skeleton-subtitle {
+        animation-delay: 0.1s;
+      }
+
+      .form-group:nth-child(1) .skeleton-label {
+        animation-delay: 0.2s;
+      }
+      .form-group:nth-child(1) .skeleton-input {
+        animation-delay: 0.25s;
+      }
+
+      .form-group:nth-child(2) .skeleton-label {
+        animation-delay: 0.3s;
+      }
+      .form-group:nth-child(2) .skeleton-input {
+        animation-delay: 0.35s;
+      }
+
+      .skeleton-checkbox {
+        animation-delay: 0.4s;
+      }
+      .skeleton-checkbox-label {
+        animation-delay: 0.4s;
+      }
+
+      .skeleton-button {
+        animation-delay: 0.5s;
+      }
+
+      .skeleton-divider-text {
+        animation-delay: 0.6s;
+      }
+
+      .skeleton-link:nth-child(2) {
+        animation-delay: 0.7s;
+      }
+      .skeleton-link:nth-child(3) {
+        animation-delay: 0.75s;
+      }
     </style>
   </head>
   <body class="auth-page info-page with-portal-nav">
@@ -236,38 +404,46 @@
     <main id="mainContent" class="auth-main">
       <div class="auth-container">
         <!-- Login Card Skeleton -->
-        <div class="auth-card skeleton-card">
-          <div class="skeleton skeleton-title"></div>
-          <div class="skeleton skeleton-subtitle"></div>
+        <div class="auth-card skeleton-card" role="region" aria-label="Login form">
+          <div class="skeleton skeleton-title" aria-hidden="true" role="presentation"></div>
+          <div class="skeleton skeleton-subtitle" aria-hidden="true" role="presentation"></div>
 
-          <div class="auth-form">
+          <div class="auth-form" role="form">
             <!-- Email/Username Field -->
             <div class="form-group">
-              <div class="skeleton skeleton-label"></div>
-              <div class="skeleton skeleton-input"></div>
+              <div class="skeleton skeleton-label" aria-hidden="true" role="presentation"></div>
+              <div class="skeleton skeleton-input" aria-hidden="true" role="presentation"></div>
             </div>
 
             <!-- Password Field -->
             <div class="form-group">
-              <div class="skeleton skeleton-label"></div>
-              <div class="skeleton skeleton-input"></div>
+              <div class="skeleton skeleton-label" aria-hidden="true" role="presentation"></div>
+              <div class="skeleton skeleton-input" aria-hidden="true" role="presentation"></div>
             </div>
 
             <!-- Remember Me Checkbox -->
             <div class="skeleton-checkbox-group">
-              <div class="skeleton skeleton-checkbox"></div>
-              <div class="skeleton skeleton-checkbox-label"></div>
+              <div class="skeleton skeleton-checkbox" aria-hidden="true" role="presentation"></div>
+              <div
+                class="skeleton skeleton-checkbox-label"
+                aria-hidden="true"
+                role="presentation"
+              ></div>
             </div>
 
             <!-- Login Button -->
-            <div class="skeleton skeleton-button"></div>
+            <div class="skeleton skeleton-button" aria-hidden="true" role="presentation"></div>
           </div>
 
           <!-- Links Section -->
           <div class="auth-links">
-            <div class="skeleton skeleton-divider-text"></div>
-            <div class="skeleton skeleton-link"></div>
-            <div class="skeleton skeleton-link"></div>
+            <div
+              class="skeleton skeleton-divider-text"
+              aria-hidden="true"
+              role="presentation"
+            ></div>
+            <div class="skeleton skeleton-link" aria-hidden="true" role="presentation"></div>
+            <div class="skeleton skeleton-link" aria-hidden="true" role="presentation"></div>
           </div>
         </div>
       </div>
