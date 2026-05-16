@@ -244,7 +244,8 @@ body.landing-page {
 
 /* Help Page Animated Background */
 body.info-page--help,
-body.info-page--blog {
+body.info-page--blog,
+body.info-page--topup {
   background: url('../../assets/background/bg-help-parallax.png') repeat;
   background-size: auto;
   background-position: 0 0;
@@ -262,7 +263,8 @@ body.info-page--blog {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.info-page--help {
+  body.info-page--help,
+  body.info-page--topup {
     animation: none;
   }
 }

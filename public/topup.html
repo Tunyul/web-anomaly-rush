@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Pusat Bantuan - Anomaly Rush</title>
+    <title>Top Up - Anomaly Rush</title>
     <link rel="icon" type="image/png" href="assets/icon_apk.png" />
     <meta
       name="description"
-      content="Temukan panduan mudah untuk memulai, verifikasi akun, hingga menyelesaikan transaksi Anda di Anomaly Rush."
+      content="Top up resmi Anomaly Rush. Pilih paket aktif, verifikasi UID, lalu buat order dari akun yang sama."
     />
-    <meta name="theme-color" content="#96f13e" />
+    <meta name="theme-color" content="#42A5F5" />
     <script src="js/core/i18n-bootstrap.js"></script>
     <link
       rel="preload"
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/help-page.css?v=12" />
+    <link rel="stylesheet" href="css/features/topup.css" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
@@ -44,11 +44,11 @@
     <script defer src="js/core/site-footer.js"></script>
     <script defer src="js/core/help-footer-controller.js"></script>
     <script type="module" src="/ui/portal-ui.js"></script>
-    <script defer src="js/features/info-page.js"></script>
+    <script defer src="js/features/topup.js"></script>
   </head>
   <body
-    class="info-page info-page--help with-portal-nav"
-    data-info-page="help"
+    class="info-page info-page--topup with-portal-nav"
+    data-info-page="topup"
     data-info-layout-version="2026-04-info-v1"
   >
     <div class="info-overlay"></div>
@@ -59,10 +59,10 @@
           ><img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
           <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
         >
-        <div class="nav-links" id="portalNavHelp">
+        <div class="nav-links" id="portalNavTopup">
           <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
           <a
-            href="/"
+            href="/update"
             class="nav-link nav-link--primary"
             data-nav-section="2"
             data-i18n="nav.updates"
@@ -70,11 +70,12 @@
           >
           <a
             href="/topup"
-            class="highlight nav-link nav-link--primary nav-link--topup"
+            class="highlight active nav-link nav-link--primary nav-link--topup"
             data-i18n="nav.topup"
             >Top Up</a
           >
-          <a href="/help" class="active nav-link nav-link--primary" data-i18n="nav.help">Help</a>
+          <a href="/orders" class="nav-link nav-link--primary">Orders</a>
+          <a href="/help" class="nav-link nav-link--primary" data-i18n="nav.help">Help</a>
           <a href="/login" class="nav-auth-link nav-link nav-link--account" data-i18n="nav.login"
             >Masuk</a
           >
@@ -84,7 +85,7 @@
           class="mobile-menu-btn"
           type="button"
           aria-label="Toggle menu"
-          aria-controls="portalNavHelp"
+          aria-controls="portalNavTopup"
           aria-expanded="false"
         >
           <i class="fa-solid fa-bars"></i>
