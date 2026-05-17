@@ -936,10 +936,6 @@
   color: #ffcc00;
 }
 
-.topup-page-scrollable .container {
-  padding-top: 20px;
-}
-
 /* Smooth fade when content approaches navbar */
 .portal-nav {
   z-index: 100 !important;
@@ -969,6 +965,11 @@
   position: sticky;
   top: 126px; /* Navbar height + some spacing */
   z-index: 50;
+  padding-top: 20px;
+}
+
+.sidebar-card {
+  overflow: hidden;
 }
 
 .skeleton {
@@ -1139,7 +1140,7 @@
    =================================== */
 
 .topup-section-3 {
-  padding: 40px 0;
+  padding: 20px 0;
 }
 
 .payment-methods-wireframe {
@@ -1859,12 +1860,6 @@
    SIDEBAR STYLES
    =================================== */
 
-.topup-sidebar {
-  position: sticky;
-  top: 100px;
-  height: fit-content;
-}
-
 .sidebar-card {
   background: rgba(31, 41, 55, 0.9);
   border: 3px solid rgba(255, 204, 0, 0.4);
@@ -1959,12 +1954,6 @@
 }
 
 /* Sidebar */
-.topup-sidebar {
-  position: sticky;
-  top: 100px;
-  height: fit-content;
-}
-
 .sidebar-card {
   background: rgba(31, 41, 55, 0.9);
   border: 3px solid rgba(255, 204, 0, 0.4);

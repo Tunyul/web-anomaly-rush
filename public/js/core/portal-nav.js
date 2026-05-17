@@ -211,13 +211,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const refundScrollable = document.querySelector('.refund-page-scrollable');
   const supportScrollable = document.querySelector('.support-page-scrollable');
   const blogScrollable = document.querySelector('.blog-page-scrollable');
+  const topupScrollable = document.querySelector('.topup-page-scrollable');
   const scrollableContainer =
     helpScrollable ||
     termsScrollable ||
     privacyScrollable ||
     refundScrollable ||
     supportScrollable ||
-    blogScrollable;
+    blogScrollable ||
+    topupScrollable;
 
   if (scrollableContainer) {
     scrollableContainer.addEventListener('scroll', handleScroll, { passive: true });
@@ -235,6 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapperClass = '.refund-content-wrapper';
       } else if (scrollableContainer.classList.contains('blog-page-scrollable')) {
         wrapperClass = '.blog-content-wrapper';
+      } else if (scrollableContainer.classList.contains('topup-page-scrollable')) {
+        wrapperClass = '.topup-content-wrapper';
       } else {
         wrapperClass = '.help-content-wrapper';
       }
@@ -246,9 +250,10 @@ document.addEventListener('DOMContentLoaded', () => {
         wrapperClass === '.terms-content-wrapper' ||
         wrapperClass === '.privacy-content-wrapper' ||
         wrapperClass === '.refund-content-wrapper' ||
-        wrapperClass === '.blog-content-wrapper'
+        wrapperClass === '.blog-content-wrapper' ||
+        wrapperClass === '.topup-content-wrapper'
       ) {
-        // Help, Support, Terms, Privacy, Refund & Blog pages: all sections inside wrapper (different structure from other pages)
+        // Help, Support, Terms, Privacy, Refund, Blog & Topup pages: all sections inside wrapper (different structure from other pages)
         sections = document.querySelectorAll(`${wrapperClass} section`);
       } else {
         // Other pages: direct child sections
