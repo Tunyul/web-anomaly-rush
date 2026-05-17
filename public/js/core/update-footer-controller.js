@@ -8,14 +8,8 @@ document.addEventListener('DOMContentLoaded', () => {
   );
   const firstCard = sidebar?.querySelector('.sidebar-card:first-child');
 
-  console.log('update-footer-controller initialized');
-  console.log('scrollContainer:', scrollContainer);
-  console.log('sidebar:', sidebar);
-  console.log('firstCard:', firstCard);
-
   if (!scrollContainer || !footer) {
     // Exit if required elements are not found
-    console.log('Missing scrollContainer or footer, exiting');
     return;
   }
 
@@ -38,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
       footer.classList.remove('footer-active');
     }
 
-    // Clip card 1 based on actual overlap with navbar
+    // Clip sidebar card 1 based on actual overlap with navbar
     if (firstCard) {
       const navbar = document.querySelector('.portal-nav, .landing-nav');
       if (navbar) {
@@ -47,34 +41,49 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Calculate overlap: how much card top is inside navbar zone
         const overlap = navbarRect.bottom - cardRect.top;
-        console.log(
-          'Navbar bottom:',
-          navbarRect.bottom,
-          'Card top:',
-          cardRect.top,
-          'Overlap:',
-          overlap,
-        );
+        const padding = 16; // Add padding to prevent sticking too close to navbar
 
         if (overlap > 0) {
-          // Card is overlapping with navbar, clip it
-          firstCard.style.clipPath = `inset(${overlap}px 0 0 0)`;
-          console.log('Applied clipPath:', `inset(${overlap}px 0 0 0)`);
+          // Card is overlapping with navbar, clip it with padding
+          firstCard.style.clipPath = `inset(${Math.max(0, overlap + padding)}px 0 0 0)`;
         } else {
           // No overlap, no clipping
           firstCard.style.clipPath = 'inset(0 0 0 0)';
-          console.log('No overlap, clipPath reset');
         }
       }
+    }
+
+    // Clip main content sections based on navbar overlap
+    const mainSections = document.querySelectorAll(
+      '.update-hero, .update-featured, .update-image-slider, .update-filter-tabs, .update-posts-grid',
+    );
+    const navbar = document.querySelector('.portal-nav, .landing-nav');
+
+    if (navbar && mainSections.length > 0) {
+      const navbarRect = navbar.getBoundingClientRect();
+      const padding = 16; // Add padding to prevent sticking too close to navbar
+
+      mainSections.forEach((section) => {
+        const sectionRect = section.getBoundingClientRect();
+        const overlap = navbarRect.bottom - sectionRect.top;
+
+        if (overlap > 0) {
+          // Section is overlapping with navbar, clip it with padding
+          section.style.clipPath = `inset(${Math.max(0, overlap + padding)}px 0 0 0)`;
+        } else {
+          // No overlap, no clipping
+          section.style.clipPath = 'inset(0 0 0 0)';
+        }
+      });
     }
   };
 
   // Initial check
   updateFooterVisibility();
 
-  // Listen to scroll events
+  // Listen to scroll events to update footer visibility
   scrollContainer.addEventListener('scroll', updateFooterVisibility);
 
-  // Also listen to resize events
+  // Also listen to resize events in case content height changes
   window.addEventListener('resize', updateFooterVisibility);
 });
