@@ -10,8 +10,10 @@ const state = {
   uidStatus: null,
 };
 
+// Sidebar clipping and content clipping functionality (from help page)
 document.addEventListener('DOMContentLoaded', () => {
   initTopupPage();
+  initSidebarClipping();
 });
 
 document.addEventListener('app:language-changed', () => {
@@ -469,6 +471,60 @@ async function copyChallengeCode() {
 
 function logout() {
   window.authSession.logout('/login?redirect=/topup');
+}
+
+// Sidebar clipping and content clipping functionality (from help page)
+function initSidebarClipping() {
+  const sidebar = document.querySelector('.topup-sidebar');
+  if (!sidebar) return;
+
+  const sidebarCard = sidebar.querySelector('.sidebar-card');
+  if (!sidebarCard) return;
+
+  // Set initial clip-path
+  updateSidebarClipPath();
+
+  // Update clip-path on scroll
+  const scrollContainer = document.querySelector('.topup-page-scrollable');
+  if (scrollContainer) {
+    scrollContainer.addEventListener('scroll', () => {
+      requestAnimationFrame(updateSidebarClipPath);
+    });
+  } else {
+    window.addEventListener('scroll', () => {
+      requestAnimationFrame(updateSidebarClipPath);
+    });
+  }
+
+  // Update clip-path on resize
+  window.addEventListener('resize', () => {
+    requestAnimationFrame(updateSidebarClipPath);
+  });
+}
+
+function updateSidebarClipPath() {
+  const sidebar = document.querySelector('.topup-sidebar');
+  if (!sidebar) return;
+
+  const sidebarCard = sidebar.querySelector('.sidebar-card');
+  if (!sidebarCard) return;
+
+  const rect = sidebarCard.getBoundingClientRect();
+  const viewportHeight = window.innerHeight;
+
+  // Calculate how much of the card is visible
+  const visibleTop = Math.max(0, -rect.top);
+  const visibleBottom = Math.max(0, rect.bottom - viewportHeight);
+  const cardHeight = rect.height;
+
+  // Apply clip-path to hide overflow
+  if (visibleTop > 0 || visibleBottom > 0) {
+    const clipTop = visibleTop;
+    const clipBottom = cardHeight - visibleBottom;
+    sidebarCard.style.clipPath = `inset(${clipTop}px 0 ${visibleBottom}px 0)`;
+  } else {
+    sidebarCard.style.clipPath = 'none';
+  }
 }
 
 window.selectProduct = selectProduct;

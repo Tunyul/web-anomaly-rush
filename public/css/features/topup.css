@@ -859,6 +859,118 @@
   }
 }
 
+.topup-page {
+  min-height: 100vh;
+  position: relative;
+}
+
+.topup-page-scrollable {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  overscroll-behavior: none;
+  scrollbar-width: thin !important;
+  -ms-overflow-style: auto !important;
+  scrollbar-color: #ffcc00 #1f2937;
+}
+
+.topup-page-scrollable::-webkit-scrollbar {
+  width: 10px !important;
+  display: block !important;
+}
+
+.topup-page-scrollable::-webkit-scrollbar-track {
+  background: #1f2937;
+  border-radius: 5px;
+}
+
+.topup-page-scrollable::-webkit-scrollbar-thumb {
+  background: #ffcc00;
+  border-radius: 5px;
+}
+
+.topup-page-scrollable::-webkit-scrollbar-thumb:hover {
+  background: #ffa500;
+}
+
+/* Fix scroll bounce on desktop */
+/* Override footer position untuk topup page */
+.topup-page-scrollable .landing-footer {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  transform: none;
+  margin-top: 40px;
+  background: #111827;
+  border-top: none;
+  padding: 10px 0;
+}
+
+/* Footer styling untuk topup page */
+.topup-page-scrollable .landing-footer {
+  background: #111827;
+  border-top: none;
+  padding: 10px 0;
+  color: #94a3b8;
+  margin-top: auto;
+}
+
+.topup-page-scrollable .landing-footer .site-footer-minimal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.topup-page-scrollable .landing-footer a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.topup-page-scrollable .landing-footer a:hover {
+  color: #ffcc00;
+}
+
+.topup-page-scrollable .container {
+  padding-top: 20px;
+}
+
+/* Smooth fade when content approaches navbar */
+.portal-nav {
+  z-index: 100 !important;
+}
+
+.topup-content-wrapper {
+  padding-top: 106px;
+  min-height: 1200px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Topup Grid Layout */
+.topup-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+.topup-main-content {
+  min-width: 0; /* Prevent overflow */
+}
+
+/* Sidebar Styles */
+.topup-sidebar {
+  position: sticky;
+  top: 126px; /* Navbar height + some spacing */
+  z-index: 50;
+}
+
 .skeleton {
   background: linear-gradient(
     90deg,
@@ -957,21 +1069,265 @@
 }
 
 /* ===================================
+   SECTION 2: PRODUCTS SELECTION
+   =================================== */
+
+.topup-section-2 {
+  padding: 40px 0;
+}
+
+.section-header-wireframe {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.products-grid-wireframe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.product-card-wireframe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(31, 41, 55, 0.4);
+  transition: all 0.3s ease;
+}
+
+.product-card-wireframe:hover {
+  border-color: rgba(255, 204, 0, 0.5);
+  transform: translateY(-4px);
+}
+
+.skeleton-product-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+}
+
+.skeleton-product-name {
+  width: 70%;
+  height: 20px;
+  border-radius: 6px;
+}
+
+.skeleton-product-desc {
+  width: 90%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.skeleton-product-badge {
+  width: 50px;
+  height: 18px;
+  border-radius: 9px;
+}
+
+.skeleton-product-price {
+  width: 60%;
+  height: 24px;
+  border-radius: 8px;
+}
+
+/* ===================================
+   SECTION 3: PAYMENT METHODS
+   =================================== */
+
+.topup-section-3 {
+  padding: 40px 0;
+}
+
+.payment-methods-wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.payment-category-wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skeleton-payment-category-title {
+  width: 40%;
+  height: 24px;
+  border-radius: 8px;
+}
+
+.payment-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.payment-option-wireframe {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(31, 41, 55, 0.4);
+  transition: all 0.3s ease;
+}
+
+.payment-option-wireframe:hover {
+  border-color: rgba(255, 204, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.skeleton-payment-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.skeleton-payment-name {
+  width: 70%;
+  height: 18px;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .payment-options-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+/* ===================================
+   SECTION 4: CONTACT CTA
+   =================================== */
+
+.topup-contact-cta {
+  padding: 60px 0;
+}
+
+.contact-cta-box {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 40px;
+  align-items: center;
+  padding: 48px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, rgba(0, 174, 239, 0.15), rgba(255, 204, 0, 0.08));
+  border: 3px solid rgba(255, 204, 0, 0.3);
+}
+
+.contact-cta-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skeleton-contact-title {
+  width: 70%;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.skeleton-contact-desc {
+  width: 85%;
+  height: 20px;
+  border-radius: 8px;
+}
+
+.contact-methods-skeleton {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.skeleton-contact-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+.skeleton-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: #ffcc00;
+  color: #1f2937;
+  font-weight: 700;
+  border-radius: 24px;
+  text-decoration: none;
+  width: fit-content;
+  margin-top: 8px;
+  transition: all 0.3s ease;
+}
+
+.skeleton-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 204, 0, 0.3);
+}
+
+.contact-cta-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-character-placeholder {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 204, 0, 0.2), transparent);
+}
+
+@media (max-width: 1024px) {
+  .contact-cta-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .contact-cta-content {
+    align-items: center;
+  }
+
+  .contact-methods-skeleton {
+    justify-content: center;
+  }
+
+  .skeleton-btn {
+    margin: 16px auto 0;
+  }
+
+  .contact-character-placeholder {
+    width: 180px;
+    height: 180px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topup-contact-cta {
+    padding: 40px 0;
+  }
+
+  .contact-cta-box {
+    padding: 32px 20px;
+  }
+
+  .contact-character-placeholder {
+    width: 140px;
+    height: 140px;
+  }
+}
+
+/* ===================================
    TOPUP MAIN LAYOUT
    =================================== */
 
-.topup-main {
-  position: relative;
-  min-height: 100vh;
-  padding: 120px 0 60px;
-}
-
-.topup-content-wrapper {
-  width: 100%;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+/* Already defined in scrollbar section above */
 
 .topup-grid-container {
   display: grid;
@@ -984,6 +1340,141 @@
   display: flex;
   flex-direction: column;
   gap: 40px;
+  min-height: 1200px;
+}
+
+/* ===================================
+   SECTION 2: PRODUCTS SELECTION
+   =================================== */
+
+.topup-section-2,
+.topup-section-3 {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Section Header */
+.section-header-wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-section-title {
+  height: 32px;
+  width: 40%;
+  border-radius: 8px;
+}
+
+.skeleton-section-subtitle {
+  height: 18px;
+  width: 60%;
+  border-radius: 6px;
+}
+
+/* Products Grid */
+.products-grid-wireframe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.product-card-wireframe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(31, 41, 55, 0.4);
+}
+
+.skeleton-product-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+}
+
+.skeleton-product-name {
+  height: 18px;
+  width: 70%;
+  border-radius: 6px;
+}
+
+.skeleton-product-desc {
+  height: 14px;
+  width: 90%;
+  border-radius: 6px;
+}
+
+.skeleton-product-badge {
+  height: 20px;
+  width: 60%;
+  border-radius: 10px;
+}
+
+.skeleton-product-price {
+  height: 24px;
+  width: 50%;
+  border-radius: 8px;
+  margin-top: auto;
+}
+
+/* ===================================
+   SECTION 3: PAYMENT METHODS
+   =================================== */
+
+.payment-categories-wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.payment-category-wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(31, 41, 55, 0.4);
+}
+
+.skeleton-category-label {
+  height: 20px;
+  width: 30%;
+  border-radius: 8px;
+}
+
+.payment-methods-grid-wireframe {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.payment-method-wireframe {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  background: rgba(31, 41, 55, 0.6);
+}
+
+.skeleton-payment-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+.skeleton-payment-name {
+  height: 14px;
+  width: 70%;
+  border-radius: 6px;
 }
 
 /* ===================================
@@ -1636,5 +2127,478 @@
   .product-icon-placeholder {
     width: 56px;
     height: 56px;
+  }
+}
+
+/* ===================================
+   HERO SECTION (from help-page.css)
+   =================================== */
+
+.topup-hero {
+  padding: 160px 0 80px;
+  min-height: 550px;
+}
+
+.topup-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.topup-mc-zone {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;
+}
+
+.topup-mc-character-placeholder {
+  width: 320px;
+  height: 420px;
+  border: 3px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.02);
+  position: relative;
+}
+
+.topup-mc-character-placeholder::before {
+  content: 'MC Character';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 255, 255, 0.4);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.2rem;
+}
+
+/* Floating Icons */
+.topup-floating-icons {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-icon {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 14px;
+  background: transparent;
+  animation: floatTopup 3.5s ease-in-out infinite;
+}
+
+.floating-icon-1 {
+  top: 10%;
+  right: 15%;
+  animation-delay: 0s;
+}
+
+.floating-icon-2 {
+  bottom: 25%;
+  left: 10%;
+  animation-delay: 1s;
+}
+
+.floating-icon-3 {
+  top: 45%;
+  left: 20%;
+  animation-delay: 2s;
+}
+
+@keyframes floatTopup {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.topup-content-zone {
+  text-align: left;
+  min-height: 320px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.topup-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Skeleton Search Bar */
+.skeleton-search-bar {
+  height: 56px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+
+.skeleton-quick-label {
+  width: 80px;
+  height: 16px;
+  margin-right: 8px;
+  border-radius: 6px;
+}
+
+.skeleton-quick-link {
+  width: 60px;
+  height: 20px;
+  border-radius: 10px;
+}
+
+/* ===================================
+   CATEGORIES SECTION
+   =================================== */
+
+.topup-categories {
+  padding: 70px 0;
+  min-height: 520px;
+}
+
+.topup-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+  min-height: 420px;
+}
+
+/* Category Card Skeleton */
+.skeleton-card {
+  position: relative;
+  background: transparent;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  padding: 36px 28px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-height: 300px;
+}
+
+.skeleton-card:hover {
+  border-color: rgba(255, 215, 0, 0.5);
+  transform: translateY(-4px);
+  background: transparent;
+}
+
+.category-icon-placeholder {
+  width: 72px;
+  height: 72px;
+  border: 3px dashed rgba(0, 174, 239, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.category-icon-placeholder::before {
+  content: '?';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(0, 174, 239, 0.5);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.topup-category-card {
+  position: relative;
+  background: transparent;
+  border: 3px solid #e0e0e0;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.topup-category-card:hover {
+  border-color: #ffd700;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ===================================
+   POPULAR ARTICLES SECTION
+   =================================== */
+
+.topup-popular-articles {
+  padding: 60px 0;
+  min-height: 400px;
+}
+
+.popular-articles-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+  min-height: 300px;
+  position: relative;
+}
+
+.popular-article-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: transparent;
+  border: 2px solid #e0e0e0;
+  border-radius: 16px;
+  padding: 20px 24px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+/* Article Item Skeleton */
+.skeleton-article {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  background: transparent;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.skeleton-article:hover {
+  border-color: rgba(255, 215, 0, 0.5);
+  background: transparent;
+  transform: translateX(4px);
+}
+
+.popular-article-item:hover {
+  border-color: #00aeef;
+  box-shadow: 0 4px 16px rgba(0, 174, 239, 0.1);
+  transform: translateX(4px);
+}
+
+.article-icon,
+.article-icon.fa-solid {
+  font-size: 1.5rem;
+  color: #00aeef !important;
+  flex-shrink: 0;
+  display: inline-block !important;
+  line-height: 1;
+}
+
+.article-content {
+  flex: 1;
+}
+
+.article-arrow {
+  font-size: 1.2rem;
+  color: #ccc;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.popular-article-item:hover .article-arrow {
+  color: #00aeef;
+  transform: translateX(4px);
+}
+
+/* ===================================
+   CONTACT CTA SECTION
+   =================================== */
+
+.topup-contact-cta {
+  padding: 0 0 20px;
+  min-height: 400px;
+}
+
+.contact-cta-box {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: center;
+  border-radius: 24px;
+  padding: 48px;
+  min-height: 300px;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.contact-cta-content {
+  color: white;
+}
+
+.contact-methods-skeleton {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.skeleton-contact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+
+/* Skeleton Button for Contact CTA */
+.skeleton-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  border: 2px dashed rgba(255, 204, 0, 0.5);
+  border-radius: 50px;
+  background: transparent;
+  color: rgba(255, 204, 0, 0.7);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-top: 20px;
+}
+
+.skeleton-btn:hover {
+  border-color: rgba(255, 204, 0, 0.8);
+  background: transparent;
+  transform: translateY(-2px);
+}
+
+.skeleton-btn i {
+  font-size: 1.3rem;
+}
+
+.contact-cta-decoration {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Contact Character Placeholder (Skeleton) */
+.contact-character-placeholder {
+  width: 200px;
+  height: 280px;
+  border: 3px dashed rgba(255, 87, 34, 0.4);
+  border-radius: 20px;
+  background: transparent;
+  position: relative;
+}
+
+.contact-character-placeholder::before {
+  content: 'Monster/Mascot';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgba(255, 87, 34, 0.5);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.skeleton-footer {
+  padding: 20px 0;
+  background: #111827;
+}
+
+.skeleton-footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 40px;
+  border-radius: 8px;
+}
+
+/* ===================================
+   RESPONSIVE STYLES
+   =================================== */
+
+@media (min-width: 769px) {
+  .topup-page-scrollable {
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .topup-page-scrollable .landing-footer {
+    padding: 10px 0;
+  }
+
+  .topup-page-scrollable .landing-footer .site-footer-top-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .topup-page-scrollable .landing-footer .site-footer-bottom-row {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .topup-grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .topup-sidebar {
+    position: relative;
+    top: 0;
+    order: -1;
+    margin-bottom: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .topup-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .topup-mc-zone {
+    order: -1;
+  }
+
+  .topup-mc-character-placeholder {
+    max-width: 280px;
+  }
+
+  .topup-content-zone {
+    text-align: center;
+  }
+
+  .topup-categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-cta-box {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .contact-cta-decoration {
+    order: -1;
+  }
+
+  .contact-character-placeholder {
+    max-width: 200px;
   }
 }
