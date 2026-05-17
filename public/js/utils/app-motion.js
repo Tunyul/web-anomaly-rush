@@ -45,6 +45,7 @@
       document.querySelector('.refund-page-scrollable') ||
       document.querySelector('.blog-page-scrollable') ||
       document.querySelector('.topup-page-scrollable') ||
+      document.querySelector('.update-page-scrollable') ||
       document.querySelector('.snap-container')
     );
   };
@@ -162,7 +163,7 @@
     // Disable Lenis for info pages with custom scroll containers
     const isInfoPage = document.body.classList.contains('info-page');
     const hasCustomScroll = document.querySelector(
-      '.terms-page-scrollable, .privacy-page-scrollable, .refund-page-scrollable, .help-page-scrollable, .support-page-scrollable, .blog-page-scrollable, .topup-page-scrollable',
+      '.terms-page-scrollable, .privacy-page-scrollable, .refund-page-scrollable, .help-page-scrollable, .support-page-scrollable, .blog-page-scrollable, .topup-page-scrollable, .update-page-scrollable',
     );
 
     if (isInfoPage && hasCustomScroll) {
