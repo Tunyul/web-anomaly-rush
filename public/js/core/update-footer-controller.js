@@ -1,7 +1,9 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const scrollContainer = document.querySelector('.help-page-scrollable, .blog-page-scrollable');
+  const scrollContainer = document.querySelector(
+    '.help-page-scrollable, .blog-page-scrollable, .update-page-scrollable',
+  );
   const footer = document.querySelector('.landing-footer[data-shared-footer]');
-  const sidebar = document.querySelector('.help-sidebar, .blog-sidebar');
+  const sidebar = document.querySelector('.help-sidebar, .blog-sidebar, .update-sidebar');
   const firstCard = sidebar?.querySelector('.sidebar-card:first-child');
 
   if (!scrollContainer || !footer) {
