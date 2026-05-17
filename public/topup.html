@@ -73,7 +73,6 @@
             data-i18n="nav.topup"
             >Top Up</a
           >
-          <a href="/orders" class="nav-link nav-link--primary">Orders</a>
           <a href="/help" class="nav-link nav-link--primary" data-i18n="nav.help">Help</a>
           <a href="/login" class="nav-auth-link nav-link nav-link--account" data-i18n="nav.login"
             >Masuk</a
@@ -94,6 +93,63 @@
 
     <main class="topup-main topup-page-scrollable">
       <div class="topup-content-wrapper">
+        <!-- Section 1: Full Width -->
+        <section class="topup-section-1">
+          <div class="container">
+            <!-- Trust Banner Wireframe -->
+            <div class="trust-banner-wireframe">
+              <div class="skeleton skeleton-trust-item"></div>
+              <div class="skeleton skeleton-trust-item"></div>
+              <div class="skeleton skeleton-trust-item"></div>
+              <div class="skeleton skeleton-trust-item"></div>
+            </div>
+
+            <!-- UID Verification Wireframe -->
+            <div class="uid-verification-wireframe">
+              <div class="skeleton skeleton-uid-title"></div>
+              <div class="skeleton skeleton-uid-desc"></div>
+              <div class="uid-input-wireframe">
+                <div class="skeleton skeleton-uid-field"></div>
+                <div class="skeleton skeleton-uid-btn"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Grid Layout (Content + Sidebar) -->
+        <div class="container topup-grid-container">
+          <!-- Main Content Area (Section 2+) -->
+          <div class="topup-main-content">
+            <div class="skeleton skeleton-products-section"></div>
+            <div class="skeleton skeleton-payment-section"></div>
+          </div>
+
+          <!-- Sidebar Area -->
+          <aside class="topup-sidebar">
+            <div class="sidebar-card skeleton-sidebar-card">
+              <div class="skeleton skeleton-sidebar-title"></div>
+              <nav class="sidebar-links">
+                <a href="/orders" class="sidebar-link">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                  Riwayat Transaksi
+                </a>
+                <a href="/help#topup-guide" class="sidebar-link">
+                  <i class="fa-solid fa-book-open"></i>
+                  Panduan Top Up
+                </a>
+                <a href="/help#faq-payment" class="sidebar-link">
+                  <i class="fa-solid fa-circle-question"></i>
+                  FAQ Pembayaran
+                </a>
+                <a href="/support" class="sidebar-link">
+                  <i class="fa-solid fa-headset"></i>
+                  Bantuan Langsung
+                </a>
+              </nav>
+            </div>
+          </aside>
+        </div>
+
         <footer class="landing-footer skeleton-footer" data-shared-footer>
           <div class="skeleton skeleton-footer-content"></div>
         </footer>

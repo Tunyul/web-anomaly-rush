@@ -859,6 +859,103 @@
   }
 }
 
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.08) 25%,
+    rgba(255, 255, 255, 0.16) 50%,
+    rgba(255, 255, 255, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.topup-section-1 {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 20px 0 0;
+  margin-bottom: 40px;
+}
+
+/* Trust Banner Wireframe */
+.trust-banner-wireframe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  padding: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(31, 41, 55, 0.4);
+  margin-bottom: 32px;
+}
+
+.skeleton-trust-item {
+  height: 40px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* UID Verification Wireframe */
+.uid-verification-wireframe {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  background: rgba(31, 41, 55, 0.4);
+}
+
+.skeleton-uid-title {
+  height: 32px;
+  width: 50%;
+  border-radius: 8px;
+}
+
+.skeleton-uid-desc {
+  height: 20px;
+  width: 80%;
+  border-radius: 6px;
+}
+
+.uid-input-wireframe {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.skeleton-uid-field {
+  flex: 1;
+  height: 56px;
+  border-radius: 12px;
+}
+
+.skeleton-uid-btn {
+  width: 120px;
+  height: 56px;
+  border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+  .uid-input-wireframe {
+    flex-direction: column;
+  }
+
+  .skeleton-uid-btn {
+    width: 100%;
+  }
+}
+
 /* ===================================
    TOPUP MAIN LAYOUT
    =================================== */
