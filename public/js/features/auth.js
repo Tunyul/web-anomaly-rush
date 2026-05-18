@@ -15,17 +15,16 @@ function setFieldErrorState(active) {
 }
 
 function setError(message = '') {
-  const errorMsg = document.getElementById('errorMsg');
-  const errorMsgText = document.getElementById('errorMsgText');
+  const errorMsg = document.getElementById('loginError');
 
   if (!message) {
-    errorMsgText.innerText = '';
+    errorMsg.innerText = '';
     errorMsg.classList.add('hidden');
     setFieldErrorState(false);
     return;
   }
 
-  errorMsgText.innerText = message;
+  errorMsg.innerText = message;
   errorMsg.classList.remove('hidden');
   setFieldErrorState(true);
 }
@@ -99,8 +98,8 @@ function updatePasswordToggleState(passwordInput, passwordToggle, visible) {
 async function handleLoginSubmit(event) {
   event.preventDefault();
 
-  const identifier = document.getElementById('identifier').value.trim();
-  const password = document.getElementById('password').value;
+  const identifier = document.getElementById('loginIdentifier').value.trim();
+  const password = document.getElementById('loginPassword').value;
   const rememberMe = document.getElementById('rememberMe').checked;
 
   setError('');
@@ -147,30 +146,32 @@ async function bootstrapLoginPage() {
   }
 
   const loginForm = document.getElementById('loginForm');
-  const passwordInput = document.getElementById('password');
-  const passwordToggle = document.getElementById('passwordToggle');
+  const passwordInput = document.getElementById('loginPassword');
   const rememberMe = document.getElementById('rememberMe');
-  const lookupForm = document.getElementById('lookupForm');
+  const passwordToggle = document.getElementById('passwordToggle');
+
+  if (!loginForm || !passwordInput) {
+    console.warn('[Auth] Login form elements not found');
+    return;
+  }
 
   loginForm.addEventListener('submit', handleLoginSubmit);
-  if (lookupForm) {
-    lookupForm.addEventListener('submit', handleLookupSubmit);
-  }
   rememberMe.checked = window.authSession.isRemembered();
-  updatePasswordToggleState(passwordInput, passwordToggle, false);
 
   ['input', 'change'].forEach((eventName) => {
     passwordInput.addEventListener(eventName, () => setError(''));
-    document.getElementById('identifier').addEventListener(eventName, () => setError(''));
+    document.getElementById('loginIdentifier').addEventListener(eventName, () => setError(''));
   });
 
-  passwordToggle.addEventListener('click', () => {
-    updatePasswordToggleState(passwordInput, passwordToggle, passwordInput.type === 'password');
-  });
+  // Password visibility toggle
+  if (passwordToggle && passwordInput) {
+    let passwordVisible = false;
 
-  document.addEventListener('app:language-changed', () => {
-    updatePasswordToggleState(passwordInput, passwordToggle, passwordInput.type === 'text');
-  });
+    passwordToggle.addEventListener('click', () => {
+      passwordVisible = !passwordVisible;
+      updatePasswordToggleState(passwordInput, passwordToggle, passwordVisible);
+    });
+  }
 }
 
 async function handleLookupSubmit(event) {

@@ -17,7 +17,7 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
+  z-index: 1000;
 }
 
 .navbar-wireframe-inner {
@@ -70,6 +70,7 @@
   z-index: 1;
   height: 100vh;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: none;
 }
 
@@ -120,7 +121,7 @@
 
 /* Smooth fade when content approaches navbar */
 .portal-nav {
-  z-index: 100 !important;
+  z-index: 1000 !important;
 }
 
 .update-content-wrapper {
@@ -169,13 +170,11 @@
 .sidebar-card:first-child {
   min-height: 320px;
   height: 320px;
-  clip-path: inset(0 0 0 0);
 }
 
 /* Categories Card - Auto height */
 .sidebar-card:last-child {
   min-height: 360px;
-  clip-path: inset(0 0 0 0);
 }
 
 .skeleton-sidebar-card {
