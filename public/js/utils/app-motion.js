@@ -46,6 +46,7 @@
       document.querySelector('.blog-page-scrollable') ||
       document.querySelector('.topup-page-scrollable') ||
       document.querySelector('.update-page-scrollable') ||
+      document.querySelector('.dashboard-page-scrollable') ||
       document.querySelector('.snap-container')
     );
   };

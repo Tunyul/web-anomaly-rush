@@ -1,0 +1,156 @@
+/* Dashboard Page Styles */
+
+.dashboard-page {
+  background: url('/assets/bg-help-parallax.png') repeat;
+  background-size: auto 100%;
+  animation: parallax-scroll 60s linear infinite;
+}
+
+@keyframes parallax-scroll {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -2048px 0;
+  }
+}
+
+.dashboard-grid-layout-with-sidebar {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+}
+
+.dashboard-main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.dashboard-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.wallet-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.skeleton-stat-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.skeleton-stat-label {
+  width: 80px;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+.skeleton-stat-value {
+  width: 120px;
+  height: 32px;
+}
+
+/* Sticky Sidebar Styles */
+.dashboard-sidebar {
+  position: sticky;
+  top: 130px; /* Navbar height + offset */
+  height: fit-content;
+  max-height: calc(100vh - 150px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 204, 0, 0.6) rgba(31, 41, 55, 0.8);
+}
+
+.dashboard-page-scrollable {
+  height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 204, 0, 0.6) rgba(31, 41, 55, 0.8);
+}
+
+/* Webkit Scrollbar Styling for Chrome/Safari/Edge */
+.dashboard-page-scrollable::-webkit-scrollbar {
+  width: 12px;
+}
+
+.dashboard-page-scrollable::-webkit-scrollbar-track {
+  background: rgba(31, 41, 55, 0.8);
+}
+
+.dashboard-page-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(255, 204, 0, 0.6);
+  border-radius: 6px;
+  border: 2px solid rgba(31, 41, 55, 0.8);
+}
+
+.dashboard-page-scrollable::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 204, 0, 0.9);
+}
+
+.sidebar-card {
+  background: rgba(31, 41, 55, 0.6);
+  border: 2px dashed rgba(78, 209, 250, 0.3);
+  border-radius: 24px;
+  padding: 24px;
+}
+
+.skeleton-sidebar-title {
+  width: 60%;
+  height: 20px;
+  margin-bottom: 20px;
+}
+
+.sidebar-links-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.skeleton-sidebar-link {
+  height: 40px;
+  border-radius: 12px;
+  width: 100%;
+}
+
+.skeleton-sidebar-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 16px 0;
+}
+
+.skeleton-sidebar-info {
+  height: 16px;
+  width: 80%;
+  margin-bottom: 10px;
+}
+
+.skeleton-sidebar-btn {
+  height: 44px;
+  width: 100%;
+  border-radius: 22px;
+  margin-top: 16px;
+}
+
+@media (max-width: 960px) {
+  .dashboard-grid-layout-with-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    position: static;
+  }
+
+  .dashboard-wallet-grid {
+    grid-template-columns: 1fr;
+  }
+}

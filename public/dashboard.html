@@ -32,29 +32,37 @@
     <link rel="stylesheet" href="css/core/portal-nav.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
+    <link rel="stylesheet" href="css/features/dashboard-page.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
   <body class="dashboard-page with-portal-nav">
-    <div class="dashboard-overlay"></div>
-
-    <nav class="landing-nav" aria-label="Primary">
+    <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
-        <a href="/" class="landing-brand">
-          <img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
-          <div class="landing-brand-copy">
-            <strong>ANOMALY RUSH</strong>
-          </div>
-        </a>
-
+        <a href="/" class="landing-brand"
+          ><img src="assets/icon_apk.png" alt="Anomaly Rush" class="landing-brand-mark" />
+          <div class="landing-brand-copy"><strong>ANOMALY RUSH</strong></div></a
+        >
         <div class="nav-links" id="portalNavDashboard">
-          <a href="/" data-i18n="nav.home">Home</a>
-          <a href="/update" data-i18n="nav.updates">Update</a>
-          <a href="/topup" class="highlight" data-i18n="nav.topup">Top Up</a>
-          <a href="/orders">Orders</a>
-          <a href="/help" data-i18n="nav.help">Help</a>
-          <a href="/dashboard" class="nav-auth-link active" data-i18n="nav.dashboard">Dashboard</a>
+          <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
+          <a
+            href="/"
+            class="nav-link nav-link--primary"
+            data-nav-section="2"
+            data-i18n="nav.updates"
+            >Update</a
+          >
+          <a
+            href="/topup"
+            class="highlight nav-link nav-link--primary nav-link--topup"
+            data-i18n="nav.topup"
+            >Top Up</a
+          >
+          <a href="/help" class="nav-link nav-link--primary" data-i18n="nav.help">Help</a>
+          <a href="/login" class="nav-auth-link nav-link nav-link--account" data-i18n="nav.login"
+            >Masuk</a
+          >
         </div>
 
         <button
@@ -69,184 +77,87 @@
       </div>
     </nav>
 
-    <main id="mainContent">
+    <main id="mainContent" class="dashboard-page-scrollable">
       <div class="container page-shell">
-        <section class="mb-5" data-vue-page-shell="dashboard"></section>
-
-        <header class="page-header dashboard-header">
-          <div class="page-header-main">
-            <div id="dashboardAvatar" class="dashboard-avatar">
-              <img
-                id="dashboardAvatarImage"
-                class="dashboard-avatar-image"
-                src="assets/profile/profile_basic.png"
-                alt=""
-              />
-              <img
-                id="dashboardAvatarBorder"
-                class="dashboard-avatar-border"
-                src="assets/profile/borders/border_neon_v2.png"
-                alt=""
-              />
+        <!-- Section 1: Dashboard Hero (Skeleton) -->
+        <section class="dashboard-hero-section">
+          <div class="dashboard-hero-layout">
+            <div class="hero-left-zone">
+              <div class="skeleton skeleton-avatar-large"></div>
+              <div class="hero-welcome-text">
+                <div class="skeleton skeleton-kicker"></div>
+                <div class="skeleton skeleton-title-xl"></div>
+                <div class="skeleton skeleton-subtitle"></div>
+              </div>
             </div>
-            <div>
-              <p class="page-kicker" data-i18n="dashboard.kicker">Akun pemain</p>
-              <h1 id="welcomeName" class="page-title" data-i18n-runtime="true">Dashboard Akun</h1>
+            <div class="hero-right-actions">
+              <div class="skeleton skeleton-btn"></div>
+              <div class="skeleton skeleton-btn"></div>
+              <div class="skeleton skeleton-btn-primary"></div>
+              <div class="skeleton skeleton-btn-accent"></div>
             </div>
           </div>
-          <div class="page-header-actions">
-            <a
-              id="adminPanelLink"
-              href="/admin"
-              class="btn btn-secondary hidden"
-              data-i18n="dashboard.actions.admin"
-              >Admin Panel</a
-            >
-            <a href="/orders" class="btn btn-secondary">Riwayat order</a>
-            <a href="/topup" class="btn btn-primary" data-i18n="nav.topup">Top Up</a>
-            <button
-              id="logoutButton"
-              class="btn btn-accent"
-              type="button"
-              data-i18n="dashboard.actions.logout"
-            >
-              Logout
-            </button>
-          </div>
-        </header>
+        </section>
 
-        <div id="dashboardFeedback" class="status-banner hidden" role="status"></div>
-
-        <div class="dashboard-grid">
-          <aside class="panel-dark account-summary-card">
-            <div class="section-heading">
-              <div class="step-badge">1</div>
-              <div>
-                <p class="section-label" data-i18n="dashboard.account.label">Akun</p>
-                <h2 data-i18n="dashboard.account.title">Akun saya</h2>
-              </div>
-            </div>
-
-            <div class="account-row">
-              <span data-i18n="dashboard.account.username">Username</span>
-              <strong id="profileName">-</strong>
-            </div>
-            <div class="account-row">
-              <span data-i18n="dashboard.account.user_id">User ID</span>
-              <strong id="profileId">-</strong>
-            </div>
-            <div class="account-row">
-              <span data-i18n="dashboard.account.role">Peran</span>
-              <strong id="profileRole">-</strong>
-            </div>
-
-            <section id="uidPanel" class="uid-card">
-              <div class="account-row">
-                <span data-i18n="uid.label">Game UID</span>
-                <strong id="uidValue">-</strong>
-              </div>
-              <div class="account-row">
-                <span data-i18n="uid.status_label">Status</span>
-                <strong id="uidStatusValue">-</strong>
-              </div>
-              <p id="uidPlayerSummary" class="uid-summary hidden"></p>
-              <div id="uidBanner" class="status-banner hidden" role="status"></div>
-
-              <form id="linkUidForm" class="uid-form">
-                <label for="gameUidInput" data-i18n="uid.input_label">Game UID</label>
-                <input
-                  type="text"
-                  id="gameUidInput"
-                  autocomplete="off"
-                  placeholder="AR123456"
-                  data-i18n-placeholder="uid.placeholder"
-                />
-                <button
-                  id="linkUidButton"
-                  class="btn btn-secondary"
-                  type="submit"
-                  data-i18n="uid.link_button"
-                >
-                  Tautkan UID
-                </button>
-              </form>
-
-              <div
-                id="uidChallengeCard"
-                class="uid-challenge hidden"
-                role="region"
-                aria-labelledby="uidChallengeTitle"
-              >
-                <h3 id="uidChallengeTitle" class="section-label" data-i18n="uid.challenge_label">
-                  Challenge
-                </h3>
-                <div class="uid-code-wrapper">
-                  <strong id="uidChallengeCode" class="uid-code">-</strong>
-                  <button
-                    type="button"
-                    id="copyChallengeButton"
-                    class="admin-inline-btn admin-inline-btn--secondary"
-                    aria-label="Copy challenge code"
-                  >
-                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
-                  </button>
+        <!-- Section 2: Dashboard Stats & Summary (Wireframe) -->
+        <section class="dashboard-stats-section">
+          <div class="dashboard-grid-layout-with-sidebar">
+            <!-- Main Content Area -->
+            <div class="dashboard-main-content">
+              <div class="dashboard-wallet-grid">
+                <div class="wallet-stat-card skeleton-card">
+                  <div class="skeleton skeleton-stat-icon"></div>
+                  <div class="skeleton skeleton-stat-label"></div>
+                  <div class="skeleton skeleton-stat-value"></div>
                 </div>
-                <p id="uidChallengeInstructions" class="uid-summary" data-i18n-runtime="true">
-                  Gunakan kode challenge ini lalu konfirmasi verifikasi.
-                </p>
-                <button
-                  id="verifyUidButton"
-                  class="btn btn-primary"
-                  type="button"
-                  data-i18n="uid.verify_button"
-                >
-                  Konfirmasi verifikasi
-                </button>
+                <div class="wallet-stat-card skeleton-card">
+                  <div class="skeleton skeleton-stat-icon"></div>
+                  <div class="skeleton skeleton-stat-label"></div>
+                  <div class="skeleton skeleton-stat-value"></div>
+                </div>
+                <div class="wallet-stat-card skeleton-card">
+                  <div class="skeleton skeleton-stat-icon"></div>
+                  <div class="skeleton skeleton-stat-label"></div>
+                  <div class="skeleton skeleton-stat-value"></div>
+                </div>
               </div>
-            </section>
 
-            <div class="account-grid">
-              <div class="metric-card">
-                <span>Coin</span>
-                <strong id="balanceDisplay">Rp 0</strong>
-              </div>
-              <div class="metric-card">
-                <span>Gems</span>
-                <strong id="gemsDisplay">0</strong>
-              </div>
-            </div>
-          </aside>
-
-          <section class="panel-dark history-card">
-            <div class="section-heading section-heading-inline">
-              <div>
-                <p class="section-label" data-i18n="dashboard.history.label">Aktivitas</p>
-                <h2 data-i18n="dashboard.history.title">Riwayat transaksi</h2>
-              </div>
-              <div class="page-header-actions">
-                <a href="/orders" class="btn btn-secondary">Lihat semua</a>
-                <button
-                  id="refreshTransactionsButton"
-                  class="btn btn-secondary"
-                  type="button"
-                  data-i18n="dashboard.history.refresh"
-                >
-                  Muat ulang
-                </button>
+              <!-- Account Summary Card -->
+              <div class="dashboard-summary-card skeleton-card" style="margin-top: 24px">
+                <div class="card-header-skeleton">
+                  <div class="skeleton skeleton-card-title"></div>
+                  <div class="skeleton skeleton-card-badge"></div>
+                </div>
+                <div class="card-body-skeleton">
+                  <div class="skeleton skeleton-info-row"></div>
+                  <div class="skeleton skeleton-info-row"></div>
+                  <div class="skeleton skeleton-info-row"></div>
+                  <div class="skeleton skeleton-divider"></div>
+                  <div class="skeleton skeleton-btn-full"></div>
+                </div>
               </div>
             </div>
 
-            <ul class="transaction-list" id="transactionList">
-              <li class="transaction-empty" data-i18n="dashboard.history.loading">
-                Memuat transaksi...
-              </li>
-            </ul>
-          </section>
-        </div>
+            <!-- Right: Sticky Sidebar -->
+            <aside class="dashboard-sidebar">
+              <div class="sidebar-card skeleton-card">
+                <div class="skeleton skeleton-sidebar-title"></div>
+                <nav class="sidebar-links-skeleton">
+                  <div class="skeleton skeleton-sidebar-link"></div>
+                  <div class="skeleton skeleton-sidebar-link"></div>
+                  <div class="skeleton skeleton-sidebar-link"></div>
+                  <div class="skeleton skeleton-sidebar-link"></div>
+                </nav>
+                <div class="skeleton skeleton-sidebar-divider"></div>
+                <div class="skeleton skeleton-sidebar-info"></div>
+                <div class="skeleton skeleton-sidebar-info"></div>
+                <div class="skeleton skeleton-sidebar-btn"></div>
+              </div>
+            </aside>
+          </div>
+        </section>
       </div>
     </main>
-
-    <footer class="landing-footer" data-shared-footer></footer>
 
     <script defer src="js/core/landing-data.js"></script>
     <script defer src="vendor/lenis/lenis.min.js"></script>
