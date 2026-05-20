@@ -77,33 +77,35 @@
       </div>
     </nav>
 
-    <main id="mainContent" class="dashboard-page-scrollable">
-      <div class="container page-shell">
+    <main id="mainContent" class="dashboard-page-scrollable dashboard-main">
+      <div class="dashboard-content-wrapper">
         <!-- Section 1: Dashboard Hero (Skeleton) -->
-        <section class="dashboard-hero-section">
-          <div class="dashboard-hero-layout">
-            <div class="hero-left-zone">
-              <div class="skeleton skeleton-avatar-large"></div>
-              <div class="hero-welcome-text">
-                <div class="skeleton skeleton-kicker"></div>
-                <div class="skeleton skeleton-title-xl"></div>
-                <div class="skeleton skeleton-subtitle"></div>
+        <section class="dashboard-hero-section dashboard-overlap-section">
+          <div class="container">
+            <div class="dashboard-hero-layout">
+              <div class="hero-left-zone">
+                <div class="skeleton skeleton-avatar-large"></div>
+                <div class="hero-welcome-text">
+                  <div class="skeleton skeleton-kicker"></div>
+                  <div class="skeleton skeleton-title-xl"></div>
+                  <div class="skeleton skeleton-subtitle"></div>
+                </div>
               </div>
-            </div>
-            <div class="hero-right-actions">
-              <div class="skeleton skeleton-btn"></div>
-              <div class="skeleton skeleton-btn"></div>
-              <div class="skeleton skeleton-btn-primary"></div>
-              <div class="skeleton skeleton-btn-accent"></div>
+              <div class="hero-right-actions">
+                <div class="skeleton skeleton-btn"></div>
+                <div class="skeleton skeleton-btn"></div>
+                <div class="skeleton skeleton-btn-primary"></div>
+                <div class="skeleton skeleton-btn-accent"></div>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- Section 2: Dashboard Stats & Summary (Wireframe) -->
-        <section class="dashboard-stats-section">
-          <div class="dashboard-grid-layout-with-sidebar">
-            <!-- Main Content Area -->
-            <div class="dashboard-main-content">
+        <div class="container dashboard-grid-container">
+          <!-- Main Content Area -->
+          <div class="dashboard-main-content-area">
+            <!-- Section 2: Dashboard Stats & Summary (Wireframe) -->
+            <section class="dashboard-stats-section">
               <div class="dashboard-wallet-grid">
                 <div class="wallet-stat-card skeleton-card">
                   <div class="skeleton skeleton-stat-icon"></div>
@@ -136,26 +138,89 @@
                   <div class="skeleton skeleton-btn-full"></div>
                 </div>
               </div>
-            </div>
+            </section>
 
-            <!-- Right: Sticky Sidebar -->
-            <aside class="dashboard-sidebar">
-              <div class="sidebar-card skeleton-card">
-                <div class="skeleton skeleton-sidebar-title"></div>
-                <nav class="sidebar-links-skeleton">
-                  <div class="skeleton skeleton-sidebar-link"></div>
-                  <div class="skeleton skeleton-sidebar-link"></div>
-                  <div class="skeleton skeleton-sidebar-link"></div>
-                  <div class="skeleton skeleton-sidebar-link"></div>
-                </nav>
-                <div class="skeleton skeleton-sidebar-divider"></div>
-                <div class="skeleton skeleton-sidebar-info"></div>
-                <div class="skeleton skeleton-sidebar-info"></div>
-                <div class="skeleton skeleton-sidebar-btn"></div>
+            <!-- Section 3: Recent Activity (Wireframe) -->
+            <section class="dashboard-activity-section">
+              <div class="activity-header-skeleton">
+                <div class="skeleton skeleton-section-title"></div>
+                <div class="skeleton skeleton-view-all-link"></div>
               </div>
-            </aside>
+              <div class="transaction-list-skeleton">
+                <div class="transaction-item-skeleton">
+                  <div class="skeleton skeleton-tx-icon"></div>
+                  <div class="tx-details-skeleton">
+                    <div class="skeleton skeleton-tx-title"></div>
+                    <div class="skeleton skeleton-tx-date"></div>
+                  </div>
+                  <div class="skeleton skeleton-tx-amount"></div>
+                </div>
+                <div class="transaction-item-skeleton">
+                  <div class="skeleton skeleton-tx-icon"></div>
+                  <div class="tx-details-skeleton">
+                    <div class="skeleton skeleton-tx-title"></div>
+                    <div class="skeleton skeleton-tx-date"></div>
+                  </div>
+                  <div class="skeleton skeleton-tx-amount"></div>
+                </div>
+                <div class="transaction-item-skeleton">
+                  <div class="skeleton skeleton-tx-icon"></div>
+                  <div class="tx-details-skeleton">
+                    <div class="skeleton skeleton-tx-title"></div>
+                    <div class="skeleton skeleton-tx-date"></div>
+                  </div>
+                  <div class="skeleton skeleton-tx-amount"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Section 4: Account Settings & Support (Wireframe) -->
+            <section class="dashboard-settings-section">
+              <div class="settings-grid-skeleton">
+                <div class="settings-card-skeleton">
+                  <div class="skeleton skeleton-settings-icon"></div>
+                  <div class="skeleton skeleton-settings-title"></div>
+                  <div class="skeleton skeleton-settings-desc"></div>
+                  <div class="skeleton skeleton-settings-link"></div>
+                </div>
+                <div class="settings-card-skeleton">
+                  <div class="skeleton skeleton-settings-icon"></div>
+                  <div class="skeleton skeleton-settings-title"></div>
+                  <div class="skeleton skeleton-settings-desc"></div>
+                  <div class="skeleton skeleton-settings-link"></div>
+                </div>
+                <div class="settings-card-skeleton">
+                  <div class="skeleton skeleton-settings-icon"></div>
+                  <div class="skeleton skeleton-settings-title"></div>
+                  <div class="skeleton skeleton-settings-desc"></div>
+                  <div class="skeleton skeleton-settings-link"></div>
+                </div>
+              </div>
+            </section>
           </div>
-        </section>
+
+          <!-- Sidebar Area (Single Sticky Instance) -->
+          <aside class="dashboard-sidebar">
+            <div class="sidebar-card skeleton-card">
+              <div class="skeleton skeleton-sidebar-title"></div>
+              <nav class="sidebar-links-skeleton">
+                <div class="skeleton skeleton-sidebar-link"></div>
+                <div class="skeleton skeleton-sidebar-link"></div>
+                <div class="skeleton skeleton-sidebar-link"></div>
+                <div class="skeleton skeleton-sidebar-link"></div>
+              </nav>
+              <div class="skeleton skeleton-sidebar-divider"></div>
+              <div class="skeleton skeleton-sidebar-info"></div>
+              <div class="skeleton skeleton-sidebar-info"></div>
+              <div class="skeleton skeleton-sidebar-btn"></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Footer Section -->
+        <footer class="landing-footer skeleton-footer" data-shared-footer>
+          <div class="skeleton skeleton-footer-content"></div>
+        </footer>
       </div>
     </main>
 

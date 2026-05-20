@@ -6,6 +6,14 @@
   animation: parallax-scroll 60s linear infinite;
 }
 
+.dashboard-page-scrollable {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: none;
+}
+
 @keyframes parallax-scroll {
   from {
     background-position: 0 0;
@@ -15,16 +23,220 @@
   }
 }
 
-.dashboard-grid-layout-with-sidebar {
-  display: grid;
-  grid-template-columns: 1fr 300px;
-  gap: 24px;
-}
-
-.dashboard-main-content {
+.dashboard-content-wrapper {
+  padding-top: 106px;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+}
+
+/* Footer Styling for Dashboard */
+.dashboard-main .landing-footer {
+  position: relative;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  transform: none;
+  margin-top: 40px;
+  background: #111827;
+  border-top: none;
+  padding: 10px 0;
+}
+
+.skeleton-footer {
+  padding: 20px 0;
+  background: #111827;
+}
+
+.skeleton-footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 40px;
+  border-radius: 8px;
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 40px;
+  align-items: start;
+}
+
+.dashboard-main-content-area {
+  min-width: 0; /* Prevent overflow */
+}
+
+/* Sticky Sidebar Styles */
+.dashboard-sidebar {
+  position: sticky;
+  top: 126px; /* Navbar height + some spacing */
+  z-index: 50;
+}
+
+.sidebar-card {
+  background: #1f2937;
+  border: 3px solid #ffcc00;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.skeleton-card {
+  min-height: 300px;
+  border: 3px dashed rgba(255, 255, 255, 0.3);
+  background: transparent;
+  box-shadow: none;
+}
+
+.skeleton-sidebar-title {
+  width: 70%;
+  height: 24px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.sidebar-links-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-sidebar-link {
+  height: 48px;
+  width: 100%;
+  border-radius: 12px;
+}
+
+.skeleton-sidebar-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 16px 0;
+}
+
+.skeleton-sidebar-info {
+  height: 16px;
+  width: 80%;
+  margin-bottom: 10px;
+}
+
+.skeleton-sidebar-btn {
+  height: 44px;
+  width: 100%;
+  border-radius: 22px;
+  margin-top: 16px;
+}
+
+/* Dashboard Section 2 Styles */
+.dashboard-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.wallet-stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.skeleton-stat-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.skeleton-stat-label {
+  width: 80px;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+.skeleton-stat-value {
+  width: 120px;
+  height: 32px;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-sidebar {
+    position: relative;
+    top: 0;
+    order: -1;
+    margin-bottom: 40px;
+  }
+}
+
+/* Dashboard Section 1 Styles */
+.dashboard-hero-section {
+  padding: 160px 0 80px;
+  min-height: 550px;
+}
+
+.dashboard-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.hero-left-zone {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.skeleton-avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.hero-welcome-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skeleton-kicker {
+  width: 100px;
+  height: 16px;
+}
+
+.skeleton-title-xl {
+  width: 300px;
+  height: 48px;
+}
+
+.skeleton-subtitle {
+  width: 250px;
+  height: 20px;
+}
+
+.hero-right-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.skeleton-btn,
+.skeleton-btn-primary,
+.skeleton-btn-accent {
+  width: 120px;
+  height: 48px;
+  border-radius: 24px;
+}
+
+/* Dashboard Section 2 Styles */
+.dashboard-stats-section {
+  padding-bottom: 80px;
 }
 
 .dashboard-wallet-grid {
@@ -59,98 +271,184 @@
   height: 32px;
 }
 
-/* Sticky Sidebar Styles */
-.dashboard-sidebar {
-  position: sticky;
-  top: 130px; /* Navbar height + offset */
-  height: fit-content;
-  max-height: calc(100vh - 150px);
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 204, 0, 0.6) rgba(31, 41, 55, 0.8);
-}
-
-.dashboard-page-scrollable {
-  height: 100vh;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 204, 0, 0.6) rgba(31, 41, 55, 0.8);
-}
-
-/* Webkit Scrollbar Styling for Chrome/Safari/Edge */
-.dashboard-page-scrollable::-webkit-scrollbar {
-  width: 12px;
-}
-
-.dashboard-page-scrollable::-webkit-scrollbar-track {
-  background: rgba(31, 41, 55, 0.8);
-}
-
-.dashboard-page-scrollable::-webkit-scrollbar-thumb {
-  background: rgba(255, 204, 0, 0.6);
-  border-radius: 6px;
-  border: 2px solid rgba(31, 41, 55, 0.8);
-}
-
-.dashboard-page-scrollable::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 204, 0, 0.9);
-}
-
-.sidebar-card {
-  background: rgba(31, 41, 55, 0.6);
-  border: 2px dashed rgba(78, 209, 250, 0.3);
-  border-radius: 24px;
+.dashboard-summary-card {
   padding: 24px;
 }
 
-.skeleton-sidebar-title {
-  width: 60%;
-  height: 20px;
+.card-header-skeleton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 20px;
 }
 
-.sidebar-links-skeleton {
+.skeleton-card-title {
+  width: 160px;
+  height: 24px;
+}
+
+.skeleton-card-badge {
+  width: 60px;
+  height: 20px;
+  border-radius: 10px;
+}
+
+.card-body-skeleton {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 16px;
 }
 
-.skeleton-sidebar-link {
-  height: 40px;
-  border-radius: 12px;
+.skeleton-info-row {
+  height: 16px;
   width: 100%;
 }
 
-.skeleton-sidebar-divider {
+.skeleton-divider {
   height: 1px;
   background: rgba(255, 255, 255, 0.1);
-  margin: 16px 0;
+  margin: 8px 0;
 }
 
-.skeleton-sidebar-info {
-  height: 16px;
-  width: 80%;
-  margin-bottom: 10px;
-}
-
-.skeleton-sidebar-btn {
-  height: 44px;
+.skeleton-btn-full {
+  height: 48px;
   width: 100%;
-  border-radius: 22px;
-  margin-top: 16px;
+  border-radius: 24px;
+}
+
+/* Dashboard Section 3 Styles */
+.dashboard-activity-section {
+  padding: 60px 0 80px;
+}
+
+.activity-header-skeleton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.skeleton-section-title {
+  width: 200px;
+  height: 32px;
+}
+
+.skeleton-view-all-link {
+  width: 100px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+.transaction-list-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.transaction-item-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: rgba(31, 41, 55, 0.6);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+}
+
+.skeleton-tx-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+}
+
+.tx-details-skeleton {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.skeleton-tx-title {
+  width: 140px;
+  height: 18px;
+}
+
+.skeleton-tx-date {
+  width: 90px;
+  height: 14px;
+}
+
+.skeleton-tx-amount {
+  width: 70px;
+  height: 20px;
+  border-radius: 10px;
+}
+
+/* Dashboard Section 4 Styles */
+.dashboard-settings-section {
+  padding: 60px 0 80px;
+}
+
+.settings-grid-skeleton {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.settings-card-skeleton {
+  padding: 32px 24px;
+  background: rgba(31, 41, 55, 0.6);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.skeleton-settings-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.skeleton-settings-title {
+  width: 120px;
+  height: 20px;
+}
+
+.skeleton-settings-desc {
+  width: 100%;
+  height: 14px;
+}
+
+.skeleton-settings-link {
+  width: 80px;
+  height: 16px;
+  margin-top: 8px;
 }
 
 @media (max-width: 960px) {
-  .dashboard-grid-layout-with-sidebar {
+  .dashboard-hero-layout {
     grid-template-columns: 1fr;
+    gap: 40px;
   }
 
-  .dashboard-sidebar {
-    position: static;
+  .hero-left-zone {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-right-actions {
+    justify-content: center;
   }
 
   .dashboard-wallet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-grid-skeleton {
     grid-template-columns: 1fr;
   }
 }
