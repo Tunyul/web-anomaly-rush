@@ -37,7 +37,9 @@
     <script defer src="vendor/i18next/i18nextHttpBackend.min.js"></script>
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
-  <body class="dashboard-page with-portal-nav">
+  <body class="dashboard-page info-page with-portal-nav">
+    <div class="info-overlay"></div>
+
     <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
         <a href="/" class="landing-brand"
@@ -80,7 +82,7 @@
     <main id="mainContent" class="dashboard-page-scrollable dashboard-main">
       <div class="dashboard-content-wrapper">
         <!-- Section 1: Dashboard Hero (Skeleton) -->
-        <section class="dashboard-hero-section dashboard-overlap-section">
+        <section class="dashboard-hero-section dashboard-overlap-section" data-overlap-section>
           <div class="container">
             <div class="dashboard-hero-layout">
               <div class="hero-left-zone">
