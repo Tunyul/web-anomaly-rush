@@ -203,8 +203,8 @@
 
 /* Dashboard Section 1 Styles */
 .dashboard-hero-section {
-  padding: 160px 0 80px;
-  min-height: 550px;
+  padding: 40px 0 0;
+  min-height: 400px;
 }
 
 .dashboard-hero-layout {
