@@ -268,18 +268,66 @@
 
           <!-- Sidebar Area (Single Sticky Instance) -->
           <aside class="dashboard-sidebar">
-            <div class="sidebar-card skeleton-card">
-              <div class="skeleton skeleton-sidebar-title"></div>
-              <nav class="sidebar-links-skeleton">
-                <div class="skeleton skeleton-sidebar-link"></div>
-                <div class="skeleton skeleton-sidebar-link"></div>
-                <div class="skeleton skeleton-sidebar-link"></div>
-                <div class="skeleton skeleton-sidebar-link"></div>
+            <div class="sidebar-card">
+              <h3 class="sidebar-title" data-i18n="dashboard.sidebar.profile">Profile</h3>
+              <div class="sidebar-profile-info">
+                <div class="sidebar-profile-row">
+                  <span class="sidebar-label" data-i18n="dashboard.sidebar.name">Nama</span>
+                  <span id="profileName" class="sidebar-value">Player</span>
+                </div>
+                <div class="sidebar-profile-row">
+                  <span class="sidebar-label" data-i18n="dashboard.sidebar.id">ID</span>
+                  <span id="profileId" class="sidebar-value">-</span>
+                </div>
+                <div class="sidebar-profile-row">
+                  <span class="sidebar-label" data-i18n="dashboard.sidebar.role">Role</span>
+                  <span id="profileRole" class="sidebar-value">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-card">
+              <h3 class="sidebar-title" data-i18n="dashboard.sidebar.navigation">Navigation</h3>
+              <nav class="sidebar-links">
+                <a href="/dashboard" class="sidebar-link sidebar-link-active">
+                  <i class="fa-solid fa-house"></i>
+                  <span data-i18n="nav.dashboard">Dashboard</span>
+                </a>
+                <a href="/orders" class="sidebar-link">
+                  <i class="fa-solid fa-receipt"></i>
+                  <span data-i18n="nav.orders">Orders</span>
+                </a>
+                <a href="/topup" class="sidebar-link">
+                  <i class="fa-solid fa-coins"></i>
+                  <span data-i18n="nav.topup">Top Up</span>
+                </a>
+                <a href="#" class="sidebar-link" id="uidManagementLink">
+                  <i class="fa-solid fa-gamepad"></i>
+                  <span data-i18n="nav.uid">UID Management</span>
+                </a>
               </nav>
-              <div class="skeleton skeleton-sidebar-divider"></div>
-              <div class="skeleton skeleton-sidebar-info"></div>
-              <div class="skeleton skeleton-sidebar-info"></div>
-              <div class="skeleton skeleton-sidebar-btn"></div>
+            </div>
+
+            <div class="sidebar-card">
+              <h3 class="sidebar-title" data-i18n="dashboard.sidebar.account">Account</h3>
+              <nav class="sidebar-links">
+                <a href="/dashboard#settings" class="sidebar-link">
+                  <i class="fa-solid fa-gear"></i>
+                  <span data-i18n="nav.settings">Settings</span>
+                </a>
+                <a href="/dashboard#security" class="sidebar-link">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <span data-i18n="nav.security">Security</span>
+                </a>
+                <a href="#" class="sidebar-link" id="logoutButton">
+                  <i class="fa-solid fa-right-from-bracket"></i>
+                  <span data-i18n="nav.logout">Logout</span>
+                </a>
+                <a href="/admin" class="sidebar-link hidden" id="adminPanelLink">
+                  <i class="fa-solid fa-user-shield"></i>
+                  <span data-i18n="nav.admin">Admin Panel</span>
+                </a>
+              </nav>
             </div>
           </aside>
         </div>
