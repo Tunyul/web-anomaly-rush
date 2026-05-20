@@ -12,6 +12,7 @@ document.addEventListener('app:language-changed', () => {
   }
 
   hydrateProfile();
+  hydrateAccountSummary();
   renderTransactions(latestTransactions);
   renderGameUidState();
 });
@@ -29,6 +30,7 @@ async function initDashboard() {
   bindActionEvents();
   bindUidEvents();
   hydrateProfile();
+  hydrateAccountSummary();
   fetchWallet();
   fetchGameUidStatus();
   fetchTransactions();

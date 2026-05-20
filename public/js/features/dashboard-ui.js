@@ -95,6 +95,41 @@ function hydrateProfile() {
   }
 }
 
+function hydrateAccountSummary() {
+  const user = window.authSession?.getUser?.() || {};
+
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+
+  // Member Since
+  const createdAt = user.created_at;
+  if (createdAt) {
+    const date = new Date(createdAt);
+    setText('memberSinceValue', formatDate(date.toISOString()));
+  }
+
+  // Last Login
+  const lastLogin = user.last_login;
+  if (lastLogin) {
+    const date = new Date(lastLogin);
+    setText('lastLoginValue', formatDate(date.toISOString()));
+  } else {
+    setText('lastLoginValue', t('dashboard.summary.never', 'Never'));
+  }
+
+  // Email Verified
+  const emailVerified = user.email_verified || false;
+  const verifiedBadge = document.getElementById('emailVerifiedValue');
+  if (verifiedBadge) {
+    verifiedBadge.textContent = emailVerified
+      ? t('dashboard.summary.verified', 'Verified')
+      : t('dashboard.summary.unverified', 'Unverified');
+    verifiedBadge.style.color = emailVerified ? '#4caf50' : '#ffc107';
+  }
+}
+
 function renderTransactions(transactions) {
   const list = document.getElementById('transactionList');
   if (!list) {
@@ -112,7 +147,10 @@ function renderTransactions(transactions) {
     return;
   }
 
-  transactions.forEach((transaction) => {
+  // Limit to 5 transactions for compact view
+  const displayTransactions = transactions.slice(0, 5);
+
+  displayTransactions.forEach((transaction) => {
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.className = 'order-card-link';
@@ -325,6 +363,7 @@ function formatStatus(status) {
 Object.assign(window, {
   setFeedback,
   hydrateProfile,
+  hydrateAccountSummary,
   renderTransactions,
   renderGameUidState,
 });

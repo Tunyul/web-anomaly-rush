@@ -79,264 +79,320 @@
       </div>
     </nav>
 
-    <main id="mainContent" class="dashboard-page-scrollable dashboard-main">
+    <main id="mainContent" class="dashboard-main">
       <div class="dashboard-content-wrapper">
-        <!-- Section 1: Dashboard Hero -->
-        <section class="dashboard-hero-section dashboard-overlap-section" data-overlap-section>
-          <div class="container">
-            <div class="dashboard-hero-layout">
-              <div class="hero-left-zone">
-                <div class="avatar-wrapper">
-                  <img id="dashboardAvatarBorder" src="" alt="" class="avatar-border" />
-                  <img id="dashboardAvatarImage" src="" alt="Player" class="avatar-image" />
-                </div>
-                <div class="hero-welcome-text">
-                  <span class="kicker" data-i18n="dashboard.hero.welcome">Selamat Datang</span>
-                  <h1 id="welcomeName" class="title-xl">Player</h1>
-                  <p class="subtitle" data-i18n="dashboard.hero.subtitle">
-                    Kelola akun dan top-up Anda
-                  </p>
-                  <div class="account-badges-row">
-                    <span
-                      id="accountStatusBadge"
-                      class="account-badge account-badge-active"
-                      data-i18n="dashboard.status.active"
-                      >Active</span
-                    >
-                    <span
-                      id="membershipBadge"
-                      class="account-badge account-badge-basic"
-                      data-i18n="dashboard.membership.basic"
-                      >Basic</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <div class="hero-right-actions">
-                <!-- Wallet Balance -->
-                <div class="wallet-balance-panel">
-                  <div class="balance-item">
-                    <img src="assets/icons/icon_coin2x_96x96.png" alt="Coin" class="balance-icon" />
-                    <div class="balance-info">
-                      <span class="balance-label" data-i18n="dashboard.wallet.coins">Coin</span>
-                      <span id="walletCoinBalance" class="balance-value">0</span>
-                    </div>
-                  </div>
-                  <div class="balance-item">
+        <div class="container dashboard-single-screen">
+          <!-- Hero Section: 3-Column Layout -->
+          <section class="dashboard-hero-compact">
+            <div class="dashboard-3col-layout">
+              <!-- Column 1: Profile -->
+              <div class="profile-column">
+                <div class="profile-card">
+                  <h2 class="profile-title">
+                    <span data-i18n="dashboard.hero.welcome">Selamat Datang,</span>
+                    <span id="welcomeName" class="profile-name">Player</span>
+                  </h2>
+                  <div class="profile-avatar-wrapper">
+                    <img id="dashboardAvatarBorder" src="" alt="" class="profile-avatar-border" />
                     <img
-                      src="assets/icons/icon_heart_96x96.png"
-                      alt="Diamond"
-                      class="balance-icon"
+                      id="dashboardAvatarImage"
+                      src=""
+                      alt="Player"
+                      class="profile-avatar-image"
                     />
-                    <div class="balance-info">
-                      <span class="balance-label" data-i18n="dashboard.wallet.gems">Diamond</span>
-                      <span id="walletGemBalance" class="balance-value">0</span>
+                  </div>
+                  <div class="profile-info-list">
+                    <div class="profile-info-item">
+                      <i class="fa-solid fa-id-badge"></i>
+                      <div class="profile-info-content">
+                        <span class="profile-info-label">UID</span>
+                        <span id="uidDisplayValue" class="profile-info-value">-</span>
+                      </div>
+                      <button id="copyUidBtn" class="btn-icon-copy" title="Copy UID">
+                        <i class="fa-regular fa-copy"></i>
+                      </button>
+                    </div>
+                    <div class="profile-info-item">
+                      <i class="fa-solid fa-link"></i>
+                      <div class="profile-info-content">
+                        <span class="profile-info-label">Status UID</span>
+                        <span
+                          id="uidStatusBadge"
+                          class="profile-info-status status-pending"
+                          data-i18n="uid.not_linked"
+                          >Belum tertaut</span
+                        >
+                      </div>
+                      <i class="fa-solid fa-circle-check status-icon-pending"></i>
+                    </div>
+                    <div class="profile-info-item">
+                      <i class="fa-solid fa-shield-halved"></i>
+                      <div class="profile-info-content">
+                        <span class="profile-info-label">Membership</span>
+                        <span class="profile-info-value">Member Verified</span>
+                      </div>
+                      <i class="fa-solid fa-circle-check status-icon-verified"></i>
                     </div>
                   </div>
                 </div>
+              </div>
 
-                <!-- UID Status -->
-                <div class="uid-status-panel">
-                  <div class="uid-status-header">
-                    <span class="uid-label" data-i18n="dashboard.uid.label">Game UID</span>
-                    <span
-                      id="uidStatusBadge"
-                      class="uid-badge uid-badge-pending"
-                      data-i18n="uid.not_linked"
-                      >Belum tertaut</span
+              <!-- Column 2: Wallet + CTA -->
+              <div class="wallet-column">
+                <div class="wallet-card">
+                  <h3 class="wallet-title" data-i18n="dashboard.wallet.title">Saldo Kamu</h3>
+                  <div class="wallet-balance-panel">
+                    <div class="balance-item-large">
+                      <img
+                        src="assets/icons/icon_coin2x_96x96.png"
+                        alt="Coin"
+                        class="balance-icon-large"
+                      />
+                      <div class="balance-info-large">
+                        <span class="balance-label-large" data-i18n="dashboard.wallet.coins"
+                          >COIN</span
+                        >
+                        <span id="walletCoinBalance" class="balance-value-large">0</span>
+                      </div>
+                    </div>
+                    <div class="balance-item-large">
+                      <img
+                        src="assets/icons/icon_heart_96x96.png"
+                        alt="Diamond"
+                        class="balance-icon-large"
+                      />
+                      <div class="balance-info-large">
+                        <span class="balance-label-large" data-i18n="dashboard.wallet.gems"
+                          >DIAMOND</span
+                        >
+                        <span id="walletGemBalance" class="balance-value-large">0</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="wallet-actions">
+                    <a href="/topup" class="btn-cta btn-cta-primary">
+                      <i class="fa-solid fa-bolt"></i>
+                      <span data-i18n="dashboard.action.topup">TOP UP SEKARANG</span>
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                    <a href="/orders" class="btn-cta btn-cta-secondary">
+                      <i class="fa-solid fa-receipt"></i>
+                      <span data-i18n="dashboard.action.orders">LIHAT ORDER</span>
+                      <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Column 3: Recent Activity -->
+              <div class="activity-column">
+                <div class="activity-card">
+                  <div class="activity-header">
+                    <h3 class="activity-title">
+                      <i class="fa-solid fa-clock"></i>
+                      <span data-i18n="dashboard.activity.title">Recent Activity</span>
+                    </h3>
+                    <a href="/orders" class="activity-link" data-i18n="dashboard.activity.view_all"
+                      >Lihat Semua</a
                     >
                   </div>
-                  <div class="uid-value">
-                    <span id="uidDisplayValue" class="uid-text">-</span>
-                    <button id="linkUidButton" class="btn-link-uid" data-i18n="dashboard.uid.link">
-                      Tautkan UID
-                    </button>
+                  <div class="activity-list" id="activityList">
+                    <div class="activity-empty">
+                      <span data-i18n="dashboard.activity.empty">Belum ada transaksi.</span>
+                    </div>
                   </div>
-                </div>
-
-                <!-- Quick Actions -->
-                <div class="quick-stats-row">
-                  <a href="/topup" class="btn btn-primary" data-i18n="dashboard.action.topup"
-                    >Top Up Sekarang</a
-                  >
-                  <a href="/orders" class="btn btn-secondary" data-i18n="dashboard.action.orders"
-                    >Lihat Order</a
-                  >
+                  <div class="activity-footer">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span data-i18n="dashboard.activity.secure">Transaksi aman dan terpercaya</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <div class="container dashboard-grid-container">
-          <!-- Main Content Area -->
-          <div class="dashboard-main-content-area">
-            <!-- Section 2: Dashboard Stats & Summary (Wireframe) -->
-            <section class="dashboard-stats-section">
-              <div class="dashboard-wallet-grid">
-                <div class="wallet-stat-card skeleton-card">
-                  <div class="skeleton skeleton-stat-icon"></div>
-                  <div class="skeleton skeleton-stat-label"></div>
-                  <div class="skeleton skeleton-stat-value"></div>
-                </div>
-                <div class="wallet-stat-card skeleton-card">
-                  <div class="skeleton skeleton-stat-icon"></div>
-                  <div class="skeleton skeleton-stat-label"></div>
-                  <div class="skeleton skeleton-stat-value"></div>
-                </div>
-                <div class="wallet-stat-card skeleton-card">
-                  <div class="skeleton skeleton-stat-icon"></div>
-                  <div class="skeleton skeleton-stat-label"></div>
-                  <div class="skeleton skeleton-stat-value"></div>
-                </div>
-              </div>
-
-              <!-- Account Summary Card -->
-              <div class="dashboard-summary-card skeleton-card" style="margin-top: 24px">
-                <div class="card-header-skeleton">
-                  <div class="skeleton skeleton-card-title"></div>
-                  <div class="skeleton skeleton-card-badge"></div>
-                </div>
-                <div class="card-body-skeleton">
-                  <div class="skeleton skeleton-info-row"></div>
-                  <div class="skeleton skeleton-info-row"></div>
-                  <div class="skeleton skeleton-info-row"></div>
-                  <div class="skeleton skeleton-divider"></div>
-                  <div class="skeleton skeleton-btn-full"></div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Section 3: Recent Activity (Wireframe) -->
-            <section class="dashboard-activity-section">
-              <div class="activity-header-skeleton">
-                <div class="skeleton skeleton-section-title"></div>
-                <div class="skeleton skeleton-view-all-link"></div>
-              </div>
-              <div class="transaction-list-skeleton">
-                <div class="transaction-item-skeleton">
-                  <div class="skeleton skeleton-tx-icon"></div>
-                  <div class="tx-details-skeleton">
-                    <div class="skeleton skeleton-tx-title"></div>
-                    <div class="skeleton skeleton-tx-date"></div>
-                  </div>
-                  <div class="skeleton skeleton-tx-amount"></div>
-                </div>
-                <div class="transaction-item-skeleton">
-                  <div class="skeleton skeleton-tx-icon"></div>
-                  <div class="tx-details-skeleton">
-                    <div class="skeleton skeleton-tx-title"></div>
-                    <div class="skeleton skeleton-tx-date"></div>
-                  </div>
-                  <div class="skeleton skeleton-tx-amount"></div>
-                </div>
-                <div class="transaction-item-skeleton">
-                  <div class="skeleton skeleton-tx-icon"></div>
-                  <div class="tx-details-skeleton">
-                    <div class="skeleton skeleton-tx-title"></div>
-                    <div class="skeleton skeleton-tx-date"></div>
-                  </div>
-                  <div class="skeleton skeleton-tx-amount"></div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Section 4: Account Settings & Support (Wireframe) -->
-            <section class="dashboard-settings-section">
-              <div class="settings-grid-skeleton">
-                <div class="settings-card-skeleton">
-                  <div class="skeleton skeleton-settings-icon"></div>
-                  <div class="skeleton skeleton-settings-title"></div>
-                  <div class="skeleton skeleton-settings-desc"></div>
-                  <div class="skeleton skeleton-settings-link"></div>
-                </div>
-                <div class="settings-card-skeleton">
-                  <div class="skeleton skeleton-settings-icon"></div>
-                  <div class="skeleton skeleton-settings-title"></div>
-                  <div class="skeleton skeleton-settings-desc"></div>
-                  <div class="skeleton skeleton-settings-link"></div>
-                </div>
-                <div class="settings-card-skeleton">
-                  <div class="skeleton skeleton-settings-icon"></div>
-                  <div class="skeleton skeleton-settings-title"></div>
-                  <div class="skeleton skeleton-settings-desc"></div>
-                  <div class="skeleton skeleton-settings-link"></div>
-                </div>
-              </div>
-            </section>
+          <!-- Quick Actions Row (Mobile) -->
+          <div class="quick-actions-row-mobile">
+            <a href="/dashboard#settings" class="btn btn-outline btn-action">
+              <i class="fa-solid fa-user-gear"></i>
+              <span data-i18n="dashboard.settings.profile.title">Profile</span>
+            </a>
+            <a href="/dashboard#security" class="btn btn-outline btn-action">
+              <i class="fa-solid fa-shield-halved"></i>
+              <span data-i18n="dashboard.settings.security.title">Security</span>
+            </a>
+            <a href="/help" class="btn btn-outline btn-action">
+              <i class="fa-solid fa-headset"></i>
+              <span data-i18n="dashboard.settings.support.title">Support</span>
+            </a>
           </div>
 
-          <!-- Sidebar Area (Single Sticky Instance) -->
-          <aside class="dashboard-sidebar">
-            <div class="sidebar-card">
-              <h3 class="sidebar-title" data-i18n="dashboard.sidebar.profile">Profile</h3>
-              <div class="sidebar-profile-info">
-                <div class="sidebar-profile-row">
-                  <span class="sidebar-label" data-i18n="dashboard.sidebar.name">Nama</span>
-                  <span id="profileName" class="sidebar-value">Player</span>
+          <!-- Bottom Section: Popular Packages, Promo, Daily Missions -->
+          <section class="dashboard-bottom-section">
+            <div class="bottom-grid-3col">
+              <!-- Paket Populer -->
+              <div class="bottom-card popular-packages">
+                <div class="bottom-card-header">
+                  <h3 class="bottom-card-title">
+                    <i class="fa-solid fa-fire"></i>
+                    <span data-i18n="dashboard.popular.title">Paket Populer</span>
+                  </h3>
+                  <a href="/topup" class="bottom-card-link" data-i18n="dashboard.popular.view_all"
+                    >Lihat Semua</a
+                  >
                 </div>
-                <div class="sidebar-profile-row">
-                  <span class="sidebar-label" data-i18n="dashboard.sidebar.id">ID</span>
-                  <span id="profileId" class="sidebar-value">-</span>
+                <div class="package-list">
+                  <div class="package-item">
+                    <div class="package-icon">💎</div>
+                    <div class="package-info">
+                      <span class="package-name">100 Diamond</span>
+                      <span class="package-price">Rp 10.000</span>
+                    </div>
+                    <a href="/topup" class="btn-buy-fast" data-i18n="dashboard.popular.buy"
+                      >Beli Cepat</a
+                    >
+                  </div>
+                  <div class="package-item">
+                    <div class="package-icon">💎💎</div>
+                    <div class="package-info">
+                      <span class="package-name">500 Diamond</span>
+                      <span class="package-price">Rp 45.000</span>
+                    </div>
+                    <a href="/topup" class="btn-buy-fast" data-i18n="dashboard.popular.buy"
+                      >Beli Cepat</a
+                    >
+                  </div>
+                  <div class="package-item">
+                    <div class="package-icon">🪙</div>
+                    <div class="package-info">
+                      <span class="package-name">1.000 Coin</span>
+                      <span class="package-price">Rp 15.000</span>
+                    </div>
+                    <a href="/topup" class="btn-buy-fast" data-i18n="dashboard.popular.buy"
+                      >Beli Cepat</a
+                    >
+                  </div>
                 </div>
-                <div class="sidebar-profile-row">
-                  <span class="sidebar-label" data-i18n="dashboard.sidebar.role">Role</span>
-                  <span id="profileRole" class="sidebar-value">-</span>
+              </div>
+
+              <!-- Promo Aktif -->
+              <div class="bottom-card active-promo">
+                <div class="bottom-card-header">
+                  <h3 class="bottom-card-title">
+                    <i class="fa-solid fa-gift"></i>
+                    <span data-i18n="dashboard.promo.title">Promo Aktif</span>
+                  </h3>
+                  <span class="promo-timer">2h 45m 12s</span>
+                </div>
+                <div class="promo-content">
+                  <div class="promo-badge">2x</div>
+                  <div class="promo-text">
+                    <h4 data-i18n="dashboard.promo.bonus_title">BONUS 2X COIN AKTIF!</h4>
+                    <p data-i18n="dashboard.promo.bonus_desc">
+                      Top up sekarang dan dapatkan bonus coin tambahan!
+                    </p>
+                  </div>
+                  <a href="/topup" class="btn-promo-cta" data-i18n="dashboard.action.topup"
+                    >TOP UP SEKARANG</a
+                  >
+                </div>
+              </div>
+
+              <!-- Misi Harian -->
+              <div class="bottom-card daily-missions">
+                <div class="bottom-card-header">
+                  <h3 class="bottom-card-title">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span data-i18n="dashboard.missions.title">Misi Harian</span>
+                  </h3>
+                  <a
+                    href="/missions"
+                    class="bottom-card-link"
+                    data-i18n="dashboard.missions.view_all"
+                    >Lihat Semua</a
+                  >
+                </div>
+                <div class="mission-list">
+                  <div class="mission-item">
+                    <div class="mission-icon">📅</div>
+                    <div class="mission-info">
+                      <span class="mission-name">Login harian</span>
+                      <span class="mission-desc">Login ke website</span>
+                    </div>
+                    <div class="mission-progress">
+                      <span class="mission-count">1 / 1</span>
+                      <i class="fa-solid fa-circle-check mission-complete"></i>
+                      <button class="btn-claim" data-i18n="dashboard.missions.claim">Klaim</button>
+                    </div>
+                  </div>
+                  <div class="mission-item">
+                    <div class="mission-icon">💰</div>
+                    <div class="mission-info">
+                      <span class="mission-name">Top up pertama</span>
+                      <span class="mission-desc">Top up minimal Rp 10.000</span>
+                    </div>
+                    <div class="mission-progress">
+                      <span class="mission-count">0 / 1</span>
+                      <button class="btn-mission-go" data-i18n="dashboard.missions.go">
+                        Pergi
+                      </button>
+                    </div>
+                  </div>
+                  <div class="mission-item">
+                    <div class="mission-icon">🔗</div>
+                    <div class="mission-info">
+                      <span class="mission-name">Verifikasi UID</span>
+                      <span class="mission-desc">Hubungkan UID kamu</span>
+                    </div>
+                    <div class="mission-progress">
+                      <span class="mission-count">0 / 1</span>
+                      <button class="btn-mission-go" data-i18n="dashboard.missions.go">
+                        Pergi
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="sidebar-card">
-              <h3 class="sidebar-title" data-i18n="dashboard.sidebar.navigation">Navigation</h3>
-              <nav class="sidebar-links">
-                <a href="/dashboard" class="sidebar-link sidebar-link-active">
-                  <i class="fa-solid fa-house"></i>
-                  <span data-i18n="nav.dashboard">Dashboard</span>
-                </a>
-                <a href="/orders" class="sidebar-link">
-                  <i class="fa-solid fa-receipt"></i>
-                  <span data-i18n="nav.orders">Orders</span>
-                </a>
-                <a href="/topup" class="sidebar-link">
-                  <i class="fa-solid fa-coins"></i>
-                  <span data-i18n="nav.topup">Top Up</span>
-                </a>
-                <a href="#" class="sidebar-link" id="uidManagementLink">
-                  <i class="fa-solid fa-gamepad"></i>
-                  <span data-i18n="nav.uid">UID Management</span>
-                </a>
-              </nav>
+            <!-- Trust Badges -->
+            <div class="trust-badges">
+              <div class="trust-badge-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <div class="trust-badge-text">
+                  <h4 data-i18n="dashboard.trust.secure_title">Transaksi Aman</h4>
+                  <p data-i18n="dashboard.trust.secure_desc">Pembayaran terenkripsi 100% aman</p>
+                </div>
+              </div>
+              <div class="trust-badge-item">
+                <i class="fa-solid fa-bolt"></i>
+                <div class="trust-badge-text">
+                  <h4 data-i18n="dashboard.trust.fast_title">Proses Cepat</h4>
+                  <p data-i18n="dashboard.trust.fast_desc">Top up 1-5 menit otomatis masuk</p>
+                </div>
+              </div>
+              <div class="trust-badge-item">
+                <i class="fa-solid fa-headset"></i>
+                <div class="trust-badge-text">
+                  <h4 data-i18n="dashboard.trust.support_title">Support 24/7</h4>
+                  <p data-i18n="dashboard.trust.support_desc">Tim kami siap membantu kapan saja</p>
+                </div>
+              </div>
+              <div class="trust-badge-item">
+                <i class="fa-solid fa-certificate"></i>
+                <div class="trust-badge-text">
+                  <h4 data-i18n="dashboard.trust.guarantee_title">Garansi Saldo</h4>
+                  <p data-i18n="dashboard.trust.guarantee_desc">
+                    Saldo masuk atau uang kembali 100%
+                  </p>
+                </div>
+              </div>
             </div>
-
-            <div class="sidebar-card">
-              <h3 class="sidebar-title" data-i18n="dashboard.sidebar.account">Account</h3>
-              <nav class="sidebar-links">
-                <a href="/dashboard#settings" class="sidebar-link">
-                  <i class="fa-solid fa-gear"></i>
-                  <span data-i18n="nav.settings">Settings</span>
-                </a>
-                <a href="/dashboard#security" class="sidebar-link">
-                  <i class="fa-solid fa-shield-halved"></i>
-                  <span data-i18n="nav.security">Security</span>
-                </a>
-                <a href="#" class="sidebar-link" id="logoutButton">
-                  <i class="fa-solid fa-right-from-bracket"></i>
-                  <span data-i18n="nav.logout">Logout</span>
-                </a>
-                <a href="/admin" class="sidebar-link hidden" id="adminPanelLink">
-                  <i class="fa-solid fa-user-shield"></i>
-                  <span data-i18n="nav.admin">Admin Panel</span>
-                </a>
-              </nav>
-            </div>
-          </aside>
+          </section>
         </div>
-
-        <!-- Footer Section -->
-        <footer class="landing-footer skeleton-footer" data-shared-footer>
-          <div class="skeleton skeleton-footer-content"></div>
-        </footer>
       </div>
+
+      <!-- Footer: Shared -->
+      <footer class="landing-footer" data-shared-footer></footer>
     </main>
 
     <script defer src="js/core/landing-data.js"></script>
