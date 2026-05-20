@@ -81,23 +81,88 @@
 
     <main id="mainContent" class="dashboard-page-scrollable dashboard-main">
       <div class="dashboard-content-wrapper">
-        <!-- Section 1: Dashboard Hero (Skeleton) -->
+        <!-- Section 1: Dashboard Hero -->
         <section class="dashboard-hero-section dashboard-overlap-section" data-overlap-section>
           <div class="container">
             <div class="dashboard-hero-layout">
               <div class="hero-left-zone">
-                <div class="skeleton skeleton-avatar-large"></div>
+                <div class="avatar-wrapper">
+                  <img id="dashboardAvatarBorder" src="" alt="" class="avatar-border" />
+                  <img id="dashboardAvatarImage" src="" alt="Player" class="avatar-image" />
+                </div>
                 <div class="hero-welcome-text">
-                  <div class="skeleton skeleton-kicker"></div>
-                  <div class="skeleton skeleton-title-xl"></div>
-                  <div class="skeleton skeleton-subtitle"></div>
+                  <span class="kicker" data-i18n="dashboard.hero.welcome">Selamat Datang</span>
+                  <h1 id="welcomeName" class="title-xl">Player</h1>
+                  <p class="subtitle" data-i18n="dashboard.hero.subtitle">
+                    Kelola akun dan top-up Anda
+                  </p>
+                  <div class="account-badges-row">
+                    <span
+                      id="accountStatusBadge"
+                      class="account-badge account-badge-active"
+                      data-i18n="dashboard.status.active"
+                      >Active</span
+                    >
+                    <span
+                      id="membershipBadge"
+                      class="account-badge account-badge-basic"
+                      data-i18n="dashboard.membership.basic"
+                      >Basic</span
+                    >
+                  </div>
                 </div>
               </div>
               <div class="hero-right-actions">
-                <div class="skeleton skeleton-btn"></div>
-                <div class="skeleton skeleton-btn"></div>
-                <div class="skeleton skeleton-btn-primary"></div>
-                <div class="skeleton skeleton-btn-accent"></div>
+                <!-- Wallet Balance -->
+                <div class="wallet-balance-panel">
+                  <div class="balance-item">
+                    <img src="assets/icons/icon_coin2x_96x96.png" alt="Coin" class="balance-icon" />
+                    <div class="balance-info">
+                      <span class="balance-label" data-i18n="dashboard.wallet.coins">Coin</span>
+                      <span id="walletCoinBalance" class="balance-value">0</span>
+                    </div>
+                  </div>
+                  <div class="balance-item">
+                    <img
+                      src="assets/icons/icon_heart_96x96.png"
+                      alt="Diamond"
+                      class="balance-icon"
+                    />
+                    <div class="balance-info">
+                      <span class="balance-label" data-i18n="dashboard.wallet.gems">Diamond</span>
+                      <span id="walletGemBalance" class="balance-value">0</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- UID Status -->
+                <div class="uid-status-panel">
+                  <div class="uid-status-header">
+                    <span class="uid-label" data-i18n="dashboard.uid.label">Game UID</span>
+                    <span
+                      id="uidStatusBadge"
+                      class="uid-badge uid-badge-pending"
+                      data-i18n="uid.not_linked"
+                      >Belum tertaut</span
+                    >
+                  </div>
+                  <div class="uid-value">
+                    <span id="uidDisplayValue" class="uid-text">-</span>
+                    <button id="linkUidButton" class="btn-link-uid" data-i18n="dashboard.uid.link">
+                      Tautkan UID
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-stats-row">
+                  <a href="/topup" class="btn btn-primary" data-i18n="dashboard.action.topup"
+                    >Top Up Sekarang</a
+                  >
+                  <a href="/orders" class="btn btn-secondary" data-i18n="dashboard.action.orders"
+                    >Lihat Order</a
+                  >
+                </div>
               </div>
             </div>
           </div>

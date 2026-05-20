@@ -49,6 +49,50 @@ function hydrateProfile() {
     avatarBorder.src = avatarBorders[stableIndex % avatarBorders.length];
     avatarBorder.alt = '';
   }
+
+  // Hydrate wallet balance
+  const walletCoins = user.wallet?.coins || 0;
+  const walletGems = user.wallet?.gems || 0;
+  setText('walletCoinBalance', formatNumber(walletCoins));
+  setText('walletGemBalance', formatNumber(walletGems));
+
+  // Hydrate account status and membership badges
+  const accountStatus = user.account_status || 'active';
+  const membershipLevel = user.membership || 'basic';
+
+  const statusBadge = document.getElementById('accountStatusBadge');
+  if (statusBadge) {
+    statusBadge.className = 'account-badge';
+    const statusMap = {
+      active: { class: 'account-badge-active', text: t('dashboard.status.active', 'Active') },
+      suspended: {
+        class: 'account-badge-premium',
+        text: t('dashboard.status.suspended', 'Suspended'),
+      },
+      pending: { class: 'account-badge-basic', text: t('dashboard.status.pending', 'Pending') },
+    };
+    const statusInfo = statusMap[accountStatus] || statusMap.active;
+    statusBadge.classList.add(statusInfo.class);
+    statusBadge.textContent = statusInfo.text;
+  }
+
+  const membershipBadge = document.getElementById('membershipBadge');
+  if (membershipBadge) {
+    membershipBadge.className = 'account-badge';
+    const membershipMap = {
+      basic: { class: 'account-badge-basic', text: t('dashboard.membership.basic', 'Basic') },
+      silver: { class: 'account-badge-silver', text: t('dashboard.membership.silver', 'Silver') },
+      gold: { class: 'account-badge-gold', text: t('dashboard.membership.gold', 'Gold') },
+      premium: {
+        class: 'account-badge-premium',
+        text: t('dashboard.membership.premium', 'Premium'),
+      },
+      vip: { class: 'account-badge-vip', text: t('dashboard.membership.vip', 'VIP') },
+    };
+    const membershipInfo = membershipMap[membershipLevel] || membershipMap.basic;
+    membershipBadge.classList.add(membershipInfo.class);
+    membershipBadge.textContent = membershipInfo.text;
+  }
 }
 
 function renderTransactions(transactions) {
@@ -161,6 +205,24 @@ function renderGameUidState() {
     if (el) el.textContent = text;
   };
 
+  // Update hero section UID display
+  setText('uidDisplayValue', uidText);
+  setText('uidStatusBadge', statusText);
+
+  // Update badge class based on status
+  const badge = document.getElementById('uidStatusBadge');
+  if (badge) {
+    badge.className = 'uid-badge';
+    if (!status?.linked) {
+      badge.classList.add('uid-badge-not-linked');
+    } else if (status.verified) {
+      badge.classList.add('uid-badge-verified');
+    } else {
+      badge.classList.add('uid-badge-pending');
+    }
+  }
+
+  // Update sidebar UID display
   setText('uidValue', uidText);
   setText('uidStatusValue', statusText);
 

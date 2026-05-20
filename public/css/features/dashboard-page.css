@@ -220,45 +220,304 @@
   gap: 32px;
 }
 
-.skeleton-avatar-large {
-  width: 120px;
-  height: 120px;
+.avatar-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  flex-shrink: 0;
+}
+
+.avatar-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.avatar-image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  height: 110px;
   border-radius: 50%;
+  object-fit: cover;
+  z-index: 1;
 }
 
 .hero-welcome-text {
   display: flex;
   flex-direction: column;
+  gap: 8px;
+}
+
+.hero-welcome-text .kicker {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #ffcc00;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-welcome-text .title-xl {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.hero-welcome-text .subtitle {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.account-badges-row {
+  display: flex;
   gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
 }
 
-.skeleton-kicker {
-  width: 100px;
-  height: 16px;
+.account-badge {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.skeleton-title-xl {
-  width: 300px;
-  height: 48px;
+.account-badge-active {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+  border: 2px solid #4caf50;
 }
 
-.skeleton-subtitle {
-  width: 250px;
-  height: 20px;
+.account-badge-premium {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  border: 2px solid #ffc107;
+}
+
+.account-badge-vip {
+  background: rgba(156, 39, 176, 0.2);
+  color: #ce93d8;
+  border: 2px solid #ce93d8;
+}
+
+.account-badge-basic {
+  background: rgba(158, 158, 158, 0.2);
+  color: #bdbdbd;
+  border: 2px solid #bdbdbd;
+}
+
+.account-badge-silver {
+  background: rgba(189, 189, 189, 0.2);
+  color: #e0e0e0;
+  border: 2px solid #e0e0e0;
+}
+
+.account-badge-gold {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffd54f;
+  border: 2px solid #ffd54f;
 }
 
 .hero-right-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 16px;
 }
 
-.skeleton-btn,
-.skeleton-btn-primary,
-.skeleton-btn-accent {
-  width: 120px;
+/* Wallet Balance Panel */
+.wallet-balance-panel {
+  background: #1f2937;
+  border: 2px solid #ffcc00;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  gap: 24px;
+}
+
+.balance-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.balance-icon {
+  width: 48px;
   height: 48px;
-  border-radius: 24px;
+  object-fit: contain;
+}
+
+.balance-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.balance-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.balance-value {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* UID Status Panel */
+.uid-status-panel {
+  background: #1f2937;
+  border: 2px solid #00aeef;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.uid-status-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.uid-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.uid-badge {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.uid-badge-pending {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  border: 1px solid #ffc107;
+}
+
+.uid-badge-verified {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+  border: 1px solid #4caf50;
+}
+
+.uid-badge-not-linked {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+  border: 1px solid #f44336;
+}
+
+.uid-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.uid-text {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.btn-link-uid {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #00aeef;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.btn-link-uid:hover {
+  color: #33c4ff;
+}
+
+/* Quick Actions (Buttons) */
+.quick-stats-row {
+  display: flex;
+  gap: 12px;
+}
+
+.quick-stats-row .btn {
+  flex: 1;
+  border: none;
+  border-radius: 50px;
+  box-shadow: none;
+  padding: 14px 24px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quick-stats-row .btn-primary {
+  background: #ffcc00;
+  color: #1f2937;
+}
+
+.quick-stats-row .btn-primary:hover {
+  background: #ffe066;
+  transform: translateY(-2px);
+}
+
+.quick-stats-row .btn-primary:active {
+  transform: translateY(0);
+}
+
+.quick-stats-row .btn-secondary {
+  background: #00aeef;
+  color: #ffffff;
+}
+
+.quick-stats-row .btn-secondary:hover {
+  background: #33c4ff;
+  transform: translateY(-2px);
+}
+
+.quick-stats-row .btn-secondary:active {
+  transform: translateY(0);
 }
 
 /* Dashboard Section 2 Styles */
@@ -467,8 +726,31 @@
     text-align: center;
   }
 
+  .account-badges-row {
+    justify-content: center;
+  }
+
   .hero-right-actions {
     justify-content: center;
+  }
+
+  .wallet-balance-panel {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .balance-item {
+    justify-content: center;
+  }
+
+  .uid-value {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .quick-stats-row {
+    flex-direction: column;
   }
 
   .dashboard-wallet-grid {

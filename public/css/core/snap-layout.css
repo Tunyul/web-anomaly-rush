@@ -657,30 +657,32 @@ body:has(.landing-footer.footer-active) .snap-nav-wrapper {
 
 .btn-primary {
   background: #ffcc00;
-  border-color: #ffaa00;
+  border: none;
   color: #1f2937;
 }
 
 .btn-primary:hover {
+  background: #ffe066;
   transform: translateY(-2px);
 }
 
 .btn-primary:active {
-  transform: translateY(4px);
+  transform: translateY(0);
 }
 
 .btn-secondary {
   background: #00aeef;
-  border-color: #008cba;
+  border: none;
   color: #ffffff;
 }
 
 .btn-secondary:hover {
+  background: #33c4ff;
   transform: translateY(-2px);
 }
 
 .btn-secondary:active {
-  transform: translateY(4px);
+  transform: translateY(0);
 }
 
 .btn-outline {
