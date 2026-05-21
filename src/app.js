@@ -67,7 +67,6 @@ const pageRoutes = new Map([
   ['/login', 'login.html'],
   ['/topup', 'topup.html'],
   ['/dashboard', 'dashboard.html'],
-  ['/orders', 'orders.html'],
   ['/admin', 'admin.html'],
   ['/mock-checkout', 'mock-checkout.html'],
   ['/terms', 'terms.html'],
@@ -82,7 +81,6 @@ const legacyPageRedirects = new Map([
   ['/login.html', '/login'],
   ['/topup.html', '/topup'],
   ['/dashboard.html', '/dashboard'],
-  ['/orders.html', '/orders'],
   ['/admin.html', '/admin'],
   ['/mock-checkout.html', '/mock-checkout'],
   ['/help.html', '/help'],
@@ -282,22 +280,6 @@ pageRoutes.forEach((fileName, routePath) => {
     }
     res.sendFile(filePath);
   });
-});
-
-app.get('/orders/:id', (req, res) => {
-  const filePath = path.join(publicDir, 'order-detail.html');
-  if (config.env === 'development') {
-    const fs = require('node:fs');
-    let html = fs.readFileSync(filePath, 'utf8');
-    if (html.includes('</body>')) {
-      html = html.replace(
-        '</body>',
-        '<script src="http://localhost:35729/livereload.js?snipver=1"></script></body>',
-      );
-    }
-    return res.send(html);
-  }
-  res.sendFile(filePath);
 });
 
 // LiveReload server for development
