@@ -90,8 +90,249 @@
     <main class="orders-main orders-page-scrollable">
       <div class="orders-content-wrapper">
         <div class="container">
-          <!-- Vue app will render here -->
-          <div id="ordersApp"></div>
+          <!-- Hero Section -->
+          <section class="orders-hero">
+            <div class="orders-hero-content">
+              <h1 class="orders-title" data-i18n="orders.hero.title">Riwayat Order</h1>
+              <p class="orders-subtitle" data-i18n="orders.hero.subtitle">
+                Lihat semua histori transaksi top up kamu, cek status terbaru, dan pastikan setiap
+                order berjalan dengan aman.
+              </p>
+            </div>
+          </section>
+
+          <!-- Summary Cards -->
+          <section class="orders-summary">
+            <div class="summary-grid">
+              <div class="summary-card">
+                <div class="summary-icon summary-icon--blue">
+                  <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <div class="summary-info">
+                  <span class="summary-label" data-i18n="orders.summary.total">Total Order</span>
+                  <span class="summary-value" id="totalOrders">0</span>
+                </div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-icon summary-icon--yellow">
+                  <i class="fa-solid fa-hourglass-half"></i>
+                </div>
+                <div class="summary-info">
+                  <span class="summary-label" data-i18n="orders.summary.pending"
+                    >Masih Berjalan</span
+                  >
+                  <span class="summary-value" id="pendingOrders">0</span>
+                </div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-icon summary-icon--green">
+                  <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="summary-info">
+                  <span class="summary-label" data-i18n="orders.summary.success"
+                    >Grant Selesai</span
+                  >
+                  <span class="summary-value" id="successOrders">0</span>
+                </div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-icon summary-icon--red">
+                  <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div class="summary-info">
+                  <span class="summary-label" data-i18n="orders.summary.action">Perlu Aksi</span>
+                  <span class="summary-value" id="failedOrders">0</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Content Grid -->
+          <div class="orders-grid">
+            <!-- Left Column: Order List -->
+            <div class="orders-main-content">
+              <div class="orders-list-header">
+                <h2 class="orders-list-title">
+                  <i class="fa-solid fa-gamepad"></i>
+                  <span data-i18n="orders.list.title">Daftar Order</span>
+                </h2>
+                <div class="orders-search-filter">
+                  <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input
+                      type="text"
+                      id="searchInput"
+                      class="search-input"
+                      data-i18n-placeholder="orders.search.placeholder"
+                      placeholder="Cari Order ID / Game / UID..."
+                    />
+                  </div>
+                  <div class="filter-group">
+                    <select id="statusFilter" class="filter-select">
+                      <option value="" data-i18n="orders.filter.all">Semua Status</option>
+                      <option value="pending" data-i18n="orders.status.pending">Pending</option>
+                      <option value="paid" data-i18n="orders.status.paid">Paid</option>
+                      <option value="success" data-i18n="orders.status.success">Success</option>
+                      <option value="failed" data-i18n="orders.status.failed">Failed</option>
+                      <option value="cancelled" data-i18n="orders.status.cancelled">
+                        Cancelled
+                      </option>
+                    </select>
+                  </div>
+                  <button id="refreshBtn" class="btn-refresh" type="button">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span data-i18n="orders.actions.refresh">Refresh</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Orders Container -->
+              <div id="ordersContainer" class="orders-container">
+                <!-- Loading State -->
+                <div id="loadingState" class="orders-loading hidden">
+                  <div class="loading-spinner"></div>
+                  <p data-i18n="orders.loading">Memuat order...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="orders-empty hidden">
+                  <i class="fa-solid fa-receipt empty-icon"></i>
+                  <h3 data-i18n="orders.empty.title">Belum Ada Order</h3>
+                  <p data-i18n="orders.empty.message">Anda belum memiliki riwayat transaksi.</p>
+                  <a href="/topup" class="btn-primary" data-i18n="orders.empty.cta"
+                    >Top Up Sekarang</a
+                  >
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="orders-error hidden">
+                  <i class="fa-solid fa-circle-exclamation error-icon"></i>
+                  <h3 data-i18n="orders.error.title">Gagal Memuat Data</h3>
+                  <p id="errorMessage" data-i18n="orders.error.message">Terjadi kesalahan.</p>
+                  <button
+                    id="retryBtn"
+                    class="btn-primary"
+                    type="button"
+                    data-i18n="orders.actions.retry"
+                  >
+                    Coba Lagi
+                  </button>
+                </div>
+
+                <!-- Orders List -->
+                <div id="ordersList" class="orders-list"></div>
+              </div>
+
+              <!-- Pagination -->
+              <div id="paginationControls" class="orders-pagination hidden">
+                <button id="prevPage" class="btn-pagination" type="button" disabled>
+                  <i class="fa-solid fa-chevron-left"></i>
+                  <span data-i18n="orders.pagination.prev">Sebelumnya</span>
+                </button>
+                <span id="pageInfo" class="page-info">1 / 1</span>
+                <button id="nextPage" class="btn-pagination" type="button" disabled>
+                  <span data-i18n="orders.pagination.next">Selanjutnya</span>
+                  <i class="fa-solid fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Column: Sidebar -->
+            <aside class="orders-sidebar">
+              <!-- Status Summary -->
+              <div class="sidebar-panel">
+                <h3 class="sidebar-title">
+                  <i class="fa-solid fa-chart-pie"></i>
+                  <span data-i18n="orders.sidebar.statusSummary">Ringkasan Status</span>
+                </h3>
+                <div class="status-list">
+                  <div class="status-item">
+                    <div class="status-item-left">
+                      <i class="fa-solid fa-circle-check status-icon status-icon--green"></i>
+                      <span class="status-name" data-i18n="orders.status.success"
+                        >Grant Selesai</span
+                      >
+                    </div>
+                    <span class="status-count status-count--green" id="sidebarSuccess">0</span>
+                  </div>
+                  <div class="status-item">
+                    <div class="status-item-left">
+                      <i class="fa-solid fa-clock status-icon status-icon--yellow"></i>
+                      <span class="status-name" data-i18n="orders.status.pending"
+                        >Pembayaran Diterima</span
+                      >
+                    </div>
+                    <span class="status-count status-count--yellow" id="sidebarPending">0</span>
+                  </div>
+                  <div class="status-item">
+                    <div class="status-item-left">
+                      <i class="fa-solid fa-file status-icon status-icon--blue"></i>
+                      <span class="status-name" data-i18n="orders.status.created"
+                        >Order Dibuat</span
+                      >
+                    </div>
+                    <span class="status-count status-count--blue" id="sidebarCreated">0</span>
+                  </div>
+                  <div class="status-item">
+                    <div class="status-item-left">
+                      <i class="fa-solid fa-circle-xmark status-icon status-icon--red"></i>
+                      <span class="status-name" data-i18n="orders.status.failed"
+                        >Gagal / Expired</span
+                      >
+                    </div>
+                    <span class="status-count status-count--red" id="sidebarFailed">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Safety Tips -->
+              <div class="sidebar-panel">
+                <h3 class="sidebar-title">
+                  <i class="fa-solid fa-shield-halved"></i>
+                  <span data-i18n="orders.sidebar.safetyTips">Tips Order Aman</span>
+                </h3>
+                <ul class="tips-list">
+                  <li>
+                    <i class="fa-solid fa-check-circle tip-icon"></i>
+                    <span data-i18n="orders.tips.uid"
+                      >Pastikan UID & server sudah benar sebelum order.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check-circle tip-icon"></i>
+                    <span data-i18n="orders.tips.payment">Selesaikan pembayaran tepat waktu.</span>
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check-circle tip-icon"></i>
+                    <span data-i18n="orders.tips.orderId"
+                      >Jangan bagikan Order ID ke pihak lain.</span
+                    >
+                  </li>
+                  <li>
+                    <i class="fa-solid fa-check-circle tip-icon"></i>
+                    <span data-i18n="orders.tips.checkStatus"
+                      >Cek status order secara berkala di riwayat.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Help Panel -->
+              <div class="sidebar-panel sidebar-panel--help">
+                <h3 class="sidebar-title">
+                  <i class="fa-solid fa-headset"></i>
+                  <span data-i18n="orders.sidebar.needHelp">Butuh Bantuan?</span>
+                </h3>
+                <p class="help-text" data-i18n="orders.help.text">
+                  Tim support kami siap bantu 24/7!
+                </p>
+                <a href="/help" class="btn-help">
+                  <i class="fa-solid fa-comments"></i>
+                  <span data-i18n="orders.help.contact">Hubungi CS Sekarang</span>
+                </a>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
     </main>

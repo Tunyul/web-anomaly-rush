@@ -5,9 +5,18 @@
 
   // State management
   let currentPage = 1;
-  const itemsPerPage = 20;
+  const itemsPerPage = 10;
   let totalOrders = 0;
   let currentFilter = '';
+  let currentSearch = '';
+
+  // Summary stats
+  let orderStats = {
+    total: 0,
+    pending: 0,
+    success: 0,
+    failed: 0,
+  };
 
   // DOM Elements
   const ordersContainer = document.getElementById('ordersContainer');
@@ -17,6 +26,7 @@
   const errorMessage = document.getElementById('errorMessage');
   const ordersList = document.getElementById('ordersList');
   const statusFilter = document.getElementById('statusFilter');
+  const searchInput = document.getElementById('searchInput');
   const refreshBtn = document.getElementById('refreshBtn');
   const retryBtn = document.getElementById('retryBtn');
   const paginationControls = document.getElementById('paginationControls');
@@ -24,8 +34,20 @@
   const nextPageBtn = document.getElementById('nextPage');
   const pageInfo = document.getElementById('pageInfo');
 
+  // Summary elements
+  const totalOrdersEl = document.getElementById('totalOrders');
+  const pendingOrdersEl = document.getElementById('pendingOrders');
+  const successOrdersEl = document.getElementById('successOrders');
+  const failedOrdersEl = document.getElementById('failedOrders');
+
+  // Sidebar elements
+  const sidebarSuccess = document.getElementById('sidebarSuccess');
+  const sidebarPending = document.getElementById('sidebarPending');
+  const sidebarCreated = document.getElementById('sidebarCreated');
+  const sidebarFailed = document.getElementById('sidebarFailed');
+
   // API Functions
-  async function fetchOrders(page = 1, filter = '') {
+  async function fetchOrders(page = 1, filter = '', search = '') {
     try {
       showLoading();
 
@@ -54,7 +76,7 @@
 
       if (!response.ok) {
         if (response.status === 401) {
-          localStorage.removeItem('auth_token');
+          window.authSession?.clear();
           window.location.href = '/login?redirect=/orders';
           return;
         }
@@ -67,13 +89,58 @@
         throw new Error(data.error || 'Failed to fetch orders');
       }
 
-      totalOrders = data.pagination.total;
-      renderOrders(data.data);
-      updatePagination(page, data.pagination);
+      // Calculate stats
+      orderStats.total = data.pagination.total;
+      calculateStats(data.data);
+      updateSummaryCards();
+      updateSidebarStats();
+
+      // Filter by search
+      let filteredOrders = data.data;
+      if (search) {
+        filteredOrders = filterOrdersBySearch(data.data, search);
+      }
+
+      totalOrders = filteredOrders.length;
+      renderOrders(filteredOrders);
+      updatePagination(page, { total: data.pagination.total });
     } catch (error) {
       console.error('Error fetching orders:', error);
       showError(error.message);
     }
+  }
+
+  function calculateStats(orders) {
+    orderStats.pending = orders.filter((o) => o.status === 'pending' || o.status === 'paid').length;
+    orderStats.success = orders.filter((o) => o.status === 'success').length;
+    orderStats.failed = orders.filter(
+      (o) => o.status === 'failed' || o.status === 'cancelled',
+    ).length;
+  }
+
+  function filterOrdersBySearch(orders, search) {
+    const searchText = search.toLowerCase();
+    return orders.filter((order) => {
+      return (
+        order.transaction_id?.toLowerCase().includes(searchText) ||
+        order.product_id?.toLowerCase().includes(searchText) ||
+        order.uid?.toLowerCase().includes(searchText)
+      );
+    });
+  }
+
+  function updateSummaryCards() {
+    if (totalOrdersEl) totalOrdersEl.textContent = orderStats.total;
+    if (pendingOrdersEl) pendingOrdersEl.textContent = orderStats.pending;
+    if (successOrdersEl) successOrdersEl.textContent = orderStats.success;
+    if (failedOrdersEl) failedOrdersEl.textContent = orderStats.failed;
+  }
+
+  function updateSidebarStats() {
+    if (sidebarSuccess) sidebarSuccess.textContent = orderStats.success;
+    if (sidebarPending) sidebarPending.textContent = orderStats.pending;
+    if (sidebarCreated) sidebarCreated.textContent = orderStats.pending;
+    if (sidebarFailed) sidebarFailed.textContent = orderStats.failed;
   }
 
   // Render Functions
@@ -101,42 +168,51 @@
 
     const statusClass = `status-${order.order_state}`;
     const statusText = getStatusText(order.order_state);
+    const statusIcon = getStatusIcon(order.order_state);
+    const amount = formatCurrency(order.amount, order.currency);
 
     return `
       <div class="order-card" data-order-id="${order.order_id}">
-        <div class="order-header">
-          <div class="order-id-section">
-            <div class="order-id-label">Order ID</div>
-            <div class="order-id">${order.order_id}</div>
-          </div>
-          <span class="order-status-badge ${statusClass}">${statusText}</span>
+        <div class="order-card-header">
+          <div class="order-game-name">${escapeHtml(getProductName(order.product_id))}</div>
+          <div class="order-amount">${amount}</div>
         </div>
-        <div class="order-details">
-          <div class="order-detail-item">
-            <span class="detail-label">Product</span>
-            <span class="detail-value">${getProductName(order.product_id)}</span>
+        <div class="order-card-body">
+          <div class="order-detail">
+            <i class="fa-solid fa-calendar"></i>
+            <span class="order-detail-label">Date:</span>
+            <span class="order-detail-value">${formattedDate}</span>
           </div>
-          <div class="order-detail-item">
-            <span class="detail-label">Amount</span>
-            <span class="detail-value">${formatCurrency(order.amount, order.currency)}</span>
+          <div class="order-detail">
+            <i class="fa-solid fa-user"></i>
+            <span class="order-detail-label">UID:</span>
+            <span class="order-detail-value">${escapeHtml(order.uid || '-')}</span>
           </div>
-          <div class="order-detail-item">
-            <span class="detail-label">Payment Method</span>
-            <span class="detail-value">${order.payment_method || '-'}</span>
+          <div class="order-detail">
+            <i class="fa-solid fa-hashtag"></i>
+            <span class="order-detail-label">Order ID:</span>
+            <span class="order-detail-value">${escapeHtml(order.transaction_id || '-')}</span>
           </div>
-          <div class="order-detail-item">
-            <span class="detail-label">Game UID</span>
-            <span class="detail-value">${order.game_uid || '-'}</span>
+          <div class="order-detail">
+            <i class="fa-solid fa-gem"></i>
+            <span class="order-detail-label">Status:</span>
+            <span class="order-detail-value">${statusText}</span>
           </div>
         </div>
-        <div class="order-footer">
-          <span class="order-date">${formattedDate}</span>
-          <button class="btn-view-details" onclick="viewOrderDetails('${order.order_id}')">
-            View Details
-          </button>
+        <div class="order-card-footer">
+          <span class="order-status-badge ${statusClass}">
+            <i class="fa-solid ${statusIcon}"></i>
+            ${statusText}
+          </span>
         </div>
       </div>
     `;
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
   }
 
   function getStatusText(status) {
@@ -151,6 +227,20 @@
       expired: 'Expired',
     };
     return statusMap[status] || status;
+  }
+
+  function getStatusIcon(status) {
+    const iconMap = {
+      pending: 'fa-clock',
+      paid: 'fa-check',
+      success: 'fa-circle-check',
+      failed: 'fa-circle-xmark',
+      cancelled: 'fa-ban',
+      granting: 'fa-spinner fa-spin',
+      needs_manual_review: 'fa-triangle-exclamation',
+      expired: 'fa-clock-rotate-left',
+    };
+    return iconMap[status] || 'fa-question-circle';
   }
 
   function getProductName(productId) {
@@ -179,80 +269,79 @@
   function showLoading() {
     hideAllStates();
     loadingState.classList.remove('hidden');
-    refreshBtn.classList.add('loading');
+    if (refreshBtn) refreshBtn.classList.add('loading');
   }
 
   function showEmpty() {
     hideAllStates();
     emptyState.classList.remove('hidden');
-    refreshBtn.classList.remove('loading');
+    if (refreshBtn) refreshBtn.classList.remove('loading');
   }
 
   function showError(message) {
     hideAllStates();
-    errorMessage.textContent = message;
+    if (errorMessage) errorMessage.textContent = message;
     errorState.classList.remove('hidden');
-    refreshBtn.classList.remove('loading');
+    if (refreshBtn) refreshBtn.classList.remove('loading');
   }
 
   function hideAllStates() {
-    loadingState.classList.add('hidden');
-    emptyState.classList.add('hidden');
-    errorState.classList.add('hidden');
-    ordersList.classList.add('hidden');
+    if (loadingState) loadingState.classList.add('hidden');
+    if (emptyState) emptyState.classList.add('hidden');
+    if (errorState) errorState.classList.add('hidden');
+    if (ordersList) ordersList.classList.add('hidden');
   }
 
   function updatePagination(page, pagination) {
     currentPage = page;
     const totalPages = Math.ceil(pagination.total / itemsPerPage) || 1;
 
-    pageInfo.textContent = `${page} / ${totalPages}`;
-    prevPageBtn.disabled = page <= 1;
-    nextPageBtn.disabled = page >= totalPages;
+    if (pageInfo) pageInfo.textContent = `${page} / ${totalPages}`;
+    if (prevPageBtn) prevPageBtn.disabled = page <= 1;
+    if (nextPageBtn) nextPageBtn.disabled = page >= totalPages;
 
-    if (totalPages > 1) {
-      paginationControls.classList.remove('hidden');
-    } else {
-      paginationControls.classList.add('hidden');
+    if (paginationControls) {
+      if (totalPages > 1) {
+        paginationControls.classList.remove('hidden');
+      } else {
+        paginationControls.classList.add('hidden');
+      }
     }
   }
 
   // Event Handlers
   function handleRefresh() {
-    fetchOrders(currentPage, currentFilter);
+    fetchOrders(currentPage, currentFilter, currentSearch);
   }
 
   function handleRetry() {
-    fetchOrders(currentPage, currentFilter);
+    fetchOrders(currentPage, currentFilter, currentSearch);
   }
 
   function handleFilterChange(e) {
     currentFilter = e.target.value;
     currentPage = 1;
-    fetchOrders(currentPage, currentFilter);
+    fetchOrders(currentPage, currentFilter, currentSearch);
+  }
+
+  function handleSearch(e) {
+    currentSearch = e.target.value;
+    currentPage = 1;
+    fetchOrders(currentPage, currentFilter, currentSearch);
   }
 
   function handlePrevPage() {
     if (currentPage > 1) {
-      fetchOrders(currentPage - 1, currentFilter);
+      fetchOrders(currentPage - 1, currentFilter, currentSearch);
     }
   }
 
   function handleNextPage() {
     const totalPages = Math.ceil(totalOrders / itemsPerPage);
     if (currentPage < totalPages) {
-      fetchOrders(currentPage + 1, currentFilter);
+      fetchOrders(currentPage + 1, currentFilter, currentSearch);
     }
   }
-
-  // Global function for view details button
-  window.viewOrderDetails = function (orderId) {
-    // Navigate to order detail page or show modal
-    // For now, just log - can be enhanced later
-    console.log('View order details:', orderId);
-    // TODO: Implement order detail view
-    alert(`Order ID: ${orderId}\nDetail view coming soon.`);
-  };
 
   // Initialize
   function init() {
@@ -264,14 +353,21 @@
     }
 
     // Add event listeners
-    refreshBtn.addEventListener('click', handleRefresh);
-    retryBtn.addEventListener('click', handleRetry);
-    statusFilter.addEventListener('change', handleFilterChange);
-    prevPageBtn.addEventListener('click', handlePrevPage);
-    nextPageBtn.addEventListener('click', handleNextPage);
+    if (refreshBtn) refreshBtn.addEventListener('click', handleRefresh);
+    if (retryBtn) retryBtn.addEventListener('click', handleRetry);
+    if (statusFilter) statusFilter.addEventListener('change', handleFilterChange);
+    if (searchInput) {
+      let searchTimeout;
+      searchInput.addEventListener('input', (e) => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(() => handleSearch(e), 500);
+      });
+    }
+    if (prevPageBtn) prevPageBtn.addEventListener('click', handlePrevPage);
+    if (nextPageBtn) nextPageBtn.addEventListener('click', handleNextPage);
 
     // Initial load
-    fetchOrders(currentPage, currentFilter);
+    fetchOrders(currentPage, currentFilter, currentSearch);
   }
 
   // Start when DOM is ready
