@@ -257,6 +257,7 @@ body.landing-page {
 body.info-page--help,
 body.info-page--blog,
 body.info-page--topup,
+body.info-page--orders,
 body.topup-page,
 body.dashboard-page {
   background: url('../../assets/background/bg-help-parallax.png') repeat;
@@ -278,6 +279,7 @@ body.dashboard-page {
 @media (prefers-reduced-motion: reduce) {
   body.info-page--help,
   body.info-page--topup,
+  body.info-page--orders,
   body.topup-page,
   body.dashboard-page {
     animation: none;

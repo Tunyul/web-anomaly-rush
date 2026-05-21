@@ -294,3 +294,38 @@ exports.getOrder = async (req, res, next) => {
     next(error);
   }
 };
+
+// GET /api/v1/topup/orders - List all orders for authenticated user
+exports.listOrders = async (req, res, next) => {
+  try {
+    const userId = req.user.id;
+    const { status, limit = 20, offset = 0 } = req.query;
+
+    const whereClause = { user_id: userId };
+    if (status) {
+      whereClause.status = status;
+    }
+
+    const { count, rows } = await TopupTransaction.findAndCountAll({
+      where: whereClause,
+      order: [['createdAt', 'DESC']],
+      limit: parseInt(limit, 10),
+      offset: parseInt(offset, 10),
+    });
+
+    res.json({
+      success: true,
+      data: rows.map((t) => ({
+        ...serializeTransaction(t),
+        order_state: t.status,
+      })),
+      pagination: {
+        total: count,
+        limit: parseInt(limit, 10),
+        offset: parseInt(offset, 10),
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};

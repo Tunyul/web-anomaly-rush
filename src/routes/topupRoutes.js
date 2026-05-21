@@ -104,6 +104,56 @@ router.post(
  */
 router.get('/order/:order_id', verifyToken, topupController.getOrder);
 
+/**
+ * @openapi
+ * /api/v1/topup/orders:
+ *   get:
+ *     tags: [Topup]
+ *     summary: List all top-up orders for the authenticated user
+ *     security:
+ *       - bearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: status
+ *         schema:
+ *           type: string
+ *           enum: [pending, paid, granting, success, failed, cancelled, needs_manual_review, expired]
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: integer
+ *           default: 20
+ *       - in: query
+ *         name: offset
+ *         schema:
+ *           type: integer
+ *           default: 0
+ *     responses:
+ *       200:
+ *         description: List of orders
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 data:
+ *                   type: array
+ *                   items:
+ *                     $ref: '#/components/schemas/TransactionResponse'
+ *                 pagination:
+ *                   type: object
+ *                   properties:
+ *                     total:
+ *                       type: integer
+ *                     limit:
+ *                       type: integer
+ *                     offset:
+ *                       type: integer
+ */
+router.get('/orders', verifyToken, topupController.listOrders);
+
 // Endpoint untuk Webhook (Dipanggil oleh Server Airwallex, tidak butuh login user tapi butuh validasi signature)
 /**
  * @openapi

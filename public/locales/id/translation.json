@@ -14,6 +14,7 @@
     "updates": "Update",
     "community": "Komunitas",
     "topup": "Top Up",
+    "orders": "Orders",
     "help": "Help",
     "login": "Masuk",
     "dashboard": "Dashboard"
@@ -353,6 +354,45 @@
       "order_created": "Pesanan berhasil dibuat dan menunggu pembayaran.",
       "simulate_unavailable": "Simulator pembayaran tidak tersedia.",
       "simulate_success": "Pembayaran berhasil disimulasikan. Wallet diperbarui."
+    }
+  },
+  "orders": {
+    "meta": {
+      "title": "Orders - Anomaly Rush",
+      "description": "Riwayat order top-up Anomaly Rush Anda."
+    },
+    "hero": {
+      "title": "Riwayat Order",
+      "subtitle": "Pantau status semua transaksi top-up Anda"
+    },
+    "filter": {
+      "status": "Status:",
+      "all": "Semua"
+    },
+    "status": {
+      "pending": "Pending",
+      "paid": "Paid",
+      "success": "Success",
+      "failed": "Failed",
+      "cancelled": "Cancelled"
+    },
+    "actions": {
+      "refresh": "Refresh",
+      "retry": "Coba Lagi"
+    },
+    "loading": "Memuat order...",
+    "empty": {
+      "title": "Belum Ada Order",
+      "message": "Anda belum memiliki riwayat transaksi.",
+      "cta": "Top Up Sekarang"
+    },
+    "error": {
+      "title": "Gagal Memuat Data",
+      "message": "Terjadi kesalahan."
+    },
+    "pagination": {
+      "prev": "Sebelumnya",
+      "next": "Selanjutnya"
     }
   },
   "uid": {
