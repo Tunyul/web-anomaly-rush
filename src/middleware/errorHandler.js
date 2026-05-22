@@ -1,4 +1,6 @@
+const path = require('path');
 const logger = require('../config/logger');
+const publicDir = path.join(__dirname, '../..', 'public');
 
 const errorHandler = (err, req, res, _next) => {
   const statusCode = err.statusCode || 500;
@@ -22,6 +24,14 @@ const errorHandler = (err, req, res, _next) => {
 
   if (err.code && statusCode < 500) {
     payload.code = err.code;
+  }
+
+  if (req.path.startsWith('/api/')) {
+    return res.status(statusCode).json(payload);
+  }
+
+  if (statusCode >= 500) {
+    return res.status(statusCode).sendFile(path.join(publicDir, '500.html'));
   }
 
   res.status(statusCode).json(payload);

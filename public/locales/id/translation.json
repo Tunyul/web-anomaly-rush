@@ -1291,7 +1291,22 @@
   },
   "error": {
     "internal": "Kesalahan Server Internal",
-    "not_found": "Sumber daya tidak ditemukan"
+    "not_found": "Sumber daya tidak ditemukan",
+    "maintenance": "Sedang dalam perawatan",
+    "back_home": "Kembali ke Beranda",
+    "back_to_previous": "Kembali ke halaman sebelumnya",
+    "page_not_found": "Halaman Tidak Ditemukan",
+    "page_not_found_desc": "URL yang Anda cari mungkin sudah dipindahkan, dihapus, atau tidak pernah ada.",
+    "server_error": "Kesalahan Server",
+    "server_error_desc": "Terjadi masalah di sisi server. Coba muat ulang halaman.",
+    "maintenance_title": "Segera Kembali",
+    "maintenance_desc": "Kami sedang melakukan pemeliharaan untuk meningkatkan layanan. Silakan kembali dalam beberapa saat.",
+    "error_code": "Kode Error",
+    "try_again": "Coba Lagi",
+    "contact_support": "Hubungi Dukungan",
+    "go_to_topup": "Top Up Sekarang",
+    "go_to_dashboard": "Dashboard",
+    "go_to_help": "Bantuan"
   },
   "success": {
     "login": "Login berhasil"

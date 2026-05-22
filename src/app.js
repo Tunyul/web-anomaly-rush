@@ -74,6 +74,8 @@ const pageRoutes = new Map([
   ['/refund', 'refund.html'],
   ['/help', 'help.html'],
   ['/support', 'support.html'],
+  ['/404', '404.html'],
+  ['/500', '500.html'],
 ]);
 
 const legacyPageRedirects = new Map([
@@ -87,6 +89,8 @@ const legacyPageRedirects = new Map([
   ['/help.html', '/help'],
   ['/support.html', '/support'],
   ['/terms.html', '/terms'],
+  ['/404.html', '/404'],
+  ['/500.html', '/500'],
   ['/privacy.html', '/privacy'],
   ['/refund.html', '/refund'],
 ]);
@@ -432,7 +436,10 @@ setupMonitoringErrorHandler(app);
 
 // 404 Handler
 app.use((req, res) => {
-  res.status(404).json({ error: 'Not Found' });
+  if (req.path.startsWith('/api/')) {
+    return res.status(404).json({ error: 'Not Found' });
+  }
+  res.status(404).sendFile(path.join(publicDir, '404.html'));
 });
 
 // Global Error Handler
