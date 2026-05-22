@@ -4,6 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-i18n="admin.meta.title">Admin Panel - Anomaly Rush</title>
+    <style>
+      .admin-page {
+        background-color: #1f2937;
+        background: url('assets/background/bg-parallex-1.png') repeat;
+        background-size: auto;
+        background-position: 0 0;
+        animation: adminParallaxBg 32s linear infinite;
+      }
+
+      @keyframes adminParallaxBg {
+        from {
+          background-position: 0 0;
+        }
+        to {
+          background-position: -1024px 1024px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .admin-page {
+          animation: none;
+        }
+      }
+    </style>
     <link rel="icon" type="image/png" href="assets/icon_apk.png" />
     <meta
       name="description"
@@ -38,6 +62,8 @@
     <script defer src="vendor/i18next/i18nextBrowserLanguageDetector.min.js"></script>
   </head>
   <body class="admin-page with-portal-nav">
+    <div class="admin-backdrop"></div>
+
     <nav class="landing-nav portal-nav" aria-label="Primary">
       <div class="container landing-nav-inner">
         <a href="/" class="landing-brand"
