@@ -18,7 +18,6 @@ const categories = {
   User: { file: 'userRoutes.js', prefix: '/api/v1/users' },
   Product: { file: 'productRoutes.js', prefix: '/api/v1/products' },
   Public: { file: 'publicRoutes.js', prefix: '/api/v1/public' },
-  Admin: { file: 'adminRoutes.js', prefix: '/api/v1/admin' },
 };
 
 Object.entries(categories).forEach(([label, config]) => {

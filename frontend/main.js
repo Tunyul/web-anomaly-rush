@@ -3,7 +3,7 @@ import InfoPageHero from './components/InfoPageHero.vue';
 import InfoPageSidebar from './components/InfoPageSidebar.vue';
 import PortalCommandDeck from './components/PortalCommandDeck.vue';
 import PortalPageShell from './components/PortalPageShell.vue';
-import AdminPageShell from './components/AdminPageShell.vue';
+
 import infoPageShells from './data/info-page-shells.js';
 import pageShells from './data/page-shells.js';
 import * as heroAnimations from './animations/landing.js';
@@ -120,45 +120,11 @@ const mountPageShells = () => {
   });
 };
 
-const mountAdminUpgrade = () => {
-  const root = document.querySelector('[data-vue-admin-shell]');
-
-  if (!root) {
-    return;
-  }
-
-  const shellConfig = pageShells.admin || {};
-  const currentUserId = window.__adminCurrentUserId || null;
-
-  createApp({
-    setup() {
-      return () =>
-        h(AdminPageShell, {
-          shell: {
-            title:
-              shellConfig.title || (activeLanguage.value === 'id' ? 'Panel Admin' : 'Admin Panel'),
-            subtitle:
-              shellConfig.subtitle ||
-              (activeLanguage.value === 'id'
-                ? 'Monitor user, order, wallet, dan audit log.'
-                : 'Monitor users, orders, wallets, and audit logs.'),
-            identity: shellConfig.identity || (activeLanguage.value === 'id' ? 'Admin' : 'Admin'),
-            mockLabel:
-              shellConfig.mockLabel || (activeLanguage.value === 'id' ? 'Mode Mock' : 'Mock Mode'),
-            currentUserId,
-          },
-          language: activeLanguage.value,
-        });
-    },
-  }).mount(root);
-};
-
 const mountUiUpgrades = () => {
   ensureLanguageSync();
   mountPortalUpgrade();
   mountInfoPageUpgrade();
   mountPageShells();
-  mountAdminUpgrade();
   if (document.body.classList.contains('landing-page') && document.querySelector('.hero-shell')) {
     window.initHeroParallax();
   }

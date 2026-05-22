@@ -142,9 +142,9 @@ Setelah ada perubahan:
 
 ### Frontend Architecture
 
-- **Static HTML Pages**: 14 pages di `public/` (index, login, topup, orders, dashboard, admin, mock-checkout, help, support, terms, privacy, refund, update).
+- **Static HTML Pages**: 13 pages di `public/` (index, login, topup, orders, dashboard, mock-checkout, help, support, terms, privacy, refund, update).
 - **Vue 3 Components**: [`frontend/components/PortalCommandDeck.vue`](frontend/components/PortalCommandDeck.vue), [`PortalPageShell.vue`](frontend/components/PortalPageShell.vue), [`InfoPageHero.vue`](frontend/components/InfoPageHero.vue), [`InfoPageSidebar.vue`](frontend/components/InfoPageSidebar.vue).
-- **Vanilla JS**: `public/js/features/` (topup.js, orders.js, admin.js, auth.js, game-uid.js, dashboard.js).
+- **Vanilla JS**: `public/js/features/` (topup.js, orders.js, auth.js, game-uid.js, dashboard.js).
 - **CSS**: Tailwind-based portal-ui.css + feature-specific CSS di `public/css/features/`.
 - **i18n**: i18next dengan locales di `public/locales/` (id, en).
 

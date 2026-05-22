@@ -31,7 +31,6 @@ if (config.env === 'development') {
 const authRoutes = require('./routes/authRoutes');
 const topupRoutes = require('./routes/topupRoutes');
 const userRoutes = require('./routes/userRoutes');
-const adminRoutes = require('./routes/adminRoutes');
 
 // Mock launch scope data for info pages
 const launchScopeData = {
@@ -68,7 +67,7 @@ const pageRoutes = new Map([
   ['/topup', 'topup.html'],
   ['/orders', 'orders.html'],
   ['/dashboard', 'dashboard.html'],
-  ['/admin', 'admin.html'],
+
   ['/mock-checkout', 'mock-checkout.html'],
   ['/terms', 'terms.html'],
   ['/privacy', 'privacy.html'],
@@ -83,7 +82,7 @@ const legacyPageRedirects = new Map([
   ['/topup.html', '/topup'],
   ['/orders.html', '/orders'],
   ['/dashboard.html', '/dashboard'],
-  ['/admin.html', '/admin'],
+
   ['/mock-checkout.html', '/mock-checkout'],
   ['/help.html', '/help'],
   ['/support.html', '/support'],
@@ -423,7 +422,6 @@ registerOpenApi(app);
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/topup', topupRoutes);
 app.use('/api/v1/users', userRoutes);
-app.use('/api/v1/admin', adminRoutes);
 
 // Public endpoints
 app.get('/api/v1/public/launch-scope', (req, res) => {

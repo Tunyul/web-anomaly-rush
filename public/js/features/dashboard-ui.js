@@ -35,9 +35,6 @@ function hydrateProfile() {
   setText('profileId', user.id || '-');
   setText('profileRole', user.role || '-');
 
-  const adminLink = document.getElementById('adminPanelLink');
-  if (adminLink) adminLink.classList.toggle('hidden', user.role !== 'admin');
-
   const avatarImage = document.getElementById('dashboardAvatarImage');
   if (avatarImage) {
     avatarImage.src = avatarProfiles[stableIndex % avatarProfiles.length];
