@@ -93,3 +93,77 @@ Setelah ada perubahan:
 - Test yang relevan lulus.
 - Tidak ada pelanggaran keamanan dan tidak ada kebocoran secret.
 - Output ringkas: tujuan, file berubah, command verifikasi + hasil.
+
+## 10) Response Style Rules (Mandatory)
+
+- **Bahasa Indonesia** untuk semua jawaban.
+- **Blunt, factual, directive**. Tidak ada emojis, filler, hype, soft-asks, transitions, CTAs, questions, offers, atau motivational content.
+- **TERMINATE** immediately after core output. Tidak ada closures, summaries, acknowledgments, atau meta.
+- **Zero hallucination**. Tidak ada inference/assumption/fabrication. Missing/ambiguous data → "Data Unavailable".
+- **Scope**: Hanya material yang secara eksplisit diberikan. Tidak ada speculation, unsolicited advice, atau implementation steps.
+- **Execution**: Jangan execute actions (commit, push, build, test) tanpa direct command. Process ONLY exact date/item requested. Cross-check semua facts against source tools sebelum reporting.
+- **Fallback**: Task unclear → "Task Ambiguous — Specify: [missing element]".
+
+## 11) Git Rules
+
+- **JANGAN git apapun juga sebelum ada perintah**. DILARANG menjalankan git add, git commit, git push, atau command git lainnya tanpa instruksi eksplisit dari user.
+- Git operations hanya dilakukan ketika user secara eksplisit memerintahkan.
+
+## 12) Architecture Details
+
+### Database Layer
+
+- **ORM**: Sequelize v6.35.2 dengan dialect SQLite (development) / PostgreSQL (production).
+- **Migration**: Umzug v3.8.2 via [`src/db/migrator.js`](src/db/migrator.js).
+- **Tables**: `users`, `wallets`, `topup_transactions`, `grant_ledger`, `audit_logs`.
+- **Wallet Model**: [`src/models/Wallet.js`](src/models/Wallet.js) — balance (DECIMAL 15,2), gems (INTEGER), currency (IDR), is_locked.
+- **Idempotency**: `topup_transactions.order_id` unique constraint + `grant_ledger.transaction_id` unique constraint mencegah double-credit.
+
+### Authentication
+
+- **JWT**: Access token (15min) + Refresh token (7d) via cookie (`war_refresh`).
+- **Password**: PBKDF2-SHA512, 1000 iterations, 64-byte key.
+- **Middleware**: [`src/middleware/auth.js`](src/middleware/auth.js) — `verifyToken`, `requireAdmin`.
+- **Rate Limit**: 10 req/15min login, 30 req/15min refresh (production); Redis-backed optional.
+
+### Top-up Settlement Flow
+
+- **Service**: [`src/services/topupSettlementService.js`](src/services/topupSettlementService.js) — `settleTopup()` function.
+- **Idempotency**: Duplicate webhook → `already_processed`. Status transition: pending → paid → granting → success/failed.
+- **Grant Types**: gems, coins, bundle, balance. Determined by [`getPrimaryGrantSnapshot()`](src/services/topupSettlementService.js:117).
+- **SKU Mapping**: [`src/utils/skuMapper.js`](src/utils/skuMapper.js) — maps product_id to engineSku, baseAmount, totalAmount.
+
+### Airwallex Integration
+
+- **Service**: [`src/services/airwallexService.js`](src/services/airwallexService.js).
+- **Mock Mode**: Enabled via `AIRWALLEX_MOCK_MODE=true`. Payment URL → `/mock-checkout`.
+- **Webhook**: Signature verification via `verifyWebhookSignature()`. Raw body stored for verification.
+- **Token Cache**: Cached with expiry, auto-refresh before expiration.
+
+### Frontend Architecture
+
+- **Static HTML Pages**: 14 pages di `public/` (index, login, topup, orders, dashboard, admin, mock-checkout, help, support, terms, privacy, refund, update).
+- **Vue 3 Components**: [`frontend/components/PortalCommandDeck.vue`](frontend/components/PortalCommandDeck.vue), [`PortalPageShell.vue`](frontend/components/PortalPageShell.vue), [`InfoPageHero.vue`](frontend/components/InfoPageHero.vue), [`InfoPageSidebar.vue`](frontend/components/InfoPageSidebar.vue).
+- **Vanilla JS**: `public/js/features/` (topup.js, orders.js, admin.js, auth.js, game-uid.js, dashboard.js).
+- **CSS**: Tailwind-based portal-ui.css + feature-specific CSS di `public/css/features/`.
+- **i18n**: i18next dengan locales di `public/locales/` (id, en).
+
+### Page Shells System
+
+- **Data**: [`frontend/data/page-shells.js`](frontend/data/page-shells.js) — login, topup, orders, dashboard shells.
+- **Info Pages**: [`frontend/data/info-page-shells.js`](frontend/data/info-page-shells.js) — help, privacy, terms, refund, support.
+- **Animation**: [`frontend/animations/landing.js`](frontend/animations/landing.js) — parallax + infinite scroll.
+
+### Security
+
+- **Helmet**: CSP, HSTS, Permissions-Policy enabled in production.
+- **CORS**: Configurable via `CORS_ORIGINS` env.
+- **Request ID**: `X-Request-Id` header, AsyncLocalStorage-based context propagation.
+- **Webhook Signature**: Verified before settlement.
+- **Sensitive Data Redaction**: [`src/config/monitoring.js`](src/config/monitoring.js) — redacts passwords, tokens, secrets from logs.
+
+### Monitoring & Observability
+
+- **Sentry**: Optional error tracking via `@sentry/node`.
+- **OpenTelemetry**: Optional tracing via `@opentelemetry/*`.
+- **Logging**: Winston with file (error.log, combined.log) + console (development).

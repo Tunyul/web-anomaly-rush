@@ -11,6 +11,8 @@ const adminState = {
   currentUserId: null,
   currentUsername: '',
   currentUserRole: '',
+  isLoading: true,
+  hasLoadedOnce: false,
 };
 
 const translate = (key, fallback, options = {}) => window.t(key, fallback, options);
@@ -121,6 +123,20 @@ const renderStats = (stats = {}) => {
   setStat('adminStatPendingOrders', formatNumber(stats.pending_orders || 0));
   setStat('adminStatManualReviewOrders', formatNumber(stats.manual_review_orders || 0));
   setStat('adminStatPaidVolume', formatCurrency(stats.paid_volume || 0));
+};
+
+const renderWireframe = () => {
+  adminState.isLoading = true;
+  const skeletonShell = document.querySelector('.admin-skeleton-shell');
+  const feedback = document.getElementById('adminFeedback');
+
+  if (skeletonShell) {
+    skeletonShell.style.display = 'grid';
+  }
+
+  if (feedback) {
+    feedback.className = 'status-banner hidden';
+  }
 };
 
 const renderTransactions = () => {
@@ -245,7 +261,7 @@ const renderUsers = (currentUserId) => {
     body.innerHTML = `<tr><td colspan="6" class="admin-empty">${translate(
       'admin.users.empty',
       'Belum ada user.',
-    )}</td></tr>`;
+    )}</tr>`;
     return;
   }
 
@@ -483,6 +499,8 @@ const fetchOverview = async (currentUserId, withNotice = false) => {
 
     adminState.overview = await response.json();
     adminState.canSimulateSuccess = Boolean(adminState.overview?.actions?.can_simulate_success);
+    adminState.isLoading = false;
+    adminState.hasLoadedOnce = true;
     renderOverview(currentUserId);
     renderTransactionView();
     setFeedback('success', translate('admin.feedback.ready', 'Panel admin aktif.'));
@@ -752,6 +770,7 @@ const initAdmin = async () => {
   adminState.currentUsername = session.user.username;
   adminState.currentUserRole = session.user.role || 'user';
 
+  renderWireframe();
   renderIdentityChip();
 
   bindEvents(session.user.id);

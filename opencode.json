@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "khrisna": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Khrisna AI",
+      "options": {
+        "baseURL": "https://api.khrisna.ai/v1",
+        "apiKey": "{env:KHRISNA_API_KEY}"
+      },
+      "models": {
+        "Santoso": {
+          "name": "Santoso"
+        }
+      }
+    }
+  },
+  "model": "khrisna/Santoso",
+  "small_model": "khrisna/Santoso",
+  "permission": {
+    "edit": "ask",
+    "bash": "ask"
+  },
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      ".git/**",
+      "dist/**",
+      "build/**",
+      "test-results/**",
+      "playwright-report/**",
+      "logs/**"
+    ]
+  },
+  "memory": {
+    "sources": [
+      ".lingma/MEMORY-COMPACT-GUIDE.md",
+      "AGENTS.md",
+      ".rules/project-rules.md",
+      ".lingma/rules/web-anomaly-rush-rules.md"
+    ],
+    "agents": [
+      ".lingma/agents/web-anomaly-rush-specialist.md",
+      ".lingma/agents/execution-specialist.md"
+    ],
+    "skills": [
+      ".lingma/skills/db-migration-manager.md",
+      ".lingma/skills/security-audit.md",
+      ".lingma/skills/visual-verification.md",
+      ".lingma/skills/webhook-settlement-debugger.md",
+      ".lingma/skills/game-backend-contract-tester/",
+      ".lingma/skills/payment-webhook-tester/"
+    ],
+    "commands": [
+      ".lingma/commands/core.md",
+      ".lingma/commands/dev-full.md",
+      ".lingma/commands/migrate-fresh.md",
+      ".lingma/commands/test-topup.md",
+      ".lingma/commands/validate-deployment.md"
+    ]
+  }
+}

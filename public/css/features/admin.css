@@ -344,37 +344,329 @@
   }
 }
 
+/* Skeleton / Wireframe */
+.admin-skeleton-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0 0;
+  height: 100%;
+  flex: 1;
+  overflow: hidden;
+}
+
+.admin-skeleton-stats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.skeleton-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px dashed rgba(78, 209, 250, 0.25);
+  background: rgba(9, 16, 24, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.skeleton-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(78, 209, 250, 0.4);
+}
+
+.skeleton-label {
+  width: 60%;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.skeleton-value {
+  width: 40%;
+  height: 20px;
+  border-radius: 8px;
+}
+
+.admin-skeleton-dual {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.skeleton-panel {
+  border-radius: 20px;
+  border: 2px dashed rgba(78, 209, 250, 0.22);
+  background: rgba(9, 16, 24, 0.45);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.skeleton-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.skeleton-title {
+  width: 110px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+.skeleton-filter-row {
+  display: flex;
+  gap: 6px;
+}
+
+.skeleton-filter-btn {
+  width: 56px;
+  height: 28px;
+  border-radius: 10px;
+}
+
+.skeleton-table {
+  display: grid;
+  gap: 1px;
+  background: rgba(78, 209, 250, 0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.skeleton-table-header {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  padding: 8px 6px;
+  background: rgba(7, 13, 20, 0.8);
+}
+
+.skeleton-table-header .skeleton-line {
+  background: rgba(78, 209, 250, 0.18);
+}
+
+.skeleton-table-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  padding: 10px 6px;
+  background: rgba(9, 16, 24, 0.6);
+}
+
+.skeleton-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0 0;
+  flex-shrink: 0;
+}
+
+.skeleton-page-btn {
+  width: 64px;
+  height: 30px;
+  border-radius: 10px;
+}
+
+.skeleton-page-text {
+  width: 180px;
+  height: 14px;
+  border-radius: 6px;
+}
+
+.skeleton-audit {
+  margin-top: 0;
+}
+
+.skeleton-audit-list {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.skeleton-audit-item {
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 2px dashed rgba(78, 209, 250, 0.18);
+  background: rgba(9, 16, 24, 0.4);
+  display: grid;
+  gap: 6px;
+}
+
+.skeleton-audit-top {
+  width: 130px;
+  height: 14px;
+  border-radius: 6px;
+}
+
+.skeleton-audit-meta {
+  width: 160px;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.skeleton-audit-code {
+  width: 100%;
+  height: 28px;
+  border-radius: 10px;
+}
+
+.skeleton-line {
+  background: linear-gradient(
+    90deg,
+    rgba(78, 209, 250, 0.1) 25%,
+    rgba(78, 209, 250, 0.22) 50%,
+    rgba(78, 209, 250, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonPulse 2s ease-in-out infinite;
+  will-change: background-position;
+}
+
+@keyframes skeletonPulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-line {
+    animation: none;
+    background: rgba(78, 209, 250, 0.15);
+  }
+
+  .skeleton-card {
+    transition: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .admin-summary-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .admin-dual-grid,
+  .admin-header {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-header-actions {
+    justify-content: flex-start;
+  }
+
+  .admin-skeleton-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .admin-skeleton-dual {
+    grid-template-columns: 1fr;
+  }
+
+  .skeleton-table-header,
+  .skeleton-table-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .skeleton-table-header > :nth-child(4),
+  .skeleton-table-header > :nth-child(5),
+  .skeleton-table-header > :nth-child(6),
+  .skeleton-table-row > :nth-child(4),
+  .skeleton-table-row > :nth-child(5),
+  .skeleton-table-row > :nth-child(6) {
+    display: none;
+  }
+}
+
 @media (max-width: 720px) {
-  .admin-shell {
-    padding-top: 28px;
-    gap: 18px;
+  .admin-main {
+    padding: 16px 12px 20px;
   }
 
   .admin-summary-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .admin-header,
-  .admin-section {
-    padding: 22px;
+  .admin-skeleton-stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .admin-section-head {
+  .admin-skeleton-dual {
+    grid-template-columns: 1fr;
+  }
+
+  .skeleton-table-header,
+  .skeleton-table-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skeleton-table-header > :nth-child(3),
+  .skeleton-table-header > :nth-child(4),
+  .skeleton-table-header > :nth-child(5),
+  .skeleton-table-header > :nth-child(6),
+  .skeleton-table-row > :nth-child(3),
+  .skeleton-table-row > :nth-child(4),
+  .skeleton-table-row > :nth-child(5),
+  .skeleton-table-row > :nth-child(6) {
+    display: none;
+  }
+
+  .skeleton-pagination {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .admin-table th,
-  .admin-table td {
-    min-width: 148px;
-  }
-
-  .admin-pagination {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .admin-pagination-text {
+  .skeleton-page-text {
+    width: 100%;
     text-align: center;
+  }
+
+  .skeleton-panel {
+    padding: 12px;
+  }
+
+  .skeleton-card {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-skeleton-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .skeleton-card {
+    padding: 8px 10px;
+  }
+
+  .skeleton-title {
+    width: 90px;
+  }
+
+  .skeleton-filter-row {
+    gap: 4px;
+  }
+
+  .skeleton-filter-btn {
+    width: 48px;
+    height: 26px;
   }
 }
