@@ -29,6 +29,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         'portal-ui': path.resolve(projectRoot, 'frontend/main.js'),
+        'admin-shell': path.resolve(projectRoot, 'frontend/admin-shell.js'),
       },
       output: {
         entryFileNames: 'ui/[name].js',
