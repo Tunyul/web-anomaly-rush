@@ -19,7 +19,6 @@
   };
 
   // DOM Elements
-  const ordersContainer = document.getElementById('ordersContainer');
   const loadingState = document.getElementById('loadingState');
   const emptyState = document.getElementById('emptyState');
   const errorState = document.getElementById('errorState');
