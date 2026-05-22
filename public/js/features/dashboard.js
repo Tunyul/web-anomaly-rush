@@ -1,9 +1,11 @@
 const API_URL = '/api/v1';
 let latestTransactions = [];
 let latestUidStatus = null;
+let promoTimerInterval = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   initDashboard();
+  initPromoTimer();
 });
 
 document.addEventListener('app:language-changed', () => {
@@ -20,6 +22,110 @@ document.addEventListener('app:language-changed', () => {
 window.loadTransactions = fetchTransactions;
 window.logout = logout;
 
+function initPromoTimer() {
+  const promoTimerEl = document.querySelector('.promo-timer');
+  if (!promoTimerEl) return;
+
+  let totalSeconds = 2 * 3600 + 45 * 60 + 12;
+
+  const updateTimer = () => {
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    promoTimerEl.textContent = `${hours}h ${minutes}m ${seconds}s`;
+
+    if (totalSeconds <= 0) {
+      clearInterval(promoTimerInterval);
+      promoTimerEl.textContent = 'Expired';
+    }
+  };
+
+  updateTimer();
+  promoTimerInterval = setInterval(() => {
+    totalSeconds--;
+    updateTimer();
+  }, 1000);
+}
+
+function renderPackages(packages) {
+  const packageList = document.getElementById('packageList');
+  if (!packageList || !packages?.length) return;
+
+  const realPackages = packages
+    .slice(0, 3)
+    .map(
+      (pkg) => `
+      <div class="package-item">
+        <div class="package-icon">${pkg.icon || '💎'}</div>
+        <div class="package-info">
+          <span class="package-name">${pkg.name}</span>
+          <span class="package-price">${pkg.price}</span>
+        </div>
+        <a href="/topup" class="btn-buy-fast">${t('dashboard.popular.buy', 'Beli Cepat')}</a>
+      </div>
+    `,
+    )
+    .join('');
+
+  packageList.insertAdjacentHTML('afterbegin', realPackages);
+
+  const skeletonPackages = packageList.querySelectorAll('.skeleton-package');
+  skeletonPackages.forEach((el) => (el.style.display = 'none'));
+}
+
+function renderMissions(missions) {
+  const missionList = document.getElementById('missionList');
+  if (!missionList || !missions?.length) return;
+
+  const realMissions = missions
+    .map(
+      (mission) => `
+      <div class="mission-item">
+        <div class="mission-icon">${mission.icon}</div>
+        <div class="mission-info">
+          <span class="mission-name">${mission.name}</span>
+          <span class="mission-desc">${mission.desc}</span>
+        </div>
+        <div class="mission-progress">
+          <span class="mission-count">${mission.progress}</span>
+          ${
+            mission.completed
+              ? `<i class="fa-solid fa-circle-check mission-complete"></i>
+                 <button class="btn-claim">${t('dashboard.missions.claim', 'Klaim')}</button>`
+              : `<button class="btn-mission-go">${t('dashboard.missions.go', 'Pergi')}</button>`
+          }
+        </div>
+      </div>
+    `,
+    )
+    .join('');
+
+  missionList.insertAdjacentHTML('afterbegin', realMissions);
+
+  const skeletonMissions = missionList.querySelectorAll('.skeleton-mission');
+  skeletonMissions.forEach((el) => (el.style.display = 'none'));
+}
+
+async function fetchDashboardData() {
+  try {
+    const token = window.authSession?.getAccessToken();
+    if (!token) return;
+
+    const response = await fetch(`${API_URL}/dashboard/data`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (!response.ok) return;
+
+    const data = await response.json();
+
+    if (data.packages) renderPackages(data.packages);
+    if (data.missions) renderMissions(data.missions);
+  } catch (error) {
+    console.error('Failed to fetch dashboard data:', error);
+  }
+}
+
 async function initDashboard() {
   const session = await window.authSession.requireSession('/dashboard');
 
@@ -34,6 +140,9 @@ async function initDashboard() {
   fetchWallet();
   fetchGameUidStatus();
   fetchTransactions();
+  fetchDashboardData();
+
+  setInterval(fetchGameUidStatus, 60000);
 }
 
 function bindActionEvents() {

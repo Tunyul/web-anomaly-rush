@@ -429,6 +429,50 @@
     },
     "kicker": "Akun pemain",
     "welcome_label": "Selamat datang kembali",
+    "hero": {
+      "welcome": "Selamat Datang,"
+    },
+    "wallet": {
+      "title": "Saldo Kamu",
+      "coins": "COIN",
+      "gems": "DIAMOND"
+    },
+    "action": {
+      "topup": "TOP UP SEKARANG",
+      "orders": "LIHAT ORDER"
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "view_all": "Lihat Semua",
+      "empty": "Belum ada transaksi.",
+      "secure": "Transaksi aman dan terpercaya"
+    },
+    "popular": {
+      "title": "Paket Populer",
+      "view_all": "Lihat Semua",
+      "buy": "Beli Cepat"
+    },
+    "promo": {
+      "title": "Promo Aktif",
+      "bonus_title": "BONUS 2X COIN AKTIF!",
+      "bonus_desc": "Top up sekarang dan dapatkan bonus coin tambahan!"
+    },
+    "missions": {
+      "title": "Misi Harian",
+      "view_all": "Lihat Semua",
+      "claim": "Klaim",
+      "go": "Pergi"
+    },
+    "trust": {
+      "secure_title": "Transaksi Aman",
+      "secure_desc": "Pembayaran terenkripsi 100% aman",
+      "fast_title": "Proses Cepat",
+      "fast_desc": "Top up 1-5 menit otomatis masuk",
+      "support_title": "Support 24/7",
+      "support_desc": "Tim kami siap membantu kapan saja",
+      "guarantee_title": "Garansi Saldo",
+      "guarantee_desc": "Saldo masuk atau uang kembali 100%"
+    },
     "subtitle": "Pantau Game UID, wallet, dan order trail dari satu panel akun resmi.",
     "lanes": {
       "run": "UID verified",

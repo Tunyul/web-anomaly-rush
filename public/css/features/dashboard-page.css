@@ -1,4 +1,4 @@
-/* Dashboard Page Styles - Single Screen Layout */
+/* Dashboard Page Styles - Cleaned & Optimized */
 
 .dashboard-page {
   background: url('/assets/bg-help-parallax.png') repeat;
@@ -375,6 +375,7 @@
   justify-content: space-between;
   align-items: center;
   flex-shrink: 0;
+  margin-bottom: 10px;
 }
 
 .activity-title {
@@ -464,7 +465,7 @@
   display: none;
 }
 
-/* Bottom Section: Popular Packages, Promo, Missions */
+/* Bottom Section */
 .dashboard-bottom-section {
   flex-shrink: 0;
   display: flex;
@@ -802,626 +803,9 @@
   margin: 0;
 }
 
-/* Remove old layout styles */
-.hero-compact-layout,
-.hero-left-content,
-.hero-actions-stack,
-.hero-actions-secondary,
-.hero-avatar-zone,
-.hero-wallet-zone,
-.dashboard-grid-2col,
-.grid-left-column,
-.grid-right-column {
-  display: none;
-}
-
-.btn-action-vertical {
-  border: none;
-  border-radius: 50px;
-  padding: 14px 24px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: center;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-}
-
-.btn-action-vertical.btn-primary {
-  background: #ffcc00;
-  color: #1f2937;
-}
-
-.btn-action-vertical.btn-primary:hover {
-  background: #ffe066;
-  transform: translateY(-2px);
-}
-
-.btn-action-vertical.btn-secondary {
-  background: #00aeef;
-  color: #ffffff;
-}
-
-.btn-action-vertical.btn-secondary:hover {
-  background: #33c4ff;
-  transform: translateY(-2px);
-}
-
+/* Portal Nav */
 .portal-nav.has-overlap ~ main .dashboard-hero-compact {
   clip-path: inset(0 0 0 0);
-}
-
-/* Main Grid: 2 Columns */
-.dashboard-grid-2col {
-  display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 12px;
-  flex: 1;
-  min-height: 0;
-}
-
-.grid-left-column {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.grid-right-column {
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-/* UID Status Panel */
-.uid-status-panel {
-  background: #1f2937;
-  border: 2px solid #00aeef;
-  border-radius: 12px;
-  padding: 12px 14px;
-  flex-shrink: 0;
-}
-
-.uid-status-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-}
-
-.uid-label {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.uid-badge {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 20px;
-  text-transform: uppercase;
-}
-
-.uid-badge-pending {
-  background: rgba(255, 193, 7, 0.2);
-  color: #ffc107;
-  border: 1px solid #ffc107;
-}
-
-.uid-badge-verified {
-  background: rgba(76, 175, 80, 0.2);
-  color: #4caf50;
-  border: 1px solid #4caf50;
-}
-
-.uid-badge-not-linked {
-  background: rgba(244, 67, 54, 0.2);
-  color: #f44336;
-  border: 1px solid #f44336;
-}
-
-.uid-value {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.uid-text {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.btn-link-uid {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #00aeef;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
-
-.btn-link-uid:hover {
-  color: #33c4ff;
-}
-
-/* Account Summary Card */
-.dashboard-summary-card {
-  background: #1f2937;
-  border: 2px solid #00aeef;
-  border-radius: 12px;
-  padding: 12px 14px;
-  flex: 1;
-}
-
-.summary-horizontal .summary-row {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.summary-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.summary-label {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.summary-value {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-/* Activity Panel */
-.activity-panel {
-  background: #1f2937;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-.activity-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 10px;
-  flex-shrink: 0;
-}
-
-.section-title {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0;
-}
-
-.view-all-link {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #00aeef;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.view-all-link:hover {
-  color: #33c4ff;
-}
-
-.transaction-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  overflow-y: auto;
-  flex: 1;
-  min-height: 0;
-}
-
-.transaction-list::-webkit-scrollbar {
-  width: 4px;
-}
-
-.transaction-list::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 2px;
-}
-
-.transaction-list::-webkit-scrollbar-thumb {
-  background: rgba(255, 204, 0, 0.3);
-  border-radius: 2px;
-}
-
-.transaction-item {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 8px 10px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  transition: all 0.2s ease;
-}
-
-.transaction-item:hover {
-  border-color: #ffcc00;
-  transform: translateX(2px);
-}
-
-.transaction-icon {
-  width: 32px;
-  height: 32px;
-  background: rgba(255, 204, 0, 0.1);
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.transaction-icon i {
-  font-size: 0.9rem;
-  color: #ffcc00;
-}
-
-.transaction-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.transaction-meta h4 {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0;
-}
-
-.transaction-meta span {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.transaction-meta small {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.transaction-empty {
-  text-align: center;
-  padding: 20px 10px;
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.transaction-empty.loading {
-  color: #ffcc00;
-}
-
-/* Quick Actions: Horizontal Row */
-.quick-actions-row {
-  display: flex;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-.quick-actions-row .btn-action {
-  flex: 1;
-  border: none;
-  border-radius: 50px;
-  padding: 10px 16px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: center;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.quick-actions-row .btn-primary {
-  background: #ffcc00;
-  color: #1f2937;
-}
-
-.quick-actions-row .btn-primary:hover {
-  background: #ffe066;
-  transform: translateY(-2px);
-}
-
-.quick-actions-row .btn-secondary {
-  background: #00aeef;
-  color: #ffffff;
-}
-
-.quick-actions-row .btn-secondary:hover {
-  background: #33c4ff;
-  transform: translateY(-2px);
-}
-
-.quick-actions-row .btn-outline {
-  background: transparent;
-  border: 2px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-}
-
-.quick-actions-row .btn-outline:hover {
-  border-color: #ffcc00;
-  color: #ffcc00;
-  transform: translateY(-2px);
-}
-
-/* Sticky Sidebar Styles */
-.dashboard-sidebar {
-  position: sticky;
-  top: 126px; /* Navbar height + some spacing */
-  z-index: 50;
-}
-
-.sidebar-card {
-  background: #1f2937;
-  border: 2px solid #ffcc00;
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 12px;
-}
-
-.sidebar-title {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #ffcc00;
-  margin: 0 0 10px 0;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.sidebar-profile-info {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.sidebar-profile-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.sidebar-label {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.sidebar-value {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.sidebar-links {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.sidebar-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
-  text-decoration: none;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
-
-.sidebar-link:hover {
-  background: rgba(255, 204, 0, 0.1);
-  color: #ffcc00;
-  transform: translateX(4px);
-}
-
-.sidebar-link-active {
-  background: rgba(255, 204, 0, 0.15);
-  color: #ffcc00;
-  border-left: 3px solid #ffcc00;
-  padding-left: 11px;
-}
-
-.sidebar-link i {
-  width: 16px;
-  text-align: center;
-  font-size: 0.85rem;
-}
-
-.skeleton-card {
-  min-height: 300px;
-  border: 3px dashed rgba(255, 255, 255, 0.3);
-  background: transparent;
-  box-shadow: none;
-}
-
-.skeleton-sidebar-title {
-  width: 70%;
-  height: 24px;
-  margin-bottom: 24px;
-  border-radius: 8px;
-}
-
-.sidebar-links-skeleton {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.skeleton-sidebar-link {
-  height: 48px;
-  width: 100%;
-  border-radius: 12px;
-}
-
-.skeleton-sidebar-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  margin: 16px 0;
-}
-
-.skeleton-sidebar-info {
-  height: 16px;
-  width: 80%;
-  margin-bottom: 10px;
-}
-
-.skeleton-sidebar-btn {
-  height: 44px;
-  width: 100%;
-  border-radius: 22px;
-  margin-top: 16px;
-}
-
-/* Dashboard Section 2 Styles */
-.dashboard-wallet-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.wallet-stat-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 32px 20px;
-}
-
-.skeleton-stat-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  margin-bottom: 16px;
-}
-
-.skeleton-stat-label {
-  width: 80px;
-  height: 16px;
-  margin-bottom: 12px;
-}
-
-.skeleton-stat-value {
-  width: 120px;
-  height: 32px;
-}
-
-@media (max-width: 1024px) {
-  .dashboard-grid-container {
-    grid-template-columns: 1fr;
-  }
-
-  .dashboard-sidebar {
-    position: relative;
-    top: 0;
-    order: -1;
-    margin-bottom: 40px;
-  }
-}
-
-/* Wallet Balance Panel */
-.wallet-balance-panel {
-  background: #1f2937;
-  border: 2px solid #ffcc00;
-  border-radius: 12px;
-  padding: 10px 14px;
-  display: flex;
-  gap: 16px;
-}
-
-.balance-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.balance-icon {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-
-.balance-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.balance-label {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.balance-value {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #ffffff;
 }
 
 /* UID Status Panel */
@@ -1506,112 +890,7 @@
   color: #33c4ff;
 }
 
-/* Quick Actions (Buttons) */
-.quick-stats-row {
-  display: flex;
-  gap: 12px;
-}
-
-.quick-stats-row .btn {
-  flex: 1;
-  border: none;
-  border-radius: 50px;
-  box-shadow: none;
-  padding: 14px 24px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: center;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.quick-stats-row .btn-primary {
-  background: #ffcc00;
-  color: #1f2937;
-}
-
-.quick-stats-row .btn-primary:hover {
-  background: #ffe066;
-  transform: translateY(-2px);
-}
-
-.quick-stats-row .btn-primary:active {
-  transform: translateY(0);
-}
-
-.quick-stats-row .btn-secondary {
-  background: #00aeef;
-  color: #ffffff;
-}
-
-.quick-stats-row .btn-secondary:hover {
-  background: #33c4ff;
-  transform: translateY(-2px);
-}
-
-.quick-stats-row .btn-secondary:active {
-  transform: translateY(0);
-}
-
-/* Dashboard Section 2 Styles */
-.dashboard-stats-section {
-  padding-bottom: 24px;
-}
-
-.dashboard-wallet-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.wallet-stat-card {
-  background: #1f2937;
-  border: 2px solid #ffcc00;
-  border-radius: 16px;
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: all 0.2s ease;
-}
-
-.wallet-stat-card:hover {
-  transform: translateY(-4px);
-  border-color: #ffe066;
-}
-
-.stat-icon {
-  font-size: 2.5rem;
-  color: #ffcc00;
-  margin-bottom: 12px;
-}
-
-.stat-label {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
-}
-
-.stat-value {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-/* Account Summary Card - Horizontal Layout */
+/* Account Summary Card */
 .dashboard-summary-card {
   background: #1f2937;
   border: 2px solid #00aeef;
@@ -1698,24 +977,164 @@
   border-radius: 24px;
 }
 
-/* Dashboard Section 3 Styles - Compact */
-.dashboard-activity-section,
-.grid-item-activity {
-  padding: 0;
+/* Wallet Balance Panel */
+.wallet-balance-panel {
   background: #1f2937;
-  border: 2px solid rgba(255, 255, 255, 0.1);
+  border: 2px solid #ffcc00;
   border-radius: 12px;
-  padding: 16px;
+  padding: 10px 14px;
+  display: flex;
+  gap: 16px;
+}
+
+.balance-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.balance-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.balance-info {
   display: flex;
   flex-direction: column;
 }
 
-.activity-header {
+.balance-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.balance-value {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Quick Actions */
+.quick-stats-row {
   display: flex;
-  justify-content: space-between;
+  gap: 12px;
+}
+
+.quick-stats-row .btn {
+  flex: 1;
+  border: none;
+  border-radius: 50px;
+  box-shadow: none;
+  padding: 14px 24px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  text-decoration: none;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
+}
+
+.quick-stats-row .btn-primary {
+  background: #ffcc00;
+  color: #1f2937;
+}
+
+.quick-stats-row .btn-primary:hover {
+  background: #ffe066;
+  transform: translateY(-2px);
+}
+
+.quick-stats-row .btn-primary:active {
+  transform: translateY(0);
+}
+
+.quick-stats-row .btn-secondary {
+  background: #00aeef;
+  color: #ffffff;
+}
+
+.quick-stats-row .btn-secondary:hover {
+  background: #33c4ff;
+  transform: translateY(-2px);
+}
+
+.quick-stats-row .btn-secondary:active {
+  transform: translateY(0);
+}
+
+/* Dashboard Stats Section */
+.dashboard-stats-section {
+  padding-bottom: 24px;
+}
+
+.dashboard-wallet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.wallet-stat-card {
+  background: #1f2937;
+  border: 2px solid #ffcc00;
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.wallet-stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #ffe066;
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  color: #ffcc00;
   margin-bottom: 12px;
-  flex-shrink: 0;
+}
+
+.stat-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Activity Panel */
+.activity-panel {
+  background: #1f2937;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .section-title {
@@ -1845,51 +1264,143 @@
   color: #ffcc00;
 }
 
-/* Dashboard Section 4 Styles - Quick Actions Grid */
-.dashboard-settings-section,
-.grid-item-actions {
-  padding: 0;
+/* Skeleton Loading */
+.skeleton-card {
+  min-height: 300px;
+  border: 3px dashed rgba(255, 255, 255, 0.3);
+  background: transparent;
+  box-shadow: none;
 }
 
-.quick-actions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-text {
+  height: 14px;
+  width: 80%;
+}
+
+.skeleton-text--lg {
+  height: 16px;
+  width: 90%;
+}
+
+.skeleton-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+}
+
+.skeleton-package {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skeleton-package .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+}
+
+.skeleton-mission {
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.skeleton-mission .skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+}
+
+.skeleton-sidebar-title {
+  width: 70%;
+  height: 24px;
+  margin-bottom: 24px;
+  border-radius: 8px;
+}
+
+.sidebar-links-skeleton {
+  display: flex;
+  flex-direction: column;
   gap: 12px;
 }
 
-.quick-action-card {
-  background: #1f2937;
-  border: 2px solid rgba(255, 255, 255, 0.1);
+.skeleton-sidebar-link {
+  height: 48px;
+  width: 100%;
   border-radius: 12px;
-  padding: 16px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  transition: all 0.2s ease;
 }
 
-.quick-action-card:hover {
-  border-color: #ffcc00;
-  transform: translateY(-3px);
+.skeleton-sidebar-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 16px 0;
 }
 
-.quick-action-icon {
-  font-size: 1.8rem;
-  color: #ffcc00;
+.skeleton-sidebar-info {
+  height: 16px;
+  width: 80%;
+  margin-bottom: 10px;
 }
 
-.quick-action-title {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #ffffff;
-  text-align: center;
+.skeleton-sidebar-btn {
+  height: 44px;
+  width: 100%;
+  border-radius: 22px;
+  margin-top: 16px;
 }
 
-.settings-link:hover {
-  color: #33c4ff;
+.skeleton-stat-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.skeleton-stat-label {
+  width: 80px;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+.skeleton-stat-value {
+  width: 120px;
+  height: 32px;
 }
 
 /* Responsive: Mobile */

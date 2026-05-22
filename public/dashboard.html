@@ -196,7 +196,7 @@
                       >Lihat Semua</a
                     >
                   </div>
-                  <div class="activity-list" id="activityList">
+                  <div class="activity-list" id="transactionList">
                     <div class="activity-empty">
                       <span data-i18n="dashboard.activity.empty">Belum ada transaksi.</span>
                     </div>
@@ -230,7 +230,7 @@
           <section class="dashboard-bottom-section">
             <div class="bottom-grid-3col">
               <!-- Paket Populer -->
-              <div class="bottom-card popular-packages">
+              <div class="bottom-card popular-packages" id="packagesCard">
                 <div class="bottom-card-header">
                   <h3 class="bottom-card-title">
                     <i class="fa-solid fa-fire"></i>
@@ -240,36 +240,27 @@
                     >Lihat Semua</a
                   >
                 </div>
-                <div class="package-list">
-                  <div class="package-item">
-                    <div class="package-icon">💎</div>
-                    <div class="package-info">
-                      <span class="package-name">100 Diamond</span>
-                      <span class="package-price">Rp 10.000</span>
+                <div class="package-list" id="packageList">
+                  <div class="package-item skeleton-package" data-skeleton="package">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div style="flex: 1">
+                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
+                      <div class="skeleton skeleton-text"></div>
                     </div>
-                    <a href="/topup" class="btn-buy-fast" data-i18n="dashboard.popular.buy"
-                      >Beli Cepat</a
-                    >
                   </div>
-                  <div class="package-item">
-                    <div class="package-icon">💎💎</div>
-                    <div class="package-info">
-                      <span class="package-name">500 Diamond</span>
-                      <span class="package-price">Rp 45.000</span>
+                  <div class="package-item skeleton-package" data-skeleton="package">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div style="flex: 1">
+                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
+                      <div class="skeleton skeleton-text"></div>
                     </div>
-                    <a href="/topup" class="btn-buy-fast" data-i18n="dashboard.popular.buy"
-                      >Beli Cepat</a
-                    >
                   </div>
-                  <div class="package-item">
-                    <div class="package-icon">🪙</div>
-                    <div class="package-info">
-                      <span class="package-name">1.000 Coin</span>
-                      <span class="package-price">Rp 15.000</span>
+                  <div class="package-item skeleton-package" data-skeleton="package">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div style="flex: 1">
+                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
+                      <div class="skeleton skeleton-text"></div>
                     </div>
-                    <a href="/topup" class="btn-buy-fast" data-i18n="dashboard.popular.buy"
-                      >Beli Cepat</a
-                    >
                   </div>
                 </div>
               </div>
@@ -298,7 +289,7 @@
               </div>
 
               <!-- Misi Harian -->
-              <div class="bottom-card daily-missions">
+              <div class="bottom-card daily-missions" id="missionsCard">
                 <div class="bottom-card-header">
                   <h3 class="bottom-card-title">
                     <i class="fa-solid fa-bullseye"></i>
@@ -311,44 +302,39 @@
                     >Lihat Semua</a
                   >
                 </div>
-                <div class="mission-list">
-                  <div class="mission-item">
-                    <div class="mission-icon">📅</div>
-                    <div class="mission-info">
-                      <span class="mission-name">Login harian</span>
-                      <span class="mission-desc">Login ke website</span>
+                <div class="mission-list" id="missionList">
+                  <div class="mission-item skeleton-mission" data-skeleton="mission">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div style="flex: 1">
+                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
+                      <div class="skeleton skeleton-text"></div>
                     </div>
-                    <div class="mission-progress">
-                      <span class="mission-count">1 / 1</span>
-                      <i class="fa-solid fa-circle-check mission-complete"></i>
-                      <button class="btn-claim" data-i18n="dashboard.missions.claim">Klaim</button>
-                    </div>
+                    <div
+                      class="skeleton"
+                      style="width: 60px; height: 28px; border-radius: 8px"
+                    ></div>
                   </div>
-                  <div class="mission-item">
-                    <div class="mission-icon">💰</div>
-                    <div class="mission-info">
-                      <span class="mission-name">Top up pertama</span>
-                      <span class="mission-desc">Top up minimal Rp 10.000</span>
+                  <div class="mission-item skeleton-mission" data-skeleton="mission">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div style="flex: 1">
+                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
+                      <div class="skeleton skeleton-text"></div>
                     </div>
-                    <div class="mission-progress">
-                      <span class="mission-count">0 / 1</span>
-                      <button class="btn-mission-go" data-i18n="dashboard.missions.go">
-                        Pergi
-                      </button>
-                    </div>
+                    <div
+                      class="skeleton"
+                      style="width: 60px; height: 28px; border-radius: 8px"
+                    ></div>
                   </div>
-                  <div class="mission-item">
-                    <div class="mission-icon">🔗</div>
-                    <div class="mission-info">
-                      <span class="mission-name">Verifikasi UID</span>
-                      <span class="mission-desc">Hubungkan UID kamu</span>
+                  <div class="mission-item skeleton-mission" data-skeleton="mission">
+                    <div class="skeleton skeleton-icon"></div>
+                    <div style="flex: 1">
+                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
+                      <div class="skeleton skeleton-text"></div>
                     </div>
-                    <div class="mission-progress">
-                      <span class="mission-count">0 / 1</span>
-                      <button class="btn-mission-go" data-i18n="dashboard.missions.go">
-                        Pergi
-                      </button>
-                    </div>
+                    <div
+                      class="skeleton"
+                      style="width: 60px; height: 28px; border-radius: 8px"
+                    ></div>
                   </div>
                 </div>
               </div>

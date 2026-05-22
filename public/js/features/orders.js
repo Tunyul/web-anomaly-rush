@@ -6,7 +6,6 @@
   // State management
   let currentPage = 1;
   const itemsPerPage = 10;
-  let totalOrders = 0;
   let currentFilter = '';
   let currentSearch = '';
 
@@ -14,6 +13,7 @@
   let orderStats = {
     total: 0,
     pending: 0,
+    created: 0,
     success: 0,
     failed: 0,
   };
@@ -65,6 +65,10 @@
         params.append('status', filter);
       }
 
+      if (search) {
+        params.append('search', search);
+      }
+
       const response = await fetch(`/api/v1/topup/orders?${params.toString()}`, {
         method: 'GET',
         headers: {
@@ -94,15 +98,8 @@
       updateSummaryCards();
       updateSidebarStats();
 
-      // Filter by search
-      let filteredOrders = data.data;
-      if (search) {
-        filteredOrders = filterOrdersBySearch(data.data, search);
-      }
-
-      totalOrders = filteredOrders.length;
-      renderOrders(filteredOrders);
-      updatePagination(page, { total: data.pagination.total });
+      renderOrders(data.data);
+      updatePagination(page, data.pagination);
     } catch (error) {
       console.error('Error fetching orders:', error);
       showError(error.message);
@@ -111,21 +108,11 @@
 
   function calculateStats(orders) {
     orderStats.pending = orders.filter((o) => o.status === 'pending' || o.status === 'paid').length;
+    orderStats.created = orders.filter((o) => o.status === 'created').length;
     orderStats.success = orders.filter((o) => o.status === 'success').length;
     orderStats.failed = orders.filter(
-      (o) => o.status === 'failed' || o.status === 'cancelled',
+      (o) => o.status === 'failed' || o.status === 'cancelled' || o.status === 'expired',
     ).length;
-  }
-
-  function filterOrdersBySearch(orders, search) {
-    const searchText = search.toLowerCase();
-    return orders.filter((order) => {
-      return (
-        order.transaction_id?.toLowerCase().includes(searchText) ||
-        order.product_id?.toLowerCase().includes(searchText) ||
-        order.uid?.toLowerCase().includes(searchText)
-      );
-    });
   }
 
   function updateSummaryCards() {
@@ -138,7 +125,7 @@
   function updateSidebarStats() {
     if (sidebarSuccess) sidebarSuccess.textContent = orderStats.success;
     if (sidebarPending) sidebarPending.textContent = orderStats.pending;
-    if (sidebarCreated) sidebarCreated.textContent = orderStats.pending;
+    if (sidebarCreated) sidebarCreated.textContent = orderStats.created;
     if (sidebarFailed) sidebarFailed.textContent = orderStats.failed;
   }
 
@@ -156,7 +143,7 @@
   }
 
   function createOrderCard(order) {
-    const date = new Date(order.createdAt);
+    const date = new Date(order.created_at);
     const formattedDate = date.toLocaleDateString('id-ID', {
       year: 'numeric',
       month: 'long',
@@ -169,11 +156,12 @@
     const statusText = getStatusText(order.order_state);
     const statusIcon = getStatusIcon(order.order_state);
     const amount = formatCurrency(order.amount, order.currency);
+    const productName = order.product_name || getProductName(order.product_id);
 
     return `
       <div class="order-card" data-order-id="${order.order_id}">
         <div class="order-card-header">
-          <div class="order-game-name">${escapeHtml(getProductName(order.product_id))}</div>
+          <div class="order-game-name">${escapeHtml(productName)}</div>
           <div class="order-amount">${amount}</div>
         </div>
         <div class="order-card-body">
@@ -185,12 +173,12 @@
           <div class="order-detail">
             <i class="fa-solid fa-user"></i>
             <span class="order-detail-label">UID:</span>
-            <span class="order-detail-value">${escapeHtml(order.uid || '-')}</span>
+            <span class="order-detail-value">${escapeHtml(order.game_uid || order.uid || '-')}</span>
           </div>
           <div class="order-detail">
             <i class="fa-solid fa-hashtag"></i>
             <span class="order-detail-label">Order ID:</span>
-            <span class="order-detail-value">${escapeHtml(order.transaction_id || '-')}</span>
+            <span class="order-detail-value">${escapeHtml(order.order_id || order.transaction_id || '-')}</span>
           </div>
           <div class="order-detail">
             <i class="fa-solid fa-gem"></i>
@@ -336,7 +324,7 @@
   }
 
   function handleNextPage() {
-    const totalPages = Math.ceil(totalOrders / itemsPerPage);
+    const totalPages = Math.ceil(orderStats.total / itemsPerPage);
     if (currentPage < totalPages) {
       fetchOrders(currentPage + 1, currentFilter, currentSearch);
     }
