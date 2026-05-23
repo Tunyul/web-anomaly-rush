@@ -147,11 +147,15 @@ function renderTransactions(transactions) {
   // Limit to 5 transactions for compact view
   const displayTransactions = transactions.slice(0, 5);
 
-  displayTransactions.forEach((transaction) => {
+  displayTransactions.forEach((transaction, index) => {
     const item = document.createElement('li');
+    item.style.animationDelay = `${index * 0.05}s`;
+    item.classList.add('transaction-item-entrance');
+
     const link = document.createElement('a');
     link.className = 'order-card-link';
     link.href = `/orders/${encodeURIComponent(transaction.order_id)}`;
+    link.setAttribute('aria-label', `Transaksi ${transaction.product_name || 'Top-up wallet'}`);
 
     const card = document.createElement('article');
     card.className = 'transaction-item';

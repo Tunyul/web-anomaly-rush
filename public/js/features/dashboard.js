@@ -64,17 +64,33 @@ function renderStats(transactions) {
   const totalTransactionsEl = document.getElementById('totalTransactions');
   if (totalTransactionsEl) {
     totalTransactionsEl.textContent = totalTransactions;
+    totalTransactionsEl.style.transform = 'scale(1.05)';
+    setTimeout(() => {
+      totalTransactionsEl.style.transform = 'scale(1)';
+    }, 200);
   }
 
   const totalSpentEl = document.getElementById('totalSpent');
   if (totalSpentEl) {
     totalSpentEl.textContent = `Rp ${formatNumber(totalSpent)}`;
+    totalSpentEl.style.transform = 'scale(1.05)';
+    setTimeout(() => {
+      totalSpentEl.style.transform = 'scale(1)';
+    }, 200);
   }
 
   const lastTopUpEl = document.getElementById('lastTopUp');
   if (lastTopUpEl) {
     const date = new Date(lastTopUp);
-    lastTopUpEl.textContent = formatDate(date.toISOString());
+    if (isNaN(date.getTime())) {
+      lastTopUpEl.textContent = '-';
+    } else {
+      lastTopUpEl.textContent = formatDate(date.toISOString());
+      lastTopUpEl.style.transform = 'scale(1.05)';
+      setTimeout(() => {
+        lastTopUpEl.style.transform = 'scale(1)';
+      }, 200);
+    }
   }
 }
 
@@ -87,7 +103,10 @@ async function fetchDashboardData() {
       headers: { Authorization: `Bearer ${token}` },
     });
 
-    if (!response.ok) return;
+    if (!response.ok) {
+      console.warn('Dashboard data fetch returned non-OK status:', response.status);
+      return;
+    }
 
     renderStats(latestTransactions);
   } catch (error) {
@@ -108,8 +127,7 @@ async function initDashboard() {
   hydrateAccountSummary();
   fetchWallet();
   fetchGameUidStatus();
-  fetchTransactions();
-  fetchDashboardData();
+  fetchTransactions().then(fetchDashboardData);
 
   setInterval(fetchGameUidStatus, 60000);
 }
