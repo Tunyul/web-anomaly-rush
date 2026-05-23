@@ -1,12 +1,21 @@
-/* Dashboard Page Styles - Cleaned & Optimized */
+/* Dashboard Page - Optimized for 1 Screen */
 
 .dashboard-page {
-  background: url('/assets/bg-help-parallax.png') repeat;
+  background: url('/assets/background/bg-help-parallax.png') repeat;
   background-size: auto 100%;
   animation: parallax-scroll 60s linear infinite;
   height: 100vh;
   overflow: hidden;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  transform: translateZ(0);
+}
+
+.dashboard-page,
+.dashboard-page * {
+  box-sizing: border-box;
 }
 
 .dashboard-page.info-page::before {
@@ -31,59 +40,75 @@
 
 @keyframes parallax-scroll {
   from {
-    background-position: 0 0;
+    transform: translateX(0);
   }
   to {
-    background-position: -2048px 0;
+    transform: translateX(-2048px);
   }
 }
 
+.dashboard-page {
+  will-change: transform;
+}
+
+/* ===================== MAIN LAYOUT ===================== */
 .dashboard-content-wrapper {
-  padding-top: 120px;
-  height: calc(100vh - 120px);
+  padding-top: var(--portal-nav-height, 86px) !important;
+  height: calc(100vh - var(--portal-nav-height, 86px)) !important;
+  max-height: calc(100vh - var(--portal-nav-height, 86px)) !important;
   display: flex;
   flex-direction: column;
+  gap: 8px;
+  overflow: hidden;
 }
 
 .dashboard-single-screen {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
+  height: 100%;
+  overflow: hidden;
 }
 
-/* Hero Section: 3-Column Layout */
+/* ===================== HERO SECTION ===================== */
 .dashboard-hero-compact {
   flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .dashboard-3col-layout {
   display: grid;
-  grid-template-columns: 1fr 1.2fr 1.5fr;
-  gap: 8px;
-  height: 100%;
+  grid-template-columns: 1.2fr 1.2fr 1.6fr;
+  gap: 12px;
+  height: auto;
+  min-height: 0;
 }
 
-/* Column 1: Profile */
-.profile-column {
+.profile-column,
+.wallet-column,
+.activity-column {
   display: flex;
   flex-direction: column;
 }
 
+/* Profile Card */
 .profile-card {
   background: #1f2937;
   border: 2px solid #00aeef;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  height: 100%;
+  gap: 5px;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .profile-title {
   font-family: 'Fredoka', sans-serif;
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
@@ -92,7 +117,7 @@
 
 .profile-name {
   display: block;
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   font-weight: 700;
   background: linear-gradient(135deg, #00aeef, #ffcc00);
   -webkit-background-clip: text;
@@ -102,8 +127,8 @@
 
 .profile-avatar-wrapper {
   position: relative;
-  width: 120px;
-  height: 120px;
+  width: 60px;
+  height: 60px;
   margin: 0 auto;
 }
 
@@ -121,8 +146,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 100px;
-  height: 100px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   object-fit: cover;
   z-index: 1;
@@ -131,24 +156,24 @@
 .profile-info-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   flex: 1;
 }
 
 .profile-info-item {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 6px;
+  border-radius: 10px;
+  padding: 6px 8px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .profile-info-item > i:first-child {
-  font-size: 1.1rem;
+  font-size: 1.2rem;
   color: #00aeef;
-  width: 20px;
+  width: 24px;
   text-align: center;
 }
 
@@ -161,7 +186,7 @@
 
 .profile-info-label {
   font-family: 'Nunito', sans-serif;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.6);
   text-transform: uppercase;
@@ -170,14 +195,14 @@
 
 .profile-info-value {
   font-family: 'Fredoka', sans-serif;
-  font-size: 0.85rem;
+  font-size: 1rem;
   font-weight: 600;
   color: #ffffff;
 }
 
 .profile-info-status {
   font-family: 'Fredoka', sans-serif;
-  font-size: 0.85rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
@@ -191,12 +216,12 @@
 
 .status-icon-pending {
   color: rgba(255, 193, 7, 0.3);
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 .status-icon-verified {
   color: #4caf50;
-  font-size: 1rem;
+  font-size: 1.1rem;
 }
 
 .btn-icon-copy {
@@ -212,26 +237,23 @@
   color: #ffcc00;
 }
 
-/* Column 2: Wallet + CTA */
-.wallet-column {
-  display: flex;
-  flex-direction: column;
-}
-
+/* Wallet Card */
 .wallet-card {
   background: #1f2937;
   border: 2px solid #ffcc00;
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  height: 100%;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .wallet-title {
   font-family: 'Fredoka', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: #00aeef;
   margin: 0;
@@ -243,18 +265,20 @@
 .wallet-balance-panel {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   flex: 1;
+  min-height: 0;
 }
 
 .balance-item-large {
   background: rgba(255, 255, 255, 0.03);
   border: 2px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  padding: 8px;
+  border-radius: 12px;
+  padding: 8px 10px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .balance-item-large:first-child {
@@ -266,8 +290,8 @@
 }
 
 .balance-icon-large {
-  width: 56px;
-  height: 56px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
@@ -275,12 +299,12 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .balance-label-large {
   font-family: 'Nunito', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: rgba(255, 255, 255, 0.7);
   text-transform: uppercase;
@@ -289,7 +313,7 @@
 
 .balance-value-large {
   font-family: 'Fredoka', sans-serif;
-  font-size: 1.8rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #ffffff;
 }
@@ -297,15 +321,16 @@
 .wallet-actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .btn-cta {
   border: none;
-  border-radius: 10px;
-  padding: 12px 18px;
+  border-radius: 12px;
+  padding: 8px 12px;
   font-family: 'Fredoka', sans-serif;
-  font-size: 1.1rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
@@ -316,7 +341,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .btn-cta-primary {
@@ -353,21 +379,18 @@
   box-shadow: 0 2px 0 #006699;
 }
 
-/* Column 3: Recent Activity */
-.activity-column {
-  display: flex;
-  flex-direction: column;
-}
-
+/* Activity Card */
 .activity-card {
   background: #1f2937;
   border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  height: 100%;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
 }
 
 .activity-header {
@@ -375,18 +398,17 @@
   justify-content: space-between;
   align-items: center;
   flex-shrink: 0;
-  margin-bottom: 10px;
 }
 
 .activity-title {
   font-family: 'Fredoka', sans-serif;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .activity-title > i {
@@ -395,11 +417,12 @@
 
 .activity-link {
   font-family: 'Nunito', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #00aeef;
   text-decoration: none;
   transition: color 0.2s ease;
+  flex-shrink: 0;
 }
 
 .activity-link:hover {
@@ -411,8 +434,9 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   min-height: 0;
+  max-height: 100%;
 }
 
 .activity-list::-webkit-scrollbar {
@@ -431,62 +455,147 @@
 
 .activity-empty {
   text-align: center;
-  padding: 40px 20px;
+  padding: 20px 16px;
   font-family: 'Nunito', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.6);
 }
 
-.activity-footer {
+/* Transaction Items */
+.transaction-item {
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 10px 12px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
 }
 
-.activity-footer > i {
-  color: #00aeef;
-  font-size: 0.9rem;
+.transaction-item a.order-card-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
 }
 
-.activity-footer > span {
-  font-family: 'Nunito', sans-serif;
+.transaction-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-icon {
+  font-size: 1rem;
+  color: #00aeef;
+  flex-shrink: 0;
+}
+
+.transaction-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.transaction-meta h4 {
+  font-family: 'Fredoka', sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-meta span {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.6rem;
   color: rgba(255, 255, 255, 0.6);
 }
 
-/* Quick Actions Mobile */
-.quick-actions-row-mobile {
-  display: none;
+.transaction-meta small {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.5);
 }
 
-/* Bottom Section */
+.transaction-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.transaction-side strong {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.status-chip {
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.status-chip-success {
+  background: rgba(76, 175, 80, 0.2);
+  color: #4caf50;
+}
+
+.status-chip-pending {
+  background: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+}
+
+.status-chip-failed {
+  background: rgba(244, 67, 54, 0.2);
+  color: #f44336;
+}
+
+.status-chip-paid {
+  background: rgba(0, 174, 239, 0.2);
+  color: #00aeef;
+}
+
+/* ===================== BOTTOM SECTION ===================== */
 .dashboard-bottom-section {
   flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  min-height: 0;
+  height: auto;
 }
 
 .bottom-grid-3col {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: 8px;
+  min-height: 0;
 }
 
 .bottom-card {
   background: #1f2937;
   border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: 14px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
+  min-height: 0;
+  max-height: 100%;
 }
 
 .bottom-card-header {
@@ -497,13 +606,13 @@
 
 .bottom-card-title {
   font-family: 'Fredoka', sans-serif;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: #ffffff;
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .bottom-card-title > i {
@@ -512,7 +621,7 @@
 
 .bottom-card-link {
   font-family: 'Nunito', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: #00aeef;
   text-decoration: none;
@@ -523,284 +632,68 @@
   color: #33c4ff;
 }
 
-/* Popular Packages */
-.package-list {
+/* Stats Cards */
+.bottom-card.stats-card {
+  background: #1f2937;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 6px;
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
 }
 
-.package-item {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.bottom-card.stats-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.5), transparent);
 }
 
-.package-icon {
-  font-size: 1.5rem;
-  flex-shrink: 0;
+.bottom-card.stats-card:first-child::before {
+  background: linear-gradient(90deg, #00aeef, #ffcc00);
 }
 
-.package-info {
-  flex: 1;
+.bottom-card.stats-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #ffcc00, #ff5722);
+}
+
+.bottom-card.stats-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #4caf50, #00aeef);
+}
+
+.stats-content {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-}
-
-.package-name {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.package-price {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #ffcc00;
-}
-
-.btn-buy-fast {
-  background: #00aeef;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 7px 14px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn-buy-fast:hover {
-  background: #33c4ff;
-  transform: translateY(-1px);
-}
-
-/* Active Promo */
-.active-promo {
-  border-color: #ffcc00;
-}
-
-.promo-timer {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #ffcc00;
-  background: rgba(255, 204, 0, 0.1);
-  padding: 4px 10px;
-  border-radius: 20px;
-}
-
-.promo-content {
-  display: flex;
   align-items: center;
-  gap: 14px;
-  background: rgba(255, 204, 0, 0.05);
-  border-radius: 10px;
-  padding: 14px;
-}
-
-.promo-badge {
-  background: linear-gradient(135deg, #ffcc00 0%, #ffb800 100%);
-  color: #1f2937;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
+  gap: 3px;
+  flex: 1;
   justify-content: center;
+  min-height: 0;
+}
+
+.stats-value {
   font-family: 'Fredoka', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.promo-text {
-  flex: 1;
-}
-
-.promo-text h4 {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #ffcc00;
-  margin: 0 0 4px 0;
-}
-
-.promo-text p {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.7);
-  margin: 0;
-}
-
-.btn-promo-cta {
-  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
-  color: #ffffff;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 20px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn-promo-cta:hover {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-  transform: translateY(-2px);
-}
-
-/* Daily Missions */
-.mission-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.mission-item {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 10px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.mission-icon {
   font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
   flex-shrink: 0;
 }
 
-.mission-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.mission-name {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.mission-desc {
+.stats-label {
   font-family: 'Nunito', sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.65rem;
   font-weight: 400;
   color: rgba(255, 255, 255, 0.6);
-}
-
-.mission-progress {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.mission-count {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  white-space: nowrap;
-}
-
-.mission-complete {
-  color: #4caf50;
-  font-size: 1rem;
-}
-
-.btn-claim {
-  background: #7c3aed;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  padding: 5px 14px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-claim:hover {
-  background: #8b5cf6;
-  transform: translateY(-1px);
-}
-
-.btn-mission-go {
-  background: transparent;
-  color: #00aeef;
-  border: 1px solid #00aeef;
-  border-radius: 8px;
-  padding: 5px 14px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-mission-go:hover {
-  background: rgba(0, 174, 239, 0.1);
-  transform: translateY(-1px);
-}
-
-/* Trust Badges */
-.trust-badges {
-  background: #1f2937;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  padding: 20px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.trust-badge-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.trust-badge-item > i {
-  font-size: 2rem;
-  color: #00aeef;
+  text-align: center;
   flex-shrink: 0;
-}
-
-.trust-badge-text h4 {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0 0 2px 0;
-}
-
-.trust-badge-text p {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.6);
-  margin: 0;
 }
 
 /* Portal Nav */
@@ -890,380 +783,6 @@
   color: #33c4ff;
 }
 
-/* Account Summary Card */
-.dashboard-summary-card {
-  background: #1f2937;
-  border: 2px solid #00aeef;
-  border-radius: 12px;
-  padding: 14px 16px;
-}
-
-.summary-horizontal .summary-row {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  justify-content: space-between;
-}
-
-.summary-item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  flex: 1;
-}
-
-.summary-label {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.6);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.summary-value {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #ffffff;
-}
-
-.btn-compact {
-  padding: 8px 16px;
-  font-size: 0.75rem;
-  white-space: nowrap;
-}
-
-/* Ensure no text-shadow in dashboard */
-.dashboard-stats-section,
-.dashboard-summary-card {
-  text-shadow: none;
-}
-
-.dashboard-stats-section * {
-  text-shadow: none;
-}
-
-.dashboard-summary-card * {
-  text-shadow: none;
-}
-
-.skeleton-card-badge {
-  width: 60px;
-  height: 20px;
-  border-radius: 10px;
-}
-
-.card-body-skeleton {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.skeleton-info-row {
-  height: 16px;
-  width: 100%;
-}
-
-.skeleton-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  margin: 8px 0;
-}
-
-.skeleton-btn-full {
-  height: 48px;
-  width: 100%;
-  border-radius: 24px;
-}
-
-/* Wallet Balance Panel */
-.wallet-balance-panel {
-  background: #1f2937;
-  border: 2px solid #ffcc00;
-  border-radius: 12px;
-  padding: 10px 14px;
-  display: flex;
-  gap: 16px;
-}
-
-.balance-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.balance-icon {
-  width: 32px;
-  height: 32px;
-  object-fit: contain;
-}
-
-.balance-info {
-  display: flex;
-  flex-direction: column;
-}
-
-.balance-label {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.balance-value {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-/* Quick Actions */
-.quick-stats-row {
-  display: flex;
-  gap: 12px;
-}
-
-.quick-stats-row .btn {
-  flex: 1;
-  border: none;
-  border-radius: 50px;
-  box-shadow: none;
-  padding: 14px 24px;
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  text-align: center;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.quick-stats-row .btn-primary {
-  background: #ffcc00;
-  color: #1f2937;
-}
-
-.quick-stats-row .btn-primary:hover {
-  background: #ffe066;
-  transform: translateY(-2px);
-}
-
-.quick-stats-row .btn-primary:active {
-  transform: translateY(0);
-}
-
-.quick-stats-row .btn-secondary {
-  background: #00aeef;
-  color: #ffffff;
-}
-
-.quick-stats-row .btn-secondary:hover {
-  background: #33c4ff;
-  transform: translateY(-2px);
-}
-
-.quick-stats-row .btn-secondary:active {
-  transform: translateY(0);
-}
-
-/* Dashboard Stats Section */
-.dashboard-stats-section {
-  padding-bottom: 24px;
-}
-
-.dashboard-wallet-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-
-.wallet-stat-card {
-  background: #1f2937;
-  border: 2px solid #ffcc00;
-  border-radius: 16px;
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: all 0.2s ease;
-}
-
-.wallet-stat-card:hover {
-  transform: translateY(-4px);
-  border-color: #ffe066;
-}
-
-.stat-icon {
-  font-size: 2.5rem;
-  color: #ffcc00;
-  margin-bottom: 12px;
-}
-
-.stat-label {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
-}
-
-.stat-value {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #ffffff;
-}
-
-/* Activity Panel */
-.activity-panel {
-  background: #1f2937;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 12px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-}
-
-.section-title {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0;
-}
-
-.view-all-link {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #00aeef;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.view-all-link:hover {
-  color: #33c4ff;
-}
-
-.transaction-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  overflow-y: auto;
-  flex: 1;
-  min-height: 0;
-}
-
-.transaction-list::-webkit-scrollbar {
-  width: 4px;
-}
-
-.transaction-list::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 2px;
-}
-
-.transaction-list::-webkit-scrollbar-thumb {
-  background: rgba(255, 204, 0, 0.3);
-  border-radius: 2px;
-}
-
-.transaction-item {
-  background: #1f2937;
-  border: 2px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  padding: 10px 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: all 0.2s ease;
-}
-
-.transaction-item:hover {
-  border-color: #ffcc00;
-  transform: translateX(3px);
-}
-
-.transaction-icon {
-  width: 36px;
-  height: 36px;
-  background: rgba(255, 204, 0, 0.1);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.transaction-icon i {
-  font-size: 1rem;
-  color: #ffcc00;
-}
-
-.transaction-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.transaction-meta h4 {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #ffffff;
-  margin: 0;
-}
-
-.transaction-meta span {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.transaction-meta small {
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.transaction-amount {
-  font-family: 'Fredoka', sans-serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #4caf50;
-}
-
-.transaction-empty {
-  text-align: center;
-  padding: 40px 20px;
-  font-family: 'Nunito', sans-serif;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.6);
-}
-
-.transaction-empty.loading {
-  color: #ffcc00;
-}
-
 /* Skeleton Loading */
 .skeleton-card {
   min-height: 300px;
@@ -1319,15 +838,6 @@
   gap: 10px;
 }
 
-.skeleton-package .skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.03) 25%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(255, 255, 255, 0.03) 75%
-  );
-}
-
 .skeleton-mission {
   padding: 10px;
   border-radius: 8px;
@@ -1338,98 +848,245 @@
   gap: 10px;
 }
 
-.skeleton-mission .skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.03) 25%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(255, 255, 255, 0.03) 75%
-  );
-}
-
-.skeleton-sidebar-title {
-  width: 70%;
-  height: 24px;
-  margin-bottom: 24px;
-  border-radius: 8px;
-}
-
-.sidebar-links-skeleton {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.skeleton-sidebar-link {
-  height: 48px;
-  width: 100%;
-  border-radius: 12px;
-}
-
-.skeleton-sidebar-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  margin: 16px 0;
-}
-
-.skeleton-sidebar-info {
-  height: 16px;
-  width: 80%;
-  margin-bottom: 10px;
-}
-
-.skeleton-sidebar-btn {
-  height: 44px;
-  width: 100%;
-  border-radius: 22px;
-  margin-top: 16px;
-}
-
-.skeleton-stat-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  margin-bottom: 16px;
-}
-
-.skeleton-stat-label {
-  width: 80px;
-  height: 16px;
-  margin-bottom: 12px;
-}
-
-.skeleton-stat-value {
-  width: 120px;
-  height: 32px;
-}
-
-/* Responsive: Mobile */
-@media (max-width: 960px) {
+/* ===================== TABLET (768px - 1024px) ===================== */
+@media (max-width: 1024px) {
   .dashboard-content-wrapper {
     padding-top: 90px;
     height: calc(100vh - 90px);
+    gap: 6px;
+  }
+
+  .dashboard-single-screen {
+    gap: 6px;
   }
 
   .dashboard-3col-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1.2fr 1.2fr 1.5fr;
     gap: 10px;
   }
 
   .profile-card,
   .wallet-card,
   .activity-card {
-    height: auto;
-    padding: 12px;
+    padding: 8px;
   }
 
   .profile-avatar-wrapper {
-    width: 70px;
-    height: 70px;
+    width: 55px;
+    height: 55px;
   }
 
   .profile-avatar-image {
+    width: 46px;
+    height: 46px;
+  }
+
+  .profile-name {
+    font-size: 1rem;
+  }
+
+  .balance-value-large {
+    font-size: 1rem;
+  }
+
+  .balance-icon-large {
+    width: 30px;
+    height: 30px;
+  }
+
+  .btn-cta {
+    padding: 7px 10px;
+    font-size: 0.7rem;
+  }
+
+  .bottom-grid-3col {
+    gap: 6px;
+  }
+
+  .bottom-card {
+    padding: 8px;
+    gap: 5px;
+  }
+
+  .bottom-card-title {
+    font-size: 0.85rem;
+  }
+
+  .stats-value {
+    font-size: 1.2rem;
+  }
+}
+
+/* ===================== MOBILE (< 768px) ===================== */
+@media (max-width: 767px) {
+  .dashboard-content-wrapper {
+    padding-top: 70px;
+    height: calc(100vh - 70px);
+    gap: 5px;
+  }
+
+  .dashboard-single-screen {
+    gap: 5px;
+  }
+
+  .dashboard-3col-layout {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .profile-card,
+  .wallet-card,
+  .activity-card {
+    padding: 8px;
+  }
+
+  .profile-avatar-wrapper {
+    width: 50px;
+    height: 50px;
+  }
+
+  .profile-avatar-image {
+    width: 42px;
+    height: 42px;
+  }
+
+  .profile-name {
+    font-size: 1rem;
+  }
+
+  .balance-value-large {
+    font-size: 1rem;
+  }
+
+  .balance-icon-large {
+    width: 28px;
+    height: 28px;
+  }
+
+  .btn-cta {
+    padding: 6px 8px;
+    font-size: 0.65rem;
+  }
+
+  .bottom-grid-3col {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  .bottom-card {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .bottom-card-title {
+    font-size: 0.8rem;
+  }
+
+  .stats-value {
+    font-size: 1.1rem;
+  }
+
+  .dashboard-single-screen {
+    gap: 6px;
+  }
+
+  .dashboard-3col-layout {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .profile-card,
+  .wallet-card,
+  .activity-card {
+    padding: 10px;
+  }
+
+  .profile-avatar-wrapper {
+    width: 55px;
+    height: 55px;
+  }
+
+  .profile-avatar-image {
+    width: 46px;
+    height: 46px;
+  }
+
+  .profile-name {
+    font-size: 1.1rem;
+  }
+
+  .balance-value-large {
+    font-size: 1.1rem;
+  }
+
+  .balance-icon-large {
+    width: 30px;
+    height: 30px;
+  }
+
+  .btn-cta {
+    padding: 7px 10px;
+    font-size: 0.7rem;
+  }
+
+  .bottom-grid-3col {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .bottom-card {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .bottom-card-title {
+    font-size: 0.85rem;
+  }
+
+  .stats-value {
+    font-size: 1.2rem;
+  }
+}
+
+/* ===================== DESKTOP (1025px+) ===================== */
+@media (min-width: 1025px) {
+  .dashboard-content-wrapper {
+    padding-top: 100px;
+    height: calc(100vh - 100px);
+    gap: 8px;
+  }
+
+  .dashboard-3col-layout {
+    grid-template-columns: 1.2fr 1.2fr 1.6fr;
+    gap: 12px;
+  }
+
+  .bottom-grid-3col {
+    gap: 8px;
+  }
+}
+
+/* Large Desktop */
+@media (min-width: 1440px) {
+  .dashboard-content-wrapper {
+    padding-top: 100px;
+    height: calc(100vh - 100px);
+  }
+
+  .profile-card,
+  .wallet-card,
+  .activity-card {
+    padding: 10px;
+  }
+
+  .profile-avatar-wrapper {
     width: 60px;
     height: 60px;
+  }
+
+  .profile-avatar-image {
+    width: 50px;
+    height: 50px;
   }
 
   .profile-name {
@@ -1440,56 +1097,25 @@
     font-size: 1.2rem;
   }
 
+  .balance-icon-large {
+    width: 32px;
+    height: 32px;
+  }
+
   .btn-cta {
-    padding: 10px 14px;
-    font-size: 0.8rem;
+    padding: 8px 12px;
+    font-size: 0.7rem;
   }
 
-  .quick-actions-row-mobile {
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
+  .bottom-card {
+    padding: 8px;
   }
 
-  .quick-actions-row-mobile .btn-action {
-    flex: 1;
-    border: none;
-    border-radius: 50px;
-    padding: 10px 12px;
-    font-family: 'Fredoka', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    text-align: center;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background: transparent;
-    border: 2px solid rgba(255, 255, 255, 0.2);
-    color: #ffffff;
+  .bottom-card-title {
+    font-size: 0.9rem;
   }
 
-  .quick-actions-row-mobile .btn-action:hover {
-    border-color: #ffcc00;
-    color: #ffcc00;
-  }
-
-  /* Bottom Section Mobile */
-  .bottom-grid-3col {
-    grid-template-columns: 1fr;
-  }
-
-  .trust-badges {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .trust-badge-item {
-    flex-direction: column;
-    text-align: center;
+  .stats-value {
+    font-size: 1.3rem;
   }
 }

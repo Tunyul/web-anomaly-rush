@@ -201,175 +201,53 @@
                       <span data-i18n="dashboard.activity.empty">Belum ada transaksi.</span>
                     </div>
                   </div>
-                  <div class="activity-footer">
-                    <i class="fa-solid fa-shield-halved"></i>
-                    <span data-i18n="dashboard.activity.secure">Transaksi aman dan terpercaya</span>
-                  </div>
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- Quick Actions Row (Mobile) -->
-          <div class="quick-actions-row-mobile">
-            <a href="/dashboard#settings" class="btn btn-outline btn-action">
-              <i class="fa-solid fa-user-gear"></i>
-              <span data-i18n="dashboard.settings.profile.title">Profile</span>
-            </a>
-            <a href="/dashboard#security" class="btn btn-outline btn-action">
-              <i class="fa-solid fa-shield-halved"></i>
-              <span data-i18n="dashboard.settings.security.title">Security</span>
-            </a>
-            <a href="/help" class="btn btn-outline btn-action">
-              <i class="fa-solid fa-headset"></i>
-              <span data-i18n="dashboard.settings.support.title">Support</span>
-            </a>
-          </div>
-
-          <!-- Bottom Section: Popular Packages, Promo, Daily Missions -->
+          <!-- Bottom Section: Quick Stats -->
           <section class="dashboard-bottom-section">
             <div class="bottom-grid-3col">
-              <!-- Paket Populer -->
-              <div class="bottom-card popular-packages" id="packagesCard">
+              <!-- Total Transactions -->
+              <div class="bottom-card stats-card" id="statsCard">
                 <div class="bottom-card-header">
                   <h3 class="bottom-card-title">
-                    <i class="fa-solid fa-fire"></i>
-                    <span data-i18n="dashboard.popular.title">Paket Populer</span>
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Total Transaksi</span>
                   </h3>
-                  <a href="/topup" class="bottom-card-link" data-i18n="dashboard.popular.view_all"
-                    >Lihat Semua</a
-                  >
                 </div>
-                <div class="package-list" id="packageList">
-                  <div class="package-item skeleton-package" data-skeleton="package">
-                    <div class="skeleton skeleton-icon"></div>
-                    <div style="flex: 1">
-                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
-                      <div class="skeleton skeleton-text"></div>
-                    </div>
-                  </div>
-                  <div class="package-item skeleton-package" data-skeleton="package">
-                    <div class="skeleton skeleton-icon"></div>
-                    <div style="flex: 1">
-                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
-                      <div class="skeleton skeleton-text"></div>
-                    </div>
-                  </div>
-                  <div class="package-item skeleton-package" data-skeleton="package">
-                    <div class="skeleton skeleton-icon"></div>
-                    <div style="flex: 1">
-                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
-                      <div class="skeleton skeleton-text"></div>
-                    </div>
-                  </div>
+                <div class="stats-content">
+                  <span id="totalTransactions" class="stats-value">0</span>
+                  <span class="stats-label">Transaksi berhasil</span>
                 </div>
               </div>
 
-              <!-- Promo Aktif -->
-              <div class="bottom-card active-promo">
+              <!-- Total Spent -->
+              <div class="bottom-card stats-card">
                 <div class="bottom-card-header">
                   <h3 class="bottom-card-title">
-                    <i class="fa-solid fa-gift"></i>
-                    <span data-i18n="dashboard.promo.title">Promo Aktif</span>
+                    <i class="fa-solid fa-coins"></i>
+                    <span>Total Pengeluaran</span>
                   </h3>
-                  <span class="promo-timer">2h 45m 12s</span>
                 </div>
-                <div class="promo-content">
-                  <div class="promo-badge">2x</div>
-                  <div class="promo-text">
-                    <h4 data-i18n="dashboard.promo.bonus_title">BONUS 2X COIN AKTIF!</h4>
-                    <p data-i18n="dashboard.promo.bonus_desc">
-                      Top up sekarang dan dapatkan bonus coin tambahan!
-                    </p>
-                  </div>
-                  <a href="/topup" class="btn-promo-cta" data-i18n="dashboard.action.topup"
-                    >TOP UP SEKARANG</a
-                  >
+                <div class="stats-content">
+                  <span id="totalSpent" class="stats-value">Rp 0</span>
+                  <span class="stats-label">Semua waktu</span>
                 </div>
               </div>
 
-              <!-- Misi Harian -->
-              <div class="bottom-card daily-missions" id="missionsCard">
+              <!-- Last Top Up -->
+              <div class="bottom-card stats-card">
                 <div class="bottom-card-header">
                   <h3 class="bottom-card-title">
-                    <i class="fa-solid fa-bullseye"></i>
-                    <span data-i18n="dashboard.missions.title">Misi Harian</span>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <span>Top Up Terakhir</span>
                   </h3>
-                  <a
-                    href="/missions"
-                    class="bottom-card-link"
-                    data-i18n="dashboard.missions.view_all"
-                    >Lihat Semua</a
-                  >
                 </div>
-                <div class="mission-list" id="missionList">
-                  <div class="mission-item skeleton-mission" data-skeleton="mission">
-                    <div class="skeleton skeleton-icon"></div>
-                    <div style="flex: 1">
-                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
-                      <div class="skeleton skeleton-text"></div>
-                    </div>
-                    <div
-                      class="skeleton"
-                      style="width: 60px; height: 28px; border-radius: 8px"
-                    ></div>
-                  </div>
-                  <div class="mission-item skeleton-mission" data-skeleton="mission">
-                    <div class="skeleton skeleton-icon"></div>
-                    <div style="flex: 1">
-                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
-                      <div class="skeleton skeleton-text"></div>
-                    </div>
-                    <div
-                      class="skeleton"
-                      style="width: 60px; height: 28px; border-radius: 8px"
-                    ></div>
-                  </div>
-                  <div class="mission-item skeleton-mission" data-skeleton="mission">
-                    <div class="skeleton skeleton-icon"></div>
-                    <div style="flex: 1">
-                      <div class="skeleton skeleton-text skeleton-text--lg"></div>
-                      <div class="skeleton skeleton-text"></div>
-                    </div>
-                    <div
-                      class="skeleton"
-                      style="width: 60px; height: 28px; border-radius: 8px"
-                    ></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Trust Badges -->
-            <div class="trust-badges">
-              <div class="trust-badge-item">
-                <i class="fa-solid fa-shield-halved"></i>
-                <div class="trust-badge-text">
-                  <h4 data-i18n="dashboard.trust.secure_title">Transaksi Aman</h4>
-                  <p data-i18n="dashboard.trust.secure_desc">Pembayaran terenkripsi 100% aman</p>
-                </div>
-              </div>
-              <div class="trust-badge-item">
-                <i class="fa-solid fa-bolt"></i>
-                <div class="trust-badge-text">
-                  <h4 data-i18n="dashboard.trust.fast_title">Proses Cepat</h4>
-                  <p data-i18n="dashboard.trust.fast_desc">Top up 1-5 menit otomatis masuk</p>
-                </div>
-              </div>
-              <div class="trust-badge-item">
-                <i class="fa-solid fa-headset"></i>
-                <div class="trust-badge-text">
-                  <h4 data-i18n="dashboard.trust.support_title">Support 24/7</h4>
-                  <p data-i18n="dashboard.trust.support_desc">Tim kami siap membantu kapan saja</p>
-                </div>
-              </div>
-              <div class="trust-badge-item">
-                <i class="fa-solid fa-certificate"></i>
-                <div class="trust-badge-text">
-                  <h4 data-i18n="dashboard.trust.guarantee_title">Garansi Saldo</h4>
-                  <p data-i18n="dashboard.trust.guarantee_desc">
-                    Saldo masuk atau uang kembali 100%
-                  </p>
+                <div class="stats-content">
+                  <span id="lastTopUp" class="stats-value">-</span>
+                  <span class="stats-label">Terakhir diperbarui</span>
                 </div>
               </div>
             </div>

@@ -26,7 +26,16 @@ function initPromoTimer() {
   const promoTimerEl = document.querySelector('.promo-timer');
   if (!promoTimerEl) return;
 
-  let totalSeconds = 2 * 3600 + 45 * 60 + 12;
+  const STORAGE_KEY = 'promo_expiry';
+  const DEFAULT_EXPIRY = Date.now() + (2 * 3600 + 45 * 60 + 12) * 1000;
+  const expiryTime = parseInt(localStorage.getItem(STORAGE_KEY), 10) || DEFAULT_EXPIRY;
+
+  let totalSeconds = Math.max(0, Math.floor((expiryTime - Date.now()) / 1000));
+
+  if (totalSeconds <= 0) {
+    localStorage.setItem(STORAGE_KEY, String(DEFAULT_EXPIRY));
+    totalSeconds = Math.floor((DEFAULT_EXPIRY - Date.now()) / 1000);
+  }
 
   const updateTimer = () => {
     const hours = Math.floor(totalSeconds / 3600);
@@ -47,63 +56,26 @@ function initPromoTimer() {
   }, 1000);
 }
 
-function renderPackages(packages) {
-  const packageList = document.getElementById('packageList');
-  if (!packageList || !packages?.length) return;
+function renderStats(transactions) {
+  const totalTransactions = transactions.filter((t) => t.status === 'success').length;
+  const totalSpent = transactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+  const lastTopUp = transactions.length > 0 ? transactions[0].created_at : '-';
 
-  const realPackages = packages
-    .slice(0, 3)
-    .map(
-      (pkg) => `
-      <div class="package-item">
-        <div class="package-icon">${pkg.icon || '💎'}</div>
-        <div class="package-info">
-          <span class="package-name">${pkg.name}</span>
-          <span class="package-price">${pkg.price}</span>
-        </div>
-        <a href="/topup" class="btn-buy-fast">${t('dashboard.popular.buy', 'Beli Cepat')}</a>
-      </div>
-    `,
-    )
-    .join('');
+  const totalTransactionsEl = document.getElementById('totalTransactions');
+  if (totalTransactionsEl) {
+    totalTransactionsEl.textContent = totalTransactions;
+  }
 
-  packageList.insertAdjacentHTML('afterbegin', realPackages);
+  const totalSpentEl = document.getElementById('totalSpent');
+  if (totalSpentEl) {
+    totalSpentEl.textContent = `Rp ${formatNumber(totalSpent)}`;
+  }
 
-  const skeletonPackages = packageList.querySelectorAll('.skeleton-package');
-  skeletonPackages.forEach((el) => (el.style.display = 'none'));
-}
-
-function renderMissions(missions) {
-  const missionList = document.getElementById('missionList');
-  if (!missionList || !missions?.length) return;
-
-  const realMissions = missions
-    .map(
-      (mission) => `
-      <div class="mission-item">
-        <div class="mission-icon">${mission.icon}</div>
-        <div class="mission-info">
-          <span class="mission-name">${mission.name}</span>
-          <span class="mission-desc">${mission.desc}</span>
-        </div>
-        <div class="mission-progress">
-          <span class="mission-count">${mission.progress}</span>
-          ${
-            mission.completed
-              ? `<i class="fa-solid fa-circle-check mission-complete"></i>
-                 <button class="btn-claim">${t('dashboard.missions.claim', 'Klaim')}</button>`
-              : `<button class="btn-mission-go">${t('dashboard.missions.go', 'Pergi')}</button>`
-          }
-        </div>
-      </div>
-    `,
-    )
-    .join('');
-
-  missionList.insertAdjacentHTML('afterbegin', realMissions);
-
-  const skeletonMissions = missionList.querySelectorAll('.skeleton-mission');
-  skeletonMissions.forEach((el) => (el.style.display = 'none'));
+  const lastTopUpEl = document.getElementById('lastTopUp');
+  if (lastTopUpEl) {
+    const date = new Date(lastTopUp);
+    lastTopUpEl.textContent = formatDate(date.toISOString());
+  }
 }
 
 async function fetchDashboardData() {
@@ -111,16 +83,13 @@ async function fetchDashboardData() {
     const token = window.authSession?.getAccessToken();
     if (!token) return;
 
-    const response = await fetch(`${API_URL}/dashboard/data`, {
+    const response = await fetch(`${API_URL}/users/dashboard/data`, {
       headers: { Authorization: `Bearer ${token}` },
     });
 
     if (!response.ok) return;
 
-    const data = await response.json();
-
-    if (data.packages) renderPackages(data.packages);
-    if (data.missions) renderMissions(data.missions);
+    renderStats(latestTransactions);
   } catch (error) {
     console.error('Failed to fetch dashboard data:', error);
   }
@@ -202,6 +171,16 @@ async function fetchWallet() {
     const gemsDisplay = document.getElementById('gemsDisplay');
     if (gemsDisplay) {
       gemsDisplay.textContent = formatNumber(wallet.gems || 0);
+    }
+
+    const walletCoinBalance = document.getElementById('walletCoinBalance');
+    if (walletCoinBalance) {
+      walletCoinBalance.textContent = formatNumber(wallet.balance || wallet.coins || 0);
+    }
+
+    const walletGemBalance = document.getElementById('walletGemBalance');
+    if (walletGemBalance) {
+      walletGemBalance.textContent = formatNumber(wallet.gems || wallet.gems || 0);
     }
   } catch (error) {
     console.error(error);
