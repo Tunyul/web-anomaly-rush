@@ -2,6 +2,7 @@ const { User, Wallet, TopupTransaction, GrantLedger, AuditLog, sequelize } = req
 const { Op } = require('sequelize');
 const { serializeTransaction } = require('../services/topupSettlementService');
 const { validationResult } = require('express-validator');
+const { getPublishedCatalog } = require('../utils/catalogPolicy');
 const {
   normalizeGameUid,
   startUidVerification,
@@ -274,6 +275,45 @@ exports.getTransactions = async (req, res, next) => {
     });
 
     res.json(transactions.map(serializeTransaction));
+  } catch (error) {
+    next(error);
+  }
+};
+
+exports.getDashboardData = (req, res, next) => {
+  try {
+    const catalog = getPublishedCatalog({ includeRoadmap: false });
+    const packages = catalog.map((product) => ({
+      icon: product.icon_class || 'fa-gem',
+      name: product.name,
+      price: `Rp ${product.pricing.display_amount.toLocaleString('id-ID')}`,
+    }));
+
+    const missions = [
+      {
+        icon: 'fa-solid fa-trophy',
+        name: 'Daily Login',
+        desc: 'Login setiap hari untuk hadiah',
+        progress: '3/7',
+        completed: false,
+      },
+      {
+        icon: 'fa-solid fa-coins',
+        name: 'Top Up First',
+        desc: 'Top up minimal Rp 5.000',
+        progress: 'Rp 23.700',
+        completed: true,
+      },
+      {
+        icon: 'fa-solid fa-gem',
+        name: 'Collect Gems',
+        desc: 'Kumpulkan 1000 gems',
+        progress: '750/1000',
+        completed: false,
+      },
+    ];
+
+    res.json({ packages, missions });
   } catch (error) {
     next(error);
   }

@@ -162,4 +162,31 @@ router.get('/wallet', verifyToken, userController.getWallet);
  */
 router.get('/transactions', verifyToken, userController.getTransactions);
 
+/**
+ * @openapi
+ * /api/v1/dashboard/data:
+ *   get:
+ *     tags: [Dashboard]
+ *     summary: Get dashboard data (packages, missions)
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Dashboard data
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 packages:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ *                 missions:
+ *                   type: array
+ *                   items:
+ *                     type: object
+ */
+router.get('/dashboard/data', verifyToken, userController.getDashboardData);
+
 module.exports = router;

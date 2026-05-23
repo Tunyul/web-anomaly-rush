@@ -67,6 +67,7 @@ const pageRoutes = new Map([
   ['/topup', 'topup.html'],
   ['/orders', 'orders.html'],
   ['/dashboard', 'dashboard.html'],
+  ['/missions', 'dashboard.html'],
 
   ['/mock-checkout', 'mock-checkout.html'],
   ['/terms', 'terms.html'],
