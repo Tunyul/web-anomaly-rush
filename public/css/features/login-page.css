@@ -1,8 +1,9 @@
 /* Login Page Styles */
 
-.auth-page {
+.auth-page.info-page {
   background-color: #1f2937;
-  background: url('assets/background/bg-help-parallax.png') repeat;
+  background-image: url('/assets/background/bg-help-parallax.png');
+  background-repeat: repeat;
   background-size: auto;
   background-position: 0 0;
   animation: authParallaxBg 32s linear infinite;
