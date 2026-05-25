@@ -361,6 +361,7 @@ module.exports = {
   getCurrencyRule,
   getPublishedCatalog,
   getPublishedProductById,
+  buildPublishedProduct,
   getProviderStatusDetails,
   getSupportedPaymentMethods,
   isSupportedPaymentMethod,

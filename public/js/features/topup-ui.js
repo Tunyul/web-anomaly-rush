@@ -14,6 +14,18 @@ const topupAvatarBorders = [
   'assets/profile/borders/border_shadow_v2.png',
 ];
 
+// Helper functions
+function getCurrentUser() {
+  return window.authSession?.getUser() || null;
+}
+
+function getSelectedProduct() {
+  if (!window.state?.selectedProduct || !window.state?.products) {
+    return null;
+  }
+  return window.state.products.find((p) => p.id === window.state.selectedProduct) || null;
+}
+
 function hydrateAccountAvatar(user) {
   const stableIndex = Number(user?.id || 0);
   const avatarImage = document.getElementById('accountAvatarImage');
@@ -195,8 +207,12 @@ function updateSelectionSummary() {
 
 function updatePayButtonState(isLoading = false) {
   const button = document.getElementById('btnPay');
+  const instantButton = document.getElementById('btnInstantPay');
   const canSubmit = Boolean(getCurrentUser() && getSelectedProduct() && state.uidStatus?.verified);
   button.disabled = !canSubmit || isLoading;
+  if (instantButton) {
+    instantButton.disabled = !canSubmit || isLoading;
+  }
 }
 
 function renderGameUidState() {
@@ -280,6 +296,8 @@ function renderOrder(order, statusOverride) {
 }
 
 Object.assign(window, {
+  getCurrentUser,
+  getSelectedProduct,
   renderAccountState,
   renderProducts,
   updateSelectionSummary,

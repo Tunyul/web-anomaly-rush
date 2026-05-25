@@ -7,9 +7,9 @@
     <link rel="icon" type="image/png" href="assets/icon_apk.png" />
     <meta
       name="description"
-      content="Top up resmi Anomaly Rush. Pilih paket aktif, verifikasi UID, lalu buat order dari akun yang sama."
+      content="Top up resmi Anomaly Rush. Isi Gems & Coins instan, verifikasi UID, dan checkout aman dengan metode pembayaran terlengkap."
     />
-    <meta name="theme-color" content="#42A5F5" />
+    <meta name="theme-color" content="#00AEEF" />
     <script src="js/core/i18n-bootstrap.js"></script>
     <link
       rel="preload"
@@ -43,6 +43,8 @@
     <script defer src="js/core/portal-nav.js?v=5"></script>
     <script defer src="js/core/site-footer.js"></script>
     <script type="module" src="/ui/portal-ui.js"></script>
+    <script defer src="js/features/topup-utils.js"></script>
+    <script defer src="js/features/topup-ui.js"></script>
     <script defer src="js/features/topup.js"></script>
   </head>
   <body
@@ -93,183 +95,34 @@
 
     <main class="topup-main topup-page-scrollable">
       <div class="topup-content-wrapper">
-        <!-- Section 1: Full Width -->
-        <section class="topup-section-1">
-          <div class="container">
-            <!-- Trust Banner Wireframe -->
-            <div class="trust-banner-wireframe">
-              <div class="skeleton skeleton-trust-item"></div>
-              <div class="skeleton skeleton-trust-item"></div>
-              <div class="skeleton skeleton-trust-item"></div>
-              <div class="skeleton skeleton-trust-item"></div>
-            </div>
-
-            <!-- UID Verification Wireframe -->
-            <div class="uid-verification-wireframe">
-              <div class="skeleton skeleton-uid-title"></div>
-              <div class="skeleton skeleton-uid-desc"></div>
-              <div class="uid-input-wireframe">
-                <div class="skeleton skeleton-uid-field"></div>
-                <div class="skeleton skeleton-uid-btn"></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <!-- Main Grid Layout (Content + Sidebar) -->
         <div class="container topup-grid-container">
           <!-- Main Content Area (Section 2+) -->
           <div class="topup-main-content">
-            <!-- Section 2: Products Selection -->
-            <section class="topup-section-2">
-              <div class="section-header-wireframe">
-                <div class="skeleton skeleton-section-title"></div>
-                <div class="skeleton skeleton-section-subtitle"></div>
-              </div>
-              <div class="products-grid-wireframe">
-                <div class="product-card-wireframe">
-                  <div class="skeleton skeleton-product-icon"></div>
-                  <div class="skeleton skeleton-product-name"></div>
-                  <div class="skeleton skeleton-product-desc"></div>
-                  <div class="skeleton skeleton-product-badge"></div>
-                  <div class="skeleton skeleton-product-price"></div>
-                </div>
-                <div class="product-card-wireframe">
-                  <div class="skeleton skeleton-product-icon"></div>
-                  <div class="skeleton skeleton-product-name"></div>
-                  <div class="skeleton skeleton-product-desc"></div>
-                  <div class="skeleton skeleton-product-badge"></div>
-                  <div class="skeleton skeleton-product-price"></div>
-                </div>
-                <div class="product-card-wireframe">
-                  <div class="skeleton skeleton-product-icon"></div>
-                  <div class="skeleton skeleton-product-name"></div>
-                  <div class="skeleton skeleton-product-desc"></div>
-                  <div class="skeleton skeleton-product-badge"></div>
-                  <div class="skeleton skeleton-product-price"></div>
-                </div>
-                <div class="product-card-wireframe">
-                  <div class="skeleton skeleton-product-icon"></div>
-                  <div class="skeleton skeleton-product-name"></div>
-                  <div class="skeleton skeleton-product-desc"></div>
-                  <div class="skeleton skeleton-product-badge"></div>
-                  <div class="skeleton skeleton-product-price"></div>
-                </div>
-                <div class="product-card-wireframe">
-                  <div class="skeleton skeleton-product-icon"></div>
-                  <div class="skeleton skeleton-product-name"></div>
-                  <div class="skeleton skeleton-product-desc"></div>
-                  <div class="skeleton skeleton-product-badge"></div>
-                  <div class="skeleton skeleton-product-price"></div>
-                </div>
-                <div class="product-card-wireframe">
-                  <div class="skeleton skeleton-product-icon"></div>
-                  <div class="skeleton skeleton-product-name"></div>
-                  <div class="skeleton skeleton-product-desc"></div>
-                  <div class="skeleton skeleton-product-badge"></div>
-                  <div class="skeleton skeleton-product-price"></div>
-                </div>
-              </div>
-            </section>
-
-            <!-- Section 3: Payment Methods -->
-            <section class="topup-section-3">
-              <div class="section-header-wireframe">
-                <div class="skeleton skeleton-section-title"></div>
-                <div class="skeleton skeleton-section-subtitle"></div>
-              </div>
-              <div class="payment-methods-wireframe">
-                <div class="payment-category-wireframe">
-                  <div class="skeleton skeleton-payment-category-title"></div>
-                  <div class="payment-options-grid">
-                    <div class="payment-option-wireframe">
-                      <div class="skeleton skeleton-payment-icon"></div>
-                      <div class="skeleton skeleton-payment-name"></div>
-                    </div>
-                    <div class="payment-option-wireframe">
-                      <div class="skeleton skeleton-payment-icon"></div>
-                      <div class="skeleton skeleton-payment-name"></div>
-                    </div>
-                    <div class="payment-option-wireframe">
-                      <div class="skeleton skeleton-payment-icon"></div>
-                      <div class="skeleton skeleton-payment-name"></div>
-                    </div>
-                    <div class="payment-option-wireframe">
-                      <div class="skeleton skeleton-payment-icon"></div>
-                      <div class="skeleton skeleton-payment-name"></div>
-                    </div>
-                  </div>
-                </div>
-                <div class="payment-category-wireframe">
-                  <div class="skeleton skeleton-payment-category-title"></div>
-                  <div class="payment-options-grid">
-                    <div class="payment-option-wireframe">
-                      <div class="skeleton skeleton-payment-icon"></div>
-                      <div class="skeleton skeleton-payment-name"></div>
-                    </div>
-                    <div class="payment-option-wireframe">
-                      <div class="skeleton skeleton-payment-icon"></div>
-                      <div class="skeleton skeleton-payment-name"></div>
-                    </div>
-                    <div class="payment-option-wireframe">
-                      <div class="skeleton skeleton-payment-icon"></div>
-                      <div class="skeleton skeleton-payment-name"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
+            <!-- Section 2: Payment Methods -->
           </div>
 
-          <!-- Sidebar Area -->
+          <!-- Sidebar Area (Sticky) -->
           <aside class="topup-sidebar">
             <div class="sidebar-card skeleton-sidebar-card">
               <div class="skeleton skeleton-sidebar-title"></div>
               <nav class="sidebar-links">
                 <a href="/orders" class="sidebar-link">
                   <i class="fa-solid fa-clock-rotate-left"></i>
-                  Riwayat Transaksi
+                  <span>Riwayat</span>
                 </a>
                 <a href="/help#topup-guide" class="sidebar-link">
                   <i class="fa-solid fa-book-open"></i>
-                  Panduan Top Up
+                  <span>Cara Top Up</span>
                 </a>
                 <a href="/help#faq-payment" class="sidebar-link">
                   <i class="fa-solid fa-circle-question"></i>
-                  FAQ Pembayaran
-                </a>
-                <a href="/support" class="sidebar-link">
-                  <i class="fa-solid fa-headset"></i>
-                  Bantuan Langsung
+                  <span>FAQ</span>
                 </a>
               </nav>
             </div>
           </aside>
         </div>
-
-        <!-- Section 4: Contact CTA -->
-        <section class="topup-contact-cta">
-          <div class="container">
-            <div class="contact-cta-box">
-              <div class="contact-cta-content">
-                <div class="skeleton skeleton-contact-title"></div>
-                <div class="skeleton skeleton-contact-desc"></div>
-                <div class="contact-methods-skeleton">
-                  <div class="skeleton skeleton-contact-icon"></div>
-                  <div class="skeleton skeleton-contact-icon"></div>
-                  <div class="skeleton skeleton-contact-icon"></div>
-                </div>
-                <a href="/support" class="skeleton-btn">
-                  <i class="fa-solid fa-headset"></i>
-                  Hubungi Support
-                </a>
-              </div>
-              <div class="contact-cta-decoration">
-                <div class="contact-character-placeholder"></div>
-              </div>
-            </div>
-          </div>
-        </section>
 
         <footer class="landing-footer skeleton-footer" data-shared-footer>
           <div class="skeleton skeleton-footer-content"></div>

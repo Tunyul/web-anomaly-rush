@@ -1,7 +1,13 @@
-const { TopupTransaction, GrantLedger, Wallet, AuditLog, sequelize } = require('../models');
+const { TopupTransaction, GrantLedger, Wallet, AuditLog, sequelize, User } = require('../models');
 const { getEngineSkuMapping } = require('../utils/skuMapper');
 const { submitGrant } = require('./gameBackendService');
-const { getProviderStatusDetails } = require('../utils/catalogPolicy');
+const {
+  getProviderStatusDetails,
+  getPublishedProductById,
+  buildPublishedProduct,
+  PAYMENT_PROVIDER,
+  buildCheckoutMetadata,
+} = require('../utils/catalogPolicy');
 
 const SUCCESS_STATUSES = new Set(['PAID', 'SUCCESS']);
 const FAILED_STATUSES = new Set(['FAILED']);
@@ -740,7 +746,188 @@ const settleTopup = async (settlementArgs) => {
   );
 };
 
+const generateInstantOrderId = () => {
+  const prefix = 'INSTANT-';
+  const timestamp = Date.now();
+  const random = Math.floor(Math.random() * 100000);
+  return `${prefix}${timestamp}-${random}`;
+};
+
+const instantTopup = async ({
+  userId,
+  productId,
+  gameUid,
+  paymentMethod = 'instant',
+  ipAddress = null,
+  userAgent = null,
+}) => {
+  const product = getPublishedProductById(productId);
+  if (!product) {
+    const error = new Error('Product not found');
+    error.statusCode = 404;
+    throw error;
+  }
+
+  if (!gameUid) {
+    const error = new Error('Game UID is required for instant top-up');
+    error.statusCode = 400;
+    throw error;
+  }
+
+  const orderId = generateInstantOrderId();
+  const occurredAt = new Date().toISOString();
+
+  return withTransaction(async (transactionContext) => {
+    const user = await User.findByPk(userId, { transaction: transactionContext });
+    if (!user) {
+      const error = new Error('User not found');
+      error.statusCode = 404;
+      throw error;
+    }
+
+    const wallet = await findWalletOrThrow({
+      userId,
+      transactionContext,
+    });
+
+    const publishedProduct = buildPublishedProduct(product);
+    const grantBreakdown = {
+      coins: publishedProduct.grant.coins || 0,
+      gems: publishedProduct.grant.gems || 0,
+      powerups: publishedProduct.grant.powerups || {},
+      summary: publishedProduct.grant.summary || null,
+    };
+
+    const primaryGrant = getPrimaryGrantSnapshot(
+      grantBreakdown,
+      publishedProduct.pricing.amount,
+      publishedProduct.pricing.amount,
+    );
+
+    const coinsDelta = Number(grantBreakdown.coins || 0);
+    const gemsDelta = Number(grantBreakdown.gems || 0);
+
+    if (coinsDelta > 0) {
+      await wallet.increment('balance', {
+        by: coinsDelta,
+        transaction: transactionContext,
+      });
+    }
+
+    if (gemsDelta > 0) {
+      await wallet.increment('gems', {
+        by: gemsDelta,
+        transaction: transactionContext,
+      });
+    }
+
+    const grantResult = await submitGrant({
+      orderId,
+      gameUid,
+      grantType: primaryGrant.grantType,
+      grantAmount: primaryGrant.grantAmount,
+      productId: product.id,
+      engineSku: publishedProduct.grant.engine_sku,
+      currency: publishedProduct.pricing.currency,
+      paymentProvider: PAYMENT_PROVIDER,
+      providerReference: `instant_${orderId}`,
+    });
+
+    const persistedTransaction = await TopupTransaction.create(
+      {
+        user_id: userId,
+        order_id: orderId,
+        amount: publishedProduct.pricing.amount,
+        currency: publishedProduct.pricing.currency,
+        status: 'success',
+        payment_method: paymentMethod,
+        external_ref: `instant_${orderId}`,
+        game_uid: gameUid,
+        metadata: JSON.stringify({
+          provider: PAYMENT_PROVIDER,
+          product_id: product.id,
+          product_name: product.name,
+          gems_amount: publishedProduct.grant.gems,
+          coins_amount: publishedProduct.grant.coins,
+          grant_type: primaryGrant.grantType,
+          grant_amount: primaryGrant.grantAmount,
+          grant_breakdown: grantBreakdown,
+          instant: true,
+          checkout: buildCheckoutMetadata({
+            orderId,
+            userId,
+            paymentMethod,
+            publishedProduct,
+            paymentSession: {
+              paymentUrl: null,
+              providerReference: `instant_${orderId}`,
+              metadata: { mock: true, requestId: `instant_${orderId}` },
+            },
+            gameUid,
+          }),
+          grant: publishedProduct.grant,
+          bonus_policy: publishedProduct.bonus_policy,
+          catalog_version: publishedProduct.catalog_version,
+          pricing: publishedProduct.pricing,
+        }),
+      },
+      { transaction: transactionContext },
+    );
+
+    const ledgerEntry = await GrantLedger.create(
+      {
+        transaction_id: persistedTransaction.id,
+        wallet_id: wallet.id,
+        amount: primaryGrant.grantAmount,
+        type: 'credit',
+        reference: `INSTANT_${orderId.toUpperCase()}`,
+        description: `Instant top-up ${primaryGrant.grantType} via ${paymentMethod}`,
+      },
+      { transaction: transactionContext },
+    );
+
+    await AuditLog.create(
+      {
+        user_id: userId,
+        action: 'TOPUP_INSTANT_SUCCESS',
+        entity_type: 'TopupTransaction',
+        entity_id: orderId,
+        changes: JSON.stringify({
+          product_id: product.id,
+          product_name: product.name,
+          grant_type: primaryGrant.grantType,
+          grant_amount: primaryGrant.grantAmount,
+          coins_added: coinsDelta,
+          gems_added: gemsDelta,
+          game_uid: gameUid,
+          payment_method: paymentMethod,
+        }),
+        ip_address: ipAddress,
+        user_agent: userAgent,
+      },
+      { transaction: transactionContext },
+    );
+
+    return {
+      state: 'success',
+      order_id: orderId,
+      product_id: product.id,
+      product_name: product.name,
+      grant_type: primaryGrant.grantType,
+      grant_amount: primaryGrant.grantAmount,
+      coins_added: coinsDelta,
+      gems_added: gemsDelta,
+      wallet_balance: Number(wallet.balance || 0),
+      wallet_gems: Number(wallet.gems || 0),
+      catalog_version: publishedProduct.catalog_version,
+      grant_breakdown: grantBreakdown,
+      receipt: grantResult.receipt,
+    };
+  });
+};
+
 module.exports = {
   serializeTransaction,
   settleTopup,
+  instantTopup,
 };

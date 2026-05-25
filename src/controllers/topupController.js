@@ -1,7 +1,11 @@
 const { TopupTransaction, AuditLog, User, sequelize } = require('../models');
 const logger = require('../config/logger');
 const config = require('../config/env');
-const { serializeTransaction, settleTopup } = require('../services/topupSettlementService');
+const {
+  serializeTransaction,
+  settleTopup,
+  instantTopup,
+} = require('../services/topupSettlementService');
 const { validationResult } = require('express-validator');
 const {
   createPaymentSession,
@@ -289,6 +293,44 @@ exports.getOrder = async (req, res, next) => {
     res.json({
       ...serializeTransaction(transaction),
       order_state: transaction.status,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// POST /api/v1/topup/instant - Instant top-up (direct grant without payment redirect)
+exports.instantTopup = async (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
+
+  const { product_id, game_uid, payment_method } = req.body;
+  const userId = req.user.id;
+
+  if (!product_id) {
+    return res.status(400).json({ error: 'product_id is required' });
+  }
+
+  const targetGameUid = game_uid || req.user.game_uid;
+  if (!targetGameUid) {
+    return res.status(400).json({ error: 'Game UID is required' });
+  }
+
+  try {
+    const result = await instantTopup({
+      userId,
+      productId: product_id,
+      gameUid: targetGameUid,
+      paymentMethod: payment_method || 'instant',
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
+    });
+
+    res.status(200).json({
+      success: true,
+      ...result,
     });
   } catch (error) {
     next(error);

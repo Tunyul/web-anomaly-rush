@@ -154,6 +154,39 @@ router.get('/order/:order_id', verifyToken, topupController.getOrder);
  */
 router.get('/orders', verifyToken, topupController.listOrders);
 
+// Instant top-up (direct grant without payment redirect)
+/**
+ * @openapi
+ * /api/v1/topup/instant:
+ *   post:
+ *     tags: [Topup]
+ *     summary: Instant top-up with direct grant
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - product_id
+ *             properties:
+ *               product_id:
+ *                 type: string
+ *               game_uid:
+ *                 type: string
+ *               payment_method:
+ *                 type: string
+ *                 default: instant
+ *     responses:
+ *       200:
+ *         description: Instant top-up successful
+ *       400:
+ *         description: Bad request
+ */
+router.post('/instant', verifyToken, topupController.instantTopup);
+
 // Endpoint untuk Webhook (Dipanggil oleh Server Airwallex, tidak butuh login user tapi butuh validasi signature)
 /**
  * @openapi
