@@ -96,8 +96,7 @@
               <span class="topup-kicker">Checkout resmi</span>
               <h1 id="topupHeroTitle">Top Up Anomaly Rush</h1>
               <p>
-                Pilih produk resmi, verifikasi UID game, lalu lanjutkan pembayaran lewat provider
-                yang didukung. Grant hanya diproses backend setelah pembayaran tervalidasi.
+                Pilih produk & verifikasi UID → bayar via payment gateway → saldo otomatis masuk.
               </p>
               <div class="topup-trust-strip" aria-label="Aturan top up">
                 <span><i class="fa-solid fa-id-card"></i> UID terverifikasi</span>
@@ -133,16 +132,15 @@
               <div class="section-header section-header--split">
                 <div>
                   <h2 id="accountTitle" class="topup-section-title">Akun & UID Game</h2>
-                  <p>Login dan UID terverifikasi wajib sebelum checkout terbuka.</p>
+                  <p>Login & verifikasi UID untuk mulai top-up.</p>
                 </div>
-                <a href="/dashboard" class="section-header-link">Dashboard</a>
               </div>
 
               <div id="accountSignedOut" class="account-guest-card">
                 <img src="assets/profile/profile_basic.png" alt="" />
                 <div class="account-guest-copy">
                   <strong>Belum login</strong>
-                  <p>Masuk ke akun Anomaly Rush untuk menautkan UID dan membuat order.</p>
+                  <p>Login & hubungkan UID sebelum top-up.</p>
                 </div>
                 <a href="/login?redirect=%2Ftopup" class="btn btn-primary">Masuk</a>
               </div>
@@ -162,7 +160,7 @@
                   />
                 </div>
                 <div class="account-info">
-                  <span id="accountSessionBadge" class="account-session">Login aktif</span>
+                  <span id="accountSessionBadge" class="account-session">Online</span>
                   <strong id="accountUsername" class="account-username">-</strong>
                   <span id="accountUidBadge" class="account-uid">Memuat UID...</span>
                 </div>
@@ -171,8 +169,8 @@
               <div id="uidPanel" class="uid-verification-wireframe hidden">
                 <div class="uid-panel-head">
                   <div>
-                    <h3>Verifikasi UID</h3>
-                    <p>Order akan dikunci ke UID game yang sudah lolos verifikasi.</p>
+                    <h3>Verifikasi UID Game</h3>
+                    <p>Masukkan UID game Anda. UID yang dikonfirmasi tidak bisa diubah.</p>
                   </div>
                   <span id="uidPlayerSummary" class="uid-player-summary hidden"></span>
                 </div>
@@ -181,11 +179,11 @@
 
                 <div class="account-meta-grid">
                   <div class="account-meta-item">
-                    <span>UID Game</span>
+                    <span>ID Game (UID)</span>
                     <strong id="uidValue">-</strong>
                   </div>
                   <div class="account-meta-item">
-                    <span>Status</span>
+                    <span>Verifikasi</span>
                     <strong id="uidStatusValue">-</strong>
                   </div>
                 </div>
@@ -197,23 +195,23 @@
                     type="text"
                     inputmode="text"
                     autocomplete="off"
-                    placeholder="Masukkan Game UID"
+                    placeholder="Contoh: 12345678"
                   />
                   <button id="btnVerifyUid" class="uid-verify-btn" type="button">
                     <i class="fa-solid fa-link"></i>
-                    <span>Tautkan UID</span>
+                    <span>Hubungkan UID</span>
                   </button>
                 </div>
 
                 <div id="uidChallengeCard" class="uid-challenge-card hidden">
                   <div>
-                    <span>Kode Challenge</span>
+                    <span>Petunjuk</span>
                     <strong id="uidChallengeCode" class="uid-challenge-code">-</strong>
                     <p id="uidChallengeInstructions" class="uid-challenge-instructions"></p>
                   </div>
                   <button id="btnConfirmUid" class="uid-confirm-btn" type="button">
                     <i class="fa-solid fa-check"></i>
-                    <span>Konfirmasi</span>
+                    <span>Lanjutkan</span>
                   </button>
                 </div>
               </div>
@@ -222,7 +220,7 @@
             <section class="topup-section-2" aria-labelledby="productsTitle">
               <div class="section-header">
                 <h2 id="productsTitle" class="topup-section-title">Katalog Produk</h2>
-                <p>Produk resmi aktif dari katalog game.</p>
+                <p>Pilih paket Gems, Coins, atau Bundle favorit Anda.</p>
               </div>
               <div
                 class="topup-container"
@@ -235,7 +233,7 @@
             <section class="topup-section-3" aria-labelledby="paymentTitle">
               <div class="section-header">
                 <h2 id="paymentTitle" class="topup-section-title">Metode Pembayaran</h2>
-                <p>Metode yang saat ini didukung backend checkout.</p>
+                <p>Pilih metode pembayaran favorit Anda.</p>
               </div>
               <div class="payment-methods" role="radiogroup" aria-label="Metode pembayaran">
                 <button
@@ -315,7 +313,7 @@
             >
               <div class="order-title">
                 <h2 id="orderStatusTitle" class="topup-section-title">Status Order</h2>
-                <p>Status transaksi terakhir dari checkout ini.</p>
+                <p>Lihat status pembayaran terbaru Anda.</p>
               </div>
               <div class="order-grid">
                 <div class="order-item">
@@ -382,10 +380,7 @@
             <div class="contact-box">
               <div class="contact-content">
                 <h3>Butuh bantuan top-up?</h3>
-                <p>
-                  Gunakan jalur support resmi jika pembayaran tertunda, UID salah, atau status order
-                  tidak berubah.
-                </p>
+                <p>Pembayaran tertunda? UID salah? Hubungi kami untuk bantuan.</p>
                 <div class="contact-methods">
                   <a href="/help#faq-payment" class="contact-method">
                     <i class="fa-solid fa-circle-question"></i>

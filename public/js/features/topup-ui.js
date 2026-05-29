@@ -93,6 +93,78 @@ function syncAccountRailSignals() {
   uidBadge.textContent = t('topup.account.uid_verified', 'UID terverifikasi');
 }
 
+function getAccountNavigationAction() {
+  const user = getCurrentUser();
+
+  if (!user) {
+    return { type: 'login', label: 'Masuk', href: '/login?redirect=%2Ftopup' };
+  }
+
+  const uidStatus = state.uidStatus;
+
+  if (!uidStatus || !uidStatus.linked) {
+    return { type: 'link_uid', label: 'Verifikasi UID', action: 'scrollToUid' };
+  }
+
+  if (!uidStatus.verified) {
+    return { type: 'verify_uid', label: 'Lanjutkan Verifikasi', action: 'scrollToUid' };
+  }
+
+  return { type: 'dashboard', label: 'Dashboard', href: '/dashboard' };
+}
+
+function getButtonTooltip(type) {
+  const tooltips = {
+    login: 'Login ke akun Anda',
+    link_uid: 'Verifikasi UID game Anda',
+    verify_uid: 'Selesaikan verifikasi UID',
+    dashboard: 'Buka halaman manajemen akun lengkap',
+  };
+  return tooltips[type] || '';
+}
+
+function updateDashboardButton() {
+  const dashboardBtn = document.getElementById('dashboardNavBtn');
+  if (!dashboardBtn) return;
+
+  const action = getAccountNavigationAction();
+  dashboardBtn.textContent = action.label;
+  dashboardBtn.setAttribute('title', getButtonTooltip(action.type));
+
+  dashboardBtn.className = 'section-header-link btn-dashboard-nav';
+
+  switch (action.type) {
+    case 'login':
+      dashboardBtn.classList.add('btn-dashboard-nav--login');
+      break;
+    case 'link_uid':
+    case 'verify_uid':
+      dashboardBtn.classList.add('btn-dashboard-nav--verify');
+      break;
+    default:
+      dashboardBtn.classList.add('btn-dashboard-nav--dashboard');
+  }
+}
+
+function executeAccountAction() {
+  const action = getAccountNavigationAction();
+
+  if (action.href) {
+    window.location.href = action.href;
+    return;
+  }
+
+  if (action.action === 'scrollToUid') {
+    const uidPanel = document.getElementById('uidPanel');
+    if (uidPanel) {
+      uidPanel.classList.remove('hidden');
+      uidPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      uidPanel.classList.add('highlight-panel');
+      setTimeout(() => uidPanel.classList.remove('highlight-panel'), 2000);
+    }
+  }
+}
+
 function renderAccountState() {
   const user = getCurrentUser();
   const signedIn = document.getElementById('accountSignedIn');
@@ -138,7 +210,7 @@ function renderProducts() {
 
   if (!state.products.length) {
     grid.innerHTML =
-      '<div class="transaction-empty">Katalog top up belum tersedia. Coba refresh beberapa saat lagi.</div>';
+      '<div class="transaction-empty">Loading produk... Refresh halaman jika muncul ini.</div>';
     return;
   }
 
@@ -432,4 +504,7 @@ Object.assign(window, {
   renderOrder,
   selectPayment,
   renderOrderStatus,
+  executeAccountAction,
+  updateDashboardButton,
+  getAccountNavigationAction,
 });
