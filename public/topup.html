@@ -43,12 +43,13 @@
     <script defer src="js/core/portal-nav.js?v=5"></script>
     <script defer src="js/core/site-footer.js"></script>
     <script type="module" src="/ui/portal-ui.js"></script>
+    <script defer src="js/features/game-uid.js"></script>
     <script defer src="js/features/topup-utils.js"></script>
     <script defer src="js/features/topup-ui.js"></script>
     <script defer src="js/features/topup.js"></script>
   </head>
   <body
-    class="topup-page with-portal-nav"
+    class="topup-page info-page with-portal-nav"
     data-info-page="topup"
     data-info-layout-version="2026-04-info-v1"
   >
@@ -62,13 +63,7 @@
         >
         <div class="nav-links" id="portalNavTopup">
           <a href="/" class="nav-link nav-link--primary" data-i18n="nav.home">Home</a>
-          <a
-            href="/update"
-            class="nav-link nav-link--primary"
-            data-nav-section="2"
-            data-i18n="nav.updates"
-            >Update</a
-          >
+          <a href="/update" class="nav-link nav-link--primary" data-i18n="nav.updates">Update</a>
           <a
             href="/topup"
             class="highlight active nav-link nav-link--primary nav-link--topup"
@@ -95,18 +90,272 @@
 
     <main class="topup-main topup-page-scrollable">
       <div class="topup-content-wrapper">
-        <!-- Main Grid Layout (Content + Sidebar) -->
+        <section class="topup-hero-panel" id="section-1-new" aria-labelledby="topupHeroTitle">
+          <div class="container topup-hero-grid">
+            <div class="topup-hero-copy">
+              <span class="topup-kicker">Checkout resmi</span>
+              <h1 id="topupHeroTitle">Top Up Anomaly Rush</h1>
+              <p>
+                Pilih produk resmi, verifikasi UID game, lalu lanjutkan pembayaran lewat provider
+                yang didukung. Grant hanya diproses backend setelah pembayaran tervalidasi.
+              </p>
+              <div class="topup-trust-strip" aria-label="Aturan top up">
+                <span><i class="fa-solid fa-id-card"></i> UID terverifikasi</span>
+                <span><i class="fa-solid fa-database"></i> Ledger backend</span>
+                <span><i class="fa-solid fa-shield-halved"></i> Webhook verified</span>
+                <span><i class="fa-solid fa-receipt"></i> Status order</span>
+              </div>
+              <div class="topup-hero-actions">
+                <a href="#productsTitle" class="quick-action-btn quick-action-btn--primary">
+                  <i class="fa-solid fa-gem"></i>
+                  <span>Pilih Produk</span>
+                </a>
+                <a href="/orders" class="quick-action-btn quick-action-btn--secondary">
+                  <i class="fa-solid fa-clock-rotate-left"></i>
+                  <span>Riwayat Order</span>
+                </a>
+              </div>
+            </div>
+            <div class="topup-hero-art" aria-hidden="true">
+              <div class="topup-diamond-burst">
+                <img src="assets/products/diamond-1024x1024.png" alt="" />
+              </div>
+              <div class="topup-diamond-card">
+                <img src="assets/icons/icon_coin_single.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </section>
+
         <div class="container topup-grid-container">
-          <!-- Main Content Area (Section 2+) -->
           <div class="topup-main-content">
-            <!-- Section 2: Payment Methods -->
+            <section class="topup-account-section" aria-labelledby="accountTitle">
+              <div class="section-header section-header--split">
+                <div>
+                  <h2 id="accountTitle" class="topup-section-title">Akun & UID Game</h2>
+                  <p>Login dan UID terverifikasi wajib sebelum checkout terbuka.</p>
+                </div>
+                <a href="/dashboard" class="section-header-link">Dashboard</a>
+              </div>
+
+              <div id="accountSignedOut" class="account-guest-card">
+                <img src="assets/profile/profile_basic.png" alt="" />
+                <div class="account-guest-copy">
+                  <strong>Belum login</strong>
+                  <p>Masuk ke akun Anomaly Rush untuk menautkan UID dan membuat order.</p>
+                </div>
+                <a href="/login?redirect=%2Ftopup" class="btn btn-primary">Masuk</a>
+              </div>
+
+              <div id="accountSignedIn" class="account-summary hidden">
+                <div id="accountAvatar" class="account-avatar">
+                  <img
+                    id="accountAvatarImage"
+                    src="assets/profile/profile_basic.png"
+                    alt="Player avatar"
+                  />
+                  <img
+                    id="accountAvatarBorder"
+                    class="avatar-border"
+                    src="assets/profile/borders/border_gold_premium.png"
+                    alt=""
+                  />
+                </div>
+                <div class="account-info">
+                  <span id="accountSessionBadge" class="account-session">Login aktif</span>
+                  <strong id="accountUsername" class="account-username">-</strong>
+                  <span id="accountUidBadge" class="account-uid">Memuat UID...</span>
+                </div>
+              </div>
+
+              <div id="uidPanel" class="uid-verification-wireframe hidden">
+                <div class="uid-panel-head">
+                  <div>
+                    <h3>Verifikasi UID</h3>
+                    <p>Order akan dikunci ke UID game yang sudah lolos verifikasi.</p>
+                  </div>
+                  <span id="uidPlayerSummary" class="uid-player-summary hidden"></span>
+                </div>
+
+                <div id="uidBanner" class="status-banner hidden" aria-live="polite"></div>
+
+                <div class="account-meta-grid">
+                  <div class="account-meta-item">
+                    <span>UID Game</span>
+                    <strong id="uidValue">-</strong>
+                  </div>
+                  <div class="account-meta-item">
+                    <span>Status</span>
+                    <strong id="uidStatusValue">-</strong>
+                  </div>
+                </div>
+
+                <div class="uid-input-wireframe">
+                  <input
+                    id="gameUidInput"
+                    class="uid-input-field"
+                    type="text"
+                    inputmode="text"
+                    autocomplete="off"
+                    placeholder="Masukkan Game UID"
+                  />
+                  <button id="btnVerifyUid" class="uid-verify-btn" type="button">
+                    <i class="fa-solid fa-link"></i>
+                    <span>Tautkan UID</span>
+                  </button>
+                </div>
+
+                <div id="uidChallengeCard" class="uid-challenge-card hidden">
+                  <div>
+                    <span>Kode Challenge</span>
+                    <strong id="uidChallengeCode" class="uid-challenge-code">-</strong>
+                    <p id="uidChallengeInstructions" class="uid-challenge-instructions"></p>
+                  </div>
+                  <button id="btnConfirmUid" class="uid-confirm-btn" type="button">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Konfirmasi</span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="topup-section-2" aria-labelledby="productsTitle">
+              <div class="section-header">
+                <h2 id="productsTitle" class="topup-section-title">Katalog Produk</h2>
+                <p>Produk resmi aktif dari katalog game.</p>
+              </div>
+              <div
+                class="topup-container"
+                id="productsGrid"
+                role="radiogroup"
+                aria-label="Produk top up"
+              ></div>
+            </section>
+
+            <section class="topup-section-3" aria-labelledby="paymentTitle">
+              <div class="section-header">
+                <h2 id="paymentTitle" class="topup-section-title">Metode Pembayaran</h2>
+                <p>Metode yang saat ini didukung backend checkout.</p>
+              </div>
+              <div class="payment-methods" role="radiogroup" aria-label="Metode pembayaran">
+                <button
+                  class="payment-option selected"
+                  type="button"
+                  data-method="card"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  <i class="fa-solid fa-credit-card"></i>
+                  <span>Card</span>
+                </button>
+                <button
+                  class="payment-option"
+                  type="button"
+                  data-method="apple_pay"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <i class="fa-brands fa-apple"></i>
+                  <span>Apple Pay</span>
+                </button>
+                <button
+                  class="payment-option"
+                  type="button"
+                  data-method="google_pay"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <i class="fa-brands fa-google"></i>
+                  <span>Google Pay</span>
+                </button>
+                <button
+                  class="payment-option"
+                  type="button"
+                  data-method="bank_transfer"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <i class="fa-solid fa-building-columns"></i>
+                  <span>Bank Transfer</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="selection-summary" aria-label="Ringkasan pilihan">
+              <div class="summary-row item">
+                <span>Paket</span>
+                <strong id="selectedPackage">-</strong>
+              </div>
+              <div class="summary-row item">
+                <span>Pembayaran</span>
+                <strong id="selectedPayment">Card</strong>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <strong id="selectedTotal">Rp 0</strong>
+              </div>
+              <div class="pay-button-container">
+                <button id="btnPay" class="pay-button pay-button--checkout" type="button" disabled>
+                  <i class="fa-solid fa-lock"></i>
+                  <span>Buat Order</span>
+                </button>
+                <a class="pay-button pay-button--regular" href="/orders">
+                  <i class="fa-solid fa-receipt"></i>
+                  <span>Lihat Riwayat</span>
+                </a>
+              </div>
+            </section>
+
+            <div id="pageFeedback" class="status-banner hidden" aria-live="polite"></div>
+
+            <section
+              id="orderStatusCard"
+              class="order-status-wireframe hidden"
+              aria-labelledby="orderStatusTitle"
+            >
+              <div class="order-title">
+                <h2 id="orderStatusTitle" class="topup-section-title">Status Order</h2>
+                <p>Status transaksi terakhir dari checkout ini.</p>
+              </div>
+              <div class="order-grid">
+                <div class="order-item">
+                  <span class="order-label">Order ID</span>
+                  <strong id="orderIdValue" class="order-value">-</strong>
+                </div>
+                <div class="order-item">
+                  <span class="order-label">Status</span>
+                  <strong id="orderStatusValue" class="order-value">-</strong>
+                </div>
+                <div class="order-item">
+                  <span class="order-label">Amount</span>
+                  <strong id="orderAmountValue" class="order-value">-</strong>
+                </div>
+              </div>
+              <div class="order-actions">
+                <a id="paymentLink" class="btn btn-primary hidden" href="#" rel="noopener">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                  <span>Buka Pembayaran</span>
+                </a>
+                <button id="simulateButton" class="btn btn-secondary hidden" type="button">
+                  <i class="fa-solid fa-flask"></i>
+                  <span>Simulasi Berhasil</span>
+                </button>
+              </div>
+            </section>
           </div>
 
-          <!-- Sidebar Area (Sticky) -->
           <aside class="topup-sidebar">
-            <div class="sidebar-card skeleton-sidebar-card">
-              <div class="skeleton skeleton-sidebar-title"></div>
+            <div class="sidebar-card">
+              <h3 class="sidebar-title">Navigasi Cepat</h3>
               <nav class="sidebar-links">
+                <a href="#accountTitle" class="sidebar-link">
+                  <i class="fa-solid fa-id-card"></i>
+                  <span>UID</span>
+                </a>
+                <a href="#productsTitle" class="sidebar-link">
+                  <i class="fa-solid fa-gem"></i>
+                  <span>Produk</span>
+                </a>
                 <a href="/orders" class="sidebar-link">
                   <i class="fa-solid fa-clock-rotate-left"></i>
                   <span>Riwayat</span>
@@ -119,13 +368,53 @@
                   <i class="fa-solid fa-circle-question"></i>
                   <span>FAQ</span>
                 </a>
+                <a href="/support" class="sidebar-link">
+                  <i class="fa-solid fa-headset"></i>
+                  <span>Support</span>
+                </a>
               </nav>
             </div>
           </aside>
         </div>
 
-        <footer class="landing-footer skeleton-footer" data-shared-footer>
-          <div class="skeleton skeleton-footer-content"></div>
+        <section class="contact-cta">
+          <div class="container">
+            <div class="contact-box">
+              <div class="contact-content">
+                <h3>Butuh bantuan top-up?</h3>
+                <p>
+                  Gunakan jalur support resmi jika pembayaran tertunda, UID salah, atau status order
+                  tidak berubah.
+                </p>
+                <div class="contact-methods">
+                  <a href="/help#faq-payment" class="contact-method">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span>FAQ</span>
+                  </a>
+                  <a href="/orders" class="contact-method">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Order</span>
+                  </a>
+                  <a href="/support" class="contact-method">
+                    <i class="fa-solid fa-headset"></i>
+                    <span>Support</span>
+                  </a>
+                </div>
+                <a href="/support" class="btn-contact">Hubungi Support</a>
+              </div>
+              <div class="contact-decoration">
+                <img
+                  class="contact-character-img"
+                  src="assets/profile/profile_explorer.png"
+                  alt="Support Anomaly Rush"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="landing-footer footer-skeleton" data-shared-footer>
+          <div class="skeleton footer-content"></div>
         </footer>
       </div>
     </main>

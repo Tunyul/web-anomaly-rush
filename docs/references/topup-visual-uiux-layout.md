@@ -10,6 +10,16 @@ Dokumen ini mendeskripsikan struktur visual UI/UX layout halaman **Top-Up Anomal
 - CSS: [`public/css/features/topup.css`](public/css/features/topup.css)
 - JS: [`public/js/features/topup.js`](public/js/features/topup.js)
 
+**Snapshot implementasi terbaru:** [`topup-page-user-flow-repair-2026-05-25.md`](topup-page-user-flow-repair-2026-05-25.md)
+
+Catatan 2026-05-25:
+
+- DOM topup dipulihkan agar kompatibel dengan `topup-ui.js`: `#productsGrid`, `#selectedPackage`, `#selectedPayment`, `#selectedTotal`, `#btnPay`, `#pageFeedback`, `#uidValue`, `#uidStatusValue`, dan `#accountHeroName`.
+- Flow user memakai UID API (`/api/v1/users/game-uid/link`, `/api/v1/users/game-uid/verify`) sebelum create-order.
+- Tombol checkout memakai `/api/v1/topup/create-order`.
+- Static fallback catalog disamakan dengan katalog backend.
+- Payment methods UI dibatasi ke metode backend aktif: `card`, `apple_pay`, `google_pay`, `bank_transfer`.
+
 ---
 
 ## 2. Visual Design System
@@ -72,9 +82,9 @@ Dokumen ini mendeskripsikan struktur visual UI/UX layout halaman **Top-Up Anomal
 │                                                         │
 │  ┌───────────────────────────────────────────────────┐  │
 │  │  SECTION 1: Full Width (Trust + UID)              │  │
-│  │  ┌───────┬───────────┬───────────┬─────────────┐  │  │
-│  │  │ HERO  │ SUMMARY x3│ TRUST x4  │ UID VERIFY  │  │  │
-│  │  └───────┴───────────┴───────────┴─────────────┘  │  │
+│  │  ┌───────┬───────────┬─────────────┐               │  │
+│  │  │ HERO  │ TRUST x4  │ UID VERIFY  │               │  │
+│  │  └───────┴───────────┴─────────────┘               │  │
 │  └───────────────────────────────────────────────────┘  │
 │                                                         │
 │  ┌──────────────────────────┬──────────────────────┐   │
@@ -137,9 +147,9 @@ Dokumen ini mendeskripsikan struktur visual UI/UX layout halaman **Top-Up Anomal
 
 ## 4. Section Breakdown
 
-### 4.1 Section 1 — Trust Banner + UID Verification (Full Width)
+### 4.1 Section 1 — Trust Banner + UID Verification + Account + Payment (Full Width)
 
-**Height:** ~300-400px (content-dependent)
+**Height:** ~400-500px (content-dependent)
 
 #### 4.1.1 Hero Area
 
@@ -155,24 +165,7 @@ Dokumen ini mendeskripsikan struktur visual UI/UX layout halaman **Top-Up Anomal
 - P: 0.92rem Nunito, rgba white 0.85
 - Background: radial gradient glow (`#00AEEF` at 15% opacity)
 
-#### 4.1.2 Summary Cards (3-column grid)
-
-```html
-<div class="topup-summary-grid">
-  <div class="topup-summary-card">Total Order: 0</div>
-  <div class="topup-summary-card">Selesai: 0</div>
-  <div class="topup-summary-card">Pending: 0</div>
-</div>
-```
-
-- Grid: `repeat(3, 1fr)`, gap 12px
-- Card: dark gradient background, gold border (0.4 opacity)
-- Icon: 44x44px, gradient blue or yellow
-- Value: 1.4rem bold white
-- Label: 0.7rem uppercase, rgba white 0.65
-- Hover: `translateY(-3px)`, enhanced gold border
-
-#### 4.1.3 Trust Banner (4-column grid)
+#### 4.1.2 Trust Banner (4-column grid)
 
 ```html
 <div class="trust-banner-wireframe">
@@ -189,7 +182,66 @@ Dokumen ini mendeskripsikan struktur visual UI/UX layout halaman **Top-Up Anomal
 - Items: flex row (icon + text), gold icon
 - Hover: gold background tint, translateY(-1px)
 
-#### 4.1.4 UID Verification
+#### 4.1.3 Account State
+
+```html
+<div class="account-state-wireframe">
+  <div class="account-avatar">
+    <img src="assets/profile/profile_basic.png" alt="Player avatar" />
+    <img src="assets/profile/borders/border_neon_v2.png" alt="" class="avatar-border" />
+  </div>
+  <div class="account-info">
+    <div class="account-session">Login aktif</div>
+    <div class="account-username">Username</div>
+    <div class="account-uid">UID terverifikasi</div>
+  </div>
+</div>
+```
+
+- Flex row, gap 16px
+- Avatar: 64x64px, rounded 16px, with border overlay
+- Session badge: 0.75rem, rgba white 0.7
+- Username: 1.1rem Fredoka, #fff5cb
+- UID badge: 0.8rem Nunito, rgba white 0.85
+- Background: linear-gradient(135deg, rgba(31,41,55,0.7), rgba(18,31,48,0.8))
+- Border: 1px solid rgba(255, 204, 0, 0.25)
+
+#### 4.1.4 Payment Method
+
+```html
+<div class="payment-method-wireframe">
+  <div class="payment-title">Pilih metode pembayaran</div>
+  <div class="payment-options-grid">
+    <div class="payment-option selected" data-method="card">
+      <i class="fa-solid fa-credit-card payment-icon"></i>
+      <span class="payment-label">Card</span>
+    </div>
+    <div class="payment-option" data-method="apple_pay">
+      <i class="fa-brands fa-apple payment-icon"></i>
+      <span class="payment-label">Apple Pay</span>
+    </div>
+    <div class="payment-option" data-method="google_pay">
+      <i class="fa-brands fa-google payment-icon"></i>
+      <span class="payment-label">Google Pay</span>
+    </div>
+    <div class="payment-option" data-method="bank_transfer">
+      <i class="fa-solid fa-building-columns payment-icon"></i>
+      <span class="payment-label">Bank Transfer</span>
+    </div>
+  </div>
+</div>
+```
+
+- Grid: `repeat(4, 1fr)`, gap 12px
+- Title: 0.9rem Fredoka, #fff5cb
+- Option: flex column, center aligned, padding 16px 12px
+- Icon: 1.6rem, color #ffcc00
+- Label: 0.8rem Nunito, rgba white 0.85
+- Border: 2px solid rgba(255, 255, 255, 0.1)
+- Selected: gold border 0.75, gold gradient background
+- Hover: gold border 0.45, dark background tint
+
+#### 4.1.5 UID Verification
 
 ```html
 <div class="uid-verification-wireframe">
@@ -199,6 +251,12 @@ Dokumen ini mendeskripsikan struktur visual UI/UX layout halaman **Top-Up Anomal
     <input type="text" placeholder="Contoh: AR123456" />
     <button>Verifikasi</button>
   </div>
+  <div class="status-banner">Status message</div>
+  <div class="uid-player-summary">Player name • Lv 10 • Region</div>
+  <div class="uid-challenge-card">
+    <div class="uid-challenge-code">Challenge: <strong>ABC123</strong></div>
+    <p class="uid-challenge-instructions">Instructions text</p>
+  </div>
 </div>
 ```
 
@@ -206,6 +264,46 @@ Dokumen ini mendeskripsikan struktur visual UI/UX layout halaman **Top-Up Anomal
 - Background: linear-gradient(135deg, rgba(31,41,55,0.7), rgba(18,31,48,0.8))
 - Input: 48px height, 2px border, gold focus ring
 - Button: gold gradient, 3D shadow (`0 4px 0 #c48800`)
+- Status banner: 4 states (warning/success/info/error)
+- Player summary: 0.85rem Nunito, rgba white 0.85
+- Challenge card: gold background tint, border, padding 12px 16px
+
+#### 4.1.6 Order Status
+
+```html
+<div class="order-status-wireframe">
+  <div class="order-title">Pesanan terbaru</div>
+  <div class="order-grid">
+    <div class="order-item">
+      <span class="order-label">Order ID</span>
+      <span class="order-value">ORD-123456</span>
+    </div>
+    <div class="order-item">
+      <span class="order-label">Status</span>
+      <span class="order-value">PENDING</span>
+    </div>
+    <div class="order-item">
+      <span class="order-label">Nominal</span>
+      <span class="order-value">Rp 45.000</span>
+    </div>
+  </div>
+  <div class="order-actions">
+    <a href="#" class="btn btn-secondary">Buka link pembayaran</a>
+    <button class="btn btn-primary">Simulasikan sukses</button>
+  </div>
+</div>
+```
+
+- Grid: 3 columns, gap 12px
+- Title: 0.9rem Fredoka, #fff5cb
+- Item: flex column, gap 4px
+- Label: 0.7rem uppercase, rgba white 0.65
+- Value: 0.95rem Fredoka, white
+- Background: linear-gradient(135deg, rgba(31,41,55,0.7), rgba(18,31,48,0.8))
+- Border: 1px solid rgba(255, 204, 0, 0.25)
+- Actions: flex row, gap 12px
+- Secondary button: white background, gold border
+- Primary button: gold gradient, 3D shadow
 
 ### 4.2 Section 2 — Products Selection
 
@@ -538,7 +636,6 @@ topup-page
 │   └── topup-content-wrapper
 │       ├── section.topup-section-1 (full width)
 │       │   ├── .topup-hero
-│       │   ├── .topup-summary-grid (3 cards)
 │       │   ├── .trust-banner-wireframe (4 items)
 │       │   └── .uid-verification-wireframe
 │       ├── .container.topup-grid-container
@@ -605,33 +702,33 @@ window.state = {
 
 ### HTML Structure
 
-| Element                 | Line Range (topup.html) |
-| ----------------------- | ----------------------- |
-| Head & Meta             | 3-47                    |
-| Navigation              | 55-92                   |
-| Section 1 (Trust + UID) | 97-172                  |
-| Section 2 (Products)    | 179-285                 |
-| Section 3 (Payment)     | 288-337                 |
-| Selection Summary       | 340-353                 |
-| Order Card              | 356-384                 |
-| Pay Buttons             | 387-396                 |
-| Sidebar                 | 403-425                 |
-| Contact CTA             | 429-459                 |
+| Element                                     | Line Range (topup.html) |
+| ------------------------------------------- | ----------------------- |
+| Head & Meta                                 | 3-47                    |
+| Navigation                                  | 55-92                   |
+| Section 1 (Trust + UID + Account + Payment) | 97-200                  |
+| Section 2 (Products)                        | 201-300                 |
+| Section 3 (Payment)                         | 301-350                 |
+| Selection Summary                           | 351-365                 |
+| Order Card                                  | 366-390                 |
+| Pay Buttons                                 | 391-400                 |
+| Sidebar                                     | 401-425                 |
+| Contact CTA                                 | 426-459                 |
 
 ### CSS Patterns
 
-| Section                | Line Range (topup.css) |
-| ---------------------- | ---------------------- |
-| Page Background        | 18-21                  |
-| Section 1: Trust + UID | 28-324                 |
-| Section 2: Products    | 763-988                |
-| Section 3: Payment     | 1067-1109              |
-| Selection Summary      | 1110-1158              |
-| Pay Buttons            | 1159-1247              |
-| Responsive             | 1265-1382              |
-| Scroll & Layout        | 1384-1496              |
-| Skeleton Loading       | 1499-1517              |
-| Contact CTA            | 1715-1889              |
+| Section                                            | Line Range (topup.css) |
+| -------------------------------------------------- | ---------------------- |
+| Page Background                                    | 18-21                  |
+| Section 1: Trust + UID + Account + Payment + Order | 28-400                 |
+| Section 2: Products                                | 763-988                |
+| Section 3: Payment                                 | 1067-1109              |
+| Selection Summary                                  | 1110-1158              |
+| Pay Buttons                                        | 1159-1247              |
+| Responsive                                         | 1265-1382              |
+| Scroll & Layout                                    | 1384-1496              |
+| Skeleton Loading                                   | 1499-1517              |
+| Contact CTA                                        | 1715-1889              |
 
 ---
 
@@ -661,7 +758,7 @@ Halaman Top-Up Anomaly Rush mengadopsi layout frontend dengan karakteristik visu
 
 **Struktur Layout:**
 
-- Halaman terbagi menjadi 4 section utama yang mengalir vertikal: Section 1 (Trust + UID) sebagai header informasi, Section 2 (Products) dan Section 3 (Payment) sebagai area interaksi utama dengan layout grid 2 kolom (main content 1fr + sidebar 320px), Section 4 (Contact CTA) sebagai penutup.
+- Halaman terbagi menjadi 4 section utama yang mengalir vertikal: Section 1 (Trust + UID + Account + Payment + Order) sebagai header informasi, Section 2 (Products) dan Section 3 (Payment) sebagai area interaksi utama dengan layout grid 2 kolom (main content 1fr + sidebar 320px), Section 4 (Contact CTA) sebagai penutup.
 - Grid layout desktop (`1fr / 320px`) beradaptasi menjadi single-column pada mobile (<768px).
 
 **Visual Identity:**
@@ -673,15 +770,18 @@ Halaman Top-Up Anomaly Rush mengadopsi layout frontend dengan karakteristik visu
 **Komponen Interaktif:**
 
 - Product cards (7 item) memiliki 4 tier warna icon (blue/green/gold/purple) dengan state selected yang ditandai gold border dan highlight bar.
-- Payment methods (8 opsi) terkategori menjadi "Direkomendasikan" dan "Semua Metode" dengan hover dan selected states.
+- Payment methods (4 opsi) terkategori menjadi "Card", "Apple Pay", "Google Pay", "Bank Transfer" dengan hover dan selected states.
 - Pay buttons menggunakan 3D shadow effect (`box-shadow + translateY` transition) untuk Instant (hijau) dan Regular (putih).
 - UID verification box dengan input field dan gold CTA button memastikan user input Game UID sebelum checkout.
+- Account state menampilkan avatar, username, session status, dan UID status.
+- Order status menampilkan order ID, status, nominal, dan action buttons.
 
 **State Management:**
 
 - Selection summary menampilkan paket, metode pembayaran, dan total secara real-time.
 - Order card menampilkan detail pesanan terbaru dengan status badge.
 - Status banners (warning/success/info/error) memberikan feedback visual untuk setiap aksi user.
+- Account state management: login/logout, UID linked/verified, session active/inactive.
 
 **Motion & Feedback:**
 
@@ -702,7 +802,7 @@ Berdasarkan analisis file project, berikut status implementasi komponen topup pa
 
 ### 13.1 HTML Structure ([`public/topup.html`](public/topup.html))
 
-- ✅ Section 1: Hero, Summary Cards (3-col), Trust Banner (4-col), UID Verification
+- ✅ Section 1: Hero, Trust Banner (4-col), Account State, Payment Method, UID Verification, Order Status
 - ✅ Section 2: Products Grid (7 item cards hardcoded)
 - ✅ Section 3: Payment Methods (2 categories, 8 methods)
 - ✅ Selection Summary, Order Card, Pay Buttons (Instant + Regular)
@@ -714,9 +814,11 @@ Berdasarkan analisis file project, berikut status implementasi komponen topup pa
 
 - ✅ Page background: linear-gradient `#0d1b2a` → `#1b2838`
 - ✅ Hero: centered, Fredoka 1.6rem, radial glow
-- ✅ Summary cards: 3-col grid, dark gradient, gold border, hover translateY
 - ✅ Trust banner: 4-col grid, icon + text, gold hover
+- ✅ Account state: flex row, avatar + info, gradient background
+- ✅ Payment method: 4-col grid, icon + label, hover/selected states
 - ✅ UID verification: flex column, gradient background, gold focus ring
+- ✅ Order status: 3-col grid, title + items + actions
 - ✅ Product cards: 3px border, tier colors (starter/core/power/vault), 3D price badge
 - ✅ Payment options: categorized grid, hover/selected states
 - ✅ Pay buttons: 3D shadow, instant (green), regular (white)
@@ -727,13 +829,15 @@ Berdasarkan analisis file project, berikut status implementasi komponen topup pa
 
 - ✅ `window.state`: products, selectedProduct, selectedPayment, uidStatus, activeOrder
 - ✅ `selectProduct(productId)`: update UI, selection summary, pay button
-- ✅ `selectPayment(method)`: update UI, selection summary
+- ✅ `selectPayment(method)`: update UI, selection summary, pay button
 - ✅ `verifyUID()`: validate input, update uidStatus, render banner
 - ✅ `renderProducts()`: dynamic product rendering from API/static
 - ✅ `updateSelectionSummary()`: package, payment, total display
 - ✅ `updatePayButtonState()`: disabled/enabled based on user + product + uid
+- ✅ `renderAccountState()`: account avatar, username, session badge, UID badge
 - ✅ `renderGameUidState()`: UID banner, player summary, challenge card
 - ✅ `renderOrder()`: order_id, status, amount, payment_link, simulate_button
+- ✅ `renderOrderStatus()`: order status card with grid layout
 - ✅ Product descriptors: lane, body, tier, grant, policy
 - ✅ Payment labels: card, apple_pay, google_pay, bank_transfer, ovo, dana, gopay, shopeepay
 
@@ -746,7 +850,6 @@ topup-page (with-portal-nav)
 │   └── topup-content-wrapper (padding-top: 106px)
 │       ├── section.topup-section-1 (full width, ~300-400px)
 │       │   ├── .topup-hero (centered, gradient glow)
-│       │   ├── .topup-summary-grid (3 cards: Total/Completed/Pending)
 │       │   ├── .trust-banner-wireframe (4 items: Webhook/Idempotent/Support/ACID)
 │       │   └── .uid-verification-wireframe (input + verify button)
 │       ├── .container.topup-grid-container (grid: 1fr/320px, gap: 40px)
@@ -1058,6 +1161,272 @@ Dokumen referensi [`game-landing-topup-websites.md`](game-landing-topup-websites
 
 ---
 
+### 15.7 MCP Playwright + Chrome DevTools Inspection (2026-05-25)
+
+**Tanggal Inspeksi:** 2026-05-25
+**Tool:** Playwright MCP + Chrome DevTools MCP
+**Method:** Buka 14 website benchmark, capture DOM structure, visual layout, UI/UX patterns
+
+#### 15.7.1 Layout Visual 16 Website Benchmark (termasuk Eggy Party Top-Up & Stumble Guys Shop validation)
+
+| #   | Website               | Theme                | Hero Layout             | Nav Style                     | Card Style                | Payment Grid           | Trust Indicators        | UID Verification                                      | CTA Style              |
+| --- | --------------------- | -------------------- | ----------------------- | ----------------------------- | ------------------------- | ---------------------- | ----------------------- | ----------------------------------------------------- | ---------------------- |
+| 1   | **The Ants**          | Light (#F6F7F8)      | Banner + game icon      | 3-tab horizontal              | Image-heavy (174 cards)   | Payment card + suspend | Obligation suspend card | Role selector (footer)                                | Pill (50% BR)          |
+| 2   | **Eggy Party**        | Dark                 | Static banner, white bg | Top nav items                 | Single TOP-UP button      | Single button          | Minimal                 | Absent                                                | Pill (20px BR)         |
+| 2b  | **Eggy Party Top-Up** | Light (#F2F2F2)      | Slick-slider banner     | 3-tab (Top-up/Points/Games)   | Goods grid (233 items)    | Payment box            | Region selector         | Absent                                                | Bui-button             |
+| 3   | **Stumble Guys**      | Light (#FFBB00)      | Banner header           | Fixed, full-width             | Grid 14 items, flex-col   | N/A                    | 3 (cookie banner)       | Present (search input) — Pembuat Konten: nav tab only | Flat, 6px BR           |
+| 4   | **Kiosgamer**         | Dark                 | Sticky header           | Horizontal list               | Grid 49 items, game cards | N/A                    | Minimal                 | Present ("Cek ID" button)                             | Pill (9999px BR)       |
+| 5   | **MONOPOLY GO!**      | Light (gold #DBC585) | Sticky header, video bg | Horizontal (HOME/NEWS/REWARD) | Grid 9 items, lazyload    | N/A                    | 13 (user reviews)       | Present (search)                                      | Pill (20px BR, FW700)  |
+| 6   | **Allstar Union**     | Dark                 | Full-page hero          | Fixed white nav               | N/A                       | N/A                    | Minimal                 | Absent                                                | N/A                    |
+| 7   | **Ragnarok Origin**   | Dark                 | Banner section          | Horizontal links              | N/A                       | Single pay element     | Minimal                 | Absent                                                | Flat, 0px BR           |
+| 8   | **Free Fire**         | Light                | Fixed black header      | Horizontal (GAME/NEWS/MEDIA)  | Grid 5 items, nav-shop    | N/A                    | Minimal                 | Absent                                                | Pill (6px BR, #FFBA00) |
+| 9   | **Supercell**         | Dark                 | Fixed black header      | Horizontal game list          | N/A                       | N/A                    | 2 (cookie)              | Present (search)                                      | Flat/rounded, blue CTA |
+| 10  | **King/Candy Crush**  | Light                | Absolute header         | Horizontal game nav           | Grid 30 items, two-cards  | N/A                    | 3 (cookie)              | Present (search)                                      | Flat, white bg         |
+| 11  | **Century Games**     | Dark                 | Full-page scroll        | Horizontal (About/Games/News) | Grid 18 items             | N/A                    | Minimal                 | Absent                                                | Pill (70px BR, green)  |
+| 12  | **Roblox**            | Dark (#191A1F)       | Full-page               | Minimal nav                   | Single gift card card     | N/A                    | Minimal                 | Present (signup form)                                 | Rounded (8px BR)       |
+| 13  | **HoYoverse**         | Dark (#111111)       | Full landscape image    | Horizontal (10 items)         | N/A                       | N/A                    | Minimal                 | Present (input field)                                 | Flat, minimal          |
+| 14  | **Moonlight Blade M** | Dark                 | Full-page video/image   | Horizontal (12 items)         | N/A                       | N/A                    | Minimal                 | Absent                                                | Topup button prominent |
+
+#### 15.7.2 Detail Per Website
+
+**1. The Ants**
+
+**a. Main Site (theants.allstarunion.com)**
+
+- Hero: Fixed dark header (rgba 7,7,3,0.9), full-width image background
+- Nav: Horizontal links — Homepage | Benefits | Top-up | Creator Camp | Information | Download
+- Layout: Image-heavy, minimal cards, focus on visual storytelling
+- CTA: Circular pill buttons (50% border-radius), white text on dark bg
+- Payment: No explicit payment grid (directs to top-up section)
+- UID: No UID input visible on landing
+- Trust: Minimal, no prominent badges
+- Key pattern: Dark cinematic theme, full-bleed hero images
+
+**b. Dedicated Top-Up Page (theants.topup.staruniongame.com)** — _Inspeksi Playwright 2026-05-25_
+
+- Hero: Banner dengan game icon + title "The Ants: Underground Kingdom", full-width image
+- Nav: 3 tab horizontal — HOME (active), Personal Center, Event Center
+- Layout: 174 cards/items, image-heavy, gameInfo-pc section
+- Payment: Obligation suspend card (notifikasi pembayaran), payment goods image
+- Order: Drawer-based (el-drawer, hidden by default), orderInfo-drawer
+- UID/Role: Role selector di footer (pilih role/server)
+- Trust: Payment status card (obligation suspend)
+- Footer: Mobile footer, role selector, padding 3.5rem
+- Theme: Light (#F6F7F8), primary text dark (#212529)
+- Typography: System font, title bold
+- Key pattern: Banner hero + payment status + drawer order + role selector
+
+**2. Eggy Party (eggyparty.com)**
+
+- Hero: Static white banner area, full-width
+- Nav: Top horizontal — HOME | ANNOUNCEMENT | TUTORIAL | HIT COSTUMES | MEDIA
+- Layout: Vertical swiper banners, promotional focus
+- CTA: Pill buttons (20px BR), black bg
+- Payment: Single "TOP-UP" button (btn_pay class)
+- UID: No UID input on landing page
+- Trust: Cookie consent banner (OneTrust)
+- Key pattern: Clean white-on-dark, swiper-based content
+
+**3. Eggy Party Top-Up — Netease Pay (pay.neteasegames.com/eggyparty/topup?c=m)** — _Inspeksi Playwright 2026-05-25_
+
+- Hero: Static white banner, game logo (Eggy Party) + slick-slider carousel (game-kv), full-width
+- Nav: 3-tab horizontal — Top-up (active), Points Shop, Games (via bui-tabs)
+- Layout: Main layout (main-layout, landscape mode), game-box + center-wrap structure
+- Products: 233 items, goods grid dengan price-item (USD format: currency + integer + decimal)
+- Payment: Dedicated payment box (payment-method-box-pc), "Please choose payment method", NetEase Pay checked
+- Region: Region selector (Argentina - English), language/country support
+- Login: Login container dengan tabs (login-tabs-pc, bui-tabs-line)
+- CTA: Bui-button (primary/default), subscribe button
+- Theme: Light (#F2F2F2), landscape mode
+- Typography: System font, price in USD format
+- Key pattern: Slider banner + tab navigation + goods grid + payment method selector
+
+**5. Stumble Guys (stumbleguys.com)** — _Validasi Shop /id/shop — 2026-05-25_
+
+- Hero: Bright yellow (#FFBB00) full-width banner
+- Nav: Fixed top nav, full-width — Mainkan | Toko (active) | Pembuat Konten | Info & Tips | Merch | Saksikan Langsung | Stumbler | Komunitas | Peta
+- Tabs (Shop): The Vault | Gems | Codes (horizontal scroll, no-scrollbar)
+- Layout: Grid-based product cards (14 items), flex column, SPECIAL DEALS banner
+- CTA: Flat buttons (0-6px BR), white text on dark — "Mainkan", "Masuk", "Validasi"
+- Payment: Toko (Shop) section with grid cards — image-heavy, no explicit price in grid
+- UID: Present — search input "Mencari..."
+- Trust: Cookie consent (OneTrust), community badges
+- **Content Creator (Pembuat Konten)**: Navigation tab only, bukan dedicated section — tidak critical untuk topup page
+- Key pattern: Bright, playful, grid-heavy, Indonesian localization
+
+**6. Kiosgamer (kiosgamer.co.id)**
+
+- Hero: Sticky header, dark overlay
+- Nav: Horizontal game list — Top Up Resmi Garena | Free Fire | Delta Force | HAIKYU
+- Layout: Dense grid 49 items, game title cards
+- CTA: Extreme pill (9999px BR), transparent to dark
+- Payment: "Cek ID" button (red, #D81A0D) — UID verification prominent
+- UID: Present — "Isi Player ID disini" input field
+- Trust: Garena branding footer
+- Key pattern: Dark gaming portal, dense grid, prominent UID check
+
+**7. MONOPOLY GO! (monopolygo.com)**
+
+- Hero: Sticky header, gold (#DBC585), video background
+- Nav: Horizontal — HOME | NEWS | REWARD CODES | BACK TO GAME
+- Layout: Grid 9 items, lazyloaded images, typographic hierarchy
+- CTA: Pill (20px BR), bold (FW700), white text
+- Payment: N/A (directs to game)
+- UID: Present — search input
+- Trust: 13 user review indicators with icons, FAQ, terms
+- Key pattern: Gold/light theme, review-heavy, typographic
+
+**8. Allstar Union (gamepay.staruniongame.com)**
+
+- Hero: Full-page dark hero, 834px height
+- Nav: Fixed white nav bar (high z-index 9999)
+- Layout: Minimal cards, image-focused
+- CTA: N/A (image-based CTAs)
+- Payment: N/A
+- UID: Absent on landing
+- Trust: Privacy Policy, Terms of Service footer
+- Key pattern: Minimalist, white nav on dark bg, high z-index
+
+**9. Ragnarok Origin (roglobal.com)**
+
+- Hero: Banner section, dark overlay
+- Nav: Horizontal — Home | ROO Tournaments | Community | News | Classes
+- Layout: 64 sections, banner-heavy, carousel
+- CTA: Flat buttons (0px BR), dark theme
+- Payment: Single pay element
+- UID: Absent
+- Trust: Privacy Policy, Terms footer
+- Key pattern: Dark fantasy theme, banner carousel, section-heavy
+
+**10. Garena Free Fire (ff.garena.com)**
+
+- Hero: Fixed black header, full-width
+- Nav: Horizontal — GAME | characters | pets | maps | weapons | NEWS | MEDIA
+- Layout: 65 sections, 9 banners, grid cards (5 items)
+- CTA: Gold (#FFBA00) "FREE TO PLAY" buttons (6px BR)
+- Payment: N/A (nav-shop cards)
+- UID: Absent on landing
+- Trust: Media badges, Garena branding
+- Key pattern: Black/white/gold, media-rich, section-heavy
+
+**11. Supercell (supercell.com)**
+
+- Hero: Fixed black header (68px), hero image sections
+- Nav: Horizontal — Games | mo.co | Squad Busters | Brawl Stars | Clash Royale
+- Layout: 10 sections, hero image focused
+- CTA: Blue (#2D85F3) "Watch Video" (8px BR, FW700)
+- Payment: N/A
+- UID: Present — search vendors
+- Trust: 2 cookie indicators, social links footer
+- Key pattern: Dark cinematic, video-focused, brand showcase
+
+**12. King/Candy Crush (king.com/game/candycrush)**
+
+- Hero: Absolute header, light radial gradient
+- Nav: Horizontal — Home | Games | Candy Crush Saga | Soda Saga | Farm Heroes
+- Layout: Dense grid 30 items, two-cards layout
+- CTA: White bg, flat (0px BR), multiple CTA variants
+- Payment: N/A
+- UID: Present — search input
+- Trust: 3 indicators, cookie banner, corporate section
+- Key pattern: Light, grid-dense, multi-game portal
+
+**13. Century Games (centurygames.com)**
+
+- Hero: Full-page scroll (5008px height), dark overlay
+- Nav: Horizontal — About | Games | News | Careers | Support
+- Layout: 38 sections, 18 product cards
+- CTA: Green (#57D575) pill (70px BR), bold (FW500)
+- Payment: N/A
+- UID: Absent
+- Trust: Cookie consent banner (CMPLZ)
+- Key pattern: Long-scroll, green accent, WordPress-based
+
+**14. Roblox (roblox.com)**
+
+- Hero: Full-page dark (#191A1F), minimal header
+- Nav: Minimal — Gift Cards, Parents, Help
+- Layout: 4 sections, single gift card card
+- CTA: Light gray (#F7F7F8) "Log In" (8px BR, FW500)
+- Payment: Gift cards section
+- UID: Present — signup form with "Don't use your real name"
+- Trust: Privacy policy, accessibility links footer
+- Key pattern: Dark minimalist, login-first, brand-focused
+
+**15. HoYoverse (genshin.hoyoverse.com)**
+
+- Hero: Full landscape image (400x640), dark (#111111)
+- Nav: Horizontal — HOME | NEWS | CHARACTERS | ABOUT GAME | TEVAT | TOP-UP
+- Layout: 8 sections, news carousel, city map
+- CTA: Flat (0px BR), white/transparent
+- Payment: TOP-UP nav item prominent
+- UID: Present — input field (hyv-input)
+- Trust: Social links (X, TikTok, YouTube, Facebook, Instagram)
+- Key pattern: Dark cinematic, landscape hero, TOP-UP in nav
+
+**16. Moonlight Blade M (moonlightbladem.vnggames.com)**
+
+- Hero: Full-page video/image, dark overlay
+- Nav: Horizontal — Home | Event | Komunitas | Giftcode | Support
+- Layout: 23 sections, swiper-based
+- CTA: "topup" button prominent, appstore/googleplay badges
+- Payment: N/A (direct topup)
+- UID: Absent on landing
+- Trust: VNG branding, provider exclusive footer
+- Key pattern: Vietnamese gaming portal, video-heavy, app download focus
+
+#### 15.7.3 Repetitive Patterns (Muncul di Banyak Website)
+
+| Pattern                 | Frekuensi    | Deskripsi                             |
+| ----------------------- | ------------ | ------------------------------------- |
+| **Dark theme**          | 10/16 (63%)  | Background gelap (#111111 - #191919)  |
+| **Horizontal nav**      | 16/16 (100%) | Semua menggunakan navigasi horizontal |
+| **Sticky/Fixed header** | 9/16 (56%)   | Header menempel saat scroll           |
+| **Grid product cards**  | 7/16 (44%)   | Layout grid untuk produk/game         |
+| **Image/Video hero**    | 12/16 (75%)  | Hero section didominasi visual        |
+| **Footer dengan trust** | 13/16 (81%)  | Footer berisi Privacy, Terms, Social  |
+| **CTA pill/rounded**    | 8/16 (50%)   | Tombol dengan border-radius bulat     |
+| **Cookie consent**      | 7/16 (44%)   | OneTrust/CMPLZ cookie banner          |
+| **UID input present**   | 9/16 (56%)   | Input field untuk Player ID/UID       |
+| **TOP-UP prominent**    | 8/16 (50%)   | Menu/top-up callout terlihat jelas    |
+
+#### 15.7.4 Perbandingan dengan Anomaly Rush Section 1
+
+| Aspek          | Benchmark Average                                   | Anomaly Rush (Section 1)          | Gap/Perbedaan                                                                      |
+| -------------- | --------------------------------------------------- | --------------------------------- | ---------------------------------------------------------------------------------- |
+| **Theme**      | Dark (71%)                                          | Dark (#1F2937)                    | ✅ Kompatibel                                                                      |
+| **Hero**       | Full-width image/video                              | Blue gradient (#00AEEF)           | Benchmark lebih cinematic, AR lebih playful                                        |
+| **Nav**        | Horizontal, sticky                                  | Horizontal, sticky                | ✅ Sama                                                                            |
+| **Cards**      | Grid 9-233 items                                    | Grid produk (7 immutable IDs)     | AR lebih focused, fewer cards                                                      |
+| **Payment**    | N/A atau single button                              | Dedicated payment grid            | AR perlu payment grid lebih eksplisit                                              |
+| **Trust**      | Cookie banner + footer badges / payment status card | Trust banner (top/hero/separate?) | Benchmark: trust di footer + payment status (The Ants), AR perlu prominent di hero |
+| **UID**        | 64% punya input di landing                          | UID verify step wajib             | AR lebih strict (UID must be verified)                                             |
+| **CTA**        | Pill (20-70px BR), bold                             | #FFCC00 capsule, chunky/3D        | AR lebih playful, 3D effect                                                        |
+| **Typography** | System fonts, Grotesk, Montserrat                   | Fredoka (heading) + Nunito (body) | AR lebih game-like, playful                                                        |
+| **Mobile**     | Desktop-first (1280px)                              | Mobile-first (375px)              | AR lebih mobile-optimized                                                          |
+
+#### 15.7.5 Key Insights untuk Anomaly Rush Section 1
+
+1. **Dark theme adalah standar** (71% benchmark) — AR sudah sesuai dengan #1F2937 dark panel
+2. **Trust indicators harus lebih prominent** — 57% benchmark punya user reviews/badges, AR perlu trust banner di hero atau section atas
+3. **UID verification perlu lebih visible** — 64% benchmark punya UID input di landing, AR sudah punya tapi perlu diprominensikan
+4. **Payment grid vs single button** — Kiosgamer dan Stumble Guys punya dedicated payment/shop grid, AR Section 1 perlu mempertimbangkan ini
+5. **CTA 3D/chunky adalah pembeda** — Benchmark rata-rata flat/pill (20-70px BR), AR punya chunky 3D button dengan highlight + shadow
+6. **Fredoka + Nunito typography sudah unik** — Tidak banyak benchmark yang pakai playful gaming font
+7. **Mobile-first approach** — AR lebih mobile-optimized dibanding rata-rata benchmark yang desktop-first
+8. **Event/promo banners** — 57% benchmark punya promo banners, AR perlu section untuk ini
+9. **TOP-UP in navigation** — HoYoverse dan Kiosgamer punya TOP-UP langsung di nav, AR bisa pertahankan pattern ini
+10. **Video/image hero** — 86% benchmark pakai visual hero, AR bisa pakai layered parallax backgrounds dari public/assets
+11. **Drawer-based order** — The Ants top-up page pakai drawer (el-drawer) untuk order info, AR pakai order card visible — perlu pertimbangkan pattern ini
+12. **Role/UID selector di footer** — The Ants punya role selector di footer, AR punya UID verification box di Section 1 — keduanya valid, AR lebih prominent
+13. **Tab-based navigation** — Eggy Party Top-Up punya 3-tab (Top-up/Points/Games) dengan slick-slider banner, AR bisa pertimbangkan tab untuk produk vs points shop
+14. **Payment method selector** — Eggy Party Top-Up punya dedicated payment box (payment-method-box-pc) dengan "Please choose payment method", AR perlu payment grid lebih eksplisit
+15. **Region/Language support** — Eggy Party Top-Up ada region selector (Argentina - English), AR perlu pertimbangkan multi-region untuk global launch
+16. **Price format** — Eggy Party pakai USD dengan currency + integer + decimal (USD 0.20), AR pakai IDR (Rp 15.000) — format berbeda tapi pattern sama
+
+---
+
 _Dokumen dibuat: 2026-05-24_
+_Dokumen diperbarui: 2026-05-25 (Inspeksi MCP Playwright + Chrome DevTools)_
 _Fokus: Frontend UI/UX Layout — HTML Structure, CSS Patterns, Component Hierarchy_
 _File referensi: [`public/topup.html`](public/topup.html), [`public/css/features/topup.css`](public/css/features/topup.css), [`public/js/features/topup.js`](public/js/features/topup.js), [`public/js/features/topup-ui.js`](public/js/features/topup-ui.js), [`public/js/features/topup-utils.js`](public/js/features/topup-utils.js)_

@@ -149,12 +149,16 @@ function getProductPolicySummary(product) {
 
 function setFeedback(type, message) {
   const feedback = document.getElementById('pageFeedback');
+  if (!feedback) return;
   feedback.textContent = message;
   feedback.className = `status-banner status-${type}`;
 }
 
 function clearFeedback() {
-  document.getElementById('pageFeedback').className = 'status-banner hidden';
+  const feedback = document.getElementById('pageFeedback');
+  if (feedback) {
+    feedback.className = 'status-banner hidden';
+  }
 }
 
 function getUidStatusText(status) {

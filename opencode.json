@@ -1,5 +1,7 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "model": "khrisna/Santoso",
+  "small_model": "khrisna/Santoso",
   "provider": {
     "khrisna": {
       "npm": "@ai-sdk/openai-compatible",
@@ -12,44 +14,12 @@
         "Santoso": {
           "name": "Santoso"
         }
-      },
-      "mcp_servers": {
-        "playwright": {
-          "enabled": true,
-          "npm": "@playwright/mcp",
-          "description": "E2E testing browser dengan Playwright",
-          "use_when": "testing UI components, navigation, interactions, responsive behavior",
-          "timeout": 60
-        },
-        "chrome_devtools": {
-          "enabled": true,
-          "npm": "chrome-devtools-mcp",
-          "description": "Browser debugging dengan Chrome DevTools",
-          "use_when": "debugging layout, inspecting elements, network monitoring, performance",
-          "timeout": 60
-        },
-        "redis": {
-          "enabled": true,
-          "npm": "redis-mcp",
-          "description": "Redis caching dan session management",
-          "use_when": "test caching, rate limiting, session storage, webhook queue",
-          "timeout": 30
-        }
       }
     }
   },
-  "model": "khrisna/Santoso",
-  "small_model": "khrisna/Santoso",
-  "instructions": [
-    ".lingma/MEMORY-COMPACT-GUIDE.md",
-    "AGENTS.md",
-    ".rules/project-rules.md",
-    ".lingma/rules/web-anomaly-rush-rules.md"
-  ],
   "permission": {
     "edit": "ask",
-    "bash": "ask",
-    "skill": "ask"
+    "bash": "ask"
   },
   "watcher": {
     "ignore": [
