@@ -167,3 +167,51 @@ Setelah ada perubahan:
 - **Sentry**: Optional error tracking via `@sentry/node`.
 - **OpenTelemetry**: Optional tracing via `@opentelemetry/*`.
 - **Logging**: Winston with file (error.log, combined.log) + console (development).
+
+## 13) Memory & Configuration Management
+
+### Context Compaction
+
+- **Auto compaction**: Enabled (`compaction.auto: true` dalam opencode.json)
+- **Tail turns**: 15 putaran terakhir dipertahankan setelah kompresi
+- **Compression tool**: Gunakan `compress` untuk mengubah conversation menjadi summary teknis
+- **Trigger criteria**: Kompres saat research concluded, implementation finished, atau dead-end exploration exhausted
+
+### Config Loading Order
+
+1. Global: `~/.config/opencode/opencode.json`
+2. Project: `./opencode.json` (overrides global)
+3. Config dimuat sekali saat start — tidak hot-reload, perlu restart manual setelah edit
+
+### Tool Output Limits
+
+- Maximum lines: 200
+- Maximum bytes: 8192
+- Output melebihi limit → di-truncate ke file sementara
+
+### Watcher Configuration
+
+- Extended ignore patterns: `screenshots/**`, `.lighthouseci/**`, `public/assets/apple/**`, `public/assets/google/**`
+- Purpose: Reduces file system watcher overhead untuk project besar
+
+### Permission Hierarchy
+
+- Top-level permission → Per-agent override
+- Pattern matching: Insertion order matters (last match wins)
+- Actions: `"allow"` | `"ask"` | `"deny"`
+
+### Memory Flow
+
+```
+[User Message] → [Context Accumulation] → [Compaction Check]
+    ├─ YES → Compress old sections → [Summary + Placeholders]
+    └─ NO  → Continue accumulating
+↓
+[Agent Response] → [Tool Output] → [Context Update]
+```
+
+### Best Practices
+
+- JANGAN kompres jika: aktif edit file, error messages masih relevan, file paths/line numbers dibutuhkan
+- KOMPRES JIKA: research concluded, implementation finished, dead-end noise bisa dibuang
+- Gunakan tool `compress` dengan format: `{ topic, content: [{startId, endId, summary}] }`
