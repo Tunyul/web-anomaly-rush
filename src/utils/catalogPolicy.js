@@ -5,12 +5,28 @@ const DEFAULT_PAYMENT_METHODS = ['card', 'apple_pay', 'google_pay', 'bank_transf
 const DEFAULT_LIVE_PRODUCT_IDS = [
   'gems_small',
   'gems_standard',
+  'gems_ultra',
   'gems_big',
   'gems_mega',
   'starter_bundle',
   'progress_bundle',
   'cosmetic_bundle',
+  'powerup_pack',
+  'premium_bundle',
 ];
+
+const DEFAULT_PRODUCT_BADGES = {
+  gems_small: null,
+  gems_standard: 'HEMAT',
+  gems_ultra: 'POPULER',
+  gems_big: 'POPULER',
+  gems_mega: null,
+  starter_bundle: 'NEW',
+  progress_bundle: null,
+  cosmetic_bundle: null,
+  powerup_pack: 'NEW',
+  premium_bundle: 'HEMAT',
+};
 const PAYMENT_PROVIDER = 'airwallex';
 
 // Product catalog from ShopCatalog.gd / TOPUP_PRODUCT_LIST.md
@@ -23,6 +39,7 @@ const products = [
     currency: 'IDR',
     icon_class: 'fa-gem',
     grant: { gems: 100 },
+    badge: DEFAULT_PRODUCT_BADGES.gems_small,
   },
   {
     id: 'gems_standard',
@@ -32,6 +49,7 @@ const products = [
     currency: 'IDR',
     icon_class: 'fa-gem',
     grant: { gems: 330 },
+    badge: DEFAULT_PRODUCT_BADGES.gems_standard,
   },
   {
     id: 'gems_big',
@@ -41,6 +59,7 @@ const products = [
     currency: 'IDR',
     icon_class: 'fa-gem',
     grant: { gems: 950 },
+    badge: DEFAULT_PRODUCT_BADGES.gems_big,
   },
   {
     id: 'gems_mega',
@@ -50,6 +69,7 @@ const products = [
     currency: 'IDR',
     icon_class: 'fa-gem',
     grant: { gems: 2500 },
+    badge: DEFAULT_PRODUCT_BADGES.gems_mega,
   },
   {
     id: 'starter_bundle',
@@ -59,6 +79,7 @@ const products = [
     currency: 'IDR',
     icon_class: 'fa-box',
     grant: { coins: 1000, gems: 100 },
+    badge: DEFAULT_PRODUCT_BADGES.starter_bundle,
   },
   {
     id: 'progress_bundle',
@@ -68,6 +89,7 @@ const products = [
     currency: 'IDR',
     icon_class: 'fa-box',
     grant: { coins: 2500, gems: 250 },
+    badge: DEFAULT_PRODUCT_BADGES.progress_bundle,
   },
   {
     id: 'cosmetic_bundle',
@@ -77,6 +99,37 @@ const products = [
     currency: 'IDR',
     icon_class: 'fa-box',
     grant: { coins: 1500, gems: 200 },
+    badge: DEFAULT_PRODUCT_BADGES.cosmetic_bundle,
+  },
+  {
+    id: 'gems_ultra',
+    name: 'Gems Ultra Pack',
+    category: 'gems',
+    price: 149000,
+    currency: 'IDR',
+    icon_class: 'fa-gem',
+    grant: { gems: 1500 },
+    badge: DEFAULT_PRODUCT_BADGES.gems_ultra,
+  },
+  {
+    id: 'premium_bundle',
+    name: 'Premium Bundle',
+    category: 'bundle',
+    price: 89000,
+    currency: 'IDR',
+    icon_class: 'fa-crown',
+    grant: { coins: 3500, gems: 400 },
+    badge: DEFAULT_PRODUCT_BADGES.premium_bundle,
+  },
+  {
+    id: 'powerup_pack',
+    name: 'Powerup Pack',
+    category: 'bundle',
+    price: 39000,
+    currency: 'IDR',
+    icon_class: 'fa-bolt',
+    grant: { coins: 500, gems: 150 },
+    badge: DEFAULT_PRODUCT_BADGES.powerup_pack,
   },
 ];
 
@@ -238,12 +291,14 @@ const buildPublishedProduct = (product) => {
   const liveProductIds = getLiveProductIds();
   const primaryGrantAmount = getPrimaryGrantAmount(product.grant);
   const isLive = liveProductIds.includes(product.id);
+  const productBadge = product.badge || DEFAULT_PRODUCT_BADGES[product.id] || null;
 
   return {
     ...product,
     catalog_version: CATALOG_VERSION,
     live: isLive,
     roadmap: !isLive,
+    promo: Boolean(productBadge),
     pricing: {
       amount: Number(product.price || 0),
       display_amount: Number(product.price || 0),

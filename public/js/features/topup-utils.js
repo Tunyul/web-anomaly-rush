@@ -35,7 +35,7 @@ function getProductDescriptor(product) {
       lane: 'Quick refill',
       body: t(
         'topup.catalog.gems_small.body',
-        'Paket kecil untuk isi cepat saat butuh gems instan ke akun yang sudah terverifikasi.',
+        'Paket kecil untuk isi cepat. Gems instan ke akun terverifikasi.',
       ),
       tier: 'starter',
     },
@@ -43,7 +43,7 @@ function getProductDescriptor(product) {
       lane: 'Most chosen',
       body: t(
         'topup.catalog.gems_standard.body',
-        'Paket standar yang paling aman untuk repeat purchase dan event belanja reguler.',
+        'Paket standar. Aman untuk repeat purchase dan event reguler.',
       ),
       tier: 'core',
     },
@@ -51,39 +51,39 @@ function getProductDescriptor(product) {
       lane: 'Event ready',
       body: t(
         'topup.catalog.gems_big.body',
-        'Cadangan gems besar untuk pemain aktif yang ingin stok premium lebih panjang.',
+        'Stok besar untuk pemain aktif. Premium lebih panjang.',
       ),
       tier: 'power',
     },
     gems_mega: {
-      lane: 'Heavy spender',
+      lane: 'Vault',
       body: t(
         'topup.catalog.gems_mega.body',
-        'Paket gems terbesar dengan value paling tinggi untuk kebutuhan jangka panjang.',
+        'Gems terbesar. Value tertinggi untuk kebutuhan jangka panjang.',
       ),
       tier: 'vault',
     },
     starter_bundle: {
-      lane: 'Starter bundle',
+      lane: 'Starter',
       body: t(
         'topup.catalog.starter_bundle.body',
-        'Bundle entry-level untuk pemain baru dengan coin, gems, dan utilitas run inti.',
+        'Entry-level. Coin, gems, dan utilitas run inti untuk pemain baru.',
       ),
       tier: 'starter',
     },
     progress_bundle: {
-      lane: 'Progress boost',
+      lane: 'Boost',
       body: t(
         'topup.catalog.progress_bundle.body',
-        'Bundle percepatan progres dengan grant paling lengkap untuk account growth.',
+        'Percepatan progres. Grant lengkap untuk account growth.',
       ),
       tier: 'core',
     },
     cosmetic_bundle: {
-      lane: 'Style lane',
+      lane: 'Style',
       body: t(
         'topup.catalog.cosmetic_bundle.body',
-        'Bundle hemat untuk kosmetik dan shield tambahan tanpa mengorbankan supply gems.',
+        'Kosmetik & shield tambahan. Hemat tanpa kurangi supply gems.',
       ),
       tier: 'power',
     },
@@ -107,17 +107,18 @@ function getProductGrantSummary(product) {
 
   const summaryParts = [];
 
-  if (Number(grant.coins || 0) > 0) {
-    summaryParts.push(`${formatNumber(grant.coins)} coin`);
-  }
-
   if (Number(grant.gems || 0) > 0) {
     summaryParts.push(`${formatNumber(grant.gems)} gems`);
   }
 
+  if (Number(grant.coins || 0) > 0) {
+    summaryParts.push(`${formatNumber(grant.coins)} coins`);
+  }
+
   Object.entries(grant.powerups || {}).forEach(([key, value]) => {
     if (Number(value || 0) > 0) {
-      summaryParts.push(`${formatNumber(value)} ${key.replaceAll('_', ' ')}`);
+      const displayName = key === 'run_boost' ? 'Run Boost' : key.replace(/_/g, ' ');
+      summaryParts.push(`${formatNumber(value)} ${displayName}`);
     }
   });
 
@@ -139,10 +140,10 @@ function getProductPolicySummary(product) {
   }
 
   if (checkoutPolicy.requires_verified_game_uid) {
-    parts.push('UID verified wajib');
+    parts.push('UID required');
   }
 
-  parts.push('Grant backend only');
+  parts.push('Auto-credit');
 
   return parts.join(' • ');
 }

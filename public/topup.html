@@ -223,10 +223,159 @@
               </div>
             </section>
 
+            <!-- EVENT BANNER CAROUSEL (ATM: SEAGM + Eggy Party) -->
+            <section class="event-banner-section">
+              <div class="event-banner-carousel" id="eventBannerCarousel">
+                <div class="event-banner-slide" data-slide="0">
+                  <div class="event-banner-content">
+                    <span class="event-banner-tag"
+                      ><i class="fa-solid fa-fire"></i> PROMO AKTIF</span
+                    >
+                    <h3 class="event-banner-title">Bonus 50% Gems!</h3>
+                    <p class="event-banner-desc">
+                      Top-up mulai Rp 99.000 dan dapatkan bonus gems tambahan.
+                    </p>
+                    <a href="#" class="event-banner-cta" id="btnEventBannerCta">
+                      Top-Up Sekarang <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                  <i class="fa-solid fa-gem event-banner-icon"></i>
+                </div>
+                <div class="event-banner-slide" data-slide="1">
+                  <div class="event-banner-content">
+                    <span class="event-banner-tag"
+                      ><i class="fa-solid fa-star"></i> NEW ARRIVAL</span
+                    >
+                    <h3 class="event-banner-title">Starter Bundle Diskon!</h3>
+                    <p class="event-banner-desc">
+                      Hemat Rp 10.000 untuk pembelian starter bundle pertama.
+                    </p>
+                    <a href="#" class="event-banner-cta">
+                      Lihat Promo <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                  <i class="fa-solid fa-gift event-banner-icon"></i>
+                </div>
+                <div class="event-banner-slide" data-slide="2">
+                  <div class="event-banner-content">
+                    <span class="event-banner-tag"><i class="fa-solid fa-crown"></i> PREMIUM</span>
+                    <h3 class="event-banner-title">Bundle Premium Hemat!</h3>
+                    <p class="event-banner-desc">
+                      Premium Bundle hanya Rp 89.000 — hemat 20% untuk bundle terbesar.
+                    </p>
+                    <a href="#" class="event-banner-cta">
+                      Beli Sekarang <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                  </div>
+                  <i class="fa-solid fa-crown event-banner-icon"></i>
+                </div>
+                <div class="event-banner-dots" id="eventBannerDots">
+                  <button
+                    class="event-banner-dot active"
+                    data-slide="0"
+                    aria-label="Slide 1"
+                  ></button>
+                  <button class="event-banner-dot" data-slide="1" aria-label="Slide 2"></button>
+                  <button class="event-banner-dot" data-slide="2" aria-label="Slide 3"></button>
+                </div>
+              </div>
+            </section>
+
+            <!-- QUICK PROMO CARDS (ATM: SEAGM + Eggy Party) -->
+            <section class="promo-cards-section">
+              <div class="promo-cards-grid" id="promoCardsGrid">
+                <div class="promo-card promo-card--offer">
+                  <span class="promo-card-value">50%<small>BONUS</small></span>
+                  <span class="promo-card-label"
+                    ><i class="fa-solid fa-tag"></i> OFFER SPESIAL</span
+                  >
+                  <h4 class="promo-card-title">Flash Sale Gems!</h4>
+                  <p class="promo-card-desc">Berlaku hingga akhir pekan ini.</p>
+                </div>
+                <div class="promo-card promo-card--welcome">
+                  <span class="promo-card-value">NEW<small>USER</small></span>
+                  <span class="promo-card-label"
+                    ><i class="fa-solid fa-gift"></i> WELCOME BONUS</span
+                  >
+                  <h4 class="promo-card-title">Diskon 10% Pertama!</h4>
+                  <p class="promo-card-desc">Untuk pengguna baru top-up pertama.</p>
+                </div>
+                <div class="promo-card promo-card--flash">
+                  <span class="promo-card-value"><i class="fa-solid fa-bolt"></i></span>
+                  <span class="promo-card-label"><i class="fa-solid fa-clock"></i> TERBATAS</span>
+                  <h4 class="promo-card-title">Bundle Premium!</h4>
+                  <p class="promo-card-desc">Stok terbatas, jangan sampai kehabisan.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- TRUST SIGNALS (ATM: Codashop) -->
+            <section class="trust-signals-section">
+              <div class="trust-signals-row">
+                <span class="trust-signal-item"
+                  ><i class="fa-solid fa-shield-halved"></i> Pembayaran Aman</span
+                >
+                <span class="trust-signal-item"
+                  ><i class="fa-solid fa-bolt-lightning"></i> Instan Masuk</span
+                >
+                <span class="trust-signal-item">
+                  <i class="fa-solid fa-circle-check"></i>
+                  UID Terverifikasi
+                  <span class="trust-signal-verified">VERIFIED</span>
+                </span>
+              </div>
+            </section>
+
+            <!-- TABBED NAVIGATION (ATM: Stumble Guys + Roblox) -->
+            <section class="products-nav-section">
+              <div
+                class="products-tabs"
+                id="productsTabs"
+                role="tablist"
+                aria-label="Filter produk"
+              >
+                <button
+                  class="products-tab active"
+                  data-filter="all"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="productsGrid"
+                >
+                  Semua <span class="products-tab-count" id="countAll">10</span>
+                </button>
+                <button
+                  class="products-tab"
+                  data-filter="gems"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="productsGrid"
+                >
+                  Gems <span class="products-tab-count" id="countGems">5</span>
+                </button>
+                <button
+                  class="products-tab"
+                  data-filter="bundle"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="productsGrid"
+                >
+                  Bundle <span class="products-tab-count" id="countBundle">5</span>
+                </button>
+                <button
+                  class="products-tab"
+                  data-filter="promo"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="productsGrid"
+                >
+                  Promo <span class="products-tab-count" id="countPromo">4</span>
+                </button>
+              </div>
+            </section>
+
             <section class="topup-section-2" aria-labelledby="productsTitle">
               <div class="section-header">
                 <h2 id="productsTitle" class="topup-section-title">Katalog Produk</h2>
-                <p>Pilih paket Gems, Coins, atau Bundle favorit Anda.</p>
               </div>
               <div
                 class="topup-container"
