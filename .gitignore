@@ -52,3 +52,6 @@ database.sqlite-*
 vercel.json
 CHANGELOG.md
 web-anomaly-rush.service
+
+# AI tool cache (opencode)
+.opencode/
