@@ -492,6 +492,11 @@ function renderOrderStatus(order) {
   }
 }
 
+function openLogin() {
+  const currentPath = window.location.pathname;
+  window.location.href = `/login?redirect=${encodeURIComponent(currentPath)}`;
+}
+
 Object.assign(window, {
   getCurrentUser,
   getSelectedProduct,
@@ -507,4 +512,5 @@ Object.assign(window, {
   executeAccountAction,
   updateDashboardButton,
   getAccountNavigationAction,
+  openLogin,
 });

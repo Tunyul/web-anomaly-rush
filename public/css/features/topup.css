@@ -1004,7 +1004,7 @@
   gap: 14px;
   padding: 16px;
   border-radius: 22px;
-  border: 3px solid rgba(78, 209, 250, 0.18);
+  border: none;
   background: linear-gradient(180deg, rgba(18, 31, 48, 0.92), rgba(11, 21, 33, 0.88));
 }
 
@@ -4679,7 +4679,13 @@
 }
 
 .topup-account-section {
-  border: 2px solid rgba(255, 204, 0, 0.2);
+  border: none;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 204, 0, 0.06),
+    transparent,
+    rgba(255, 204, 0, 0.04)
+  );
 }
 
 .topup-section-2,
@@ -4734,20 +4740,21 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 16px;
-  padding: 14px;
-  border: none;
+  gap: 20px;
+  padding: 16px;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .account-guest-card img {
   width: 64px;
   height: 64px;
-  border: 2px solid rgba(255, 204, 0, 0.4);
+  border: none;
   border-radius: 18px;
   object-fit: cover;
   background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 .account-guest-copy strong,
@@ -4767,12 +4774,31 @@
   line-height: 1.35;
 }
 
+.account-guest-card .btn-flat-primary {
+  display: flex;
+  align-self: center;
+  min-width: 100px;
+  height: 44px;
+  padding: 0 28px;
+  border-radius: 12px;
+}
+
+.account-guest-card .btn-flat-primary:hover {
+  background: #e6b800;
+  box-shadow: 0 4px 12px rgba(255, 204, 0, 0.3);
+}
+
+.account-guest-card .btn-flat-primary:active {
+  transform: translateY(0);
+  background: #cc9900;
+}
+
 .account-summary {
   display: flex;
   align-items: center;
   gap: 16px;
   padding: 14px;
-  border: 2px solid rgba(69, 255, 138, 0.2);
+  border: 1px solid rgba(69, 255, 138, 0.15);
   border-radius: 20px;
   background: linear-gradient(180deg, rgba(69, 255, 138, 0.08), rgba(255, 255, 255, 0.03));
 }
@@ -5335,11 +5361,17 @@
 
   .account-guest-card {
     grid-template-columns: auto minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px;
   }
 
+  .account-guest-card .btn-flat-primary,
   .account-guest-card .btn {
     grid-column: 1 / -1;
     width: 100%;
+    min-width: auto;
+    height: 48px;
+    font-size: 1rem;
   }
 
   .uid-input-wireframe,
@@ -5376,7 +5408,6 @@
 
   /* Mobile: reduce border thickness from 4px to 3px */
   .topup-hero-grid,
-  .topup-account-section,
   .topup-section-2,
   .topup-section-3,
   .selection-summary,
@@ -5385,6 +5416,30 @@
   .contact-box {
     border-width: 3px !important;
     border-radius: 20px;
+  }
+
+  .topup-account-section {
+    position: relative;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(18, 31, 48, 0.9), rgba(11, 21, 33, 0.85));
+    border: none;
+    outline: none;
+    border-radius: 24px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  }
+
+  .topup-account-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 24px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 204, 0, 0.08),
+      transparent,
+      rgba(255, 204, 0, 0.05)
+    );
+    pointer-events: none;
   }
 
   .topup-hero-copy h1 {
@@ -5510,6 +5565,36 @@
       inset 0 0 40px rgba(255, 204, 0, 0.15);
     border-color: #ffe066;
   }
+}
+
+.btn-flat-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  background: #ffcc00;
+  color: #1f2937;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    transform 0.15s ease;
+  box-shadow: none;
+  line-height: 1;
+}
+
+.btn-flat-primary:hover {
+  background: #e6b800;
+  transform: translateY(-1px);
+}
+
+.btn-flat-primary:active {
+  transform: translateY(0);
 }
 
 .highlight-panel {

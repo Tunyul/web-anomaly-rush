@@ -142,7 +142,13 @@
                   <strong>Belum login</strong>
                   <p>Login & hubungkan UID sebelum top-up.</p>
                 </div>
-                <a href="/login?redirect=%2Ftopup" class="btn btn-primary">Masuk</a>
+                <button
+                  type="button"
+                  onclick="window.topupUI?.openLogin()"
+                  class="btn-flat-primary"
+                >
+                  MASUK
+                </button>
               </div>
 
               <div id="accountSignedIn" class="account-summary hidden">
