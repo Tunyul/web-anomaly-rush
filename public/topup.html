@@ -373,6 +373,8 @@
               </div>
             </section>
 
+            <!-- SIDEBAR PAYMENT CARD (Moved to main aside below) -->
+
             <section class="topup-section-2" aria-labelledby="productsTitle">
               <div class="section-header">
                 <h2 id="productsTitle" class="topup-section-title">Katalog Produk</h2>
@@ -383,80 +385,6 @@
                 role="radiogroup"
                 aria-label="Produk top up"
               ></div>
-            </section>
-
-            <section class="topup-section-3" aria-labelledby="paymentTitle">
-              <div class="section-header">
-                <h2 id="paymentTitle" class="topup-section-title">Metode Pembayaran</h2>
-                <p>Pilih metode pembayaran favorit Anda.</p>
-              </div>
-              <div class="payment-methods" role="radiogroup" aria-label="Metode pembayaran">
-                <button
-                  class="payment-option selected"
-                  type="button"
-                  data-method="card"
-                  role="radio"
-                  aria-checked="true"
-                >
-                  <i class="fa-solid fa-credit-card"></i>
-                  <span>Card</span>
-                </button>
-                <button
-                  class="payment-option"
-                  type="button"
-                  data-method="apple_pay"
-                  role="radio"
-                  aria-checked="false"
-                >
-                  <i class="fa-brands fa-apple"></i>
-                  <span>Apple Pay</span>
-                </button>
-                <button
-                  class="payment-option"
-                  type="button"
-                  data-method="google_pay"
-                  role="radio"
-                  aria-checked="false"
-                >
-                  <i class="fa-brands fa-google"></i>
-                  <span>Google Pay</span>
-                </button>
-                <button
-                  class="payment-option"
-                  type="button"
-                  data-method="bank_transfer"
-                  role="radio"
-                  aria-checked="false"
-                >
-                  <i class="fa-solid fa-building-columns"></i>
-                  <span>Bank Transfer</span>
-                </button>
-              </div>
-            </section>
-
-            <section class="selection-summary" aria-label="Ringkasan pilihan">
-              <div class="summary-row item">
-                <span>Paket</span>
-                <strong id="selectedPackage">-</strong>
-              </div>
-              <div class="summary-row item">
-                <span>Pembayaran</span>
-                <strong id="selectedPayment">Card</strong>
-              </div>
-              <div class="summary-row total">
-                <span>Total</span>
-                <strong id="selectedTotal">Rp 0</strong>
-              </div>
-              <div class="pay-button-container">
-                <button id="btnPay" class="pay-button pay-button--checkout" type="button" disabled>
-                  <i class="fa-solid fa-lock"></i>
-                  <span>Buat Order</span>
-                </button>
-                <a class="pay-button pay-button--regular" href="/orders">
-                  <i class="fa-solid fa-receipt"></i>
-                  <span>Lihat Riwayat</span>
-                </a>
-              </div>
             </section>
 
             <div id="pageFeedback" class="status-banner hidden" aria-live="polite"></div>
@@ -497,9 +425,10 @@
             </section>
           </div>
 
-          <aside class="topup-sidebar">
-            <div class="sidebar-card">
-              <h3 class="sidebar-title">Navigasi Cepat</h3>
+          <aside class="topup-sidebar topup-sidebar-sticky">
+            <!-- SIDEBAR NAVIGATION CARD -->
+            <div class="sidebar-card sidebar-nav-card">
+              <h3 class="sidebar-title"><i class="fa-solid fa-compass"></i> Navigasi Cepat</h3>
               <nav class="sidebar-links">
                 <a href="#accountTitle" class="sidebar-link">
                   <i class="fa-solid fa-id-card"></i>
@@ -527,41 +456,127 @@
                 </a>
               </nav>
             </div>
-          </aside>
-        </div>
 
-        <section class="contact-cta">
-          <div class="container">
-            <div class="contact-box">
-              <div class="contact-content">
-                <h3>Butuh bantuan top-up?</h3>
-                <p>Pembayaran tertunda? UID salah? Hubungi kami untuk bantuan.</p>
-                <div class="contact-methods">
-                  <a href="/help#faq-payment" class="contact-method">
-                    <i class="fa-solid fa-circle-question"></i>
-                    <span>FAQ</span>
-                  </a>
-                  <a href="/orders" class="contact-method">
+            <!-- SIDEBAR PAYMENT CARD (STICKY) -->
+            <div class="sidebar-card sidebar-payment-card" id="sidebarPaymentCard">
+              <h3 class="sidebar-title"><i class="fa-solid fa-credit-card"></i> Pembayaran</h3>
+              <div class="sidebar-payment-methods" role="radiogroup" aria-label="Metode pembayaran">
+                <button
+                  class="sidebar-payment-option selected"
+                  type="button"
+                  data-method="card"
+                  role="radio"
+                  aria-checked="true"
+                >
+                  <i class="fa-solid fa-credit-card"></i>
+                  <span class="sidebar-payment-name">Card</span>
+                </button>
+                <button
+                  class="sidebar-payment-option"
+                  type="button"
+                  data-method="apple_pay"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <i class="fa-brands fa-apple"></i>
+                  <span class="sidebar-payment-name">Apple Pay</span>
+                </button>
+                <button
+                  class="sidebar-payment-option"
+                  type="button"
+                  data-method="google_pay"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <i class="fa-brands fa-google"></i>
+                  <span class="sidebar-payment-name">GPay</span>
+                </button>
+                <button
+                  class="sidebar-payment-option"
+                  type="button"
+                  data-method="bank_transfer"
+                  role="radio"
+                  aria-checked="false"
+                >
+                  <i class="fa-solid fa-building-columns"></i>
+                  <span class="sidebar-payment-name">Bank</span>
+                </button>
+              </div>
+
+              <!-- SELECTION SUMMARY (Moved to Sidebar) -->
+              <div class="sidebar-summary-card" id="sidebarSummaryCard">
+                <div class="summary-divider"></div>
+                <div class="summary-row item">
+                  <span>Paket</span>
+                  <strong id="selectedPackageSidebar" class="summary-value">-</strong>
+                </div>
+                <div class="summary-row item">
+                  <span>Pembayaran</span>
+                  <strong id="selectedPaymentSidebar" class="summary-value">Card</strong>
+                </div>
+                <div class="summary-row total">
+                  <span>Total</span>
+                  <strong id="selectedTotalSidebar" class="summary-value">Rp 0</strong>
+                </div>
+                <div class="sidebar-pay-button-container">
+                  <button
+                    id="btnPaySidebar"
+                    class="pay-button pay-button--checkout sidebar-cta-btn"
+                    type="button"
+                    disabled
+                    data-action="checkout"
+                  >
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Buat Order</span>
+                  </button>
+                  <a class="pay-button pay-button--regular sidebar-history-link" href="/orders">
                     <i class="fa-solid fa-receipt"></i>
-                    <span>Order</span>
-                  </a>
-                  <a href="/support" class="contact-method">
-                    <i class="fa-solid fa-headset"></i>
-                    <span>Support</span>
+                    <span>Lihat Riwayat</span>
                   </a>
                 </div>
-                <a href="/support" class="btn-contact">Hubungi Support</a>
-              </div>
-              <div class="contact-decoration">
-                <img
-                  class="contact-character-img"
-                  src="assets/profile/profile_explorer.png"
-                  alt="Support Anomaly Rush"
-                />
               </div>
             </div>
+          </aside>
+
+          <!-- CONTACT CTA (Moved inside grid-container for sticky sidebar support) -->
+          <div class="topup-main-content">
+            <section class="contact-cta" id="contactSection">
+              <div class="section-header section-header--split">
+                <div>
+                  <h2 class="topup-section-title">Butuh bantuan top-up?</h2>
+                  <p>Pembayaran tertunda? UID salah? Hubungi kami untuk bantuan.</p>
+                </div>
+              </div>
+
+              <div class="contact-box contact-box--grid">
+                <div class="contact-content">
+                  <div class="contact-methods">
+                    <a href="/help#faq-payment" class="contact-method">
+                      <i class="fa-solid fa-circle-question"></i>
+                      <span>FAQ</span>
+                    </a>
+                    <a href="/orders" class="contact-method">
+                      <i class="fa-solid fa-receipt"></i>
+                      <span>Order</span>
+                    </a>
+                    <a href="/support" class="contact-method">
+                      <i class="fa-solid fa-headset"></i>
+                      <span>Support</span>
+                    </a>
+                  </div>
+                  <a href="/support" class="btn-contact btn-contact--full">Hubungi Support</a>
+                </div>
+                <div class="contact-decoration">
+                  <img
+                    class="contact-character-img"
+                    src="assets/profile/profile_explorer.png"
+                    alt="Support Anomaly Rush"
+                  />
+                </div>
+              </div>
+            </section>
           </div>
-        </section>
+        </div>
 
         <footer class="landing-footer footer-skeleton" data-shared-footer>
           <div class="skeleton footer-content"></div>

@@ -1433,7 +1433,7 @@
 .event-banner-icon {
   position: absolute;
   right: 32px;
-  bottom: 20px;
+  top: 68px;
   font-size: 5rem;
   color: rgba(255, 255, 255, 0.1);
   z-index: 0;
@@ -1464,7 +1464,7 @@
 
 /* === TABBED NAVIGATION (ATM: Stumble Guys + Roblox) === */
 .products-nav-section {
-  margin-bottom: 20px;
+  margin-top: 68px;
   padding: 0;
 }
 
@@ -1526,7 +1526,7 @@
 
 /* === TRUST SIGNALS (ATM: Codashop) === */
 .trust-signals-section {
-  margin-bottom: 20px;
+  margin-top: 68px;
   padding: 16px 20px;
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(31, 41, 55, 0.5), rgba(26, 35, 48, 0.6));
@@ -3268,7 +3268,7 @@
 .skeleton-sidebar-title {
   height: 24px;
   width: 70%;
-  margin-bottom: 20px;
+  margin-top: 68px;
   border-radius: 8px;
 }
 
@@ -3305,6 +3305,33 @@
 
 .skeleton-sidebar-card {
   min-height: 250px;
+}
+
+/* Sidebar Nav Card - Compact */
+.sidebar-nav-card {
+  padding: 14px 16px !important;
+}
+
+.sidebar-nav-card .sidebar-title {
+  font-size: 0.85rem !important;
+  margin-bottom: 10px !important;
+}
+
+.sidebar-nav-card .sidebar-links {
+  gap: 6px !important;
+}
+
+.sidebar-nav-card .sidebar-link {
+  padding: 9px 12px !important;
+  font-size: 0.8rem !important;
+  border-radius: 10px !important;
+  min-height: 38px !important;
+  border-width: 1.5px !important;
+}
+
+.sidebar-nav-card .sidebar-link i {
+  width: 16px !important;
+  font-size: 0.88rem !important;
 }
 
 /* Compact payment options in Section 1 */
@@ -3579,7 +3606,7 @@
   border: 3px dashed rgba(0, 174, 239, 0.4);
   border-radius: 50%;
   background: transparent;
-  margin-bottom: 20px;
+  margin-top: 68px;
   position: relative;
 }
 
@@ -6045,4 +6072,987 @@
 .highlight-panel {
   animation: highlight-pulse 2s ease-in-out;
   border-width: 3px;
+}
+
+/* ===================================
+   QUICK PAYMENT NAVIGATION BAR
+   =================================== */
+
+.payment-nav-bar-section {
+  position: sticky;
+  top: 70px;
+  z-index: 100;
+  margin-bottom: 24px;
+  transition: all 0.3s ease;
+}
+
+.payment-nav-bar {
+  background: linear-gradient(180deg, #1f2937 0%, #111827 100%);
+  border: 3px solid #ffcc00;
+  border-radius: 20px;
+  padding: 16px 24px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(255, 204, 0, 0.15);
+}
+
+.payment-nav-bar-section.sticky-active .payment-nav-bar {
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(255, 204, 0, 0.25);
+}
+
+.payment-nav-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.payment-nav-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffcc00;
+  letter-spacing: 0.5px;
+}
+
+.payment-nav-toggle {
+  background: rgba(255, 204, 0, 0.15);
+  border: 2px solid rgba(255, 204, 0, 0.3);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffcc00;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.payment-nav-toggle:hover {
+  background: rgba(255, 204, 0, 0.25);
+  transform: scale(1.05);
+}
+
+.payment-nav-options {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  transition: all 0.3s ease;
+}
+
+.payment-nav-option {
+  position: relative;
+  flex: 1;
+  min-height: 56px;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d1d5db;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+}
+
+.payment-nav-option i:first-child {
+  font-size: 1.1rem;
+}
+
+.payment-nav-name {
+  line-height: 1;
+}
+
+.payment-nav-check {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 0.7rem;
+  color: #ffcc00;
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.2s ease;
+}
+
+.payment-nav-option:hover {
+  border-color: rgba(255, 204, 0, 0.4);
+  background: rgba(255, 204, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.payment-nav-option.selected {
+  border-color: #ffcc00;
+  background: linear-gradient(180deg, rgba(255, 204, 0, 0.2) 0%, rgba(255, 204, 0, 0.1) 100%);
+  color: #ffcc00;
+  box-shadow:
+    0 4px 16px rgba(255, 204, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.payment-nav-option.selected .payment-nav-check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.payment-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.payment-nav-current {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.payment-nav-cta {
+  font-size: 0.78rem;
+  color: #ffcc00;
+  text-decoration: none;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.payment-nav-cta:hover {
+  color: #ffe066;
+  transform: translateX(2px);
+}
+
+.payment-nav-expanded .payment-nav-options {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 768px) {
+  .payment-nav-bar-section {
+    top: 60px;
+    margin-bottom: 16px;
+  }
+
+  .payment-nav-bar {
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+
+  .payment-nav-title {
+    font-size: 0.9rem;
+  }
+
+  .payment-nav-option {
+    min-height: 48px;
+    font-size: 0.78rem;
+    padding: 6px 10px;
+  }
+
+  .payment-nav-option i:first-child {
+    font-size: 1rem;
+  }
+
+  .payment-nav-check {
+    top: 2px;
+    right: 4px;
+  }
+
+  .payment-nav-cta span {
+    display: none;
+  }
+
+  .payment-nav-cta::after {
+    content: '↓';
+  }
+}
+
+@media (max-width: 480px) {
+  .payment-nav-bar-section {
+    top: 56px;
+  }
+
+  .payment-nav-options {
+    gap: 6px;
+  }
+
+  .payment-nav-option {
+    min-height: 44px;
+    padding: 6px 8px;
+    border-radius: 12px;
+  }
+
+  .payment-nav-name {
+    display: none;
+  }
+
+  .payment-nav-footer {
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-start;
+  }
+
+  .payment-nav-cta::after {
+    content: 'Lainnya ↓';
+    font-size: 0.75rem;
+  }
+}
+
+/* ===================================
+   SIDEBAR PAYMENT STICKY CARD
+   =================================== */
+
+.sidebar-payment-sticky-section {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.topup-sidebar-sticky {
+  position: sticky;
+  z-index: 150;
+}
+
+.sidebar-payment-card {
+  background: linear-gradient(180deg, #1a2332 0%, #0f1924 100%);
+  border: 2px solid #ffcc00;
+}
+
+.sidebar-payment-card:hover {
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(255, 204, 0, 0.18);
+}
+
+.sidebar-payment-card .sidebar-title {
+  margin-bottom: 8px;
+  color: #ffcc00;
+  font-size: 0.9rem;
+}
+
+.sidebar-payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-payment-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #d1d5db;
+  font-family: 'Nunito', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-payment-option i:first-child {
+  font-size: 1.1rem;
+  width: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.sidebar-payment-name {
+  line-height: 1;
+}
+
+.sidebar-payment-option:hover {
+  border-color: rgba(255, 204, 0, 0.4);
+  background: rgba(255, 204, 0, 0.08);
+  transform: translateX(2px);
+}
+
+.sidebar-payment-option.selected {
+  border-color: #ffcc00;
+  background: linear-gradient(180deg, rgba(255, 204, 0, 0.18) 0%, rgba(255, 204, 0, 0.08) 100%);
+  color: #ffcc00;
+  box-shadow:
+    0 2px 8px rgba(255, 204, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-payment-option.selected::after {
+  content: '✓';
+  position: absolute;
+  right: 8px;
+  font-size: 0.8rem;
+  color: #ffcc00;
+  font-weight: 700;
+}
+
+/* Sticky active state */
+.topup-sidebar-sticky.sticky-active {
+  box-shadow:
+    0 4px 28px rgba(0, 0, 0, 0.55),
+    0 0 28px rgba(255, 204, 0, 0.22);
+  border-color: #ffe066;
+}
+
+/* Responsive - Desktop to Tablet */
+@media (max-width: 1024px) {
+  .topup-sidebar-sticky {
+    top: 60px;
+  }
+}
+
+/* Responsive - Tablet */
+@media (max-width: 768px) {
+  .topup-sidebar-sticky {
+    position: sticky;
+    top: 52px;
+    margin-bottom: 10px;
+  }
+
+  .sidebar-payment-option {
+    padding: 7px 10px;
+    font-size: 0.78rem;
+    gap: 6px;
+  }
+
+  .sidebar-payment-option i:first-child {
+    font-size: 1rem;
+    width: 18px;
+  }
+
+  .sidebar-payment-card .sidebar-title {
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+
+  .sidebar-payment-methods {
+    gap: 3px;
+  }
+}
+
+/* Responsive - Small Tablet */
+@media (max-width: 640px) {
+  .topup-sidebar-sticky {
+    top: 48px;
+  }
+
+  .sidebar-payment-option {
+    padding: 7px 9px;
+    gap: 6px;
+    border-radius: 8px;
+  }
+
+  .sidebar-payment-option i:first-child {
+    font-size: 0.95rem;
+    width: 16px;
+  }
+
+  .sidebar-payment-name {
+    font-size: 0.72rem;
+  }
+
+  .sidebar-payment-option.selected::after {
+    right: 4px;
+    font-size: 0.75rem;
+  }
+}
+
+/* Responsive - Mobile */
+@media (max-width: 480px) {
+  .topup-sidebar-sticky {
+    top: 44px;
+  }
+
+  .sidebar-payment-option {
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+
+  .sidebar-payment-option i:first-child {
+    font-size: 0.95rem;
+    width: 16px;
+  }
+
+  .sidebar-payment-name {
+    display: none;
+  }
+
+  .sidebar-payment-option::after {
+    content: '✓';
+    right: 8px !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+/* ===================================
+   SIDEBAR SUMMARY CARD (Checkout Summary)
+   =================================== */
+
+.summary-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 204, 0, 0.4), transparent);
+  margin-bottom: 6px;
+}
+
+.sidebar-summary-card .summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.sidebar-summary-card .summary-row span {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sidebar-summary-card .summary-value {
+  color: #fff;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.sidebar-summary-card .summary-row.total span {
+  color: #ffcc00;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.sidebar-summary-card .summary-row.total .summary-value {
+  color: #ffcc00;
+  font-size: 1rem;
+}
+
+.sidebar-pay-button-container {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.sidebar-cta-btn,
+.sidebar-history-link {
+  padding: 9px 16px;
+  font-size: 0.78rem;
+  border-radius: 8px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 650;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+  height: 38px;
+  box-sizing: border-box;
+}
+
+.sidebar-cta-btn {
+  flex: 1;
+  min-width: 140px;
+  background: linear-gradient(180deg, #ffdd4d 0%, #ffb800 100%);
+  color: #2a1c00;
+  border: 2px solid rgba(11, 21, 32, 0.86);
+  cursor: pointer;
+}
+
+.sidebar-cta-btn:hover:not([disabled]) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 12px rgba(255, 204, 0, 0.22);
+}
+
+.sidebar-cta-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sidebar-history-link {
+  flex: 0 0 auto;
+  width: 140px;
+  background: #ffffff;
+  color: #2a1c00;
+  border: 2px solid rgba(255, 204, 0, 0.3);
+}
+
+.sidebar-history-link:hover {
+  background: rgba(255, 204, 0, 0.1);
+  border-color: rgba(255, 204, 0, 0.4);
+  color: #e6a800;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .sidebar-summary-card {
+    margin-top: 8px;
+    padding-top: 6px;
+  }
+
+  .sidebar-summary-card .summary-row span,
+  .sidebar-summary-card .summary-value {
+    font-size: 0.72rem;
+  }
+
+  .sidebar-summary-card .summary-row.total .summary-value {
+    font-size: 0.9rem;
+  }
+
+  .sidebar-pay-button-container {
+    gap: 6px;
+  }
+
+  .sidebar-cta-btn,
+  .sidebar-history-link {
+    padding: 8px 12px;
+    font-size: 0.74rem;
+    height: 34px;
+    min-width: 120px;
+    width: auto;
+  }
+
+  .sidebar-history-link {
+    width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar-pay-button-container {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sidebar-summary-card .summary-row.total .summary-value {
+    font-size: 0.88rem;
+  }
+
+  .sidebar-cta-btn,
+  .sidebar-history-link {
+    padding: 9px 14px;
+    font-size: 0.76rem;
+    height: 36px;
+    min-width: auto;
+    width: 100%;
+  }
+
+  /* =============================================
+     SIDEBAR CARD COMPACT (Reduced height)
+     ============================================= */
+  .sidebar-card--compact,
+  .topup-sidebar-sticky .sidebar-payment-card {
+    padding: 10px !important;
+  }
+
+  .sidebar-card--compact .sidebar-title,
+  .topup-sidebar-sticky .sidebar-payment-card .sidebar-title {
+    font-size: 0.72rem !important;
+    margin-bottom: 4px !important;
+  }
+
+  /* Payment options - more compact */
+  .sidebar-card--compact .sidebar-payment-option,
+  .topup-sidebar-sticky .sidebar-payment-option {
+    padding: 4px 8px !important;
+    font-size: 0.7rem !important;
+    gap: 4px !important;
+    border-radius: 6px !important;
+  }
+
+  .sidebar-card--compact .sidebar-payment-option i:first-child,
+  .topup-sidebar-sticky .sidebar-payment-option i:first-child {
+    font-size: 0.85rem !important;
+    width: 14px !important;
+  }
+
+  .sidebar-card--compact .sidebar-payment-methods,
+  .topup-sidebar-sticky .sidebar-payment-methods {
+    gap: 2px !important;
+  }
+
+  /* Summary card - more compact */
+  .sidebar-card--compact .sidebar-summary-card,
+  .topup-sidebar-sticky .sidebar-summary-card {
+    margin-top: 4px !important;
+    padding-top: 4px !important;
+  }
+
+  .sidebar-card--compact .summary-row,
+  .topup-sidebar-sticky .summary-row {
+    padding: 2px 0 !important;
+  }
+
+  .sidebar-card--compact .summary-divider,
+  .topup-sidebar-sticky .summary-divider {
+    margin-bottom: 2px !important;
+  }
+
+  .sidebar-card--compact .summary-row span,
+  .topup-sidebar-sticky .summary-row span {
+    font-size: 0.68rem !important;
+  }
+
+  .sidebar-card--compact .summary-row.total span,
+  .topup-sidebar-sticky .summary-row.total span {
+    font-size: 0.7rem !important;
+  }
+
+  .sidebar-card--compact .summary-row.total .summary-value,
+  .topup-sidebar-sticky .summary-row.total .summary-value {
+    font-size: 0.85rem !important;
+  }
+
+  /* Buttons - more compact */
+  .sidebar-card--compact .sidebar-pay-button-container,
+  .topup-sidebar-sticky .sidebar-pay-button-container {
+    margin-top: 4px !important;
+    gap: 2px !important;
+  }
+
+  .sidebar-card--compact .sidebar-cta-btn,
+  .topup-sidebar-sticky .sidebar-cta-btn {
+    padding: 4px 8px !important;
+    font-size: 0.65rem !important;
+    border-radius: 3px !important;
+    gap: 4px !important;
+    line-height: 1.1 !important;
+  }
+
+  .sidebar-card--compact .sidebar-cta-btn i,
+  .topup-sidebar-sticky .sidebar-cta-btn i {
+    font-size: 0.75rem !important;
+    width: auto !important;
+  }
+
+  .sidebar-card--compact .sidebar-history-link,
+  .topup-sidebar-sticky .sidebar-history-link {
+    padding: 3px 8px !important;
+    font-size: 0.58rem !important;
+    border-radius: 3px !important;
+    gap: 4px !important;
+    line-height: 1.1 !important;
+  }
+
+  .sidebar-card--compact .sidebar-history-link i,
+  .topup-sidebar-sticky .sidebar-history-link i {
+    font-size: 0.7rem !important;
+    width: auto !important;
+  }
+
+  /* =============================================
+     SIDEBAR NAV CARD COMPACT (Reduced navigation)
+     ============================================= */
+  .topup-sidebar-sticky .sidebar-nav-card {
+    padding: 10px 12px !important;
+    margin-bottom: 6px !important;
+  }
+
+  .topup-sidebar-sticky .sidebar-nav-card .sidebar-title {
+    font-size: 0.75rem !important;
+    margin-bottom: 6px !important;
+    line-height: 1.1 !important;
+  }
+
+  .topup-sidebar-sticky .sidebar-links {
+    gap: 4px !important;
+  }
+
+  .topup-sidebar-sticky .sidebar-link {
+    padding: 7px 10px !important;
+    font-size: 0.74rem !important;
+    gap: 8px !important;
+    border-radius: 8px !important;
+    line-height: 1.2 !important;
+  }
+
+  .topup-sidebar-sticky .sidebar-link i {
+    width: 16px !important;
+    font-size: 0.85rem !important;
+    flex-shrink: 0;
+  }
+
+  .topup-sidebar-sticky .sidebar-link:hover {
+    background: rgba(255, 204, 0, 0.12) !important;
+  }
+
+  /* =============================================
+     CONTACT CTA GRID LAYOUT (New - Section 4)
+     ============================================= */
+  .contact-cta#contactSection {
+    padding: 32px 16px;
+    margin-top: 0;
+    background: linear-gradient(180deg, transparent, rgba(0, 174, 239, 0.03));
+  }
+
+  .contact-cta#contactSection .section-header {
+    margin-top: 68px;
+  }
+
+  /* Contact box grid layout - side by side content */
+  .contact-box--grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .contact-box--grid .contact-content {
+    padding: 0;
+    min-width: 0;
+  }
+
+  .contact-box--grid .contact-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 68px;
+  }
+
+  .contact-box--grid .btn-contact--full {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+
+  /* Contact decoration - character image */
+  .contact-box--grid .contact-decoration {
+    flex-shrink: 0;
+    width: 180px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-box--grid .contact-character-img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 24px rgba(0, 174, 239, 0.25));
+    animation: contactCharacterFloat 4s ease-in-out infinite;
+  }
+
+  @keyframes contactCharacterFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  /* Section header styling for Contact CTA */
+  .contact-cta#contactSection .section-header--split {
+    background: linear-gradient(135deg, rgba(31, 41, 55, 0.9), rgba(26, 37, 51, 0.85));
+    border: 3px solid #ffcc00;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  }
+
+  .contact-cta#contactSection .topup-section-title {
+    font-size: 1.75rem;
+    color: #ffcc00;
+    margin-bottom: 8px;
+  }
+
+  .contact-cta#contactSection .section-header p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* Responsive: stack on mobile */
+  @media (max-width: 768px) {
+    .contact-box--grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .contact-box--grid .contact-decoration {
+      width: 140px;
+      justify-content: flex-end;
+    }
+
+    .contact-cta#contactSection .section-header--split {
+      padding: 20px;
+    }
+
+    .contact-cta#contactSection .topup-section-title {
+      font-size: 1.5rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .contact-box--grid .contact-decoration {
+      width: 120px;
+    }
+
+    .contact-cta#contactSection .section-header--split {
+      padding: 16px;
+    }
+
+    .contact-cta#contactSection .topup-section-title {
+      font-size: 1.35rem;
+    }
+  }
+}
+
+/* =============================================
+
+/* =============================================
+
+/* =============================================
+   GLOBAL STICKY CARDS PROFESSIONAL (Always Active)
+   Focus: Readable text, clean layout, professional spacing
+   ============================================= */
+
+/* --- QUICK PAYMENT NAV BAR --- */
+.payment-nav-bar-section {
+  top: 68px !important;
+  margin-bottom: 20px !important;
+}
+
+.payment-nav-bar {
+  padding: 14px 20px !important;
+  border-radius: 16px !important;
+  border-width: 2px !important;
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.3),
+    0 0 16px rgba(255, 204, 0, 0.1) !important;
+}
+
+.payment-nav-bar-section.sticky-active .payment-nav-bar {
+  box-shadow:
+    0 6px 28px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(255, 204, 0, 0.2) !important;
+}
+
+.payment-nav-header {
+  margin-bottom: 10px !important;
+}
+
+.payment-nav-title {
+  font-size: 0.95rem !important;
+}
+
+.payment-nav-toggle {
+  width: 32px !important;
+  height: 32px !important;
+  font-size: 0.85rem !important;
+  border-width: 2px !important;
+}
+
+.payment-nav-options {
+  gap: 6px !important;
+  margin-bottom: 10px !important;
+}
+
+.payment-nav-option {
+  min-height: 48px !important;
+  border-radius: 12px !important;
+  border-width: 2px !important;
+  padding: 7px 12px !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  gap: 6px !important;
+}
+
+.payment-nav-option i:first-child {
+  font-size: 1.05rem !important;
+}
+
+.payment-nav-check {
+  top: 3px !important;
+  right: 4px !important;
+  font-size: 0.7rem !important;
+}
+
+.payment-nav-option:hover {
+  transform: translateY(-1px) !important;
+}
+
+.payment-nav-option.selected {
+  border-width: 2px !important;
+}
+
+.payment-nav-option.selected .payment-nav-check {
+  font-size: 0.75rem !important;
+}
+
+.payment-nav-footer {
+  padding-top: 8px !important;
+  gap: 4px !important;
+}
+
+.payment-nav-current {
+  font-size: 0.76rem !important;
+}
+
+.payment-nav-cta {
+  font-size: 0.76rem !important;
+  gap: 3px !important;
+}
+
+/* --- SIDEBAR PAYMENT CARD --- */
+.sidebar-payment-card {
+  border-width: 2px !important;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.3),
+    0 0 14px rgba(255, 204, 0, 0.1) !important;
+}
+
+.sidebar-payment-card .sidebar-title {
+  margin-bottom: 8px !important;
+  font-size: 0.88rem !important;
+}
+
+.sidebar-payment-methods {
+  gap: 4px !important;
+}
+
+.sidebar-payment-option {
+  padding: 7px 12px !important;
+  border-radius: 8px !important;
+  border-width: 1.5px !important;
+  margin-bottom: 0 !important;
+  gap: 8px !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+}
+
+.sidebar-payment-option i:first-child {
+  font-size: 1.05rem !important;
+  width: 20px !important;
+}
+
+.sidebar-payment-option:hover {
+  transform: translateX(1px) !important;
+}
+
+.sidebar-payment-option.selected {
+  border-width: 2px !important;
+}
+
+.sidebar-payment-option.selected::after {
+  right: 6px !important;
+  font-size: 0.75rem !important;
+}
+
+/* --- STICKY ACTIVE STATE --- */
+.topup-sidebar-sticky.sticky-active {
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(255, 204, 0, 0.16) !important;
 }

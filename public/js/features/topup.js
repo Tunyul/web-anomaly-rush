@@ -212,6 +212,22 @@ function attachTopupEvents() {
     payButton.addEventListener('click', () => window.createTopupOrder());
   }
 
+  const sidebarPayButton = document.getElementById('btnPaySidebar');
+  if (sidebarPayButton) {
+    sidebarPayButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (sidebarPayButton.disabled) {
+        const user = getCurrentUser();
+        if (!user) {
+          window.location.href = '/login?redirect=%2Ftopup';
+          return;
+        }
+        return;
+      }
+      window.createTopupOrder();
+    });
+  }
+
   const simulateButton = document.getElementById('simulateButton');
   if (simulateButton) {
     simulateButton.addEventListener('click', () => window.simulateTopupSuccess());

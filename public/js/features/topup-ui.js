@@ -356,20 +356,28 @@ function updateSelectionSummary() {
   const product = getSelectedProduct();
 
   setText('selectedPackage', product ? product.name : '-');
+  setText('selectedPackageSidebar', product ? product.name : '-');
   setText('selectedPayment', getPaymentLabel(state.selectedPayment));
+  setText('selectedPaymentSidebar', getPaymentLabel(state.selectedPayment));
   setText(
     'selectedTotal',
+    product ? formatCurrency(product.price, product.currency || 'IDR') : formatCurrency(0),
+  );
+  setText(
+    'selectedTotalSidebar',
     product ? formatCurrency(product.price, product.currency || 'IDR') : formatCurrency(0),
   );
 }
 
 function updatePayButtonState(isLoading = false) {
   const button = document.getElementById('btnPay');
+  const sidebarButton = document.getElementById('btnPaySidebar');
   const hasUser = Boolean(getCurrentUser());
   const hasProduct = Boolean(getSelectedProduct());
   const hasVerifiedUid = Boolean(state.uidStatus?.verified);
   const canSubmit = Boolean(hasUser && hasProduct && hasVerifiedUid);
 
+  // Update main button
   if (button) {
     button.disabled = !canSubmit || isLoading;
     const icon = button.querySelector('i');
@@ -390,6 +398,31 @@ function updatePayButtonState(isLoading = false) {
         label.textContent = 'Pilih Produk';
       } else {
         label.textContent = 'Buat Order';
+      }
+    }
+  }
+
+  // Update sidebar button (same logic, same state)
+  if (sidebarButton) {
+    sidebarButton.disabled = !canSubmit || isLoading;
+    const sIcon = sidebarButton.querySelector('i');
+    const sLabel = sidebarButton.querySelector('span');
+
+    if (sIcon) {
+      sIcon.className = canSubmit ? 'fa-solid fa-bolt' : 'fa-solid fa-lock';
+    }
+
+    if (sLabel) {
+      if (isLoading) {
+        sLabel.textContent = 'Membuat Order...';
+      } else if (!hasUser) {
+        sLabel.textContent = 'Login Diperlukan';
+      } else if (!hasVerifiedUid) {
+        sLabel.textContent = 'Verifikasi UID';
+      } else if (!hasProduct) {
+        sLabel.textContent = 'Pilih Produk';
+      } else {
+        sLabel.textContent = 'Buat Order';
       }
     }
   }
@@ -491,12 +524,22 @@ function renderOrder(order, statusOverride) {
 }
 
 function selectPayment(method) {
+  if (!method) {
+    return;
+  }
+
   state.selectedPayment = method;
 
   document.querySelectorAll('.payment-option, .payment-method-full').forEach((opt) => {
     const isSelected = opt.dataset.method === method;
     opt.classList.toggle('selected', isSelected);
     opt.classList.toggle('payment-method-full--active', isSelected);
+    opt.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+  });
+
+  document.querySelectorAll('.sidebar-payment-option').forEach((opt) => {
+    const isSelected = opt.dataset.method === method;
+    opt.classList.toggle('selected', isSelected);
     opt.setAttribute('aria-checked', isSelected ? 'true' : 'false');
   });
 
@@ -662,4 +705,132 @@ if (typeof window.addEventListener !== 'undefined') {
 Object.assign(window, {
   initBannerCarousel,
   goToBannerSlide,
+});
+
+/* === QUICK PAYMENT NAVIGATION BAR (ATM: Inline Payment Nav) === */
+let paymentNavSticky = false;
+
+function initPaymentNavBar() {
+  const navBar = document.getElementById('paymentNavBar');
+  if (!navBar) return;
+
+  const options = navBar.querySelectorAll('.payment-nav-option');
+  const footerCurrent = document.getElementById('paymentNavBarCurrent');
+  const toggleBtn = navBar.querySelector('.payment-nav-toggle');
+
+  options.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      const method = opt.dataset.method;
+      state.selectedPayment = method;
+
+      options.forEach((o) => {
+        const isSelected = o.dataset.method === method;
+        o.classList.toggle('selected', isSelected);
+        o.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      });
+
+      document.querySelectorAll('.payment-option, .payment-method-full').forEach((el) => {
+        const isSelected = el.dataset.method === method;
+        el.classList.toggle('selected', isSelected);
+        el.classList.toggle('payment-method-full--active', isSelected);
+        el.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+      });
+
+      updateSelectionSummary();
+      updatePayButtonState();
+
+      if (footerCurrent) {
+        const methodName = opt.querySelector('.payment-nav-name')?.textContent || method;
+        footerCurrent.textContent = `${methodName} dipilih`;
+      }
+    });
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      navBar.closest('.payment-nav-bar-section').classList.toggle('payment-nav-expanded');
+      const icon = toggleBtn.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-chevron-down');
+        icon.classList.toggle('fa-chevron-up');
+      }
+    });
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const section3 = document.querySelector('.topup-section-3');
+      if (!section3 || !navBar) return;
+
+      const navRect = navBar.getBoundingClientRect();
+      const sectionRect = section3.getBoundingClientRect();
+
+      if (sectionRect.top < 0 && !paymentNavSticky) {
+        paymentNavSticky = true;
+        navBar.closest('.payment-nav-bar-section').classList.add('sticky-active');
+      } else if (sectionRect.top >= 0 && paymentNavSticky) {
+        paymentNavSticky = false;
+        navBar.closest('.payment-nav-bar-section').classList.remove('sticky-active');
+      }
+    },
+    { passive: true },
+  );
+}
+
+if (typeof window.addEventListener !== 'undefined') {
+  window.addEventListener('load', () => {
+    setTimeout(initPaymentNavBar, 200);
+  });
+}
+
+Object.assign(window, {
+  initPaymentNavBar,
+});
+
+/* === SIDEBAR PAYMENT STICKY CARD (ATMPayment) === */
+function initSidebarPaymentCard() {
+  const sidebarCard = document.getElementById('sidebarPaymentCard');
+  if (!sidebarCard) return;
+
+  const options = sidebarCard.querySelectorAll('.sidebar-payment-option');
+  let stickyActive = false;
+
+  options.forEach((opt) => {
+    opt.addEventListener('click', (event) => {
+      event.preventDefault();
+      const method = opt.dataset.method;
+      selectPayment(method);
+    });
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      const productsGrid = document.getElementById('productsGrid');
+      if (!productsGrid) return;
+
+      const rect = sidebarCard.getBoundingClientRect();
+      const gridRect = productsGrid.getBoundingClientRect();
+
+      if (gridRect.top < 0 && !stickyActive) {
+        stickyActive = true;
+        sidebarCard.closest('.topup-sidebar-sticky')?.classList.add('sticky-active');
+      } else if (gridRect.top >= 0 && stickyActive) {
+        stickyActive = false;
+        sidebarCard.closest('.topup-sidebar-sticky')?.classList.remove('sticky-active');
+      }
+    },
+    { passive: true },
+  );
+}
+
+if (typeof window.addEventListener !== 'undefined') {
+  window.addEventListener('load', () => {
+    setTimeout(initSidebarPaymentCard, 300);
+  });
+}
+
+Object.assign(window, {
+  initSidebarPaymentCard,
 });
