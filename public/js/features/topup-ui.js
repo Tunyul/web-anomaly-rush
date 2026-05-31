@@ -848,9 +848,35 @@ function initSidebarPaymentCard() {
   window.addEventListener('scroll', onScroll, { passive: true });
 }
 
+// =============================================
+// CONTACT SECTION SCROLL ANIMATION
+// =============================================
+function initContactSectionAnimation() {
+  const contactSection = document.getElementById('contactSection');
+  if (!contactSection) return;
+
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px 0px -10% 0px',
+    threshold: 0.15,
+  };
+
+  const animationObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('section-visible');
+        animationObserver.unobserve(entry.target);
+      }
+    });
+  }, observerOptions);
+
+  animationObserver.observe(contactSection);
+}
+
 if (typeof window.addEventListener !== 'undefined') {
   window.addEventListener('load', () => {
     setTimeout(initSidebarPaymentCard, 300);
+    initContactSectionAnimation();
   });
 }
 

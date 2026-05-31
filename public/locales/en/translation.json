@@ -214,5 +214,16 @@
     "needMoreHelp": "Need More Help?",
     "needMoreHelpDesc": "If you're experiencing issues not covered here, please contact our support team.",
     "contactSupport": "Contact Support"
+  },
+  "topup": {
+    "support": {
+      "title": "Need top-up help?",
+      "subtitle": "Payment pending? Wrong UID? Contact us for assistance.",
+      "faq": "FAQ",
+      "order": "Order",
+      "support": "Support",
+      "contact_button": "Contact Support",
+      "order_label": "View top-up order history"
+    }
   }
 }

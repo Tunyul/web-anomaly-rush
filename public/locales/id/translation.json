@@ -354,6 +354,15 @@
       "order_created": "Pesanan berhasil dibuat dan menunggu pembayaran.",
       "simulate_unavailable": "Simulator pembayaran tidak tersedia.",
       "simulate_success": "Pembayaran berhasil disimulasikan. Wallet diperbarui."
+    },
+    "support": {
+      "title": "Butuh bantuan top-up?",
+      "subtitle": "Pembayaran tertunda? UID salah? Hubungi kami untuk bantuan.",
+      "faq": "FAQ",
+      "order": "Order",
+      "support": "Support",
+      "contact_button": "Hubungi Support",
+      "order_label": "Lihat riwayat order top-up"
     }
   },
   "orders": {
@@ -730,18 +739,45 @@
       },
       "banner": "Simpan order ID dan bukti pembayaran sebelum minta bantuan.",
       "quickNav": [
-        { "label": "Alur", "target": "#main-flow" },
-        { "label": "Eskalasi", "target": "#escalation" },
-        { "label": "Bukti", "target": "#evidence" },
-        { "label": "Matriks", "target": "#decision-matrix" },
-        { "label": "FAQ", "target": "#faq" }
+        {
+          "label": "Alur",
+          "target": "#main-flow"
+        },
+        {
+          "label": "Eskalasi",
+          "target": "#escalation"
+        },
+        {
+          "label": "Bukti",
+          "target": "#evidence"
+        },
+        {
+          "label": "Matriks",
+          "target": "#decision-matrix"
+        },
+        {
+          "label": "FAQ",
+          "target": "#faq"
+        }
       ],
       "actionsTitle": "Aksi cepat bantuan",
       "actionsLead": "Pilih jalur tercepat sesuai kondisi Anda.",
       "actions": [
-        { "label": "Masuk akun", "href": "/login?redirect=%2Fdashboard", "tone": "primary" },
-        { "label": "Buka Top Up", "href": "/topup", "tone": "warning" },
-        { "label": "Buka Support", "href": "/support", "tone": "" }
+        {
+          "label": "Masuk akun",
+          "href": "/login?redirect=%2Fdashboard",
+          "tone": "primary"
+        },
+        {
+          "label": "Buka Top Up",
+          "href": "/topup",
+          "tone": "warning"
+        },
+        {
+          "label": "Buka Support",
+          "href": "/support",
+          "tone": ""
+        }
       ],
       "decisionMatrix": {
         "eyebrow": "Keputusan cepat",
@@ -854,18 +890,45 @@
       },
       "banner": "Kirim laporan bila Anda punya order ID dan bukti yang sesuai.",
       "quickNav": [
-        { "label": "Ditangani", "target": "#handled-cases" },
-        { "label": "Di luar cakupan", "target": "#out-of-scope" },
-        { "label": "Bukti", "target": "#evidence" },
-        { "label": "Matriks", "target": "#decision-matrix" },
-        { "label": "FAQ", "target": "#faq" }
+        {
+          "label": "Ditangani",
+          "target": "#handled-cases"
+        },
+        {
+          "label": "Di luar cakupan",
+          "target": "#out-of-scope"
+        },
+        {
+          "label": "Bukti",
+          "target": "#evidence"
+        },
+        {
+          "label": "Matriks",
+          "target": "#decision-matrix"
+        },
+        {
+          "label": "FAQ",
+          "target": "#faq"
+        }
       ],
       "actionsTitle": "Aksi cepat support",
       "actionsLead": "Pilih jalur tercepat untuk kasus Anda.",
       "actions": [
-        { "label": "Buka Dashboard", "href": "/dashboard", "tone": "primary" },
-        { "label": "Buka Top Up", "href": "/topup", "tone": "warning" },
-        { "label": "Buka Help", "href": "/help", "tone": "" }
+        {
+          "label": "Buka Dashboard",
+          "href": "/dashboard",
+          "tone": "primary"
+        },
+        {
+          "label": "Buka Top Up",
+          "href": "/topup",
+          "tone": "warning"
+        },
+        {
+          "label": "Buka Help",
+          "href": "/help",
+          "tone": ""
+        }
       ],
       "decisionMatrix": {
         "eyebrow": "Triage support",
@@ -978,18 +1041,45 @@
       },
       "banner": "Sebelum bayar, pastikan Anda login dan UID sudah terverifikasi.",
       "quickNav": [
-        { "label": "Cakupan", "target": "#service-scope" },
-        { "label": "Kewajiban", "target": "#user-obligations" },
-        { "label": "Aturan order", "target": "#order-review" },
-        { "label": "Matriks", "target": "#decision-matrix" },
-        { "label": "FAQ", "target": "#faq" }
+        {
+          "label": "Cakupan",
+          "target": "#service-scope"
+        },
+        {
+          "label": "Kewajiban",
+          "target": "#user-obligations"
+        },
+        {
+          "label": "Aturan order",
+          "target": "#order-review"
+        },
+        {
+          "label": "Matriks",
+          "target": "#decision-matrix"
+        },
+        {
+          "label": "FAQ",
+          "target": "#faq"
+        }
       ],
       "actionsTitle": "Aksi cepat ketentuan",
       "actionsLead": "Buka kebijakan terkait untuk cek aturan lebih cepat.",
       "actions": [
-        { "label": "Baca Privasi", "href": "/privacy", "tone": "" },
-        { "label": "Baca Refund", "href": "/refund", "tone": "warning" },
-        { "label": "Buka Help", "href": "/help", "tone": "primary" }
+        {
+          "label": "Baca Privasi",
+          "href": "/privacy",
+          "tone": ""
+        },
+        {
+          "label": "Baca Refund",
+          "href": "/refund",
+          "tone": "warning"
+        },
+        {
+          "label": "Buka Help",
+          "href": "/help",
+          "tone": "primary"
+        }
       ],
       "decisionMatrix": {
         "eyebrow": "Validasi kebijakan",
@@ -1102,18 +1192,45 @@
       },
       "banner": "Data transaksi disimpan agar receipt, grant, dan review bisa ditelusuri.",
       "quickNav": [
-        { "label": "Data dikumpulkan", "target": "#collected-data" },
-        { "label": "Penggunaan data", "target": "#data-usage" },
-        { "label": "Retensi", "target": "#retention-control" },
-        { "label": "Matriks", "target": "#decision-matrix" },
-        { "label": "FAQ", "target": "#faq" }
+        {
+          "label": "Data dikumpulkan",
+          "target": "#collected-data"
+        },
+        {
+          "label": "Penggunaan data",
+          "target": "#data-usage"
+        },
+        {
+          "label": "Retensi",
+          "target": "#retention-control"
+        },
+        {
+          "label": "Matriks",
+          "target": "#decision-matrix"
+        },
+        {
+          "label": "FAQ",
+          "target": "#faq"
+        }
       ],
       "actionsTitle": "Aksi cepat privasi",
       "actionsLead": "Pilih halaman yang paling relevan dengan pertanyaan data Anda.",
       "actions": [
-        { "label": "Baca Ketentuan", "href": "/terms", "tone": "" },
-        { "label": "Baca Refund", "href": "/refund", "tone": "warning" },
-        { "label": "Hubungi Support", "href": "/support", "tone": "primary" }
+        {
+          "label": "Baca Ketentuan",
+          "href": "/terms",
+          "tone": ""
+        },
+        {
+          "label": "Baca Refund",
+          "href": "/refund",
+          "tone": "warning"
+        },
+        {
+          "label": "Hubungi Support",
+          "href": "/support",
+          "tone": "primary"
+        }
       ],
       "decisionMatrix": {
         "eyebrow": "Kontrol data",
@@ -1226,18 +1343,45 @@
       },
       "banner": "Refund bisa dipertimbangkan jika ada mismatch, error, atau kewajiban hukum.",
       "quickNav": [
-        { "label": "Prinsip", "target": "#review-principles" },
-        { "label": "Kasus", "target": "#reviewable-cases" },
-        { "label": "Bukti", "target": "#claim-evidence" },
-        { "label": "Matriks", "target": "#decision-matrix" },
-        { "label": "FAQ", "target": "#faq" }
+        {
+          "label": "Prinsip",
+          "target": "#review-principles"
+        },
+        {
+          "label": "Kasus",
+          "target": "#reviewable-cases"
+        },
+        {
+          "label": "Bukti",
+          "target": "#claim-evidence"
+        },
+        {
+          "label": "Matriks",
+          "target": "#decision-matrix"
+        },
+        {
+          "label": "FAQ",
+          "target": "#faq"
+        }
       ],
       "actionsTitle": "Aksi cepat refund",
       "actionsLead": "Pilih jalur review sesuai jenis masalahnya.",
       "actions": [
-        { "label": "Buka Support", "href": "/support", "tone": "primary" },
-        { "label": "Baca Ketentuan", "href": "/terms", "tone": "" },
-        { "label": "Buka Help", "href": "/help", "tone": "warning" }
+        {
+          "label": "Buka Support",
+          "href": "/support",
+          "tone": "primary"
+        },
+        {
+          "label": "Baca Ketentuan",
+          "href": "/terms",
+          "tone": ""
+        },
+        {
+          "label": "Buka Help",
+          "href": "/help",
+          "tone": "warning"
+        }
       ],
       "decisionMatrix": {
         "eyebrow": "Review refund",

@@ -2598,42 +2598,6 @@
   margin-top: 8px;
 }
 
-.contact-method {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 14px 18px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 2px solid rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  text-decoration: none;
-  transition: all 0.2s ease;
-  min-width: 70px;
-}
-
-.contact-method:hover {
-  border-color: rgba(255, 204, 0, 0.6);
-  background: rgba(255, 204, 0, 0.1);
-  transform: translateY(-2px);
-}
-
-.contact-method i {
-  font-size: 1.6rem;
-  color: #ffcc00;
-}
-
-.contact-method span {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.contact-method:hover span {
-  color: #fff5cb;
-}
-
 .skeleton-btn {
   display: inline-flex;
   align-items: center;
@@ -3372,10 +3336,10 @@
 }
 
 .info-card {
-  background: rgba(31, 41, 55, 0.6);
-  border: 2px solid rgba(255, 204, 0, 0.2);
+  background: #1f2937 !important;
   border-radius: 16px;
   padding: 24px;
+  box-shadow: none !important;
 }
 
 .skeleton-info-title {
@@ -4562,10 +4526,6 @@
   padding: 0;
 }
 
-.section-header {
-  margin-bottom: 12px;
-}
-
 .topup-section-title {
   font-size: 1.15rem;
 }
@@ -4735,21 +4695,6 @@
   margin-bottom: 10px;
 }
 
-.contact-method {
-  padding: 10px 14px;
-  gap: 6px;
-  border-radius: 12px;
-  min-width: 60px;
-}
-
-.contact-method i {
-  font-size: 1.3rem;
-}
-
-.contact-method span {
-  font-size: 0.78rem;
-}
-
 .btn-contact {
   padding: 10px 24px;
   font-size: 0.88rem;
@@ -4759,8 +4704,9 @@
 .contact-character-img {
   width: 160px;
   height: 160px;
-  border-radius: 50%;
-  border-width: 3px;
+  border-radius: 24px;
+  border: none !important;
+  box-shadow: none !important;
 }
 
 /* Smooth transitions */
@@ -4853,8 +4799,11 @@
   }
 
   .contact-character-img {
-    width: 120px;
-    height: 120px;
+    width: 160px;
+    height: 160px;
+    border-radius: 24px;
+    border: none !important;
+    box-shadow: none !important;
   }
 }
 
@@ -5163,11 +5112,6 @@
 .topup-section-2,
 .topup-section-3 {
   background-size: 200% 200%;
-}
-
-.section-header {
-  text-align: left;
-  margin-bottom: 12px;
 }
 
 .section-header--split {
@@ -5764,13 +5708,43 @@
   margin: 0 0 14px;
 }
 
-.contact-method,
 .btn-contact {
   border: 2px solid rgba(255, 204, 0, 0.42);
   border-radius: 999px;
   color: #ffcc00;
   font-weight: 900;
   text-decoration: none;
+}
+
+.contact-method {
+  border: 2px solid rgba(255, 204, 0, 0.42);
+  border-radius: 16px;
+  background: rgba(255, 204, 0, 0.08);
+  color: #ffcc00;
+  font-weight: 700;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  transition: all 0.2s ease;
+}
+
+.contact-method:hover {
+  background: rgba(255, 204, 0, 0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
+}
+
+.contact-method i {
+  font-size: 1.3rem;
+  color: #ffcc00;
+}
+
+.contact-method span {
+  font-size: 0.95rem;
+  color: #ffcc00;
 }
 
 .contact-character-img {
@@ -6794,129 +6768,544 @@
   .topup-sidebar-sticky .sidebar-link:hover {
     background: rgba(255, 204, 0, 0.12) !important;
   }
+}
 
-  /* =============================================
-     CONTACT CTA GRID LAYOUT (New - Section 4)
-     ============================================= */
+/* =============================================
+   CONTACT CTA TWO-COLUMN INFO CARDS
+   ============================================= */
+.contact-cta#contactSection {
+  padding: 0;
+  margin-top: 0;
+  background: transparent;
+  border-radius: 32px;
+  box-shadow: none;
+  border: none;
+  min-height: auto;
+}
+
+.contact-cta#contactSection .section-header {
+  text-align: center;
+}
+
+.contact-cta#contactSection .section-header h2.topup-section-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #ffcc00;
+  line-height: 1.3;
+}
+
+.contact-cta#contactSection .section-header p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.5;
+}
+
+.contact-cta#contactSection .section-header--split {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 16px 0;
+  box-shadow: none;
+  text-align: center;
+}
+
+/* Main container - centered content */
+.contact-box--grid {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 !important;
+  width: 100%;
+}
+
+/* =============================================
+   TWO-PANEL LAYOUT (LEFT CARDS + RIGHT CHARACTER)
+   ============================================= */
+.left-panel {
+  flex: 0 0 30%;
+  max-width: 420px;
+  width: 30%;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+}
+
+.right-panel {
+  flex-grow: 1;
+  flex-shrink: 0;
+  min-width: 55%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.left-cards-grid {
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 12px !important;
+  margin-top: 0 !important;
+}
+
+/* Small compact cards for left panel */
+.info-card--small {
+  padding: 14px 10px !important;
+  min-height: 68px !important;
+  border-radius: 12px !important;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+.info-card--small:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: none !important;
+}
+
+.info-card--small i {
+  font-size: 1.25rem !important;
+  margin-bottom: 6px !important;
+}
+
+.info-card--small span {
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Large character card for right panel */
+.info-card--large {
+  background: transparent !important;
+  width: 100% !important;
+  max-width: 260px !important;
+  min-height: 280px !important;
+  padding: 40px !important;
+  border-radius: 32px !important;
+}
+
+.info-card--large img {
+  max-width: 220px !important;
+  height: auto !important;
+  border-radius: 32px !important;
+}
+
+/* =============================================
+   CHARACTER ILLUSTRATION (Right Panel)
+   ============================================= */
+.character-img {
+  max-width: 168px !important;
+  height: auto !important;
+  border-radius: 32px !important;
+  filter: none !important;
+  animation: contactCharacterFloat 10s ease-in-out infinite !important;
+  display: block !important;
+  margin: 0 auto !important;
+  position: relative;
+}
+
+/* Glow ring behind character */
+.character-img::after {
+  content: '' !important;
+  position: absolute !important;
+  top: -8px !important;
+  left: -8px !important;
+  right: -8px !important;
+  bottom: -8px !important;
+  border-radius: 32px !important;
+  background: transparent !important;
+  z-index: -1 !important;
+}
+
+@media (max-width: 768px) {
+  .character-img {
+    max-width: 140px !important;
+    border-radius: 24px !important;
+  }
+
+  .character-img::after {
+    top: -8px !important;
+    left: -8px !important;
+    right: -8px !important;
+    bottom: -8px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .character-img {
+    max-width: 62px !important;
+    border-radius: 24px !important;
+  }
+}
+
+/* Compact button for left panel */
+.btn-contact--compact {
+  width: 100% !important;
+  padding: 14px 28px !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  border-radius: 16px !important;
+  white-space: normal !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease-out !important;
+}
+
+.btn-contact--compact:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: none !important;
+}
+
+/* =============================================
+   SINGLE ROW INFO CARDS GRID
+   ============================================= */
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Mobile wrap to 2x2 */
+@media (max-width: 768px) {
+  .contact-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  /* Character card full width on mobile */
+}
+
+/* Two-panel mobile responsive */
+@media (max-width: 768px) {
+  .contact-box--grid {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .left-panel {
+    max-width: 100% !important;
+  }
+
+  .right-panel {
+    min-height: auto !important;
+    padding-bottom: 16px;
+  }
+
+  .info-card--large {
+    max-width: 180px !important;
+    min-height: 200px !important;
+    margin: 0 auto !important;
+  }
+
+  .left-cards-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-box--grid {
+    gap: 20px !important;
+  }
+
+  .left-cards-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 8px !important;
+  }
+
+  .info-card--small i {
+    font-size: 1rem !important;
+  }
+
+  .info-card--small span {
+    font-size: 0.7rem !important;
+  }
+
+  .info-card--large {
+    max-width: 150px !important;
+    min-height: 180px !important;
+    padding: 24px !important;
+  }
+
+  .info-card--large img {
+    max-width: 130px !important;
+  }
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 14px;
+  border-radius: 16px;
+  background: #1f2937 !important;
+  text-decoration: none;
+  transition: all 0.2s ease-out;
+  min-height: 76px;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: none !important;
+  background: #1f2937 !important;
+}
+
+.info-card i {
+  font-size: 1.4rem;
+  color: #ffcc00;
+  margin-bottom: 6px;
+}
+
+.info-card span {
+  font-size: 0.85rem;
+  color: #ffcc00;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* Hide double pseudo-element icons on contact cards grid */
+.contact-cards-grid .info-card::before,
+.contact-cards-grid .info-card::after {
+  content: none !important;
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Remove glow ring behind character image */
+.character-card img::after {
+  content: '' !important;
+  position: absolute !important;
+  top: -8px !important;
+  left: -8px !important;
+  right: -8px !important;
+  bottom: -8px !important;
+  border-radius: 32px !important;
+  background: transparent !important;
+  z-index: -1 !important;
+}
+
+/* Mobile character card adjustments */
+@media (max-width: 768px) {
+  /* Remove glow ring behind character image */
+}
+
+@media (max-width: 480px) {
+}
+
+/* Full width support button */
+.btn-contact--full {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 420px;
+  width: auto;
+  text-align: center;
+  padding: 12px 28px;
+  font-size: 0.9rem;
+  border-radius: 12px;
+  border: none;
+  background: #ffcc00;
+  color: #1f2937;
+  font-weight: 800;
+  text-decoration: none;
+  min-height: 44px;
+  box-shadow: 0 2px 6px rgba(255, 204, 0, 0.2);
+  transition: all 0.15s ease-out;
+  margin-top: 8px;
+}
+
+.btn-contact--full:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 204, 0, 0.3);
+  background: #ffd740;
+}
+
+.btn-contact--full:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 1px 4px rgba(255, 204, 0, 0.15);
+}
+
+/* Center button below cards */
+.btn-contact--full-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Contact methods wrapper for backwards compat */
+.contact-box--grid .contact-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  justify-content: center;
+}
+
+.contact-box--grid .contact-methods a.contact-method {
+  padding: 12px 24px;
+  border-radius: 20px;
+  background: rgba(255, 204, 0, 0.1);
+  color: #ffcc00;
+  font-weight: 700;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-width: auto;
+  border: 2px solid rgba(255, 204, 0, 0.42);
+  text-decoration: none;
+}
+
+.contact-box--grid .contact-methods a.contact-method i {
+  font-size: 1.2rem;
+}
+
+/* =============================================
+   INFO CARD PSEUDO-ELEMENT FIX
+   Prevent double icon from legacy .contact-method/.btn-contact
+   ============================================= */
+.contact-cards-grid .info-card::before {
+  display: none;
+}
+
+.contact-cards-grid .info-card::after {
+  display: none;
+}
+
+/* Character card border fix - removed to show transparent character only */
+
+/* =============================================
+   CONTACT CTA SCROLL ANIMATION
+   ============================================= */
+.contact-cta#contactSection {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contact-cta#contactSection.section-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Character float animation */
+@keyframes contactCharacterFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+/* =============================================
+   MOBILE TOUCH TARGET OPTIMIZATION
+   ============================================= */
+.info-card {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 768px) {
   .contact-cta#contactSection {
     padding: 32px 16px;
-    margin-top: 0;
-    background: linear-gradient(180deg, transparent, rgba(0, 174, 239, 0.03));
   }
 
-  .contact-cta#contactSection .section-header {
-    margin-top: 68px;
-  }
-
-  /* Contact box grid layout - side by side content */
   .contact-box--grid {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 24px;
-    align-items: start;
+    gap: 14px;
   }
 
-  .contact-box--grid .contact-content {
-    padding: 0;
-    min-width: 0;
+  .contact-cards-grid {
+    gap: 10px;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .info-card {
+    flex-direction: row;
+    min-height: 52px;
+    padding: 14px 18px;
+  }
+
+  .info-card i {
+    margin-bottom: 0;
+    margin-right: 10px;
+    font-size: 1.3rem;
+  }
+
+  .info-card span {
+    font-size: 0.9rem;
   }
 
   .contact-box--grid .contact-methods {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 68px;
-  }
-
-  .contact-box--grid .btn-contact--full {
-    display: block;
-    width: 100%;
-    text-align: center;
-    padding: 16px 24px;
-    font-size: 1rem;
-  }
-
-  /* Contact decoration - character image */
-  .contact-box--grid .contact-decoration {
-    flex-shrink: 0;
-    width: 180px;
-    height: auto;
-    display: flex;
-    align-items: center;
+    gap: 8px;
     justify-content: center;
   }
 
-  .contact-box--grid .contact-character-img {
+  .contact-box--grid .contact-methods a.contact-method {
+    padding: 12px 18px;
+    font-size: 0.85rem;
+  }
+
+  .btn-contact--full {
     max-width: 100%;
-    height: auto;
-    filter: drop-shadow(0 8px 24px rgba(0, 174, 239, 0.25));
-    animation: contactCharacterFloat 4s ease-in-out infinite;
-  }
-
-  @keyframes contactCharacterFloat {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-8px);
-    }
-  }
-
-  /* Section header styling for Contact CTA */
-  .contact-cta#contactSection .section-header--split {
-    background: linear-gradient(135deg, rgba(31, 41, 55, 0.9), rgba(26, 37, 51, 0.85));
-    border: 3px solid #ffcc00;
-    border-radius: 20px;
-    padding: 24px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    width: auto;
+    padding: 10px 20px;
+    font-size: 0.85rem;
   }
 
   .contact-cta#contactSection .topup-section-title {
-    font-size: 1.75rem;
-    color: #ffcc00;
-    margin-bottom: 8px;
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-cta#contactSection {
+    padding: 0;
+    min-height: auto;
   }
 
-  .contact-cta#contactSection .section-header p {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 1rem;
-    line-height: 1.6;
+  .info-card {
+    padding: 12px 14px;
+    min-height: 48px;
   }
 
-  /* Responsive: stack on mobile */
-  @media (max-width: 768px) {
-    .contact-box--grid {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .contact-box--grid .contact-decoration {
-      width: 140px;
-      justify-content: flex-end;
-    }
-
-    .contact-cta#contactSection .section-header--split {
-      padding: 20px;
-    }
-
-    .contact-cta#contactSection .topup-section-title {
-      font-size: 1.5rem;
-    }
+  .info-card i {
+    font-size: 1.15rem;
   }
 
-  @media (max-width: 480px) {
-    .contact-box--grid .contact-decoration {
-      width: 120px;
-    }
+  .info-card span {
+    font-size: 0.8rem;
+  }
 
-    .contact-cta#contactSection .section-header--split {
-      padding: 16px;
-    }
+  .contact-cta#contactSection .section-header--split {
+    padding: 12px 0;
+  }
 
-    .contact-cta#contactSection .topup-section-title {
-      font-size: 1.35rem;
-    }
+  .contact-cta#contactSection .topup-section-title {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .info-card i {
+    font-size: 1.1rem;
+  }
+
+  .info-card span {
+    font-size: 0.75rem;
   }
 }
 
