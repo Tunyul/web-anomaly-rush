@@ -6317,12 +6317,16 @@
 
 .topup-sidebar-sticky {
   position: sticky;
-  z-index: 150;
+  z-index: 200;
+  top: 110px;
+  bottom: 80px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .sidebar-payment-card {
   background: linear-gradient(180deg, #1a2332 0%, #0f1924 100%);
   border: 2px solid #ffcc00;
+  transition: all 0.3s ease;
 }
 
 .sidebar-payment-card:hover {
@@ -6396,17 +6400,30 @@
 }
 
 /* Sticky active state */
+@keyframes stickyLift {
+  0% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
 .topup-sidebar-sticky.sticky-active {
   box-shadow:
-    0 4px 28px rgba(0, 0, 0, 0.55),
-    0 0 28px rgba(255, 204, 0, 0.22);
+    0 6px 32px rgba(0, 0, 0, 0.6),
+    0 0 32px rgba(255, 204, 0, 0.25);
   border-color: #ffe066;
+  animation: stickyLift 0.3s ease-out;
+  /* Extend to footer for "nempel" effect */
+  bottom: -15px !important;
 }
 
 /* Responsive - Desktop to Tablet */
 @media (max-width: 1024px) {
   .topup-sidebar-sticky {
-    top: 60px;
+    top: 100px;
+    bottom: 100px;
   }
 }
 
@@ -6414,7 +6431,8 @@
 @media (max-width: 768px) {
   .topup-sidebar-sticky {
     position: sticky;
-    top: 52px;
+    top: 95px;
+    bottom: 60px;
     margin-bottom: 10px;
   }
 
@@ -6422,6 +6440,7 @@
     padding: 7px 10px;
     font-size: 0.78rem;
     gap: 6px;
+    min-height: 42px;
   }
 
   .sidebar-payment-option i:first-child {
@@ -6442,39 +6461,15 @@
 /* Responsive - Small Tablet */
 @media (max-width: 640px) {
   .topup-sidebar-sticky {
-    top: 48px;
+    top: 90px;
+    bottom: 50px;
   }
 
   .sidebar-payment-option {
     padding: 7px 9px;
     gap: 6px;
     border-radius: 8px;
-  }
-
-  .sidebar-payment-option i:first-child {
-    font-size: 0.95rem;
-    width: 16px;
-  }
-
-  .sidebar-payment-name {
-    font-size: 0.72rem;
-  }
-
-  .sidebar-payment-option.selected::after {
-    right: 4px;
-    font-size: 0.75rem;
-  }
-}
-
-/* Responsive - Mobile */
-@media (max-width: 480px) {
-  .topup-sidebar-sticky {
-    top: 44px;
-  }
-
-  .sidebar-payment-option {
-    padding: 6px 8px;
-    border-radius: 8px;
+    min-height: 40px;
   }
 
   .sidebar-payment-option i:first-child {
@@ -6556,11 +6551,14 @@
   gap: 6px;
   transition: all 0.2s ease;
   height: 38px;
+  min-height: 38px;
   box-sizing: border-box;
+  white-space: nowrap;
 }
 
 .sidebar-cta-btn {
-  flex: 1;
+  flex: 1 1 auto;
+  max-width: 50%;
   min-width: 140px;
   background: linear-gradient(180deg, #ffdd4d 0%, #ffb800 100%);
   color: #2a1c00;
@@ -6617,6 +6615,7 @@
     padding: 8px 12px;
     font-size: 0.74rem;
     height: 34px;
+    min-height: 34px;
     min-width: 120px;
     width: auto;
   }
@@ -6641,16 +6640,19 @@
     padding: 9px 14px;
     font-size: 0.76rem;
     height: 36px;
+    min-height: 36px;
     min-width: auto;
     width: 100%;
   }
 
   /* =============================================
-     SIDEBAR CARD COMPACT (Reduced height)
-     ============================================= */
+      SIDEBAR CARD COMPACT (Reduced height)
+      ============================================= */
   .sidebar-card--compact,
   .topup-sidebar-sticky .sidebar-payment-card {
     padding: 10px !important;
+    border-radius: 14px !important;
+    box-sizing: border-box !important;
   }
 
   .sidebar-card--compact .sidebar-title,
@@ -6666,6 +6668,9 @@
     font-size: 0.7rem !important;
     gap: 4px !important;
     border-radius: 6px !important;
+    min-height: 32px !important;
+    height: 32px !important;
+    box-sizing: border-box !important;
   }
 
   .sidebar-card--compact .sidebar-payment-option i:first-child,
@@ -6718,42 +6723,48 @@
     gap: 2px !important;
   }
 
-  .sidebar-card--compact .sidebar-cta-btn,
+  /* Unified sticky CTA button — single selector, no overlap */
   .topup-sidebar-sticky .sidebar-cta-btn {
     padding: 4px 8px !important;
     font-size: 0.65rem !important;
-    border-radius: 3px !important;
+    border-radius: 8px !important;
     gap: 4px !important;
     line-height: 1.1 !important;
+    min-width: 100px !important;
+    min-height: 32px !important;
+    height: 32px !important;
+    width: auto !important;
+    flex: 1 1 auto !important;
   }
 
-  .sidebar-card--compact .sidebar-cta-btn i,
+  /* Unified sticky CTA icon */
   .topup-sidebar-sticky .sidebar-cta-btn i {
     font-size: 0.75rem !important;
     width: auto !important;
   }
 
-  .sidebar-card--compact .sidebar-history-link,
+  /* Unified sticky history link — single selector, no overlap */
   .topup-sidebar-sticky .sidebar-history-link {
     padding: 3px 8px !important;
     font-size: 0.58rem !important;
-    border-radius: 3px !important;
+    border-radius: 8px !important;
     gap: 4px !important;
     line-height: 1.1 !important;
   }
 
-  .sidebar-card--compact .sidebar-history-link i,
+  /* Unified sticky history icon */
   .topup-sidebar-sticky .sidebar-history-link i {
     font-size: 0.7rem !important;
     width: auto !important;
   }
 
   /* =============================================
-     SIDEBAR NAV CARD COMPACT (Reduced navigation)
-     ============================================= */
+      SIDEBAR NAV CARD COMPACT (Reduced navigation)
+      ============================================= */
   .topup-sidebar-sticky .sidebar-nav-card {
     padding: 10px 12px !important;
     margin-bottom: 6px !important;
+    border-radius: 14px !important;
   }
 
   .topup-sidebar-sticky .sidebar-nav-card .sidebar-title {
@@ -6910,13 +6921,9 @@
 }
 
 /* =============================================
-
-/* =============================================
-
-/* =============================================
    GLOBAL STICKY CARDS PROFESSIONAL (Always Active)
-   Focus: Readable text, clean layout, professional spacing
-   ============================================= */
+    Focus: Readable text, clean layout, professional spacing
+    ============================================= */
 
 /* --- QUICK PAYMENT NAV BAR --- */
 .payment-nav-bar-section {
@@ -7005,14 +7012,7 @@
   gap: 3px !important;
 }
 
-/* --- SIDEBAR PAYMENT CARD --- */
-.sidebar-payment-card {
-  border-width: 2px !important;
-  box-shadow:
-    0 4px 20px rgba(0, 0, 0, 0.3),
-    0 0 14px rgba(255, 204, 0, 0.1) !important;
-}
-
+/* --- SIDEBAR PAYMENT CARD (Mobile Consolidated) --- */
 .sidebar-payment-card .sidebar-title {
   margin-bottom: 8px !important;
   font-size: 0.88rem !important;
@@ -7050,9 +7050,35 @@
   font-size: 0.75rem !important;
 }
 
-/* --- STICKY ACTIVE STATE --- */
-.topup-sidebar-sticky.sticky-active {
-  box-shadow:
-    0 4px 24px rgba(0, 0, 0, 0.45),
-    0 0 20px rgba(255, 204, 0, 0.16) !important;
+/* --- TOPUP STICKY COMPACT OVERRIDES (Higher Specificity, No Duplication) --- */
+/* Unified payment option — removes overlapping selectors from baris 7065-7084 */
+.topup-sidebar-sticky .sidebar-payment-card .sidebar-payment-option,
+.topup-sidebar-sticky .sidebar-card--compact .sidebar-payment-option {
+  padding: 4px 8px !important;
+  border-radius: 6px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  box-sizing: border-box !important;
+}
+
+/* Force sticky selected option to maintain same height */
+.topup-sidebar-sticky .sidebar-payment-card .sidebar-payment-option.selected,
+.topup-sidebar-sticky .sidebar-card--compact .sidebar-payment-option.selected {
+  border-width: 1.5px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+}
+
+/* === MAIN SELECTION SUMMARY VISIBILITY (Mobile vs Desktop) === */
+/* #selectionSummaryMain is visible on mobile, hidden on desktop (sidebar takes over) */
+#selectionSummaryMain {
+  display: block;
+  margin: 16px 0 0 0;
+  padding: 12px 16px;
+}
+
+@media (min-width: 1024px) {
+  #selectionSummaryMain {
+    display: none !important;
+  }
 }

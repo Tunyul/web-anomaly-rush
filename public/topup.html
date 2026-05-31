@@ -387,6 +387,38 @@
               ></div>
             </section>
 
+            <!-- Main Selection Summary (mobile view — hidden on desktop, sidebar card takes over) -->
+            <div id="selectionSummaryMain" class="sidebar-summary-card">
+              <div class="summary-divider"></div>
+              <div class="summary-row item">
+                <span>Paket</span>
+                <strong id="selectedPackage" class="summary-value">-</strong>
+              </div>
+              <div class="summary-row item">
+                <span>Pembayaran</span>
+                <strong id="selectedPayment" class="summary-value">Card</strong>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <strong id="selectedTotal" class="summary-value">Rp 0</strong>
+              </div>
+              <div class="sidebar-pay-button-container">
+                <button
+                  id="btnPay"
+                  class="pay-button pay-button--checkout sidebar-cta-btn"
+                  type="button"
+                  disabled
+                  data-action="checkout"
+                >
+                  <i class="fa-solid fa-lock"></i>
+                  <span>Buat Order</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Account Hero Name -->
+            <div id="accountHeroName" class="status-banner hidden" aria-live="polite"></div>
+
             <div id="pageFeedback" class="status-banner hidden" aria-live="polite"></div>
 
             <section

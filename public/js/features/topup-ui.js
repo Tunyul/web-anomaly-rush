@@ -20,10 +20,11 @@ function getCurrentUser() {
 }
 
 function getSelectedProduct() {
-  if (!window.state?.selectedProduct || !window.state?.products) {
+  const resolvedState = getResolvedState();
+  if (!resolvedState?.selectedProduct || !resolvedState?.products) {
     return null;
   }
-  return window.state.products.find((p) => p.id === window.state.selectedProduct) || null;
+  return resolvedState.products.find((p) => p.id === resolvedState.selectedProduct) || null;
 }
 
 function setText(id, value) {
@@ -49,6 +50,10 @@ function hydrateAccountAvatar(user) {
   }
 }
 
+function getResolvedState() {
+  return window.state || state;
+}
+
 function syncAccountRailSignals() {
   const sessionBadge = document.getElementById('accountSessionBadge');
   const uidBadge = document.getElementById('accountUidBadge');
@@ -63,7 +68,7 @@ function syncAccountRailSignals() {
     return;
   }
 
-  const status = state.uidStatus;
+  const status = getResolvedState().uidStatus;
 
   if (!getCurrentUser()) {
     uidBadge.className = 'player-chip player-chip-muted';
@@ -100,7 +105,7 @@ function getAccountNavigationAction() {
     return { type: 'login', label: 'Masuk', href: '/login?redirect=%2Ftopup' };
   }
 
-  const uidStatus = state.uidStatus;
+  const uidStatus = getResolvedState().uidStatus;
 
   if (!uidStatus || !uidStatus.linked) {
     return { type: 'link_uid', label: 'Verifikasi UID', action: 'scrollToUid' };
@@ -208,13 +213,15 @@ function renderProducts() {
   if (!grid) return;
   grid.innerHTML = '';
 
-  if (!state.products.length) {
+  const resolvedState = getResolvedState();
+
+  if (!resolvedState.products.length) {
     grid.innerHTML =
       '<div class="transaction-empty">Loading produk... Refresh halaman jika muncul ini.</div>';
     return;
   }
 
-  state.products.forEach((product, index) => {
+  resolvedState.products.forEach((product, index) => {
     const descriptor = getProductDescriptor(product);
     const button = document.createElement('button');
     button.type = 'button';
@@ -308,7 +315,8 @@ function renderProducts() {
 }
 
 function applyTabFilter() {
-  const activeFilter = state.activeTabFilter || 'all';
+  const resolvedState = getResolvedState();
+  const activeFilter = resolvedState.activeTabFilter || 'all';
   const cards = document.querySelectorAll('.item-card');
 
   cards.forEach((card) => {
@@ -336,10 +344,11 @@ function applyTabFilter() {
 function handleTabClick(event) {
   const tab = event.currentTarget;
   const filter = tab.dataset.filter;
+  const resolvedState = getResolvedState();
 
-  if (filter === state.activeTabFilter) return;
+  if (filter === resolvedState.activeTabFilter) return;
 
-  state.activeTabFilter = filter;
+  resolvedState.activeTabFilter = filter;
 
   document.querySelectorAll('.products-tab').forEach((t) => {
     t.classList.remove('active');
@@ -353,12 +362,13 @@ function handleTabClick(event) {
 }
 
 function updateSelectionSummary() {
+  const resolvedState = getResolvedState();
   const product = getSelectedProduct();
 
   setText('selectedPackage', product ? product.name : '-');
   setText('selectedPackageSidebar', product ? product.name : '-');
-  setText('selectedPayment', getPaymentLabel(state.selectedPayment));
-  setText('selectedPaymentSidebar', getPaymentLabel(state.selectedPayment));
+  setText('selectedPayment', getPaymentLabel(resolvedState.selectedPayment));
+  setText('selectedPaymentSidebar', getPaymentLabel(resolvedState.selectedPayment));
   setText(
     'selectedTotal',
     product ? formatCurrency(product.price, product.currency || 'IDR') : formatCurrency(0),
@@ -370,11 +380,12 @@ function updateSelectionSummary() {
 }
 
 function updatePayButtonState(isLoading = false) {
+  const resolvedState = getResolvedState();
   const button = document.getElementById('btnPay');
   const sidebarButton = document.getElementById('btnPaySidebar');
   const hasUser = Boolean(getCurrentUser());
   const hasProduct = Boolean(getSelectedProduct());
-  const hasVerifiedUid = Boolean(state.uidStatus?.verified);
+  const hasVerifiedUid = Boolean(resolvedState.uidStatus?.verified);
   const canSubmit = Boolean(hasUser && hasProduct && hasVerifiedUid);
 
   // Update main button
@@ -429,10 +440,11 @@ function updatePayButtonState(isLoading = false) {
 }
 
 function renderGameUidState() {
+  const resolvedState = getResolvedState();
   const user = getCurrentUser();
-  const status = state.uidStatus;
-  const uidValue = document.getElementById('uidValue');
-  const uidStatusValue = document.getElementById('uidStatusValue');
+  const status = resolvedState.uidStatus;
+  const _uidValue = document.getElementById('uidValue');
+  const _uidStatusValue = document.getElementById('uidStatusValue');
   const uidPlayerSummary = document.getElementById('uidPlayerSummary');
   const uidBanner = document.getElementById('uidBanner');
   const uidChallengeCard = document.getElementById('uidChallengeCard');
@@ -493,33 +505,34 @@ function renderGameUidState() {
 }
 
 function renderOrder(order, statusOverride) {
+  const resolvedState = getResolvedState();
   const resolvedStatus =
     statusOverride || order.transaction_status || order.order_state || order.status;
-  state.activeOrder = { ...order, status: resolvedStatus };
+  resolvedState.activeOrder = { ...order, status: resolvedStatus };
 
   const orderCard = document.getElementById('orderStatusCard');
   if (orderCard) {
     orderCard.classList.remove('hidden');
     orderCard.dataset.status = String(resolvedStatus || '').toLowerCase();
   }
-  setText('orderIdValue', state.activeOrder.order_id);
-  setText('orderStatusValue', String(state.activeOrder.status).toUpperCase());
+  setText('orderIdValue', resolvedState.activeOrder.order_id);
+  setText('orderStatusValue', String(resolvedState.activeOrder.status).toUpperCase());
   setText(
     'orderAmountValue',
-    formatCurrency(state.activeOrder.amount, state.activeOrder.currency || 'IDR'),
+    formatCurrency(resolvedState.activeOrder.amount, resolvedState.activeOrder.currency || 'IDR'),
   );
 
   const paymentLink = document.getElementById('paymentLink');
-  const hasPaymentUrl = Boolean(state.activeOrder.payment_url);
+  const hasPaymentUrl = Boolean(resolvedState.activeOrder.payment_url);
   if (paymentLink) {
-    paymentLink.href = hasPaymentUrl ? state.activeOrder.payment_url : '#';
+    paymentLink.href = hasPaymentUrl ? resolvedState.activeOrder.payment_url : '#';
     paymentLink.classList.toggle('hidden', !hasPaymentUrl);
   }
 
   const simulateButton = document.getElementById('simulateButton');
   const canSimulate = isLocalDevelopmentHost(window.location.hostname);
   if (simulateButton) {
-    simulateButton.classList.toggle('hidden', !canSimulate || !state.activeOrder.mock_mode);
+    simulateButton.classList.toggle('hidden', !canSimulate || !resolvedState.activeOrder.mock_mode);
   }
 }
 
@@ -528,7 +541,7 @@ function selectPayment(method) {
     return;
   }
 
-  state.selectedPayment = method;
+  getResolvedState().selectedPayment = method;
 
   document.querySelectorAll('.payment-option, .payment-method-full').forEach((opt) => {
     const isSelected = opt.dataset.method === method;
@@ -763,7 +776,6 @@ function initPaymentNavBar() {
       const section3 = document.querySelector('.topup-section-3');
       if (!section3 || !navBar) return;
 
-      const navRect = navBar.getBoundingClientRect();
       const sectionRect = section3.getBoundingClientRect();
 
       if (sectionRect.top < 0 && !paymentNavSticky) {
@@ -793,8 +805,37 @@ function initSidebarPaymentCard() {
   const sidebarCard = document.getElementById('sidebarPaymentCard');
   if (!sidebarCard) return;
 
+  const sidebarParent = sidebarCard.closest('.topup-sidebar-sticky');
+  const productsGrid = document.getElementById('productsGrid');
+  if (!productsGrid || !sidebarParent) return;
+
   const options = sidebarCard.querySelectorAll('.sidebar-payment-option');
   let stickyActive = false;
+  let ticking = false;
+
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const gridRect = productsGrid.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+
+        // Trigger sticky when grid starts going off screen (slightly earlier for smoother UX)
+        const shouldStick = gridRect.top < viewportHeight * 0.1;
+        const shouldUnstick = gridRect.top >= 0;
+
+        if (shouldStick && !stickyActive) {
+          stickyActive = true;
+          sidebarParent.classList.add('sticky-active');
+        } else if (shouldUnstick && stickyActive) {
+          stickyActive = false;
+          sidebarParent.classList.remove('sticky-active');
+        }
+
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
 
   options.forEach((opt) => {
     opt.addEventListener('click', (event) => {
@@ -804,25 +845,7 @@ function initSidebarPaymentCard() {
     });
   });
 
-  window.addEventListener(
-    'scroll',
-    () => {
-      const productsGrid = document.getElementById('productsGrid');
-      if (!productsGrid) return;
-
-      const rect = sidebarCard.getBoundingClientRect();
-      const gridRect = productsGrid.getBoundingClientRect();
-
-      if (gridRect.top < 0 && !stickyActive) {
-        stickyActive = true;
-        sidebarCard.closest('.topup-sidebar-sticky')?.classList.add('sticky-active');
-      } else if (gridRect.top >= 0 && stickyActive) {
-        stickyActive = false;
-        sidebarCard.closest('.topup-sidebar-sticky')?.classList.remove('sticky-active');
-      }
-    },
-    { passive: true },
-  );
+  window.addEventListener('scroll', onScroll, { passive: true });
 }
 
 if (typeof window.addEventListener !== 'undefined') {
