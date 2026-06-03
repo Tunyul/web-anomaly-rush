@@ -6807,6 +6807,15 @@
   padding: 16px 0;
   box-shadow: none;
   text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-cta#contactSection .section-header--split > div {
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
 }
 
 /* Main container - centered content */
@@ -6819,6 +6828,26 @@
   margin: 0 auto;
   padding: 0 !important;
   width: 100%;
+}
+
+/* =============================================
+   CONTACT CTA LAYOUT CONTROL
+   Atur rasio kiri/kanan di sini
+   ============================================= */
+.contact-box--grid .contact-content {
+  flex: 0 0 70%;
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-box--grid .contact-decoration {
+  flex: 0 0 28%;
+  max-width: 28%;
+  min-width: 160px;
+  display: flex;
+  justify-content: center;
 }
 
 /* =============================================
@@ -7107,23 +7136,31 @@
   max-width: 420px;
   width: auto;
   text-align: center;
-  padding: 12px 28px;
-  font-size: 0.9rem;
-  border-radius: 12px;
+  padding: 16px 32px;
+  font-size: 0.95rem;
+  border-radius: 24px;
   border: none;
   background: #ffcc00;
   color: #1f2937;
   font-weight: 800;
   text-decoration: none;
-  min-height: 44px;
+  min-height: 48px;
+  min-width: 160px;
   box-shadow: 0 2px 6px rgba(255, 204, 0, 0.2);
-  transition: all 0.15s ease-out;
+  transition: all 0.2s ease-out;
   margin-top: 8px;
+  white-space: nowrap;
+}
+
+.btn-contact--full-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
 }
 
 .btn-contact--full:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(255, 204, 0, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(255, 204, 0, 0.35);
   background: #ffd740;
 }
 
@@ -7140,25 +7177,67 @@
 }
 
 /* Contact methods wrapper for backwards compat */
+.contact-box--grid .contact-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
 .contact-box--grid .contact-methods {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px;
   margin-top: 16px;
   justify-content: center;
+  width: 100%;
+  align-items: center;
+}
+
+/* Center the CTA button below methods */
+.contact-box--grid .contact-content > .btn-contact--full,
+.contact-box--grid .contact-content .btn-contact--full-wrapper {
+  display: flex;
+  justify-content: center;
+  width: auto;
+  margin-top: 16px;
+}
+
+/* Force CTA button to be centered */
+.contact-box--grid .contact-content > a.btn-contact--full {
+  align-self: center !important;
+  width: auto !important;
 }
 
 .contact-box--grid .contact-methods a.contact-method {
-  padding: 12px 24px;
-  border-radius: 20px;
+  padding: 16px 32px;
+  border-radius: 24px;
   background: rgba(255, 204, 0, 0.1);
   color: #ffcc00;
   font-weight: 700;
   display: inline-flex !important;
   align-items: center !important;
-  min-width: auto;
+  justify-content: center;
+  min-width: 160px;
+  width: auto;
   border: 2px solid rgba(255, 204, 0, 0.42);
   text-decoration: none;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.contact-box--grid .contact-methods a.contact-method i {
+  margin-right: 8px;
+}
+
+.contact-box--grid .contact-methods a.contact-method span {
+  font-weight: 700;
+}
+
+.contact-box--grid .contact-methods a.contact-method:hover {
+  background: rgba(255, 204, 0, 0.2);
+  transform: translateY(-2px);
 }
 
 .contact-box--grid .contact-methods a.contact-method i {
@@ -7225,7 +7304,16 @@
   }
 
   .contact-box--grid {
-    gap: 14px;
+    flex-direction: column !important;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .contact-box--grid .contact-content,
+  .contact-box--grid .contact-decoration {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
   }
 
   .contact-cards-grid {
