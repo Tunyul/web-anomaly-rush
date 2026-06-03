@@ -1463,11 +1463,6 @@
 }
 
 /* === TABBED NAVIGATION (ATM: Stumble Guys + Roblox) === */
-.products-nav-section {
-  margin-top: 68px;
-  padding: 0;
-}
-
 .products-tabs {
   display: flex;
   align-items: center;
@@ -1526,7 +1521,6 @@
 
 /* === TRUST SIGNALS (ATM: Codashop) === */
 .trust-signals-section {
-  margin-top: 68px;
   padding: 16px 20px;
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(31, 41, 55, 0.5), rgba(26, 35, 48, 0.6));
@@ -1685,10 +1679,6 @@
   .event-banner-icon {
     font-size: 3.5rem;
     right: 16px;
-  }
-
-  .products-nav-section {
-    overflow-x: auto;
   }
 
   .products-tabs {
@@ -2725,14 +2715,6 @@
   width: 60%;
   border-radius: 6px;
 }
-
-/* Products Grid */
-.products-grid-wireframe {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 16px;
-}
-
 .product-card-wireframe {
   display: flex;
   flex-direction: column;
@@ -7169,15 +7151,7 @@
   box-shadow: 0 1px 4px rgba(255, 204, 0, 0.15);
 }
 
-/* Center button below cards */
 .btn-contact--full-wrapper {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-/* Contact methods wrapper for backwards compat */
-.contact-box--grid .contact-content {
   display: flex;
   flex-direction: column;
   align-items: center;
