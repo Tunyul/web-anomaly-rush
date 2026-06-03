@@ -129,9 +129,14 @@ function getApiError(payload, fallback) {
   return fallback;
 }
 
-function requireTopupSession() {
+function requireTopupSession(navigate = true) {
   if (window.authSession?.hasSession?.()) {
     return true;
+  }
+
+  if (navigate) {
+    window.location.href = '/login?redirect=%2Ftopup';
+    return false;
   }
 
   if (typeof window.setFeedback === 'function') {
@@ -183,8 +188,23 @@ function renderTopupUi() {
 }
 
 function attachTopupEvents() {
+  function getLoginRedirectUrl() {
+    return '/login?redirect=%2Ftopup';
+  }
+
+  function isUserLoggedIn() {
+    return window.authSession?.hasSession?.();
+  }
+
   document.querySelectorAll('.payment-option, .payment-method-full').forEach((option) => {
-    option.addEventListener('click', () => window.selectPayment(option.dataset.method));
+    option.addEventListener('click', (event) => {
+      if (!isUserLoggedIn()) {
+        event.preventDefault();
+        window.location.href = getLoginRedirectUrl();
+        return;
+      }
+      window.selectPayment(option.dataset.method);
+    });
   });
 
   const verifyUidButton = document.getElementById('btnVerifyUid');
@@ -209,7 +229,17 @@ function attachTopupEvents() {
 
   const payButton = document.getElementById('btnPay');
   if (payButton) {
-    payButton.addEventListener('click', () => window.createTopupOrder());
+    payButton.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (payButton.disabled && !isUserLoggedIn()) {
+        window.location.href = getLoginRedirectUrl();
+        return;
+      }
+      if (payButton.disabled) {
+        return;
+      }
+      window.createTopupOrder();
+    });
   }
 
   const sidebarPayButton = document.getElementById('btnPaySidebar');
@@ -349,7 +379,7 @@ window.verifyUID = async function () {
     return;
   }
 
-  if (!requireTopupSession()) {
+  if (!requireTopupSession(true)) {
     return;
   }
 
@@ -381,7 +411,7 @@ window.verifyUID = async function () {
 };
 
 window.confirmUIDChallenge = async function () {
-  if (!requireTopupSession()) {
+  if (!requireTopupSession(true)) {
     return;
   }
 
