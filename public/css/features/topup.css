@@ -1809,9 +1809,9 @@
   color: #fff;
   cursor: pointer;
   transition:
-    transform 0.16s ease,
-    border-color 0.16s ease,
-    background 0.16s ease;
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
 .payment-option i {
@@ -1825,6 +1825,11 @@
   border-color: rgba(78, 209, 250, 0.88);
   background: linear-gradient(180deg, rgba(78, 209, 250, 0.94), rgba(31, 149, 222, 0.92));
   color: #ffffff;
+}
+
+.payment-option.selected i {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
 }
 
 .payment-option:focus-visible {

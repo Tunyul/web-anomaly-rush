@@ -367,8 +367,41 @@ function updateSelectionSummary() {
 
   setText('selectedPackage', product ? product.name : '-');
   setText('selectedPackageSidebar', product ? product.name : '-');
-  setText('selectedPayment', getPaymentLabel(resolvedState.selectedPayment));
-  setText('selectedPaymentSidebar', getPaymentLabel(resolvedState.selectedPayment));
+
+  // Get payment label with visual indicator
+  const paymentLabel = getPaymentLabel(resolvedState.selectedPayment);
+  const selectedPaymentText = document.getElementById('selectedPayment');
+  const selectedPaymentSidebarText = document.getElementById('selectedPaymentSidebar');
+
+  setText('selectedPayment', paymentLabel);
+  setText('selectedPaymentSidebar', paymentLabel);
+
+  // Add checkmark indicator to show which payment is currently active
+  if (selectedPaymentText) {
+    // Remove any existing indicator span
+    const existingIndicator = selectedPaymentText.querySelector('.payment-active-indicator');
+    if (!existingIndicator) {
+      const indicator = document.createElement('span');
+      indicator.className = 'payment-active-indicator';
+      indicator.innerHTML = ' &#10003;';
+      indicator.style.color = '#FFCC00';
+      indicator.style.marginLeft = '4px';
+      selectedPaymentText.appendChild(indicator);
+    }
+  }
+
+  if (selectedPaymentSidebarText) {
+    const existingIndicator = selectedPaymentSidebarText.querySelector('.payment-active-indicator');
+    if (!existingIndicator) {
+      const indicator = document.createElement('span');
+      indicator.className = 'payment-active-indicator';
+      indicator.innerHTML = ' &#10003;';
+      indicator.style.color = '#FFCC00';
+      indicator.style.marginLeft = '4px';
+      selectedPaymentSidebarText.appendChild(indicator);
+    }
+  }
+
   setText(
     'selectedTotal',
     product ? formatCurrency(product.price, product.currency || 'IDR') : formatCurrency(0),
@@ -543,17 +576,33 @@ function selectPayment(method) {
 
   getResolvedState().selectedPayment = method;
 
-  document.querySelectorAll('.payment-option, .payment-method-full').forEach((opt) => {
+  // Sync all payment display elements together
+  const paymentOptions = document.querySelectorAll('.payment-option, .payment-method-full');
+  const sidebarOptions = document.querySelectorAll('.sidebar-payment-option');
+
+  // Update main payment options and full-width methods
+  paymentOptions.forEach((opt) => {
     const isSelected = opt.dataset.method === method;
     opt.classList.toggle('selected', isSelected);
     opt.classList.toggle('payment-method-full--active', isSelected);
     opt.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+
+    // Add visual feedback animation
+    if (isSelected) {
+      opt.style.transition = 'background-color 0.2s ease';
+    }
   });
 
-  document.querySelectorAll('.sidebar-payment-option').forEach((opt) => {
+  // Update sidebar payment options
+  sidebarOptions.forEach((opt) => {
     const isSelected = opt.dataset.method === method;
     opt.classList.toggle('selected', isSelected);
     opt.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+
+    // Add visual feedback animation
+    if (isSelected) {
+      opt.style.transition = 'background-color 0.2s ease';
+    }
   });
 
   updateSelectionSummary();

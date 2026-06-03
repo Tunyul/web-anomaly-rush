@@ -310,28 +310,31 @@ window.selectProduct = function (productId) {
   }
 };
 
-window.selectPayment = function (method) {
-  if (!method) {
-    return;
-  }
+// Only define selectPayment if not already provided by topup-ui.js
+if (typeof window.selectPayment !== 'function') {
+  window.selectPayment = function (method) {
+    if (!method) {
+      return;
+    }
 
-  window.state.selectedPayment = method;
+    window.state.selectedPayment = method;
 
-  document.querySelectorAll('.payment-option, .payment-method-full').forEach((option) => {
-    const isSelected = option.dataset.method === method;
-    option.classList.toggle('selected', isSelected);
-    option.classList.toggle('payment-method-full--active', isSelected);
-    option.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-  });
+    document.querySelectorAll('.payment-option, .payment-method-full').forEach((option) => {
+      const isSelected = option.dataset.method === method;
+      option.classList.toggle('selected', isSelected);
+      option.classList.toggle('payment-method-full--active', isSelected);
+      option.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+    });
 
-  if (typeof window.updateSelectionSummary === 'function') {
-    window.updateSelectionSummary();
-  }
+    if (typeof window.updateSelectionSummary === 'function') {
+      window.updateSelectionSummary();
+    }
 
-  if (typeof window.updatePayButtonState === 'function') {
-    window.updatePayButtonState();
-  }
-};
+    if (typeof window.updatePayButtonState === 'function') {
+      window.updatePayButtonState();
+    }
+  };
+}
 
 window.getCurrentUIDStatus = refreshUidStatus;
 
