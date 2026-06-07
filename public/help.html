@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/help-page.css?v=12" />
+    <link rel="stylesheet" href="css/features/help-page.css?v=19" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
@@ -107,14 +107,28 @@
                 </div>
               </div>
               <div class="help-content-zone">
-                <div class="skeleton skeleton-title"></div>
-                <div class="skeleton skeleton-subtitle"></div>
-                <div class="skeleton skeleton-search-bar"></div>
+                <h1 class="help-title">Pusat Bantuan</h1>
+                <p class="help-subtitle">
+                  Cari jawaban cepat tentang top up, akun, dan kendala teknis.
+                </p>
+                <div class="help-search-wrapper">
+                  <form class="help-search-box" role="search" aria-label="Cari artikel bantuan">
+                    <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                    <input
+                      class="help-search-input"
+                      type="search"
+                      placeholder="Cari topik (UI saja)"
+                      aria-label="Cari"
+                      autocomplete="off"
+                    />
+                    <button class="help-search-btn" type="submit">Cari</button>
+                  </form>
+                </div>
                 <div class="help-quick-links">
-                  <div class="skeleton skeleton-quick-label"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
+                  <span class="quick-label">Cepat:</span>
+                  <a class="quick-link" href="/topup.html">Top Up</a>
+                  <a class="quick-link" href="/orders.html">Cek Order</a>
+                  <a class="quick-link" href="/support.html">Hubungi Support</a>
                 </div>
               </div>
             </div>
