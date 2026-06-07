@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/terms-page.css?v=1" />
+    <link rel="stylesheet" href="css/features/terms-page.css?v=2" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
@@ -106,15 +106,15 @@
                   <div class="floating-icon floating-icon-3"></div>
                 </div>
               </div>
-              <div class="terms-content-zone">
-                <div class="skeleton skeleton-title"></div>
-                <div class="skeleton skeleton-subtitle"></div>
-                <div class="skeleton skeleton-search-bar"></div>
-                <div class="terms-quick-links">
-                  <div class="skeleton skeleton-quick-label"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
+                              <div class='terms-content-zone'>
+                  <h1 class='terms-title'>Ketentuan Layanan</h1>
+                  <p class='terms-subtitle'>Aturan dasar penggunaan portal top up: login, verifikasi UID, alur order resmi, dan eskalasi support.</p>
+                  <div class='terms-quick-links'>
+                    <span class='quick-label'>Cepat:</span>
+                    <a class='quick-link' href='/privacy'>Privasi</a>
+                    <a class='quick-link' href='/refund'>Refund</a>
+                    <a class='quick-link' href='/support'>Support</a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -261,22 +261,22 @@
 
           <!-- Sidebar -->
           <aside class="terms-sidebar">
-            <div class="sidebar-card skeleton-sidebar-card">
-              <div class="skeleton skeleton-sidebar-title"></div>
+            <div class="sidebar-card">
+              <h3 class='sidebar-title'>Tautan Cepat</h3>
               <nav class="sidebar-links">
-                <a href="/help.html" class="sidebar-link">
+                <a href="/help" class="sidebar-link">
                   <i class="fa-solid fa-circle-question"></i>
-                  Help Center
+                  Bantuan
                 </a>
-                <a href="/support.html" class="sidebar-link">
+                <a href="/support" class="sidebar-link">
                   <i class="fa-solid fa-headset"></i>
                   Support
                 </a>
-                <a href="/privacy.html" class="sidebar-link">
+                <a href="/privacy" class="sidebar-link">
                   <i class="fa-solid fa-shield-halved"></i>
                   Privacy Policy
                 </a>
-                <a href="/refund.html" class="sidebar-link">
+                <a href="/refund" class="sidebar-link">
                   <i class="fa-solid fa-money-bill-wave"></i>
                   Refund Policy
                 </a>
@@ -289,20 +289,17 @@
         <section class="terms-contact-cta">
           <div class="container">
             <div class="contact-cta-box">
-              <div class="contact-cta-content">
-                <div class="skeleton skeleton-contact-title"></div>
-                <div class="skeleton skeleton-contact-desc"></div>
-                <div class="contact-methods-skeleton">
-                  <div class="skeleton skeleton-contact-icon"></div>
-                  <div class="skeleton skeleton-contact-icon"></div>
-                  <div class="skeleton skeleton-contact-icon"></div>
+                              <div class=contact-cta-content>
+                  <h2 class=contact-title>Butuh klarifikasi?</h2>
+                  <p class=contact-desc>Untuk alur transaksi dan kendala pembayaran, mulai dari Pusat Bantuan lalu lanjut ke Support.</p>
+                  <ul class=contact-methods aria-label='Arah bantuan'>
+                    <li class=contact-method><i class='fa-solid fa-circle-question' aria-hidden=true></i><span>Pusat Bantuan</span></li>
+                    <li class=contact-method><i class='fa-solid fa-headset' aria-hidden=true></i><span>Support</span></li>
+                    <li class=contact-method><i class='fa-solid fa-shield-halved' aria-hidden=true></i><span>Privasi</span></li>
+                  </ul>
+                  <a href=/support class=submit-btn><i class='fa-solid fa-headset' aria-hidden=true></i>Support</a>
                 </div>
-                <a href="#" class="skeleton-btn">
-                  <i class="fa-solid fa-headset"></i>
-                  Hubungi Support
-                </a>
-              </div>
-              <div class="contact-cta-decoration">
+<div class="contact-cta-decoration">
                 <div class="contact-character-placeholder"></div>
               </div>
             </div>

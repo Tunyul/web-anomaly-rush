@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/support-page.css?v=12" />
+    <link rel="stylesheet" href="css/features/support-page.css?v=13" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
@@ -106,15 +106,22 @@
                   <div class="floating-icon floating-icon-3"></div>
                 </div>
               </div>
-              <div class="support-content-zone">
-                <div class="skeleton skeleton-title"></div>
-                <div class="skeleton skeleton-subtitle"></div>
-                <div class="skeleton skeleton-search-bar"></div>
-                <div class="help-quick-links">
-                  <div class="skeleton skeleton-quick-label"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
-                  <div class="skeleton skeleton-quick-link"></div>
+                              <div class='support-content-zone'>
+                  <h1 class='support-title'>Bantuan Transaksi</h1>
+                  <p class='support-subtitle'>Gunakan halaman ini untuk masalah order, pembayaran, grant, atau akses akun yang tidak selesai lewat jalur biasa.</p>
+                  <div class='support-search-wrapper'>
+                    <form class='support-search-box' role='search' aria-label='Cari topik support'>
+                      <i class='fa-solid fa-magnifying-glass search-icon' aria-hidden='true'></i>
+                      <input class='support-search-input' type='search' placeholder='Cari: order, pembayaran, grant, UID' aria-label='Cari' autocomplete='off' />
+                      <button class='support-search-btn' type='submit'>Cari</button>
+                    </form>
+                  </div>
+                  <div class='help-quick-links'>
+                    <span class='quick-label'>Cepat:</span>
+                    <a class='quick-link' href='/orders'>Cek Order</a>
+                    <a class='quick-link' href='/topup'>Top Up</a>
+                    <a class='quick-link' href='/help'>Pusat Bantuan</a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -125,117 +132,116 @@
           <!-- Main Content Area -->
           <div class="support-main-content">
             <!-- Categories Section -->
-            <section class="support-categories">
-              <div class="skeleton skeleton-section-title"></div>
-              <div class="skeleton skeleton-section-subtitle"></div>
-              <div class="support-categories-grid">
-                <div class="support-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-badge"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
+                          <section class='support-categories' id='categories'>
+                <h2 class='categories-title'>Kategori Support</h2>
+                <p class='categories-subtitle'>Pilih jalur paling cepat. Untuk eskalasi, siapkan Order ID dan UID.</p>
+                <div class='support-categories-grid'>
+                  <a class='support-category-card' href='/orders'>
+                    <div class='category-icon'><i class='fa-solid fa-receipt' aria-hidden='true'></i></div>
+                    <h3 class='category-title'>Cek Status Order</h3>
+                    <p class='category-desc'>Pantau status pembayaran dan grant untuk order terakhir.</p>
+                    <span class='category-count'>Buka</span>
+                  </a>
+                  <a class='support-category-card' href='/topup'>
+                    <div class='category-icon'><i class='fa-solid fa-credit-card' aria-hidden='true'></i></div>
+                    <h3 class='category-title'>Pembayaran</h3>
+                    <p class='category-desc'>Buat order baru, ulang bayar, atau cek metode pembayaran aktif.</p>
+                    <span class='category-count'>Buka</span>
+                  </a>
+                  <a class='support-category-card' href='/help'>
+                    <div class='category-icon'><i class='fa-solid fa-gift' aria-hidden='true'></i></div>
+                    <h3 class='category-title'>Grant Bermasalah</h3>
+                    <p class='category-desc'>Jika payment dan status order tidak sinkron dengan item yang diterima.</p>
+                    <span class='category-count'>Buka</span>
+                  </a>
+                  <a class='support-category-card' href='/help'>
+                    <div class='category-icon'><i class='fa-solid fa-id-card' aria-hidden='true'></i></div>
+                    <h3 class='category-title'>UID &amp; Verifikasi</h3>
+                    <p class='category-desc'>Pastikan UID valid sebelum checkout, lalu simpan bukti verifikasi.</p>
+                    <span class='category-count'>Buka</span>
+                  </a>
+                  <a class='support-category-card' href='/refund'>
+                    <div class='category-icon'><i class='fa-solid fa-clipboard-check' aria-hidden='true'></i></div>
+                    <h3 class='category-title'>Refund Review</h3>
+                    <p class='category-desc'>Review berdasarkan bukti pembayaran, state order, dan hasil review.</p>
+                    <span class='category-count'>Buka</span>
+                  </a>
+                  <a class='support-category-card' href='/terms'>
+                    <div class='category-icon'><i class='fa-solid fa-file-contract' aria-hidden='true'></i></div>
+                    <h3 class='category-title'>Ketentuan</h3>
+                    <p class='category-desc'>Aturan inti untuk akun, UID, checkout resmi, dan eskalasi support.</p>
+                    <span class='category-count'>Buka</span>
+                  </a>
                 </div>
-                <div class="support-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="support-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="support-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="support-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="support-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-              </div>
-            </section>
+              </section>
 
             <!-- Recent Tickets Section -->
-            <section class="support-recent-tickets">
-              <div class="skeleton skeleton-section-title"></div>
-              <div class="skeleton skeleton-section-subtitle"></div>
-              <div class="recent-tickets-list">
-                <div class="recent-ticket-item skeleton-article">
-                  <i class="ticket-icon fa-solid fa-circle-question"></i>
-                  <div class="ticket-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                  </div>
-                  <i class="ticket-arrow fa-solid fa-chevron-right"></i>
+                          <section class='support-recent-tickets' id='popular'>
+                <h2 class='recent-title'>Kasus Populer</h2>
+                <p class='recent-subtitle'>Ringkas, langsung ke inti. Mulai dari jalur cek order dan bukti pembayaran.</p>
+                <div class='recent-tickets-list'>
+                  <a class='recent-ticket-item' href='/orders'>
+                    <i class='ticket-icon fa-solid fa-receipt' aria-hidden='true'></i>
+                    <div class='ticket-content'>
+                      <h3 class='ticket-title'>Item belum masuk setelah bayar</h3>
+                      <p class='ticket-excerpt'>Mulai dari cek status order. Simpan Order ID dan bukti bayar bila perlu eskalasi.</p>
+                    </div>
+                    <i class='ticket-arrow fa-solid fa-chevron-right' aria-hidden='true'></i>
+                  </a>
+                  <a class='recent-ticket-item' href='/topup'>
+                    <i class='ticket-icon fa-solid fa-credit-card' aria-hidden='true'></i>
+                    <div class='ticket-content'>
+                      <h3 class='ticket-title'>Pembayaran ditolak / gagal</h3>
+                      <p class='ticket-excerpt'>Ulangi dari jalur resmi. Pastikan UID sudah valid sebelum checkout.</p>
+                    </div>
+                    <i class='ticket-arrow fa-solid fa-chevron-right' aria-hidden='true'></i>
+                  </a>
+                  <a class='recent-ticket-item' href='/refund'>
+                    <i class='ticket-icon fa-solid fa-clipboard-check' aria-hidden='true'></i>
+                    <div class='ticket-content'>
+                      <h3 class='ticket-title'>Minta review refund</h3>
+                      <p class='ticket-excerpt'>Keputusan diambil dari bukti pembayaran, state order, dan hasil review.</p>
+                    </div>
+                    <i class='ticket-arrow fa-solid fa-chevron-right' aria-hidden='true'></i>
+                  </a>
+                  <a class='recent-ticket-item' href='/help'>
+                    <i class='ticket-icon fa-solid fa-id-card' aria-hidden='true'></i>
+                    <div class='ticket-content'>
+                      <h3 class='ticket-title'>UID tidak valid / belum terverifikasi</h3>
+                      <p class='ticket-excerpt'>Ikuti langkah verifikasi UID sebelum membuat order.</p>
+                    </div>
+                    <i class='ticket-arrow fa-solid fa-chevron-right' aria-hidden='true'></i>
+                  </a>
+                  <a class='recent-ticket-item' href='/help'>
+                    <i class='ticket-icon fa-solid fa-user-shield' aria-hidden='true'></i>
+                    <div class='ticket-content'>
+                      <h3 class='ticket-title'>Akses akun bermasalah</h3>
+                      <p class='ticket-excerpt'>Pastikan login valid sebelum checkout dan simpan riwayat order.</p>
+                    </div>
+                    <i class='ticket-arrow fa-solid fa-chevron-right' aria-hidden='true'></i>
+                  </a>
                 </div>
-                <div class="recent-ticket-item skeleton-article">
-                  <i class="ticket-icon fa-solid fa-circle-question"></i>
-                  <div class="ticket-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                  </div>
-                  <i class="ticket-arrow fa-solid fa-chevron-right"></i>
-                </div>
-                <div class="recent-ticket-item skeleton-article">
-                  <i class="ticket-icon fa-solid fa-circle-question"></i>
-                  <div class="ticket-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                  </div>
-                  <i class="ticket-arrow fa-solid fa-chevron-right"></i>
-                </div>
-                <div class="recent-ticket-item skeleton-article">
-                  <i class="ticket-icon fa-solid fa-circle-question"></i>
-                  <div class="ticket-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                  </div>
-                  <i class="ticket-arrow fa-solid fa-chevron-right"></i>
-                </div>
-                <div class="recent-ticket-item skeleton-article">
-                  <i class="ticket-icon fa-solid fa-circle-question"></i>
-                  <div class="ticket-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                  </div>
-                  <i class="ticket-arrow fa-solid fa-chevron-right"></i>
-                </div>
-              </div>
-            </section>
+              </section>
           </div>
 
           <!-- Sidebar -->
           <aside class="support-sidebar">
-            <div class="sidebar-card skeleton-sidebar-card">
-              <div class="skeleton skeleton-sidebar-title"></div>
+            <div class="sidebar-card">
+              <h3 class='sidebar-title'>Tautan Cepat</h3>
               <nav class="sidebar-links">
-                <a href="/help.html" class="sidebar-link">
+                <a href="/help" class="sidebar-link">
                   <i class="fa-solid fa-circle-question"></i>
-                  Help Center
+                  Bantuan
                 </a>
-                <a href="/terms.html" class="sidebar-link">
+                <a href="/terms" class="sidebar-link">
                   <i class="fa-solid fa-file-contract"></i>
                   Terms of Service
                 </a>
-                <a href="/privacy.html" class="sidebar-link">
+                <a href="/privacy" class="sidebar-link">
                   <i class="fa-solid fa-shield-halved"></i>
                   Privacy Policy
                 </a>
-                <a href="/refund.html" class="sidebar-link">
+                <a href="/refund" class="sidebar-link">
                   <i class="fa-solid fa-money-bill-wave"></i>
                   Refund Policy
                 </a>
@@ -245,23 +251,25 @@
         </div>
 
         <!-- Contact CTA Section (Full Width) -->
-        <section class="support-contact-cta">
+        <section class="support-contact-cta" id='contact'>
           <div class="container">
             <div class="contact-cta-box">
-              <div class="contact-cta-content">
-                <div class="skeleton skeleton-contact-title"></div>
-                <div class="skeleton skeleton-contact-desc"></div>
-                <div class="contact-methods-skeleton">
-                  <div class="skeleton skeleton-contact-icon"></div>
-                  <div class="skeleton skeleton-contact-icon"></div>
-                  <div class="skeleton skeleton-contact-icon"></div>
+                              <div class=contact-cta-content>
+                  <h2 class=contact-title>Kontak Bantuan</h2>
+                  <p class=contact-desc>Siapkan order ID, UID, nominal, dan bukti pembayaran sebelum membuat eskalasi.</p>
+                  <div class=contact-details aria-label='Info kontak'>
+                    <div class=contact-detail><span class=detail-label>Email</span><span data-launch-support-email>Belum tersedia</span></div>
+                    <div class=contact-detail><span class=detail-label>Jam</span><span data-launch-support-hours>Belum tersedia</span></div>
+                  </div>
+                  <ul class=contact-methods aria-label='Data yang perlu disiapkan'>
+                    <li class=contact-method><i class='fa-solid fa-receipt' aria-hidden=true></i><span>Order ID</span></li>
+                    <li class=contact-method><i class='fa-solid fa-id-card' aria-hidden=true></i><span>UID</span></li>
+                    <li class=contact-method><i class='fa-solid fa-coins' aria-hidden=true></i><span>Nominal dan metode bayar</span></li>
+                    <li class=contact-method><i class='fa-solid fa-credit-card' aria-hidden=true></i><span>Bukti pembayaran</span></li>
+                  </ul>
+                  <a href=/help class=submit-btn><i class='fa-solid fa-circle-question' aria-hidden=true></i>Pusat Bantuan</a>
                 </div>
-                <a href="#" class="skeleton-btn">
-                  <i class="fa-solid fa-headset"></i>
-                  Hubungi Support
-                </a>
-              </div>
-              <div class="contact-cta-decoration">
+<div class="contact-cta-decoration">
                 <div class="contact-character-placeholder"></div>
               </div>
             </div>

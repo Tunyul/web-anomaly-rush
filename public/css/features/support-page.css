@@ -267,7 +267,7 @@ body.info-page--support {
 }
 
 .support-mc-character-placeholder::before {
-  content: 'MC Character';
+  content: none;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -378,7 +378,8 @@ body.info-page--support {
 }
 
 .support-content-zone::before {
-  content: '';
+  content: none;
+  display: none;
   display: block;
   width: 80%;
   height: 48px;
@@ -388,7 +389,7 @@ body.info-page--support {
 }
 
 .support-content-zone::after {
-  content: '';
+  content: none;
   display: block;
   width: 60%;
   height: 24px;
@@ -400,7 +401,7 @@ body.info-page--support {
   font-family: 'Fredoka', sans-serif;
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-weight: 700;
-  color: #1F2937;
+  color: rgba(255, 255, 255, 0.96);
   margin: 0 0 12px;
   line-height: 1.2;
 }
@@ -489,7 +490,7 @@ body.info-page--support {
 .support-subtitle {
   font-family: 'Nunito', sans-serif;
   font-size: clamp(1rem, 1.5vw, 1.2rem);
-  color: #666;
+  color: rgba(255, 255, 255, 0.74);
   margin: 0 0 32px;
 }
 
@@ -607,7 +608,7 @@ body.info-page--support {
   font-family: 'Fredoka', sans-serif;
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 700;
-  color: #1F2937;
+  color: rgba(255, 255, 255, 0.94);
   text-align: center;
   margin: 0 0 8px;
 }
@@ -615,7 +616,7 @@ body.info-page--support {
 .support-categories .categories-subtitle {
   font-family: 'Nunito', sans-serif;
   font-size: 1.1rem;
-  color: #666;
+  color: rgba(255, 255, 255, 0.74);
   text-align: center;
   margin: 0 0 40px;
 }
@@ -708,7 +709,7 @@ body.info-page--support {
   font-family: 'Fredoka', sans-serif;
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 700;
-  color: #1F2937;
+  color: rgba(255, 255, 255, 0.94);
   text-align: center;
   margin: 0 0 8px;
 }
@@ -716,7 +717,7 @@ body.info-page--support {
 .recent-subtitle {
   font-family: 'Nunito', sans-serif;
   font-size: 1.1rem;
-  color: #666;
+  color: rgba(255, 255, 255, 0.74);
   text-align: center;
   margin: 0 0 40px;
 }
@@ -732,7 +733,7 @@ body.info-page--support {
 }
 
 .recent-tickets-list::before {
-  content: 'Popular Articles List';
+  content: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -797,7 +798,7 @@ body.info-page--support {
 }
 
 .contact-cta-box::before {
-  content: 'Contact CTA Box';
+  content: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -871,7 +872,7 @@ body.info-page--support {
 }
 
 .contact-character-placeholder::before {
-  content: 'Monster/Mascot';
+  content: none;
   position: absolute;
   top: 50%;
   left: 50%;
@@ -893,7 +894,7 @@ body.info-page--support {
 }
 
 .submit-character-placeholder::before {
-  content: 'Monster/Mascot';
+  content: none;
   position: absolute;
   top: 50%;
   left: 50%;
