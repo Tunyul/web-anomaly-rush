@@ -29,7 +29,7 @@
     <link rel="stylesheet" href="vendor/lenis/lenis.css" />
     <link rel="stylesheet" href="css/legacy/style.css" />
     <link rel="stylesheet" href="css/core/portal-nav.css" />
-    <link rel="stylesheet" href="css/features/help-page.css?v=19" />
+    <link rel="stylesheet" href="css/features/help-page.css?v=23" />
     <link rel="stylesheet" href="/ui/portal-ui.css" />
     <link rel="stylesheet" href="css/core/site-footer.css" />
     <script defer src="vendor/i18next/i18next.min.js"></script>
@@ -45,6 +45,7 @@
     <script defer src="js/core/help-footer-controller.js"></script>
     <script type="module" src="/ui/portal-ui.js"></script>
     <script defer src="js/features/info-page.js"></script>
+    <script defer src="js/features/help.js?v=1"></script>
   </head>
   <body
     class="info-page info-page--help with-portal-nav"
@@ -117,7 +118,7 @@
                     <input
                       class="help-search-input"
                       type="search"
-                      placeholder="Cari topik (UI saja)"
+                      placeholder="Cari topik (top up, akun, order, bug)"
                       aria-label="Cari"
                       autocomplete="off"
                     />
@@ -126,9 +127,9 @@
                 </div>
                 <div class="help-quick-links">
                   <span class="quick-label">Cepat:</span>
-                  <a class="quick-link" href="/topup.html">Top Up</a>
-                  <a class="quick-link" href="/orders.html">Cek Order</a>
-                  <a class="quick-link" href="/support.html">Hubungi Support</a>
+                  <a class="quick-link" href="/topup">Top Up</a>
+                  <a class="quick-link" href="/orders">Cek Order</a>
+                  <a class="quick-link" href="/support">Hubungi Support</a>
                 </div>
               </div>
             </div>
@@ -137,124 +138,123 @@
 
         <div class="container help-grid-container">
           <!-- Main Content Area -->
-          <div class="help-main-content">
-            <!-- Categories Section -->
-            <section class="help-categories">
-              <div class="skeleton skeleton-section-title"></div>
-              <div class="skeleton skeleton-section-subtitle"></div>
+          <div class="help-main-content">            <!-- Categories Section -->
+            <section class="help-categories" id="categories">
+              <h2 class="categories-title">Kategori Bantuan</h2>
+              <p class="categories-subtitle">Pilih kategori untuk alur cepat (Login → Top Up → Cek Order) atau bantuan teknis.</p>
               <div class="help-categories-grid">
-                <div class="help-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-badge"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="help-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="help-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="help-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="help-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
-                <div class="help-category-card skeleton-card">
-                  <div class="category-icon-placeholder"></div>
-                  <div class="skeleton skeleton-category-title"></div>
-                  <div class="skeleton skeleton-category-desc"></div>
-                  <div class="skeleton skeleton-category-count"></div>
-                </div>
+                <a class="help-category-card featured" href="/login">
+                  <div class="category-icon"></div>
+                  <div class="category-badge">Mulai</div>
+                  <h3 class="category-title">Akun &amp; Login</h3>
+                  <p class="category-desc">Masuk akun, pemulihan akses, dan keamanan dasar.</p>
+                  <span class="category-count">Buka</span>
+                </a>
+                <a class="help-category-card" href="/topup">
+                  <div class="category-icon"></div>
+                  <h3 class="category-title">Top Up &amp; Pembelian</h3>
+                  <p class="category-desc">Alur step-by-step (Login → Pilih → Bayar) dan metode pembayaran.</p>
+                  <span class="category-count">Buka</span>
+                </a>
+                <a class="help-category-card" href="/orders">
+                  <div class="category-icon"></div>
+                  <h3 class="category-title">Order &amp; Riwayat</h3>
+                  <p class="category-desc">Cek status transaksi dan riwayat pembelian.</p>
+                  <span class="category-count">Buka</span>
+                </a>
+                <a class="help-category-card" href="/support">
+                  <div class="category-icon"></div>
+                  <h3 class="category-title">Kendala Teknis</h3>
+                  <p class="category-desc">Troubleshooting crash/lag, koneksi, dan laporan bug.</p>
+                  <span class="category-count">Buka</span>
+                </a>
+                <a class="help-category-card" href="/privacy">
+                  <div class="category-icon"></div>
+                  <h3 class="category-title">Keamanan &amp; Privasi</h3>
+                  <p class="category-desc">Panduan keamanan akun dan informasi kebijakan privasi.</p>
+                  <span class="category-count">Buka</span>
+                </a>
+                <a class="help-category-card" href="/support">
+                  <div class="category-icon"></div>
+                  <h3 class="category-title">Support &amp; Komunitas</h3>
+                  <p class="category-desc">Butuh bantuan lebih lanjut? Hubungi support.</p>
+                  <span class="category-count">Buka</span>
+                </a>
               </div>
             </section>
 
             <!-- Popular Articles Section -->
-            <section class="help-popular-articles">
-              <div class="skeleton skeleton-section-title"></div>
-              <div class="skeleton skeleton-section-subtitle"></div>
+            <section class="help-popular-articles" id="popular">
+              <h2 class="popular-title">Artikel Populer</h2>
+              <p class="popular-subtitle">Ringkas, langsung ke inti. Pilih yang paling dekat dengan masalah kamu.</p>
               <div class="popular-articles-list">
-                <div class="popular-article-item skeleton-article">
-                  <i class="article-icon fa-solid fa-circle-question"></i>
+                <a class="popular-article-item" href="/topup">
+                  <i class="article-icon fa-solid fa-route" aria-hidden="true"></i>
                   <div class="article-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                    <div class="skeleton skeleton-article-meta"></div>
+                    <h3 class="article-title">Langkah Top Up (Login → Pilih → Bayar)</h3>
+                    <p class="article-excerpt">Pola umum portal top-up: step-by-step, verifikasi ID/UID, dan CTA yang jelas.</p>
+                    <span class="article-meta">Top Up</span>
                   </div>
-                  <i class="article-arrow fa-solid fa-chevron-right"></i>
-                </div>
-                <div class="popular-article-item skeleton-article">
-                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <i class="article-arrow fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a class="popular-article-item" href="/orders">
+                  <i class="article-icon fa-solid fa-receipt" aria-hidden="true"></i>
                   <div class="article-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                    <div class="skeleton skeleton-article-meta"></div>
+                    <h3 class="article-title">Cek Status Order &amp; Riwayat Pembelian</h3>
+                    <p class="article-excerpt">Pantau status transaksi dan riwayat order untuk memastikan item terkirim.</p>
+                    <span class="article-meta">Order</span>
                   </div>
-                  <i class="article-arrow fa-solid fa-chevron-right"></i>
-                </div>
-                <div class="popular-article-item skeleton-article">
-                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <i class="article-arrow fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a class="popular-article-item" href="/support">
+                  <i class="article-icon fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
                   <div class="article-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                    <div class="skeleton skeleton-article-meta"></div>
+                    <h3 class="article-title">Pembayaran Ditolak / Top Up Gagal</h3>
+                    <p class="article-excerpt">Rujukan umum help center: payment issues, transaction declined, dan troubleshooting.</p>
+                    <span class="article-meta">Pembayaran</span>
                   </div>
-                  <i class="article-arrow fa-solid fa-chevron-right"></i>
-                </div>
-                <div class="popular-article-item skeleton-article">
-                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <i class="article-arrow fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a class="popular-article-item" href="/support">
+                  <i class="article-icon fa-solid fa-user-shield" aria-hidden="true"></i>
                   <div class="article-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                    <div class="skeleton skeleton-article-meta"></div>
+                    <h3 class="article-title">Keamanan Akun &amp; Pemulihan</h3>
+                    <p class="article-excerpt">Pola umum: keep your account safe, recovery, dan penanganan akses bermasalah.</p>
+                    <span class="article-meta">Akun</span>
                   </div>
-                  <i class="article-arrow fa-solid fa-chevron-right"></i>
-                </div>
-                <div class="popular-article-item skeleton-article">
-                  <i class="article-icon fa-solid fa-circle-question"></i>
+                  <i class="article-arrow fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
+                <a class="popular-article-item" href="/refund">
+                  <i class="article-icon fa-solid fa-money-bill-wave" aria-hidden="true"></i>
                   <div class="article-content">
-                    <div class="skeleton skeleton-article-title"></div>
-                    <div class="skeleton skeleton-article-excerpt"></div>
-                    <div class="skeleton skeleton-article-meta"></div>
+                    <h3 class="article-title">Refund &amp; Kebijakan</h3>
+                    <p class="article-excerpt">Rujukan umum: unauthorized charges &amp; refund requests serta kebijakan terkait.</p>
+                    <span class="article-meta">Refund</span>
                   </div>
-                  <i class="article-arrow fa-solid fa-chevron-right"></i>
-                </div>
+                  <i class="article-arrow fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </a>
               </div>
             </section>
           </div>
 
           <!-- Sidebar Area -->
           <aside class="help-sidebar">
-            <div class="sidebar-card skeleton-sidebar-card">
-              <div class="skeleton skeleton-sidebar-title"></div>
+            <div class="sidebar-card">
+              <h3 class="sidebar-title">Tautan Cepat</h3>
               <nav class="sidebar-links">
-                <a href="/support.html" class="sidebar-link">
+                <a href="/support" class="sidebar-link">
                   <i class="fa-solid fa-headset"></i>
                   Support
                 </a>
-                <a href="/terms.html" class="sidebar-link">
+                <a href="/terms" class="sidebar-link">
                   <i class="fa-solid fa-file-contract"></i>
                   Terms of Service
                 </a>
-                <a href="/privacy.html" class="sidebar-link">
+                <a href="/privacy" class="sidebar-link">
                   <i class="fa-solid fa-shield-halved"></i>
                   Privacy Policy
                 </a>
-                <a href="/refund.html" class="sidebar-link">
+                <a href="/refund" class="sidebar-link">
                   <i class="fa-solid fa-money-bill-wave"></i>
                   Refund Policy
                 </a>
@@ -268,18 +268,15 @@
           <div class="container">
             <div class="contact-cta-box">
               <div class="contact-cta-content">
-                <div class="skeleton skeleton-contact-title"></div>
-                <div class="skeleton skeleton-contact-desc"></div>
-                <div class="contact-methods-skeleton">
-                  <div class="skeleton skeleton-contact-icon"></div>
-                  <div class="skeleton skeleton-contact-icon"></div>
-                  <div class="skeleton skeleton-contact-icon"></div>
-                </div>
-                <a href="#" class="skeleton-btn">
-                  <i class="fa-solid fa-headset"></i>
-                  Hubungi Support
-                </a>
-              </div>
+  <h2 class="contact-title">Butuh bantuan cepat?</h2>
+  <p class="contact-desc">Kalau masalah belum selesai dari panduan, lanjutkan ke halaman Support untuk bantuan lanjutan.</p>
+  <ul class="contact-methods" aria-label="Metode bantuan">
+    <li class="contact-method"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>Search artikel</span></li>
+    <li class="contact-method"><i class="fa-solid fa-receipt" aria-hidden="true"></i><span>Cek order</span></li>
+    <li class="contact-method"><i class="fa-solid fa-headset" aria-hidden="true"></i><span>Hubungi support</span></li>
+  </ul>
+  <a href="/support" class="contact-btn"><i class="fa-solid fa-headset" aria-hidden="true"></i>Hubungi Support</a>
+</div>
               <div class="contact-cta-decoration">
                 <div class="contact-character-placeholder"></div>
               </div>
